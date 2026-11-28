@@ -140,7 +140,7 @@ export function DamageMeter({ players, playerId }: { players: Player[]; playerId
                   <img
                     style={
                       selected && row.name === 'Bear'
-                        ? { width: '400%', height: '200%' }
+                        ? { width: '400%', height: '800%' }
                         : undefined
                     }
                     src={
@@ -149,7 +149,7 @@ export function DamageMeter({ players, playerId }: { players: Player[]; playerId
                         : ailment === 'bleed' || ailment === 'burn' || ailment === 'poison'
                           ? statusSrc(ailment)
                           : row.name === 'Bear'
-                            ? clientAsset('/assets/wardrobe-style/bear-cub.png')
+                            ? clientAsset('/assets/wardrobe-style/directional/bear-cub.png')
                             : spellSrc(classId)
                     }
                     alt=''

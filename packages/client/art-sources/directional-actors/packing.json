@@ -1,0 +1,45 @@
+{
+  "marta": { "reference_rows": 2, "action_rows": 2 },
+  "bram": {
+    "reference_rows": 3,
+    "action_rows": 2,
+    "repairs": { "0": { "file": "bram-south-contact-b.png", "grid": [1, 1], "cells": { "2": 0 } } }
+  },
+  "oswin": {
+    "reference_rows": 3,
+    "action_rows": 2,
+    "repairs": {
+      "2": { "file": "oswin-west-repair.png", "cells": { "0": 0, "1": 1, "2": 2, "3": 3 } },
+      "3": { "file": "oswin-east-repair.png", "cells": { "0": 0, "1": 1, "2": 2, "3": 3 } }
+    }
+  },
+  "nell": {
+    "reference_rows": 3,
+    "action_rows": 2,
+    "repairs": {
+      "2": { "file": "nell-west-repair.png", "cells": { "0": 0, "1": 1, "2": 2, "3": 3 } },
+      "3": { "file": "nell-east-repair.png", "cells": { "0": 0, "1": 1, "2": 2, "3": 3 } }
+    }
+  },
+  "iona": {
+    "reference_rows": 3,
+    "action_rows": 2,
+    "repairs": {
+      "2": { "file": "iona-west-repair.png", "cells": { "0": 0, "1": 1, "2": 2, "3": 3 } },
+      "3": { "file": "iona-east-repair.png", "cells": { "0": 0, "1": 1, "2": 2, "3": 3 } }
+    }
+  },
+  "mireling": {},
+  "bog-toad": { "height": 83 },
+  "moss-golem": { "height": 98 },
+  "mire-matriarch": { "height": 109 },
+  "scarab": { "height": 76 },
+  "sand-wisp": {},
+  "dune-colossus": { "height": 101 },
+  "sunstone-sovereign": { "height": 109 },
+  "boar": { "action_rows": 2, "height": 77, "reference_edges": [0, 437, 848, 1516, 2172] },
+  "cat": { "action_rows": 2, "height": 90, "reference_edges": [0, 474, 879, 1557, 2172] },
+  "chicken": { "action_rows": 2 },
+  "raccoon": { "action_rows": 2, "height": 79, "reference_edges": [0, 449, 847, 1502, 2172] },
+  "bear-cub": { "height": 79 }
+}

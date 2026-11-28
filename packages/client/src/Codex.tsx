@@ -37,7 +37,7 @@ function CodexView() {
         '& .codex-warden img': { width: 448, height: 'auto', maxWidth: 'none' },
         '& .codex-innkeeper': { width: 72, height: 72, overflow: 'hidden', flexShrink: 0 },
         // The Innkeeper source is a horizontal strip of four square frames.
-        '& .codex-innkeeper img': { width: 288, height: 72, maxWidth: 'none' },
+        '& .codex-innkeeper img': { width: 288, height: 576, maxWidth: 'none' },
         '& a': { color: 'primary.main' },
       }}
     >

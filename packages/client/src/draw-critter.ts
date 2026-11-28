@@ -1,8 +1,8 @@
-import { animalColumn } from './animal-column.ts';
 import { CRITTER_ART } from './critter-art.ts';
 import type { DrawingContext } from './rendering/drawing-context';
 import type { crittersAt } from './critter-motion.ts';
-import { animalArt } from './art';
+import { directionalActorArt } from './directional-actor-art.ts';
+import { drawArt } from './draw-art.ts';
 
 // Animal sheets use 64-pixel frames; the approved 24-pixel display footprint sets both sprites and shadow bounds.
 
@@ -11,7 +11,7 @@ export function drawCritter(
   critter: ReturnType<typeof crittersAt>[number],
   shadows = false,
 ) {
-  const image = animalArt;
+  const image = directionalActorArt(critter.kind);
 
   if (!image.naturalWidth) {
     return;
@@ -27,20 +27,16 @@ export function drawCritter(
     ctx.fill();
   }
 
-  if (critter.left) {
-    ctx.scale(-1, 1);
-  }
-
-  ctx.drawImage(
+  drawArt(
+    ctx,
     image,
-    animalColumn[critter.kind] * 64,
-    critter.frame * 64,
+    critter.facing,
+    critter.frame,
+    -CRITTER_ART.size / 2,
+    -CRITTER_ART.size,
+    CRITTER_ART.size,
+    CRITTER_ART.size,
     CRITTER_ART.cell,
-    CRITTER_ART.cell,
-    -12,
-    -24,
-    24,
-    24,
   );
   ctx.restore();
 }

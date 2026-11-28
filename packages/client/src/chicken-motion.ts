@@ -5,9 +5,9 @@ export const CHICKEN_MOTION = {
   panicEnterRadius: 70,
   fleeSpeed: 80,
   returnSpeed: 10,
-  facingEpsilon: 1e-6,
   panicStepMs: 70,
   walkingStepMs: 180,
-  walkFrames: 3,
+  // Four painted poses alternate both feet at walk and panic speeds.
+  walkFrames: 4,
   movingThreshold: 0.5,
 } as const;

@@ -15,7 +15,7 @@ test('ambient critters wander, stay bounded, cull and repeat across forest seams
     const critters = crittersAt('village', now, lobby);
     critters.forEach((p, i) => {
       assert.ok(Math.abs(p.x - first[i].x) <= 40);
-      assert.ok(Number.isInteger(p.frame) && p.frame >= 0 && p.frame <= 4);
+      assert.ok(Number.isInteger(p.frame) && p.frame >= 0 && p.frame <= 6);
       assert.equal(p.y, first[i].y);
     });
   }
@@ -40,12 +40,12 @@ const chicken = (critters: ReturnType<typeof crittersAt>) => {
 };
 
 test('chickens flee in every direction at eight times walking speed and animate faster', () => {
-  for (const [dx, dy] of [
-    [30, 0],
-    [-30, 0],
-    [0, 30],
-    [0, -30],
-    [30, 30],
+  for (const [dx, dy, facing] of [
+    [30, 0, 2],
+    [-30, 0, 3],
+    [0, 30, 1],
+    [0, -30, 0],
+    [30, 30, 2],
   ]) {
     const motion = createCritterMotion();
     const start = chicken(motion(0, village, []));
@@ -57,10 +57,7 @@ test('chickens flee in every direction at eight times walking speed and animate 
     assert.ok(Math.abs(end.x - start.x + (dx / distance) * 8) < 1e-9);
     assert.ok(Math.abs(end.y - start.y + (dy / distance) * 8) < 1e-9);
 
-    if (dx) {
-      assert.equal(end.left, dx > 0);
-    }
-
+    assert.equal(end.facing, facing);
     assert.equal(chicken(motion(140, village, [player])).frame, 3);
     assert.deepEqual(
       after.filter((p) => {

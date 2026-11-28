@@ -8,7 +8,7 @@ export const worldsChapter = {
       <figure>
         <Box className='codex-innkeeper'>
           <img
-            src={clientAsset('/assets/wardrobe-style/innkeeper.png')}
+            src={clientAsset('/assets/wardrobe-style/directional/marta.png')}
             alt='Marta the Innkeeper'
           />
         </Box>

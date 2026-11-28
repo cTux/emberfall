@@ -36,10 +36,12 @@ test('companion HUD follows confirmed health in village and forest and disappear
   player.x = LOBBY_PORTAL.x;
   player.y = LOBBY_PORTAL.y - 15;
   const portal = page.getByRole('dialog', { name: 'Portal' });
-  await expect(async () => {
-    await page.keyboard.press('e');
-    await expect(portal).toBeVisible();
-  }).toPass({ intervals: [200], timeout: 6000 });
+  await expect(page.getByLabel('Shared village. Move with WASD or arrow keys.')).toHaveAttribute(
+    'data-interaction-prompt',
+    'Portal',
+  );
+  await page.keyboard.press('e');
+  await expect(portal).toBeVisible();
   await portal.getByRole('button', { name: 'Create', exact: true }).click();
   await portal.getByRole('button', { name: "I'm ready" }).click();
   await expect(page.getByLabel('Forest combat scene.')).toBeVisible({ timeout: 10000 });

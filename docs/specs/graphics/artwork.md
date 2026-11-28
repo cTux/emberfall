@@ -36,6 +36,20 @@ Runner and caster still reuse one of three poses. Druid standing/walking body
 height matches the other classes instead of being scaled down by its raised staff.
 The companion uses a juvenile bear smaller than the druid; the boar remains in
 the asset collection and gallery. Belt lanterns use the generated flame frames.
+
+The five village residents, the swamp and desert enemies and bosses, the four
+critter art sets, and the bear use distinct south, north, west, and east
+drawings. Each sprite uses one shared master palette for all poses. Their four
+walking poses play in order, with separate idle, work or attack, and rest or
+defeat poses where applicable. Marta’s existing walk drawings keep their
+alternating steps and use the same palette as her new idle and work drawings.
+Animated sprite and shadow masks use the same directional atlas cell.
+
+See [Directional actor source art and packing](../../../packages/client/art-sources/directional-actors/README.md)
+for the sources, frame order and verification.
+
+![Directional villagers and bear in the desktop game](../../images/directional-village-gameplay.png)
+
 Ground tiles preserve asymmetric source scatter rather than mirrored quadrants.
 Opposite ground-tile edges blend continuously in both axes, including corners;
 dirt paths feather into the surrounding grass without a hard cutout.
