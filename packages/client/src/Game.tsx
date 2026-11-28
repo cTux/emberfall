@@ -11,7 +11,6 @@ import type { GameMenu } from './game-panels';
 import { WorldBrowser } from './WorldBrowser';
 import { useGameSession } from './useGameSession';
 import type { AccountView, WorldSummary } from '@emberfall/core/contracts';
-import { Difficulty } from '@emberfall/core/contracts';
 import { VILLAGE_DEFINITION } from '@emberfall/core/definitions/worlds/village';
 import { TRADER_IDS } from '@emberfall/core/contracts';
 import { lazy, useCallback, useEffect, useState } from 'react';
@@ -98,7 +97,6 @@ export function Game({
   const closeMenu = useCallback(() => {
     setMenu(null);
   }, []);
-  const [difficulty, setDifficulty] = useState<Difficulty>(Difficulty.Easy);
   const [building, setBuilding] = useState('');
   const [settingsTab, setSettingsTab] = useState('gameplay');
   const [browserOpen, setBrowserOpen] = useState(true);
@@ -245,8 +243,6 @@ export function Game({
         setGraphics={setGraphics}
         departure={departure}
         canRegenerate={canRegenerate}
-        difficulty={difficulty}
-        setDifficulty={setDifficulty}
         onClose={closeMenu}
       />
     </main>

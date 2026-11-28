@@ -12,6 +12,31 @@ import { dimensionDefinition, difficultyMultiplier } from '@emberfall/core';
 import { Typography, Button, Stack, TextField, MenuItem } from '@mui/material';
 import { PortalVote } from '@emberfall/ui';
 
+const PORTAL_CHOICES_KEY = 'emberfall-new.portal';
+
+type PortalChoices = { dimension: DimensionId; difficulty: Difficulty };
+
+function loadPortalChoices(): PortalChoices {
+  const defaults: PortalChoices = { dimension: 'forest', difficulty: Difficulty.Easy };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(PORTAL_CHOICES_KEY) ?? 'null');
+
+    return {
+      dimension:
+        DIMENSION_IDS.find((id) => {
+          return id === saved?.dimension;
+        }) ?? defaults.dimension,
+      difficulty:
+        Object.values(Difficulty).find((value) => {
+          return value === saved?.difficulty;
+        }) ?? defaults.difficulty,
+    };
+  } catch {
+    return defaults;
+  }
+}
+
 export function PortalPanel({
   world,
   scene,
@@ -21,8 +46,6 @@ export function PortalPanel({
   unavailable,
   send,
   canRegenerate,
-  difficulty,
-  setDifficulty,
   onClose,
 }: Actions & {
   world: WorldState | null;
@@ -31,13 +54,21 @@ export function PortalPanel({
   me?: Player;
   departure?: number;
   canRegenerate: boolean;
-  difficulty: Difficulty;
-  setDifficulty: (difficulty: Difficulty) => void;
 }) {
-  const [dimension, setDimension] = useState<DimensionId>('forest');
+  const [{ dimension, difficulty }, setChoices] = useState(loadPortalChoices);
   const [replacementSceneId, setReplacementSceneId] = useState<string>();
   const selected = dimensionDefinition(dimension);
   const canChooseReplacement = canRegenerate && (!me?.partyId || me.partyLeaderId === playerId);
+
+  function saveChoices(choices: PortalChoices) {
+    setChoices(choices);
+
+    try {
+      localStorage.setItem(PORTAL_CHOICES_KEY, JSON.stringify(choices));
+    } catch {
+      /* The current form still works when browser storage is unavailable. */
+    }
+  }
 
   return (
     <>
@@ -89,8 +120,6 @@ export function PortalPanel({
               <Button
                 disabled={unavailable}
                 onClick={() => {
-                  setDimension('forest');
-                  setDifficulty(Difficulty.Easy);
                   setReplacementSceneId(scene.id);
                 }}
               >
@@ -123,7 +152,7 @@ export function PortalPanel({
             label='Dimension'
             value={dimension}
             onChange={(event) => {
-              return setDimension(event.target.value as DimensionId);
+              saveChoices({ dimension: event.target.value as DimensionId, difficulty });
             }}
             helperText={`${selected.enemyMultiplier}× enemy stats · ${selected.rarityMultiplier}× loot rarity`}
           >
@@ -140,7 +169,7 @@ export function PortalPanel({
             label='Difficulty'
             value={difficulty}
             onChange={(event) => {
-              return setDifficulty(event.target.value as Difficulty);
+              saveChoices({ dimension, difficulty: event.target.value as Difficulty });
             }}
             helperText={`${difficultyMultiplier(difficulty)}× enemy health and damage`}
           >

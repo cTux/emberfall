@@ -76,10 +76,7 @@ for (const [difficulty, multiplier] of [
   ['Medium', 2],
   ['Hard', 4],
 ] as const) {
-  test(`portal reselects dimension and difficulty for a paused ${difficulty} scene`, async ({
-    page,
-    game,
-  }) => {
+  test(`portal restores choices for a paused ${difficulty} scene`, async ({ page, game }) => {
     await page.goto('/');
     await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
     await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
@@ -96,6 +93,8 @@ for (const [difficulty, multiplier] of [
     ).toHaveAttribute('data-interaction-prompt', 'Portal', { timeout: 15000 });
     await page.keyboard.press('e');
     await expect(portal).toBeVisible();
+    await portal.getByRole('combobox', { name: 'Dimension' }).click();
+    await page.getByRole('option', { name: 'Desert', exact: true }).click();
     await expect(portal.getByRole('combobox', { name: 'Difficulty' })).toHaveText('Easy');
     await portal.getByRole('combobox', { name: 'Difficulty' }).click();
 
@@ -113,10 +112,10 @@ for (const [difficulty, multiplier] of [
       })
       .toBe(difficulty);
     await expect(
-      portal.getByRole('heading', { name: new RegExp(`^Forest · ${difficulty}`) }),
+      portal.getByRole('heading', { name: new RegExp(`^Desert · ${difficulty}`) }),
     ).toBeVisible();
     await portal.getByRole('button', { name: "I'm ready" }).click();
-    await expect(page.getByLabel('Forest combat scene.')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByLabel('Desert combat scene.')).toBeVisible({ timeout: 10000 });
     const sceneId = game.runtime.parties(world).run([...world.players.values()][0]).scene!.id;
     player.scene = undefined;
     player.x = LOBBY_PORTAL.x;
@@ -127,10 +126,9 @@ for (const [difficulty, multiplier] of [
     await page.keyboard.press('e');
     await expect(portal.getByRole('button', { name: 'Regenerate scene' })).toBeVisible();
     await portal.getByRole('button', { name: 'Regenerate scene' }).click();
-    await expect(portal.getByRole('combobox', { name: 'Dimension' })).toHaveText('Forest');
-    await expect(portal.getByRole('combobox', { name: 'Difficulty' })).toHaveText('Easy');
+    await expect(portal.getByRole('combobox', { name: 'Dimension' })).toHaveText('Desert');
+    await expect(portal.getByRole('combobox', { name: 'Difficulty' })).toHaveText(difficulty);
     expect(game.runtime.parties(world).run(player).scene?.id).toBe(sceneId);
-    await portal.screenshot({ path: `test-results/portal-reset-${difficulty.toLowerCase()}.png` });
     await portal.getByRole('combobox', { name: 'Dimension' }).click();
     await page.getByRole('option', { name: 'Swamp', exact: true }).click();
     const replacementDifficulty = difficulty === 'Medium' ? 'Hard' : 'Medium';

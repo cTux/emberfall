@@ -1,11 +1,5 @@
 import { lazy, useCallback, type Dispatch, type SetStateAction } from 'react';
-import type {
-  AccountView,
-  ClientMessage,
-  Player,
-  WorldState,
-  Difficulty,
-} from '@emberfall/core/contracts';
+import type { AccountView, ClientMessage, Player, WorldState } from '@emberfall/core/contracts';
 import { GameWindow } from '@emberfall/ui';
 import { Box, Stack, Typography } from '@mui/material';
 import { DeferredContent } from './DeferredContent';
@@ -83,8 +77,6 @@ export function GamePanels({
   setGraphics,
   departure,
   canRegenerate,
-  difficulty,
-  setDifficulty,
   onClose,
 }: {
   menu: GameMenu | null;
@@ -107,8 +99,6 @@ export function GamePanels({
   setGraphics: Dispatch<SetStateAction<GraphicsSettings>>;
   departure: number;
   canRegenerate: boolean;
-  difficulty: Difficulty;
-  setDifficulty: (difficulty: Difficulty) => void;
   onClose: () => void;
 }) {
   const scene = world?.scene;
@@ -130,8 +120,6 @@ export function GamePanels({
         unavailable={unavailable}
         send={send}
         canRegenerate={canRegenerate}
-        difficulty={difficulty}
-        setDifficulty={setDifficulty}
         onClose={onClose}
       />
     );
