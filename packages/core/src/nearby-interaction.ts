@@ -4,11 +4,10 @@ import { ANVIL } from './anvil.ts';
 import { FOREST_PORTAL, INTERACTION_RADIUS, LOBBY_PORTAL } from './definitions/worlds/forest.ts';
 import { COLLISION } from './definitions/collision.ts';
 import { WARDROBE, BUILDINGS } from './world.ts';
-import { VILLAGE_DEFINITION } from './definitions/worlds/village.ts';
 import { ENCHANTING_STATION } from './enchanting-station.ts';
 import { MAGE_TOWER } from './mage-tower.ts';
 import { buildingDoorway } from './building-doorway.ts';
-import { TRADER_IDS } from '@emberfall/core/contracts';
+import { nearbyTrader } from './nearby-trader.ts';
 
 // Existing interaction calibration matches the wardrobe and building doorway artwork.
 const WARDROBE_RADIUS = 55;
@@ -48,13 +47,7 @@ export function nearbyInteraction(
     return ANVIL!;
   }
 
-  const trader = (npcs ?? VILLAGE_DEFINITION.villagers).find((npc) => {
-    return (
-      TRADER_IDS.some((id) => {
-        return id === npc.id;
-      }) && distance(npc) < INTERACTION_RADIUS
-    );
-  });
+  const trader = nearbyTrader(player, npcs);
 
   const towerDistance = distance(mageTowerDoorway);
   const stationDistance = ENCHANTING_STATION ? distance(ENCHANTING_STATION) : Infinity;

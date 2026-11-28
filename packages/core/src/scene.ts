@@ -16,5 +16,6 @@ export { forestDistance } from './forest-distance.ts';
 export { forestTrees } from './forest-trees.ts';
 export { moveForestActor } from './move-forest-actor.ts';
 export { traderInRange } from './trader-in-range.ts';
+export { nearbyTrader } from './nearby-trader.ts';
 export { nearbyInteraction } from './nearby-interaction.ts';
 export { hasLivingScenePlayers } from './has-living-scene-players.ts';

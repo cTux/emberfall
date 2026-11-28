@@ -13,7 +13,7 @@ icon use its item ID as the artwork filename. Wall-clock time continues while
 offline. Old saves read without scroll buffs.
 
 Enchanting uses the existing item picker and detached character transaction.
-The server checks the station's wrapped interaction range, item ownership,
+The server checks wrapped interaction range from the tower doorway or outdoor station, item ownership,
 enchant version and gold before drawing a stat from the item's eligible pool.
 An optional enchant record preserves the selected stat and revision independently
 of intrinsic stats, normal rolls and stars. The shared item validator checks the

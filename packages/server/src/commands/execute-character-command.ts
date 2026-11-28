@@ -8,6 +8,7 @@ import {
   anvilInRange,
   enchantingStationInRange,
   nearbyInteraction,
+  nearbyTrader,
   traderInRange,
   BULLSEYE,
   forestDistance,
@@ -57,9 +58,7 @@ export function executeCharacterCommand(
     return;
   }
 
-  const traderId = trading
-    ? (message.npcId ?? nearbyInteraction(player, false, undefined, world.npcs)?.id)
-    : undefined;
+  const traderId = trading ? (message.npcId ?? nearbyTrader(player, world.npcs)?.id) : undefined;
 
   if (trading && (!traderId || !traderInRange(player, traderId, world.npcs))) {
     error('Trade near Marta the Innkeeper or Bram the Craftsman in the village, or Iona the Mage.');
