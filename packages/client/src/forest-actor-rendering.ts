@@ -176,6 +176,6 @@ export function drawForestActor(
   }
 
   if (a.player) {
-    drawPlayerDetails(ctx, a.player, a.x, a.y);
+    drawPlayerDetails(ctx, a.player, a.x, a.y, serverTime);
   }
 }

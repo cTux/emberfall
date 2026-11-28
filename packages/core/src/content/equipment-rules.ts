@@ -14,6 +14,7 @@ import type {
 } from '@emberfall/core/contracts';
 import type { Registries } from './contracts.ts';
 import { itemStatMultiplier } from '../item-improvement.ts';
+import { itemBonuses } from '../item-bonuses.ts';
 
 // Existing armor curve: 100 armor reduces incoming damage by exactly one half.
 const ARMOR_FOR_HALF_REDUCTION = 100;
@@ -29,7 +30,10 @@ export interface CharacterStats extends GearStats {
   cooldownRecoveryRate: number;
   damageReduction: number;
 }
-export type EquipmentOwner = Pick<Player, 'classId' | 'equipment' | 'equipmentItems' | 'talents'>;
+export type EquipmentOwner = Pick<
+  Player,
+  'classId' | 'equipment' | 'equipmentItems' | 'talents' | 'scrollBuffs'
+>;
 export function createEquipmentRules(content: Registries) {
   const EQUIPMENT_SLOTS = content.slots.values().map((slot) => {
     return slot.id;
@@ -111,7 +115,7 @@ export function createEquipmentRules(content: Registries) {
   }
 
   /** Definitions stay immutable; equipped instances preserve each item's rolled stats. */
-  function characterStats(player: EquipmentOwner): CharacterStats {
+  function characterStats(player: EquipmentOwner, now = Date.now()): CharacterStats {
     const stats = { ...INNATE_STATS };
     const bonuses = Object.fromEntries(
       Object.values(ItemStat).map((stat) => {
@@ -121,6 +125,14 @@ export function createEquipmentRules(content: Registries) {
     const equipment = equippedItems(player);
     const classId = player.classId ?? 'warrior';
     let weapon: GearDefinition | undefined;
+
+    for (const [id, expiresAt] of Object.entries(player.scrollBuffs ?? {})) {
+      const scroll = content.items.get(id);
+
+      if (expiresAt > now && scroll?.kind === 'consumable' && scroll.buff) {
+        stats[scroll.buff.stat] += scroll.buff.amount;
+      }
+    }
 
     for (const slot of EQUIPMENT_SLOTS) {
       const id = equipment[slot];
@@ -142,8 +154,8 @@ export function createEquipmentRules(content: Registries) {
       }
 
       if (instance?.itemId === id) {
-        for (const [stat, value] of Object.entries(instance.stats ?? {})) {
-          bonuses[stat as ItemStat] += value * multiplier;
+        for (const [stat, value] of Object.entries(itemBonuses(instance))) {
+          bonuses[stat as ItemStat] += value;
         }
       }
     }

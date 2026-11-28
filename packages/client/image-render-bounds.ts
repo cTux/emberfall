@@ -33,6 +33,12 @@ export const IMAGE_RENDER_BOUNDS: Readonly<Record<string, readonly [number, numb
   'wardrobe-style/buildings.png': [873, 291],
   'wardrobe-style/building-storehouse.png': [288, 246],
   'wardrobe-style/building-lodge.png': [254, 256],
+  // The 88px tower and 48px work props retain 2x backing detail at their authored aspect ratios.
+  'wardrobe-style/mage-tower.png': [176, 400],
+  'wardrobe-style/enchanting-station.png': [96, 109],
+  'wardrobe-style/scroll-desk.png': [96, 95],
+  // The shared equipment picker is the largest consumer of the scroll artwork.
+  'wardrobe-style/power-scroll.png': [104, 112],
   // Uneven talent cells remain at least 2x the 52px action-picker icons; CSS uses normalized crops.
   'talents/warrior-icons.png': [600, 720],
   'talents/ranger-icons.png': [600, 720],

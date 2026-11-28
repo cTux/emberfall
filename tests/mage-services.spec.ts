@@ -1,0 +1,96 @@
+import { test, expect } from './fixtures';
+import { characterStats, ENCHANTING_STATION } from '../packages/core/src/index.ts';
+import { COLLISION } from '../packages/core/src/definitions/collision.ts';
+
+test('the mage sells Power scrolls and the tower station enchants and rerolls equipment', async ({
+  page,
+  game,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => {
+    errors.push(error.message);
+  });
+  await page.goto('/');
+  await page.getByLabel('Your adventurer name').fill('Rune tester');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  const inventoryButton = page.getByRole('button', { name: 'Inventory', exact: true });
+  await expect(inventoryButton).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((entry) => {
+    return entry.players.size;
+  })!;
+  const player = [...world.players.values()][0];
+  const mage = world.npcs!.find((npc) => {
+    return npc.id === 'mage';
+  })!;
+  const arena = page.locator('canvas[aria-label]');
+  const baselinePower = characterStats(player).power;
+  const initialCoins = 145;
+  player.coins = initialCoins;
+  await page.mouse.move(0, 0);
+  await expect(arena).toHaveAttribute('data-workstations', '10');
+  // Stand beside the merchant so the player and NPC sprites stay distinct in the capture.
+  Object.assign(player, { x: mage.x - 22, y: mage.y - COLLISION.feetOffset + 18 });
+  await expect(arena).toHaveAttribute('data-interaction-prompt', mage.name);
+  await page.screenshot({ path: 'test-results/mage-tower.png' });
+  await page.keyboard.press('e');
+  const trade = page.getByRole('dialog', { name: mage.name });
+  const stock = trade.getByRole('button', { name: 'Buy Power scroll (5)', exact: true });
+  await expect(stock.locator('img')).toHaveAttribute(
+    'src',
+    '/assets/wardrobe-style/power-scroll.png',
+  );
+  await stock.hover();
+  await expect(page.getByRole('tooltip')).toContainText('20 gold each');
+  await expect(page.getByRole('tooltip')).toContainText('+1 Power for 10 min');
+  await stock.click({ button: 'right' });
+  await trade
+    .getByRole('button', { name: 'Buy Power scroll (4)', exact: true })
+    .click({ button: 'right' });
+  expect(player.coins).toBe(105);
+  await trade.getByRole('button', { name: `Close ${mage.name}` }).click();
+  await inventoryButton.click();
+  const inventory = page.getByRole('dialog', { name: 'Inventory' });
+  await inventory
+    .getByRole('button', { name: 'Use Power scroll (2)', exact: true })
+    .click({ button: 'right' });
+  const singleScroll = inventory.getByRole('button', { name: 'Use Power scroll', exact: true });
+  await expect(singleScroll).toBeVisible();
+  const firstExpiry = player.scrollBuffs!['power-scroll'];
+  expect(characterStats(player).power).toBe(baselinePower + 1);
+  await singleScroll.click({ button: 'right' });
+  await expect(singleScroll).not.toBeVisible();
+  expect(player.scrollBuffs!['power-scroll']).toBeGreaterThan(firstExpiry);
+  expect(characterStats(player).power).toBe(baselinePower + 1);
+  await inventory.getByRole('button', { name: 'Close Inventory' }).click();
+  await expect(inventory).not.toBeVisible();
+  await page.screenshot({ path: 'test-results/mage-buff.png' });
+
+  const station = ENCHANTING_STATION!;
+  Object.assign(player, { x: station.x, y: station.y - COLLISION.feetOffset });
+  await page.mouse.move(0, 0);
+  await expect(arena).toHaveAttribute('data-interaction-prompt', station.name);
+  await page.keyboard.press('e');
+  const enchanting = page.getByRole('dialog', { name: station.name });
+  await enchanting.getByRole('button', { name: 'Choose item to enchant' }).click();
+  await page.getByRole('menuitem', { name: /sword.*weapon/i }).click();
+  await enchanting.getByRole('button', { name: 'Enchant · 50 gold', exact: true }).click();
+  await expect(enchanting.getByRole('status')).toContainText('Enchant');
+  const firstEnchant = player.equipmentItems!.weapon.enchant!;
+  await page.screenshot({ path: 'test-results/mage-enchanting.png' });
+  const reroll = enchanting.getByRole('button', { name: 'Re-enchant · 50 gold', exact: true });
+  await reroll.click();
+  await expect(reroll).toBeDisabled();
+  expect(player.coins).toBe(5);
+  const newEnchant = player.equipmentItems!.weapon.enchant!;
+  expect(newEnchant.revision).not.toBe(firstEnchant.revision);
+
+  await page.reload();
+  await expect(inventoryButton).toBeVisible();
+  await expect
+    .poll(() => {
+      return [...world.players.values()][0]?.equipmentItems?.weapon?.enchant;
+    })
+    .toEqual(newEnchant);
+  expect([...world.players.values()][0].scrollBuffs!['power-scroll']).toBeGreaterThan(firstExpiry);
+  expect(errors).toEqual([]);
+});

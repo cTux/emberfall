@@ -4,6 +4,21 @@
 
 ## Inventory, loot and shared trading
 
+Scroll definitions declare a temporary stat bonus and duration. Per-class
+progress stores expiration timestamps keyed by scroll item ID. Consumption
+replaces that ID's deadline in the same save that removes the scroll.
+Authoritative stat calculation ignores elapsed deadlines, and the renderer uses
+those deadlines to show active status icons. Wall-clock time continues while
+offline. Old saves read without scroll buffs.
+
+Enchanting uses the existing item picker and detached character transaction.
+The server checks the station's wrapped interaction range, item ownership,
+enchant version and gold before drawing a stat from the item's eligible pool.
+An optional enchant record preserves the selected stat and revision independently
+of intrinsic stats, normal rolls and stars. The shared item validator checks the
+stat against the item definition and rarity. Iona has independent world stock,
+gold and buyback in the existing merchant record.
+
 Anvil improvements use optional integer `stars` (0–5) on the existing item
 instance contract; absent fields retain zero-star behavior. Core's
 `createImprovementRules` resolves only the authenticated player's equipped and
@@ -37,7 +52,7 @@ Forest kill drops join the existing wrapped pickup system; training exits before
 rewards. The saved client `autoLoot` preference travels in validated combat input; the server excludes players with it disabled from item attraction and collection, without changing XP/gold eligibility. Missing fields retain automatic pickup for older clients. The client renders confirmed inventory and never grants items or coins.
 
 `runtime.ts` derives item ownership from the authenticated session. Trading also
-checks village proximity to Marta or Bram and validates the command's `npcId` against that NPC's live wrapped range, even when merchant ranges overlap. Older commands without `npcId` retain nearby-trader selection. The existing merchant record contains Bram's inventory, gold and buyback under `craftsman`, committed atomically with Marta's state. Decoding older records moves regular gear to Bram without rerolling and preserves Marta's buybacks and gold. Item commands mutate a detached copy, save first, then
+checks village proximity to Marta, Bram or Iona and validates the command's `npcId` against that NPC's live wrapped range, even when merchant ranges overlap. Older commands without `npcId` retain nearby-trader selection. The existing merchant record contains Bram's inventory, gold and buyback under `craftsman`, committed atomically with Marta's state. Decoding older records moves regular gear to Bram without rerolling and preserves Marta's buybacks and gold. Item commands mutate a detached copy, save first, then
 publish live state. `characters.ts` stores shared merchant state by world ID and
 commits it with the character save in one SQLite transaction. Single-process
 synchronous commands serialize competing buyers; the first successful transfer
@@ -47,7 +62,7 @@ second transport. UI components remain controlled; host callbacks send commands.
 
 Merchant state includes a persisted `refreshAt` deadline. The server checks it
 against wall time every tick, replaces regular stock and gold from `freshMerchant`,
-and retains both merchants' buybacks. It saves before publishing stock or the system chat notice;
+and retains all three merchants' buybacks. It saves before publishing stock or the system chat notice;
 failed writes retain the old state and retry at the autosave cadence. Legacy merchants without a deadline
 refresh once on load. Empty bottles use the existing resource stacking rules.
 

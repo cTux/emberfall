@@ -171,7 +171,14 @@ export function createCharacterPersistence(context: ReturnType<typeof createGame
       const row = this.db.prepare('SELECT data FROM merchants WHERE world_id=?').get(worldId);
 
       if (row) {
-        return merchantSchema.parse(JSON.parse(String(row.data)));
+        const saved = JSON.parse(String(row.data));
+        const merchant = merchantSchema.parse(saved);
+
+        if (!saved.mage) {
+          this.saveMerchant(worldId, merchant);
+        }
+
+        return merchant;
       }
 
       const merchant = freshMerchant();

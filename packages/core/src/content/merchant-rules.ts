@@ -22,6 +22,17 @@ export function createMerchantRules(
   const { INVENTORY_SLOTS } = storage;
   const { addItem } = inventory;
   const BUYBACK_SLOTS = INVENTORY_SLOTS;
+  // Stock five scrolls per world on the existing shared replenishment schedule.
+  const freshMage = () => {
+    return {
+      coins: TRADER_COINS,
+      backpack: content.items.has('power-scroll')
+        ? [{ id: crypto.randomUUID(), itemId: 'power-scroll', quantity: 5 }]
+        : [],
+      buyback: [] as z.infer<typeof backpackSchema>,
+    };
+  };
+
   const traderSchema = z
     .object({
       refreshAt: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
@@ -53,10 +64,11 @@ export function createMerchantRules(
       };
     });
   const merchantSchema = traderSchema
-    .and(z.object({ craftsman: traderSchema.optional() }))
-    .transform(({ craftsman, ...merchant }) => {
+    .and(z.object({ craftsman: traderSchema.optional(), mage: traderSchema.optional() }))
+    .transform(({ craftsman, mage, ...merchant }) => {
       return {
         ...merchant,
+        mage: mage ?? freshMage(),
         backpack: merchant.backpack.filter((item) => {
           return itemDefinition(item.itemId).kind !== 'gear';
         }),
@@ -82,6 +94,7 @@ export function createMerchantRules(
         { id: crypto.randomUUID(), itemId: 'empty-bottle', quantity: 200 },
       ],
       buyback: [],
+      mage: freshMage(),
       craftsman: {
         coins: TRADER_COINS,
         backpack: content.items

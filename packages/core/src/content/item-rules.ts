@@ -16,6 +16,7 @@ import {
 } from '../item-stats.ts';
 import type { Registries } from './contracts.ts';
 import { RESOURCE_STACK_LIMIT } from './inventory-limits.ts';
+import { eligibleItemStats } from '../eligible-item-stats.ts';
 
 // Five gold per normalized rolled-stat unit preserves the existing gear resale balance.
 const ROLLED_STAT_PRICE = 5;
@@ -34,7 +35,7 @@ export function createItemRules(
           return item.kind === 'consumable';
         })
         .map((item) => {
-          return [item.id, Object.freeze({ ...item, healing: item.healing })];
+          return [item.id, item];
         }),
     ),
   );
@@ -60,12 +61,15 @@ export function createItemRules(
       return (
         rarity === Rarity.Common &&
         (item.stars ?? 0) === 0 &&
+        !item.enchant &&
         entries.length === 0 &&
         (definition.kind === 'consumable' || item.quantity <= RESOURCE_STACK_LIMIT)
       );
     }
 
-    if (item.quantity !== 1) {
+    const pool = eligibleItemStats(definition.gearType, rarity);
+
+    if (item.quantity !== 1 || (item.enchant && !pool.includes(item.enchant.stat as ItemStat))) {
       return false;
     }
 
@@ -76,11 +80,7 @@ export function createItemRules(
     return (
       entries.length === rarityStatCount[rarity] &&
       entries.every(([stat, value]) => {
-        return (
-          itemTypeStats[definition.gearType]?.includes(stat as ItemStat) &&
-          (rarity === Rarity.Legendary || itemStatWeight[stat as ItemStat] === 1) &&
-          value === statValue(stat as ItemStat, rarity)
-        );
+        return pool.includes(stat as ItemStat) && value === statValue(stat as ItemStat, rarity);
       })
     );
   }, 'Invalid item definition, rarity or rolled stats');

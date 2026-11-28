@@ -1,8 +1,12 @@
 export const browserGroups = {
   session: { files: ['tests/reconnect.spec.ts', 'tests/server-version.spec.ts'] },
   inventory: {
-    files: ['tests/equipment.spec.ts', 'tests/trade-quantity.spec.ts'],
-    grep: '^(?:.* )?(?:inventory tabs preserve the bag, aligned square gear and calculated stat totals|trade modifiers apply to buying, selling, buyback, keyboard and vendor drops)$',
+    files: [
+      'tests/equipment.spec.ts',
+      'tests/trade-quantity.spec.ts',
+      'tests/mage-services.spec.ts',
+    ],
+    grep: '^(?:.* )?(?:inventory tabs preserve the bag, aligned square gear and calculated stat totals|trade modifiers apply to buying, selling, buyback, keyboard and vendor drops|the mage sells Power scrolls and the tower station enchants and rerolls equipment)$',
   },
   combat: {
     files: ['tests/gameplay.spec.ts', 'tests/damage-flash.spec.ts', 'tests/damage-numbers.spec.ts'],
@@ -23,6 +27,6 @@ export const browserGroups = {
   loading: { files: ['tests/code-splitting.spec.ts'] },
   npcs: {
     files: ['tests/npcs.spec.ts'],
-    grep: 'Marta walks near a player, stops for trading|LLM outage gives every villager|eight home workstations render',
+    grep: 'Marta walks near a player, stops for trading|LLM outage gives every villager|ten home workstations render',
   },
 } as const;

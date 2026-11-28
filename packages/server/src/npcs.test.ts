@@ -10,15 +10,15 @@ import { SnapshotBuffer } from '../../client/src/snapshots.ts';
 import { VILLAGE_DEFINITION } from '@emberfall/core/definitions/worlds/village';
 import { player, setup } from './npcs.fixture.ts';
 
-test('four residents walk near players, pause during interaction, and release authoritative ECS entities', () => {
+test('five residents walk near players, pause during interaction, and release authoritative ECS entities', () => {
   const { world, life } = setup();
   assert.deepEqual(
     world.npcs!.map((n) => {
       return n.buildingId;
     }),
-    ['inn', 'hall', 'workshop', 'lodge'],
+    ['inn', 'hall', 'workshop', 'lodge', 'mage-tower'],
   );
-  assert.equal(simulationFor(world.players)!.villagers.size, 4);
+  assert.equal(simulationFor(world.players)!.villagers.size, 5);
   const marta = world.npcs![0],
     initial = { x: marta.x, y: marta.y };
   life.tick(9000, 0.05);
@@ -148,7 +148,7 @@ test('residents choose separate destinations and leave the circuit with randomiz
         return npc.angle;
       }),
     ).size,
-    4,
+    npcs.length,
   );
 
   // Keep conversations from interrupting the pause measurement.

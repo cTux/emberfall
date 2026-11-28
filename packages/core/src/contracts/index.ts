@@ -7,6 +7,7 @@ export * from './scene.ts';
 export * from './dimension.ts';
 export * from './progress.ts';
 export * from './commands.ts';
+export { TRADER_IDS } from './trader-ids.ts';
 export * from './player.ts';
 export * from './world-state.ts';
 

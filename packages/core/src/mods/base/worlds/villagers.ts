@@ -69,4 +69,21 @@ export const VILLAGERS = [
       worry: 'Worries that familiar paths and birdsong may disappear before anyone records them.',
     },
   },
+  {
+    id: 'mage',
+    name: 'Iona the Mage',
+    buildingId: 'mage-tower',
+    x: 962,
+    y: 260,
+    personality:
+      'Curious and dryly amused. Explain magic through everyday mishaps, and treat a smoking quill as a routine expense.',
+    background: {
+      work: 'Writes scrolls and enchants adventurers’ equipment beside the Mage’s Tower.',
+      experience: 'Learned rune-making while repairing old books in a travelling library.',
+      dream: 'Wants to write a scroll that can find a book someone borrowed years ago.',
+      interests: 'Ink recipes, constellations, rare paper and terrible riddles.',
+      relationships: 'Trades stories for tea with Marta and asks Bram for metal fittings.',
+      worry: 'Keeps losing her best quill to echoes from her own experiments.',
+    },
+  },
 ] as const;

@@ -13,4 +13,13 @@ export const BUILDINGS = [
     sourceWidth: 64,
   },
   { id: 'lodge', name: 'Lodge', x: 730, y: 510, doorX: 730, sourceX: 256, sourceWidth: 48 },
+  {
+    id: 'mage-tower',
+    name: "Mage's Tower",
+    x: 940,
+    y: 220,
+    doorX: 940,
+    sourceX: 0,
+    sourceWidth: 44,
+  },
 ] as const;

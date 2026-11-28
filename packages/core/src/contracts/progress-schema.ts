@@ -9,6 +9,12 @@ export const progressSchema = z
     equipment: equipmentSchema.optional(),
     equipmentItems: z.record(z.string(), inventoryItemSchema).optional(),
     backpack: backpackSchema.optional(),
+    scrollBuffs: z
+      .record(
+        z.string().min(1).max(CONTRACT_LIMITS.contentIdCharacters),
+        z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+      )
+      .optional(),
     storages: storagesSchema.optional(),
     talents: z.record(z.string(), z.number().int().nonnegative()).optional(),
     talentVersion: z.number().int().nonnegative().optional(),

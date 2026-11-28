@@ -4,7 +4,7 @@
 
 ## SCENE-01 — Village and interactions
 
-The lobby is a five-building village with a connected path network and a central square. Each building has a distinct generated design in the same wardrobe style and front-facing camera, preserving source proportions, world widths and ground positions. Players can walk through buildings and tall torch posts; interactions still require proximity to their entrances. Building interiors remain unimplemented; Marta and Bram provide shared item trading.
+The lobby is a six-building village with a connected path network and a central square. Each building has a distinct generated design in the same wardrobe style and front-facing camera, preserving source proportions, world widths and ground positions. Players can walk through buildings and tall torch posts; interactions still require proximity to services. Building interiors remain unimplemented. The Mage's Tower sits northeast of the square.
 
 Seeded trees, mossy rocks and five plant kinds fill the surrounding village landscape.
 Paths, building approaches, the central square and training clearings stay open.
@@ -21,14 +21,20 @@ In the new runtime, the Inn remains scenery without an interaction or nameplate.
 Innkeeper starts beside its right wall and walks between village stops with pauses.
 Oswin the Steward lives at the Hall, Bram the Craftsman at the Workshop, and Nell the
 Pathfinder at the Lodge. Storehouse already provides storage and gets no extra resident.
+Iona the Mage lives at the Mage's Tower and trades in scrolls.
+The tower and scroll desk are scenery. The outdoor enchanting station is interactive.
+
+![Mage, tower, workplaces, and Power scroll artwork preview](../../images/mage-art-preview.png)
+
+Artwork preview. The images show the generated sprites.
 Each resident has a name, personality and a home building. The server owns their
 positions, walking state and conversations. Nearby players do not interrupt walking.
-Marta and Bram pause while a living connected village player has their trading window open
+Marta, Bram and Iona pause while a living connected village player has their trading window open
 and remains in interaction range. Closing the window, leaving range or the village,
 dying or disconnecting releases that player's interaction; another active trader
 can keep that merchant paused. E within 68 units opens their compact shared trading window, titled
 with their name. Their names use the player's font, outline
-and placement above the sprite, unchanged by hover or range. Marta sells consumables and resources; Bram sells gear. Both buy collected items; see CHAR-04 for the shared
+and placement above the sprite, unchanged by hover or range. Marta sells supplies, Bram sells gear, and Iona sells scrolls. All three buy collected items. See CHAR-04 for the shared
 stock, gold and transaction rules.
 
 ## SCENE-06 — Village life
@@ -48,25 +54,26 @@ They pause independently for 5–9 seconds initially and at stops, and stop walk
 geometry. Village life pauses when no living connected village players remain.
 NPCs never follow players into the forest. Positions, memory, speech and debuffs
 are temporary per-world state, reset when the world empties or the server restarts.
-Marta retains her original idle art and uses a directional walking sheet; the other
-residents reuse existing character art with distinct names.
+Marta and Iona have dedicated idle art and directional walking sheets. Oswin, Bram
+and Nell use existing character art with distinct names.
 
 Each resident has two outdoor workstations beside their home: Marta cooks and brews,
 Oswin mixes remedies and keeps records, Bram forges and smelts, and Nell practices
-archery and works leather. After 25–45 seconds of wandering, residents return to
+archery and works leather. Iona enchants equipment and writes scrolls. After 25–45 seconds of wandering, residents return to
 their next workstation, alternating between their two jobs. On arrival they face
 the equipment and animate working for 60–90 seconds of active work before wandering
 again. Player trading and directed speech, pending conversations and visible replies
 replace the work pose with the regular talking/idle pose. Work resumes at the same
 station with its remaining duration when conversation ends. Empty-village time does
 not consume work time. Workstations grant no items or combat damage. The smithing
-anvil additionally opens voluntary [equipment improvements](../characters/equipment.md#anvil-improvements)
-for nearby players; the other workstations remain scenery.
+anvil opens [equipment improvements](../characters/equipment.md#anvil-improvements)
+for nearby players. The enchanting station opens [equipment enchanting](../characters/equipment.md#mage-scrolls-and-enchanting).
 
 Work feedback uses distinct particles at each functional item: cooking steam,
-amber brewing bubbles, green/lilac alchemy motes, ink flecks at the records desk,
+amber brewing bubbles, green/lilac alchemy motes, ink flecks at the desks,
 impact sparks at the anvil, rising furnace embers, practice-shot motes and target
-straw dust, and falling leather shavings. Ambient particles controls these effects.
+straw dust, falling leather shavings, and turquoise and violet enchanting motes.
+Ambient particles controls these effects.
 They appear only during active work, inherit scenery fading, and stay anchored
 when the camera crosses a world seam; they never create combat projectiles.
 

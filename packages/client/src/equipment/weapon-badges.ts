@@ -16,7 +16,9 @@ export function weaponBadges(
   const stats = characterStats({
     classId,
     equipment: { weapon },
-    equipmentItems: item ? { weapon: { ...item, stats: undefined } } : undefined,
+    equipmentItems: item
+      ? { weapon: { ...item, stats: undefined, enchant: undefined } }
+      : undefined,
   });
   const { attack: abilityId, ailment } = PLAYER_DEFINITIONS[classId];
   const attack = ATTACK_DEFINITIONS[abilityId].kind;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Button, Menu, MenuItem, Rating, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Button, Rating, Stack, Typography } from '@mui/material';
 import { GoldBalance } from '@emberfall/ui';
 import {
   MAX_ITEM_STARS,
@@ -16,12 +16,9 @@ import {
   ITEM_STAR_BONUS,
   improvedItemStats,
 } from '@emberfall/core';
-import { itemIcon } from './equipment/item-icon';
+import { GearPicker } from './equipment/GearPicker';
 import { number, SLOT_LABELS } from './equipment/metadata';
 import { rolledBadges } from './equipment/badges';
-
-// Match the action bar's square icon picker and bounded wrapping menu.
-const PICKER = { tileSize: 52, maxWidth: 300 };
 
 export function Anvil({
   player,
@@ -33,7 +30,6 @@ export function Anvil({
   disabled: boolean;
 }) {
   const [selection, setSelection] = useState<{ id: string; slot?: string } | null>(null);
-  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const entries = improvableItems(player);
   const selected = entries.find((entry) => {
     return selection?.slot !== undefined
@@ -58,23 +54,17 @@ export function Anvil({
       </Typography>
       <GoldBalance name='Anvil' coins={player.coins ?? 0} />
       <Stack direction='row' spacing={2} sx={{ alignItems: 'center' }}>
-        <Button
-          aria-label='Choose item to improve'
-          aria-haspopup='menu'
-          aria-expanded={!!anchor}
-          onClick={(event) => {
-            setAnchor(event.currentTarget);
+        <GearPicker
+          entries={entries}
+          item={item}
+          action='improve'
+          describe={(entry) => {
+            return `${entry.stars ?? 0}/${MAX_ITEM_STARS} stars`;
           }}
-          sx={{
-            width: PICKER.tileSize,
-            height: PICKER.tileSize,
-            minWidth: 0,
-            p: 0,
-            '& img': { width: '100%', height: '100%' },
+          onPick={(entry) => {
+            setSelection({ id: entry.item.id, slot: entry.slot });
           }}
-        >
-          {item ? itemIcon(item.itemId) : '+'}
-        </Button>
+        />
         <Box>
           <Typography>{gear?.name ?? 'Choose an item'}</Typography>
           {item && (
@@ -90,45 +80,6 @@ export function Anvil({
           />
         </Box>
       </Stack>
-      <Menu
-        anchorEl={anchor}
-        open={!!anchor}
-        onClose={() => {
-          setAnchor(null);
-        }}
-        slotProps={{
-          list: {
-            'aria-label': 'Equipment to improve',
-            sx: { display: 'flex', flexWrap: 'wrap', gap: 1, p: 1, maxWidth: PICKER.maxWidth },
-          },
-        }}
-      >
-        {entries.map((entry) => {
-          const name = `${GEAR_DEFINITIONS[entry.item.itemId].name} · ${entry.slot ? SLOT_LABELS[entry.slot] : 'Backpack'} · ${entry.item.stars ?? 0}/${MAX_ITEM_STARS} stars`;
-
-          return (
-            <Tooltip key={`${entry.slot ?? 'backpack'}:${entry.item.id}`} title={name}>
-              <MenuItem
-                aria-label={name}
-                sx={{
-                  p: 0,
-                  minHeight: 0,
-                  width: PICKER.tileSize,
-                  height: PICKER.tileSize,
-                  '& img': { width: '100%', height: '100%' },
-                }}
-                onClick={() => {
-                  setSelection({ id: entry.item.id, slot: entry.slot });
-                  setAnchor(null);
-                }}
-              >
-                {itemIcon(entry.item.itemId)}
-              </MenuItem>
-            </Tooltip>
-          );
-        })}
-        {!entries.length && <MenuItem disabled>No equipment available</MenuItem>}
-      </Menu>
       {item && (
         <>
           <Typography role='status'>

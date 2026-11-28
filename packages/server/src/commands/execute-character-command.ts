@@ -6,6 +6,7 @@ import type { CharacterStore } from '../characters.ts';
 import type { WorldMembership } from '../runtime/world-membership.ts';
 import {
   anvilInRange,
+  enchantingStationInRange,
   nearbyInteraction,
   traderInRange,
   BULLSEYE,
@@ -50,12 +51,18 @@ export function executeCharacterCommand(
     return;
   }
 
+  if (message.type === 'enchantItem' && !enchantingStationInRange(player)) {
+    error('Use the enchanting station in the village.');
+
+    return;
+  }
+
   const traderId = trading
     ? (message.npcId ?? nearbyInteraction(player, false, undefined, world.npcs)?.id)
     : undefined;
 
   if (trading && (!traderId || !traderInRange(player, traderId, world.npcs))) {
-    error('Trade near Marta the Innkeeper or Bram the Craftsman in the village.');
+    error('Trade near Marta the Innkeeper or Bram the Craftsman in the village, or Iona the Mage.');
 
     return;
   }
@@ -80,7 +87,7 @@ export function executeCharacterCommand(
 
   let committed = false;
   try {
-    commitCharacterCommand(message, player, world, session.characterId, characters, traderId);
+    commitCharacterCommand(message, player, world, session.characterId, characters, traderId, now);
     committed = true;
     reply({ type: 'state', world: state(world, now, player) });
   } catch (failure) {

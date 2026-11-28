@@ -8,6 +8,7 @@ function inventoryInputs(player: Player) {
     player.equipmentItems,
     player.talents,
     player.backpack,
+    player.scrollBuffs,
     player.coins,
   ];
 }

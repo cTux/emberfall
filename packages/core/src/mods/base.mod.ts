@@ -28,6 +28,7 @@ import { VILLAGE_DEFINITION } from './base/worlds/village.ts';
 import { FOREST_DEFINITION, LOBBY_PORTAL, INTERACTION_RADIUS } from './base/worlds/forest.ts';
 import { RUNTIME } from './base/runtime.ts';
 import { COLLISION } from './base/collision.ts';
+import { POWER_SCROLL } from './base/power-scroll.ts';
 
 const gearLabels: Record<string, string> = {
   sword: 'Sword',
@@ -118,6 +119,7 @@ export const baseMod: GameMod = {
       price: 1,
       healing: 25,
     });
+    r.items.register(POWER_SCROLL);
 
     for (const [id, name] of Object.entries({
       'empty-bottle': 'Empty bottle',

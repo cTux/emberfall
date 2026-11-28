@@ -34,10 +34,13 @@ export interface GearItemDefinition extends GearDefinition {
   kind: 'gear';
   loot?: boolean;
 }
-export interface ConsumableDefinition extends BaseItemDefinition {
-  kind: 'consumable';
-  healing: number;
-}
+export type ConsumableDefinition = BaseItemDefinition & { kind: 'consumable' } & (
+    | { healing: number; buff?: never }
+    | {
+        healing?: never;
+        buff: { stat: 'power' | 'armor' | 'range'; amount: number; durationMs: number };
+      }
+  );
 export interface ResourceDefinition extends BaseItemDefinition {
   kind: 'resource';
 }

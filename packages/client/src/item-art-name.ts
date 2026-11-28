@@ -29,6 +29,7 @@ const itemArt: Partial<Record<string, string>> = {
     }),
   ),
   'health-potion': 'health-potion',
+  'power-scroll': 'power-scroll',
   'empty-bottle': 'empty-bottle',
 };
 

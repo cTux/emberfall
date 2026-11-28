@@ -45,4 +45,10 @@ export const PATH_CURVES = [
     { x: 715, y: 585 },
     { x: BUILDINGS[4].doorX, y: BUILDINGS[4].y },
   ],
+  [
+    { x: BUILDINGS[2].doorX, y: BUILDINGS[2].y },
+    { x: 806, y: 273 },
+    { x: 900, y: 277 },
+    { x: BUILDINGS[5].doorX, y: BUILDINGS[5].y },
+  ],
 ] as const;

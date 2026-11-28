@@ -12,14 +12,25 @@ export function commitCharacterCommand<K extends CommandType>(
   characterId: string,
   characters: Pick<CharacterStore, 'merchant' | 'save'>,
   traderId?: string,
+  now = Date.now(),
 ) {
   const trading = message.type === 'trade' || message.type === 'sellAll';
   let saving = false;
   try {
     const next = structuredClone(player);
     const merchant = structuredClone((world.merchant ??= characters.merchant(world.id)));
-    const trader = traderId === 'craftsman' ? merchant.craftsman! : merchant;
-    handlers[message.type](message, next, trader);
+    const trader =
+      traderId === 'mage'
+        ? merchant.mage
+        : traderId === 'craftsman'
+          ? merchant.craftsman
+          : merchant;
+
+    if (!trader) {
+      throw new Error('Merchant stock is unavailable.');
+    }
+
+    handlers[message.type](message, next, trader, now);
     saving = true;
     characters.save(
       characterId,
@@ -30,7 +41,7 @@ export function commitCharacterCommand<K extends CommandType>(
 
     // Detached item actions must credit healing only after the save succeeds.
     if (message.type === 'useItem') {
-      recordCombatTotal(player, 'healingMeter', next.hitpoints - player.hitpoints, Date.now());
+      recordCombatTotal(player, 'healingMeter', next.hitpoints - player.hitpoints, now);
     }
 
     Object.assign(player, {
@@ -39,6 +50,7 @@ export function commitCharacterCommand<K extends CommandType>(
       talentSlots: next.talentSlots,
       talentVersion: next.talentVersion,
       backpack: next.backpack,
+      scrollBuffs: next.scrollBuffs,
       storages: next.storages,
       equipment: next.equipment,
       equipmentItems: next.equipmentItems,

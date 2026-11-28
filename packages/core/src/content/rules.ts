@@ -8,6 +8,7 @@ import { createInventoryRules } from './inventory-rules.ts';
 import { createMerchantRules } from './merchant-rules.ts';
 import { createValidationRules } from './validation-rules.ts';
 import { createImprovementRules } from './improvement-rules.ts';
+import { createEnchantRules } from './enchant-rules.ts';
 
 export function createRules(
   content: Registries,
@@ -47,6 +48,7 @@ export function createRules(
 
   return Object.freeze({
     ...improvement,
+    enchantItem: createEnchantRules(equipment, improvement, random),
     canEquip,
     equipmentSchema,
     starterEquipment,

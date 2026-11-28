@@ -8,6 +8,7 @@ import {
   itemStatWeight,
   ItemStat,
   improvedItemStats,
+  itemBonuses,
 } from '@emberfall/core';
 
 /** Compare item contributions, including bonuses lost when replacing the equipped instance. */
@@ -32,7 +33,6 @@ export function itemComparison(
   const equippedId = equippedItems(player)[slot];
   const equipped = GEAR_DEFINITIONS[equippedId ?? ''];
   const instance = player.equipmentItems?.[slot];
-  const previousBonuses = instance?.itemId === equippedId ? instance?.stats : undefined;
   const nextBase = improvedItemStats(gear.stats, item);
   const previousBase = improvedItemStats(
     equipped?.stats ?? {},
@@ -42,14 +42,7 @@ export function itemComparison(
 
   for (const [bonus, next, previous] of [
     [false, nextBase, previousBase],
-    [
-      true,
-      improvedItemStats(item.stats ?? {}, item),
-      improvedItemStats(
-        previousBonuses ?? {},
-        instance?.itemId === equippedId ? instance : undefined,
-      ),
-    ],
+    [true, itemBonuses(item), itemBonuses(instance?.itemId === equippedId ? instance : undefined)],
   ] as const) {
     for (const stat of new Set([...Object.keys(next), ...Object.keys(previous)])) {
       if (

@@ -20,6 +20,11 @@ const Anvil = lazy(() => {
     return { default: module.Anvil };
   });
 });
+const Enchanting = lazy(() => {
+  return import('./Enchanting').then((module) => {
+    return { default: module.Enchanting };
+  });
+});
 
 const Talents = lazy(() => {
   return import('./Talents').then((module) => {
@@ -84,7 +89,7 @@ export function GamePanels({
 }: {
   menu: GameMenu | null;
   building: string;
-  tradingNpcId: string | null;
+  tradingNpcId: NonNullable<Extract<ClientMessage, { type: 'trade' }>['npcId']> | null;
   me?: Player;
   world: WorldState | null;
   playerId: string;
@@ -136,6 +141,9 @@ export function GamePanels({
     anvil: () => {
       return me ? <Anvil player={me} send={send} disabled={unavailable} /> : portal();
     },
+    enchant: () => {
+      return me ? <Enchanting player={me} send={send} disabled={unavailable} /> : portal();
+    },
     resetTalents: () => {
       return me ? (
         <ResetTalentsPanel me={me} unavailable={unavailable} send={send} onClose={onClose} />
@@ -180,15 +188,18 @@ export function GamePanels({
     },
     building: () => {
       if (tradingNpcId && me && world?.merchant) {
-        return (
+        const merchant =
+          tradingNpcId === 'innkeeper' ? world.merchant : world.merchant[tradingNpcId];
+
+        return merchant ? (
           <Trading
             key={tradingNpcId}
             player={me}
-            merchant={tradingNpcId === 'craftsman' ? world.merchant.craftsman! : world.merchant}
-            craftsman={tradingNpcId === 'craftsman'}
+            merchant={merchant}
+            npcId={tradingNpcId}
             send={send}
           />
-        );
+        ) : null;
       }
 
       if (building === 'Storehouse' && me) {

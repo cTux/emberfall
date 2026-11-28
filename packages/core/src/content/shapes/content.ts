@@ -20,13 +20,24 @@ export const contentShapes: Record<RegistryName, z.ZodType> = {
       loot: z.boolean().optional(),
       damageType: z.enum(['physical', 'fire', 'poison', 'nature']).optional(),
     }),
-    z.object({
-      id,
-      name: z.string().min(1),
-      kind: z.literal('consumable'),
-      healing: positive,
-      price: nonnegative.int().max(Number.MAX_SAFE_INTEGER).optional(),
-    }),
+    z
+      .object({
+        id,
+        name: z.string().min(1),
+        kind: z.literal('consumable'),
+        healing: positive.optional(),
+        buff: z
+          .object({
+            stat: z.enum(['power', 'armor', 'range']),
+            amount: positive,
+            durationMs: positive.int(),
+          })
+          .optional(),
+        price: nonnegative.int().max(Number.MAX_SAFE_INTEGER).optional(),
+      })
+      .refine((item) => {
+        return (item.healing === undefined) !== (item.buff === undefined);
+      }),
     z.object({
       id,
       name: z.string().min(1),
