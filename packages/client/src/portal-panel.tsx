@@ -35,7 +35,9 @@ export function PortalPanel({
   setDifficulty: (difficulty: Difficulty) => void;
 }) {
   const [dimension, setDimension] = useState<DimensionId>('forest');
+  const [replacementSceneId, setReplacementSceneId] = useState<string>();
   const selected = dimensionDefinition(dimension);
+  const canChooseReplacement = canRegenerate && (!me?.partyId || me.partyLeaderId === playerId);
 
   return (
     <>
@@ -64,7 +66,10 @@ export function PortalPanel({
             }}
           />
         </>
-      ) : scene?.phase === 'active' && !me?.scene && !scene.portals.length ? (
+      ) : scene?.phase === 'active' &&
+        !me?.scene &&
+        !scene.portals.length &&
+        !(canChooseReplacement && replacementSceneId === scene.id) ? (
         <>
           <Typography>
             Your party has a scene in progress. Join before the boss is defeated.
@@ -78,18 +83,15 @@ export function PortalPanel({
           >
             Join scene
           </Button>
-          {canRegenerate && (!me?.partyId || me.partyLeaderId === playerId) && (
+          {canChooseReplacement && (
             <>
               <Typography>No living players remain inside. The scene is paused.</Typography>
               <Button
                 disabled={unavailable}
                 onClick={() => {
-                  return send({
-                    type: 'createScene',
-                    scene: 'Forest',
-                    difficulty: scene.difficulty,
-                    dimension: scene.dimension,
-                  });
+                  setDimension('forest');
+                  setDifficulty(Difficulty.Easy);
+                  setReplacementSceneId(scene.id);
                 }}
               >
                 Regenerate scene
@@ -152,7 +154,7 @@ export function PortalPanel({
           </TextField>
           <Stack direction='row' spacing={1}>
             <Button type='submit' variant='contained' disabled={unavailable}>
-              {canRegenerate ? 'Regenerate scene' : 'Create'}
+              Create
             </Button>
             <Button onClick={onClose}>Cancel</Button>
           </Stack>
