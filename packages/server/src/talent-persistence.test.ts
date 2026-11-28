@@ -50,14 +50,23 @@ test('save failure cannot publish learned points or equipped slots; bullseye res
     assert.equal(player.coins, 100);
     player.x = BULLSEYE!.x;
     player.y = BULLSEYE!.y - 15;
+    player.paragon = 5;
+    player.coins = 19;
     peer.receive({ type: 'resetTalents', classId: 'warrior' });
-    assert.equal(player.coins, 50);
+    assert.match(messages.at(-1)!.message!, /You need 20 coins/);
+    assert.equal(player.coins, 19);
+    assert.equal(talentRank(player, id), 1);
+    assert.equal(player.talentSlots?.[0], id);
+    player.coins = 20;
+    peer.receive({ type: 'resetTalents', classId: 'warrior' });
+    assert.equal(player.coins, 0);
     assert.equal(availableTalentPoints(player), 20);
+    assert.equal(player.talentSlots?.[0], null);
     const token = messages.find((message) => {
       return message.type === 'joined';
     })!.characterToken!;
     const saved = runtime.characters.load(token);
-    assert.equal(saved.progress.coins, 50);
+    assert.equal(saved.progress.coins, 0);
     assert.equal(availableTalentPoints(saved.progress), 20);
   } finally {
     t.mock.restoreAll();

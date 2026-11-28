@@ -121,7 +121,7 @@ test('shield wall reduces incoming damage; resetting cancels scheduled attacks',
   player.talentSlots = [];
   ability(player, 0, 3);
   assert(cast(player, scene, 20000));
-  player.coins = 50;
+  player.coins = 20;
   resetTalents(player);
   tickTalentEffects(scene, [player], 25000);
   assert.equal(scene.damage.length, 0);

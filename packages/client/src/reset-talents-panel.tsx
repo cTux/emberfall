@@ -2,7 +2,7 @@ import type { Actions } from './CharacterPanels-actions.tsx';
 import type { Player } from '@emberfall/core/contracts';
 import { Typography, Box, Stack, Button } from '@mui/material';
 import { GoldBalance } from '@emberfall/ui';
-import { TALENT_RESET_COST, availableTalentPoints, TALENT_POINT_CAP } from '@emberfall/core';
+import { talentResetCost, availableTalentPoints, TALENT_POINT_CAP } from '@emberfall/core';
 
 export function ResetTalentsPanel({
   me,
@@ -10,6 +10,10 @@ export function ResetTalentsPanel({
   send,
   onClose,
 }: Actions & { me: Player; onClose: () => void }) {
+  const cost = talentResetCost(me.level);
+  const coins = me.coins ?? 0;
+  const hasSpentPoints = availableTalentPoints(me) < Math.min(TALENT_POINT_CAP, me.level);
+
   return (
     <>
       <Typography component='div'>
@@ -24,12 +28,12 @@ export function ResetTalentsPanel({
             whiteSpace: 'nowrap',
           }}
         >
-          <GoldBalance name='Reset cost' coins={TALENT_RESET_COST} />?
+          <GoldBalance name='Reset cost' coins={cost} />?
         </Box>
       </Typography>
       <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
         <Typography variant='body2'>Currently you have:</Typography>
-        <GoldBalance name='Your balance' coins={me.coins ?? 0} />
+        <GoldBalance name='Your balance' coins={coins} />
       </Stack>
       <Stack direction='row' spacing={1}>
         <Button variant='outlined' onClick={onClose}>
@@ -37,11 +41,7 @@ export function ResetTalentsPanel({
         </Button>
         <Button
           variant='contained'
-          disabled={
-            unavailable ||
-            (me.coins ?? 0) < TALENT_RESET_COST ||
-            availableTalentPoints(me) >= Math.min(TALENT_POINT_CAP, me.level) - 1
-          }
+          disabled={unavailable || coins < cost || !hasSpentPoints}
           onClick={() => {
             send({ type: 'resetTalents', classId: me.classId ?? 'warrior' });
             onClose();

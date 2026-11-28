@@ -112,9 +112,11 @@ on the caster. No eligible recipient means no healing, without refunding the cas
 
 ![Healing target selection concept, not a gameplay capture](../images/healing-target-selection.svg)
 
-The village bullseye retains its 50-account-coin reset, living-character and
-proximity requirements, and save-before-publication transaction. Reset refunds
-spent ranks and clears equipped abilities. Existing ability cooldowns remain.
+At the village bullseye, a talent reset costs one account coin per normal level
+of the active class. A level 12 character pays 12 coins regardless of paragon.
+The character must be alive and within range. The server saves the new balance
+and talent state before publishing them. Reset refunds spent ranks and clears
+equipped abilities. Existing ability cooldowns remain.
 Allocation version 2 refunds all old talent trees once, for every saved class,
 including offline players when their save is loaded. Normal level, paragon, XP,
 items, account currency and identity are preserved. Invalid class allocations,
