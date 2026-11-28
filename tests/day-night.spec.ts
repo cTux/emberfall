@@ -37,6 +37,8 @@ test('day-night tint changes sprites, preserves warnings and lights, and repeats
   for (const frame of samples) {
     expect(frame[1]).toEqual([255, 0, 0, 255]);
     expect(frame[2]).toEqual([255, 255, 255, 255]);
+    expect(frame[3]).toEqual([255, 223, 0, 255]);
+    expect(frame[4]).toEqual([0, 255, 0, 255]);
   }
 
   expect(samples[3]).toEqual(samples[0]);

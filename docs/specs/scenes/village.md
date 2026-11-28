@@ -15,6 +15,8 @@ The create/join browser shows a forest backdrop; entering a world takes players 
 
 Hovering a functional building, NPC or item shows a thin yellow sprite outline (1 world unit) both within and outside interaction range. Names and nameplate backgrounds stay unchanged, without an `(E)` prefix. E or a left click activates the hovered target while in range; outside range neither activates it. E without a hovered target retains the nearby interaction. Decorative scenery has no interaction outline. Completed-forest return portals use the same feedback and input, including across wrapped seams.
 
+These outlines retain their feedback colors during dusk and at night.
+
 In the new runtime, the Inn remains scenery without an interaction or nameplate. Marta the
 Innkeeper starts beside its right wall and walks between village stops with pauses.
 Oswin the Steward lives at the Hall, Bram the Craftsman at the Workshop, and Nell the
