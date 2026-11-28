@@ -136,12 +136,11 @@ test('fog is opt-in and player messages sit above health in village and forest',
   await send('A long player message that wraps across multiple lines right above the health bar.');
   await page.screenshot({ path: 'test-results/new-chat-village-wrapped.png' });
   player.x = LOBBY_PORTAL.x;
-  player.y = LOBBY_PORTAL.y - 15;
+  player.y = LOBBY_PORTAL.y + 45;
+  await expect(page.locator('canvas')).toHaveAttribute('data-interaction-prompt', 'Portal');
   const portal = page.getByRole('dialog', { name: 'Portal' });
-  await expect(async () => {
-    await page.keyboard.press('e');
-    await expect(portal).toBeVisible();
-  }).toPass({ intervals: [200], timeout: 6000 });
+  await page.keyboard.press('e');
+  await expect(portal).toBeVisible();
   await portal.getByRole('button', { name: 'Create', exact: true }).click();
   await portal.getByRole('button', { name: "I'm ready" }).click();
   await expect(page.getByLabel('Forest combat scene.')).toBeVisible({ timeout: 10000 });
