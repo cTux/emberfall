@@ -1,9 +1,10 @@
 import { test, expect } from './fixtures';
 
 test('lobby window drags across the viewport without outer scrollbars', async ({ page }) => {
-  await page.setViewportSize({ width: 960, height: 700 });
+  await page.setViewportSize({ width: 1280, height: 700 });
   await page.goto('/');
   await expect(page.getByRole('tab', { name: 'Join a world' })).toBeVisible();
+  await expect(page.getByText('Playtest Default', { exact: true })).toBeVisible();
   await page.evaluate(() => {
     return document.fonts.ready;
   });
@@ -31,12 +32,12 @@ test('lobby window drags across the viewport without outer scrollbars', async ({
   const edge = (await panel.boundingBox())!;
   expect(edge.x).toBeGreaterThanOrEqual(0);
   expect(edge.y).toBeGreaterThanOrEqual(0);
-  expect(edge.x + edge.width).toBeLessThanOrEqual(961);
+  expect(edge.x + edge.width).toBeLessThanOrEqual(1281);
   expect(edge.y + edge.height).toBeLessThanOrEqual(701);
   await page.screenshot({ path: 'test-results/lobby-dragged.png' });
   await panel.getByRole('button', { name: 'Close Emberfall' }).click();
   await expect(panel).toBeHidden();
-  await page.setViewportSize({ width: 390, height: 160 });
+  await page.setViewportSize({ width: 960, height: 160 });
   await page.getByRole('button', { name: 'World browser' }).click();
   // ResizeObserver clamps the reopened panel on the next layout pass.
   await expect
@@ -60,6 +61,26 @@ test('lobby window drags across the viewport without outer scrollbars', async ({
   await page.screenshot({ path: 'test-results/lobby-short-screen.png' });
   await panel.getByRole('button', { name: 'Close Emberfall' }).click();
   await expect(panel).toBeHidden();
+});
+
+test('desktop server browser shows the full Playtest Default name', async ({ page }) => {
+  await page.setViewportSize({ width: 960, height: 700 });
+  await page.goto('/');
+  await expect(page.getByRole('status', { name: 'World server online' })).toBeVisible();
+  await page.evaluate(() => {
+    return document.fonts.ready;
+  });
+
+  const panel = page.getByRole('region', { name: 'Emberfall' });
+  const name = panel.getByText('Playtest Default', { exact: true });
+  await expect(name).toBeVisible();
+  await expect(panel).toHaveCSS('width', '800px');
+  expect(
+    await name.evaluate((element) => {
+      return element.scrollWidth <= element.clientWidth;
+    }),
+  ).toBe(true);
+  await panel.screenshot({ path: 'test-results/server-browser-desktop.png' });
 });
 
 test('server browser shows columns and disables creation', async ({ page }) => {

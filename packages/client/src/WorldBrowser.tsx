@@ -2,6 +2,9 @@ import type { ClientMessage, WorldSummary } from '@emberfall/core/contracts';
 import { GameWindow, WorldList, ChapterTabs } from '@emberfall/ui';
 import { Box, Stack, TextField, Button } from '@mui/material';
 
+// With the side tabs and gap, this doubles the original 400px desktop lobby.
+const WORLD_BROWSER_WIDTH_PX = 680;
+
 export function WorldBrowser({
   steam,
   name,
@@ -37,7 +40,7 @@ export function WorldBrowser({
 }) {
   return (
     <Box className='lobby'>
-      <GameWindow title='Emberfall' modal={false} onClose={onClose}>
+      <GameWindow title='Emberfall' modal={false} width={WORLD_BROWSER_WIDTH_PX} onClose={onClose}>
         <Stack spacing={3}>
           {!steam && (
             <TextField
