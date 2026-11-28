@@ -63,6 +63,9 @@ test('Pixi preserves transparent vignette centers and SVG debuff pixels', async 
   } = await renderFixture(page);
   await page.screenshot({ path: 'test-results/new-renderer-pixels.png' });
   await page
+    .locator('[data-preview="status-row"]')
+    .screenshot({ path: 'test-results/status-row.png' });
+  await page
     .locator('[data-preview="battle-text"]')
     .screenshot({ path: 'test-results/battle-text-phases.png' });
   expect(errors).toEqual([]);
@@ -82,6 +85,14 @@ test('Pixi preserves transparent vignette centers and SVG debuff pixels', async 
   expect(results['health fill bottom'].actual).toEqual([134, 217, 162, 255]);
   expect(results['health empty track'].actual).toEqual([105, 90, 49, 255]);
   expect(results['health outside frame'].actual).toEqual([128, 144, 96, 255]);
+  expect(results['buff rim'].actual).toEqual([130, 219, 118, 255]);
+  expect(results['below buff rim'].actual).not.toEqual(results['buff rim'].actual);
+  expect(results['following debuff rim'].actual).not.toEqual([128, 144, 96, 255]);
+
+  for (const sample of ['above buff rim', 'status gap', 'missing expired status']) {
+    expect(results[sample].actual, sample).toEqual([128, 144, 96, 255]);
+  }
+
   expect(results['prompt rounded corner'].actual).toEqual([128, 144, 96, 255]);
   expect(results['prompt face highlight'].actual[0]).toBeGreaterThan(
     results['prompt face shade'].actual[0] + 20,

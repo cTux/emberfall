@@ -5,6 +5,9 @@ import { compareLoot } from './renderer-loot.fixture';
 import { compareBattleText } from './renderer-battle-text.fixture';
 import { PixiContext } from '../packages/client/src/rendering/pixi-context';
 import { drawVignette } from '../packages/client/src/effects';
+import { drawDebuffs } from '../packages/client/src/combat-effects';
+import { artUrl } from '../packages/client/src/art-url';
+import { load } from '../packages/client/src/load';
 
 import { statusImages } from '../packages/client/src/combat-assets';
 
@@ -17,7 +20,7 @@ export type PixelComparison = (
 
 export async function compare() {
   await Promise.all(
-    Object.values(statusImages).map((image) => {
+    [...Object.values(statusImages), load(artUrl('power-scroll'))].map((image) => {
       return image.decode();
     }),
   );
@@ -73,9 +76,38 @@ export async function compare() {
 
       delete results[name];
     }
+
+    return capture;
   };
 
   compareSurfaces(compare, canvas, stackLabels);
+  const statusRow = (ctx: CanvasRenderingContext2D) => {
+    drawDebuffs(
+      ctx,
+      {
+        scrollBuffs: { 'armor-scroll': 1, 'power-scroll': 3 },
+        debuffs: [{ kind: 'burn', stacks: 1, expiresAt: 2 }, { kind: 'silence' }],
+      },
+      80,
+      100,
+      2,
+    );
+  };
+
+  const statusCapture = compare('buff rim', statusRow, 86, 88);
+  const statusPreview = document.createElement('canvas');
+  statusPreview.dataset.preview = 'status-row';
+  statusPreview.width = 144;
+  statusPreview.height = 88;
+  const previewContext = statusPreview.getContext('2d')!;
+  previewContext.imageSmoothingEnabled = false;
+  previewContext.drawImage(statusCapture, 75, 83, 36, 22, 0, 0, 144, 88);
+  document.body.append(statusPreview);
+  compare('above buff rim', statusRow, 86, 87);
+  compare('below buff rim', statusRow, 86, 89);
+  compare('status gap', statusRow, 93, 88);
+  compare('following debuff rim', statusRow, 100, 88);
+  compare('missing expired status', statusRow, 114, 88);
   const { lights, edges } = compareLighting(pixi, gpu);
   // Leave both renderers showing the same composited scene for visual inspection.
   compare(

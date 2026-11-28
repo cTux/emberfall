@@ -31,7 +31,7 @@ All overhead health bars (players, companions, bosses, regular and elite enemies
 training dummies and partially gathered trees) match the gathering bar's
 5-world-unit fill and 1-unit dark border on every side (7 units total height).
 Their existing widths, health colors and name positions remain unchanged. Bars
-grow upward, with speech bubbles and debuff rows kept clear of the frame.
+grow upward, with speech bubbles and status rows kept clear of the frame.
 HUD and party health meters retain their existing styling.
 
 Settings → Gameplay includes a saved **Hide health bars in town** toggle, enabled
@@ -44,7 +44,13 @@ In the new client, all player projectiles (arrows, fireballs and Druid roots) ha
 a thin, one-world-unit light-green silhouette outline in training and forest,
 at every graphics preset. Their class art, size, animation and flight remain intact.
 
-Active debuffs appear as 12-unit framed icons with a 2-unit gap, aligned to the left edge above the health/name area, with only outlined stack counts in their lower-right corners. Roots use the same row and outlined stack style. Silence uses the same row without a stack count; it is a non-stacking status. The shared renderer accepts timed ailments and indefinite statuses; Silence uses a bronze-framed crossed speech icon suitable for future player debuffs. Expired effects disappear and an empty row takes no space. Weapons appear on living characters and animate with their existing attacks; outside combat, upward-facing characters carry their class weapon across their back, including when they stop after walking up. Other non-combat directions keep weapons hidden. Wardrobe choices show weapon and ability icons. Combat rules and network state are unchanged. Existing browser coverage checks all class assets, icon placement, expiry and stacks, plus back-weapon visibility for all four classes and movement directions.
+Active status effects share a single row above the health/name area, with buffs on the left followed by debuffs. The 12-unit icons have a 2-unit gap, and buff frames match the width of the debuff frames. Debuffs with stacks show an outlined count in the lower-right corner. Silence uses a bronze-framed crossed speech icon without a stack count. Expired effects disappear and an empty row takes no space.
+
+Desktop renderer test capture, enlarged 4×, showing a Power scroll buff followed by Silence:
+
+![One overhead status row with a buff followed by a debuff](../../images/overhead-status-row.png)
+
+Weapons appear on living characters and animate with their existing attacks; outside combat, upward-facing characters carry their class weapon across their back, including when they stop after walking up. Other non-combat directions keep weapons hidden. Wardrobe choices show weapon and ability icons. Combat rules and network state are unchanged. Existing browser coverage checks all class assets, icon placement, expiry and stacks, plus back-weapon visibility for all four classes and movement directions.
 
 Portal voting lives inside the draggable portal window, with a compact control to reopen it. Prompts project each source's world coordinates through the camera, rather than sitting at the screen edge. Village and return portals have an animated blue pixel-ripple interior, a pale blue rim, and outward-drifting square motes. Bloom adds a soft blue glow; the surface remains visible with bloom disabled. Portal bodies and their fading blue motes draw before characters. At scene completion each player's nearby portal stays fixed where it spawned.
 
