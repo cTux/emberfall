@@ -36,6 +36,7 @@ export const worldShapes = {
             id,
             name: z.string().min(1),
             buildingId: id,
+            stops: z.array(point).min(MIN_NPC_CHOICES).optional(),
             personality: z.string().min(1),
             background: z
               .object({

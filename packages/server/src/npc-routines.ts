@@ -26,6 +26,7 @@ import { simulationFor } from './ecs/simulation.ts';
 import { villagePlayers, type NpcWorld } from './npc-world.ts';
 
 interface Routine {
+  stops: readonly { x: number; y: number }[];
   stop: number;
   pauseUntil: number;
   returnAt: number;
@@ -44,8 +45,10 @@ export class NpcRoutines {
     this.world = world;
     this.random = random;
     world.npcs = VILLAGE_DEFINITION.villagers.map((definition) => {
+      const stops = 'stops' in definition ? definition.stops : VILLAGE_DEFINITION.npcStops;
       this.walks.set(definition.id, {
-        stop: this.chooseStop(),
+        stops,
+        stop: this.chooseStop(stops),
         pauseUntil: now + PAUSE_MIN_MS + this.random() * PAUSE_JITTER_MS,
         returnAt: now + RETURN_MIN_MS + this.random() * RETURN_JITTER_MS,
         station: 0,
@@ -65,8 +68,8 @@ export class NpcRoutines {
     world.npcs = simulationFor(world.players)?.setVillagers(world.npcs) ?? world.npcs;
   }
 
-  private chooseStop(previous = -1) {
-    const stops = VILLAGE_DEFINITION.npcStops
+  private chooseStop(route: Routine['stops'], previous = -1) {
+    const stops = route
       .map((_, index) => {
         return index;
       })
@@ -74,8 +77,8 @@ export class NpcRoutines {
         return index !== previous;
       });
     const claimed = new Set(
-      [...this.walks.values()].map((walk) => {
-        return walk.stop;
+      [...this.walks.values()].flatMap((walk) => {
+        return walk.stops === route ? [walk.stop] : [];
       }),
     );
     const free = stops.filter((index) => {
@@ -177,7 +180,7 @@ export class NpcRoutines {
           walk.station++;
           walk.returnAt = now + RETURN_MIN_MS + this.random() * RETURN_JITTER_MS;
           walk.pauseUntil = now + PAUSE_MIN_MS + this.random() * PAUSE_JITTER_MS;
-          walk.stop = this.chooseStop(walk.stop);
+          walk.stop = this.chooseStop(walk.stops, walk.stop);
           npc.workstationId = npc.workStartedAt = undefined;
         }
 
@@ -189,10 +192,7 @@ export class NpcRoutines {
         continue;
       }
 
-      const target =
-        returning && station
-          ? station.worker
-          : VILLAGE_DEFINITION.npcStops[walk.stop % VILLAGE_DEFINITION.npcStops.length];
+      const target = returning && station ? station.worker : walk.stops[walk.stop];
       const dx = wrappedDelta(target.x, npc.x, VILLAGE_DEFINITION.geometry.width),
         dy = wrappedDelta(target.y, npc.y, VILLAGE_DEFINITION.geometry.height);
       const distance = Math.hypot(dx, dy);
@@ -208,7 +208,7 @@ export class NpcRoutines {
           npc.workStartedAt = now;
           npc.angle = Math.atan2(station.y - npc.y + WORK_FACING_OFFSET_Y, station.x - npc.x);
         } else {
-          walk.stop = this.chooseStop(walk.stop);
+          walk.stop = this.chooseStop(walk.stops, walk.stop);
           walk.pauseUntil = now + PAUSE_MIN_MS + this.random() * PAUSE_JITTER_MS;
         }
 

@@ -49,10 +49,11 @@ also pet a nearby cat with E when nothing is hovered. Cat speech opens no window
 also appears once as `Cat` in the petting player’s village chat log and resets
 when leaving the world. Replies stay local and share the chat panel’s ten-message limit.
 
-Residents walk at 38 world units/second between independently chosen shared village stops,
+Residents walk at 38 world units/second between independently chosen village stops,
 avoiding their previous stop and preferring destinations not already chosen by another resident.
 They pause independently for 5–9 seconds initially and at stops, and stop walking while conversing. Movement uses wrapped
 geometry. Village life pauses when no living connected village players remain.
+Iona has a short route around the tower and alternates between its two outdoor tables.
 NPCs never follow players into the forest. Positions, memory, speech and debuffs
 are temporary per-world state, reset when the world empties or the server restarts.
 Marta has dedicated idle art and a directional walking sheet. Iona uses the Mage
