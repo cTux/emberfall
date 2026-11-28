@@ -179,10 +179,14 @@ export class Parties {
       toPartyId: to.partyId,
       expiresAt: now + PARTY_INVITATION_MS,
     });
-    this.announce(
-      `${from.name} ${to.partyId ? 'requested to join' : 'invited'} ${to.name}${to.partyId ? "'s party" : ' to a party'}. Use /accept @${from.name}.`,
-      [from.id, to.id],
-    );
+
+    if (!to.partyId) {
+      this.announce(`You invited ${to.name} to a party.`, [from.id]);
+    }
+
+    const action = to.partyId ? `requested to join ${to.name}'s party` : 'invited you to a party';
+    const recipients = to.partyId ? [from.id, to.id] : [to.id];
+    this.announce(`${from.name} ${action}. Use /accept @${from.name}.`, recipients);
   }
 
   accept(to: Player, fromId: string | undefined, now: number) {

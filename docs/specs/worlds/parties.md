@@ -12,8 +12,10 @@ range. Pending requesters have a thin blue outline visible only to the recipient
 Requests expire after 30 seconds, are rate limited, and cannot switch existing
 members between parties. Commands /party @name and /accept [@name] work world-wide;
 /accept without a name requires exactly one request. /leave leaves the party and
-returns the departing player to the village. Relevant players receive yellow System
-messages for requests and command results. Leadership transfers to the oldest member
+returns the departing player to the village. The invited player immediately receives
+a private yellow System message naming the inviter and showing `/accept @name`.
+The inviter gets a separate confirmation. Relevant players receive yellow System
+messages for other requests and command results. Leadership transfers to the oldest member
 on departure, after the reconnect grace period. One remaining member dissolves the
 party while retaining their dimension. Parties are temporary world-session state.
 
