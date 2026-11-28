@@ -43,6 +43,9 @@ test('acceptance, leader routing, capacity and leadership transfer', () => {
   assert.equal(a.partyId, undefined);
   parties.command(a, '/party @Bravo', 1000);
   assert.equal(a.partyId, undefined);
+  assert.deepEqual(world.chat.at(-2)?.recipientIds, [a.id]);
+  assert.deepEqual(world.chat.at(-1)?.recipientIds, [b.id]);
+  assert.equal(world.chat.at(-1)?.name, 'System');
   parties.command(b, '/accept', 1100);
   assert.equal(a.partyId, b.partyId);
   assert.equal(b.partyLeaderId, a.id);

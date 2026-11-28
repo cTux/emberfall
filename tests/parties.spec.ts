@@ -58,6 +58,14 @@ test('players opt into parties with nearby E and chat, vote together, join late 
       'Invite to party',
     );
     await page.keyboard.press('e');
+    const invite = other.locator('.chat-system').filter({
+      hasText: 'Alpha invited you to a party. Use /accept @Alpha.',
+    });
+    await expect(invite).toHaveCount(1);
+    await expect(invite).toBeVisible();
+    await expect(
+      page.locator('.chat-system').filter({ hasText: 'You invited Bravo to a party.' }),
+    ).toBeVisible();
     await expect(other.locator('canvas')).toHaveAttribute('data-interaction-prompt', 'Accept');
     await expect(other.locator('canvas')).toHaveAttribute('data-party-requests', a.id);
     await other.screenshot({ path: 'test-results/party-request-blue-outline.png' });
@@ -97,9 +105,8 @@ test('players opt into parties with nearby E and chat, vote together, join late 
       )
       .toBe('forest');
     await chat(page, '/party @Bravo');
-    await expect(
-      other.locator('.chat-system').filter({ hasText: 'invited Bravo' }).last(),
-    ).toBeVisible();
+    await expect(invite).toHaveCount(2);
+    await expect(invite.last()).toBeVisible();
     await chat(other, '/accept @Alpha');
     await expect
       .poll(() => {
