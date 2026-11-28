@@ -1,6 +1,7 @@
 import type { InteractionTarget } from './interaction-target.ts';
 import type { DrawingContext } from './rendering/drawing-context';
 import { hitOutline } from './effects.ts';
+import { WHITE_TINT } from './rendering/color.ts';
 
 const outlines = new WeakMap<HTMLCanvasElement, Map<string, HTMLCanvasElement>>();
 
@@ -28,8 +29,14 @@ export function drawInteractionOutline(ctx: DrawingContext, target: InteractionT
     cache.set(key, outline);
   }
 
+  const sceneTint = ctx.ambientTint;
   ctx.save();
-  ctx.globalAlpha = 1;
-  ctx.drawImage(outline, target.x - radius, target.y - radius);
-  ctx.restore();
+  try {
+    ctx.ambientTint = WHITE_TINT;
+    ctx.globalAlpha = 1;
+    ctx.drawImage(outline, target.x - radius, target.y - radius);
+  } finally {
+    ctx.ambientTint = sceneTint;
+    ctx.restore();
+  }
 }
