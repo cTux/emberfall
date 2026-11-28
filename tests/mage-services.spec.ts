@@ -1,5 +1,10 @@
 import { test, expect } from './fixtures';
-import { characterStats, ENCHANTING_STATION } from '../packages/core/src/index.ts';
+import {
+  buildingDoorway,
+  characterStats,
+  ENCHANTING_STATION,
+  MAGE_TOWER,
+} from '../packages/core/src/index.ts';
 import { COLLISION } from '../packages/core/src/definitions/collision.ts';
 
 test('the mage sells Power scrolls and the tower station enchants and rerolls equipment', async ({
@@ -32,10 +37,22 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   ];
   await page.mouse.move(0, 0);
   await expect(arena).toHaveAttribute('data-workstations', '10');
+  // Match the desktop camera's cover scale to hover the tower from the town spawn.
+  const scale = Math.max(1440 / 960, 1000 / 640);
+  const hoverTower = async () => {
+    await page.mouse.move(
+      720 + (MAGE_TOWER.x - player.x) * scale,
+      500 + (MAGE_TOWER.y - 36 - player.y) * scale,
+    );
+    await expect(arena).toHaveAttribute('data-interaction-target', MAGE_TOWER.id);
+  };
+
+  await hoverTower();
+  await expect(arena).toHaveAttribute('data-interaction-range', 'false');
+
   // Stand beside the merchant so the player and NPC sprites stay distinct in the capture.
-  Object.assign(player, { x: mage.x - 22, y: mage.y - COLLISION.feetOffset + 18 });
+  Object.assign(player, { x: mage.x + 32, y: mage.y - COLLISION.feetOffset + 24 });
   await expect(arena).toHaveAttribute('data-interaction-prompt', mage.name);
-  await page.screenshot({ path: 'test-results/mage-tower.png' });
   await page.keyboard.press('e');
   const trade = page.getByRole('dialog', { name: mage.name });
   const stock = trade.getByRole('button', { name: 'Buy Power scroll (5)', exact: true });
@@ -75,6 +92,21 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   await expect(arena).toHaveAttribute('data-interaction-prompt', station.name);
   await page.keyboard.press('e');
   const enchanting = page.getByRole('dialog', { name: station.name });
+  await expect(enchanting).toBeVisible();
+  await enchanting.getByRole('button', { name: `Close ${station.name}` }).click();
+  const doorway = buildingDoorway(MAGE_TOWER);
+  Object.assign(player, { x: doorway.x - 25, y: doorway.y - COLLISION.feetOffset });
+  await page.mouse.move(0, 0);
+  await expect(arena).toHaveAttribute('data-interaction-prompt', MAGE_TOWER.name);
+  await page.keyboard.press('e');
+  await expect(enchanting).toBeVisible();
+  await enchanting.getByRole('button', { name: `Close ${station.name}` }).click();
+  await hoverTower();
+  await expect(arena).toHaveAttribute('data-interaction-range', 'true');
+  await page.screenshot({ path: 'test-results/mage-tower.png' });
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(enchanting).toBeVisible();
   await enchanting.getByRole('button', { name: 'Choose item to enchant' }).click();
   await expect(page.getByRole('menuitem', { name: /helmet.*backpack.*0\/5 stars/i })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: /helmet.*backpack.*1\/5 stars/i })).toBeVisible();

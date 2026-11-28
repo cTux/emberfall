@@ -10,6 +10,8 @@ export { ANVIL } from './anvil.ts';
 export { anvilInRange } from './anvil-in-range.ts';
 export { ENCHANTING_STATION } from './enchanting-station.ts';
 export { enchantingStationInRange } from './enchanting-station-in-range.ts';
+export { MAGE_TOWER } from './mage-tower.ts';
+export { buildingDoorway } from './building-doorway.ts';
 export { forestDistance } from './forest-distance.ts';
 export { forestTrees } from './forest-trees.ts';
 export { moveForestActor } from './move-forest-actor.ts';

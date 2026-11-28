@@ -9,16 +9,19 @@ sheet as an image reference. No external artwork was directly composited.
 These assets follow the collection's CC BY-SA 3.0 distribution and retained LPC
 notices in [README.md](README.md), `LPC-CREDITS.txt`, and `LPC-LICENSE.txt`.
 
+The village now uses the existing Mage class atlas for Iona. The generated
+character sheets and their packed copies are archived with the original sources.
+
 ## Layout and source preservation
 
-| Asset              | Original size | Runtime source size |
-| ------------------ | ------------- | ------------------- |
-| town-mage          | 2172 x 724    | 512 x 128           |
-| town-mage-walk     | 1254 x 1254   | 512 x 512           |
-| mage-tower         | 1086 x 1448   | 613 x 1386          |
-| enchanting-station | 1254 x 1254   | 866 x 978           |
-| scroll-desk        | 1254 x 1254   | 899 x 880           |
-| power-scroll       | 1254 x 1254   | 898 x 962           |
+| Asset              | Original size | Packed source size |
+| ------------------ | ------------- | ------------------ |
+| town-mage          | 2172 x 724    | 512 x 128          |
+| town-mage-walk     | 1254 x 1254   | 512 x 512          |
+| mage-tower         | 1086 x 1448   | 613 x 1386         |
+| enchanting-station | 1254 x 1254   | 866 x 978          |
+| scroll-desk        | 1254 x 1254   | 899 x 880          |
+| power-scroll       | 1254 x 1254   | 898 x 962          |
 
 Unmodified originals are retained in `packages/client/art-sources/town-mage/`. The exact generated file
 identifiers, crop rectangles, dimensions, and NPC packing scales are recorded in

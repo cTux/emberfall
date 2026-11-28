@@ -17,8 +17,8 @@ Using another Power scroll resets its timer to 10 minutes and keeps the total
 bonus at +1 Power. Different scroll buffs can coexist and expire independently.
 The active class keeps its remaining buff time when leaving or switching classes.
 
-Use the enchanting station beside the Mage's Tower with E or left click while
-in range. Choose a piece of equipped or backpack gear and pay 50 gold to roll
+Use the Mage's Tower doorway or its outdoor enchanting station with E or left
+click while in range. Choose a piece of equipped or backpack gear and pay 50 gold to roll
 one random stat from that gear type's eligible stats at its rarity. The enchant
 adds to the item's existing stats and can duplicate one. Re-enchanting costs
 50 gold and replaces the enchant with a fresh roll, which can produce the same

@@ -52,7 +52,7 @@ export function executeCharacterCommand(
   }
 
   if (message.type === 'enchantItem' && !enchantingStationInRange(player)) {
-    error('Use the enchanting station in the village.');
+    error("Use the Mage's Tower or the enchanting station in the village.");
 
     return;
   }

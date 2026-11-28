@@ -96,9 +96,9 @@ export const WORKSTATIONS = [
     name: 'Enchanting station',
     activity: 'enchanting',
     art: 8,
-    x: 897,
+    x: 899,
     y: 249,
-    worker: { x: 922, y: 263 },
+    worker: { x: 924, y: 263 },
   },
   {
     id: 'scroll-desk',
@@ -107,8 +107,8 @@ export const WORKSTATIONS = [
     name: 'Scroll desk',
     activity: 'writing',
     art: 9,
-    x: 996,
-    y: 252,
-    worker: { x: 1021, y: 266 },
+    x: 930,
+    y: 171,
+    worker: { x: 955, y: 185 },
   },
 ] as const;

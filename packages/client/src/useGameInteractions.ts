@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import type { ClientMessage, Player, WorldState } from '@emberfall/core/contracts';
-import { BULLSEYE, ENCHANTING_STATION } from '@emberfall/core';
+import { BULLSEYE, ENCHANTING_STATION, MAGE_TOWER } from '@emberfall/core';
 import type { Interaction } from './effects';
 import type { GameMenu } from './game-panels';
 
@@ -91,7 +91,7 @@ export function useGameInteractions({
       return;
     }
 
-    if (source.id === ENCHANTING_STATION?.id) {
+    if (source.id === ENCHANTING_STATION?.id || source.id === MAGE_TOWER.id) {
       setMenu('enchant');
 
       return;

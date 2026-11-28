@@ -16,9 +16,9 @@ export const BUILDINGS = [
   {
     id: 'mage-tower',
     name: "Mage's Tower",
-    x: 940,
+    x: 844,
     y: 220,
-    doorX: 940,
+    doorX: 844,
     sourceX: 0,
     sourceWidth: 44,
   },
