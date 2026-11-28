@@ -18,7 +18,7 @@ Clicking I'm ready closes the portal dialog; the Portal vote button reopens it t
 
 ## SCENE-04 — Pause and regeneration
 
-When no living players remain in a generated scene (everyone died or left; interrupted connections retain membership during the existing recovery window), combat and scene time pause. Enemies, projectiles, spawn warnings, debuffs, loot expiry, and companion actions wait; rejoining resumes their remaining durations and the boss timer. Living village players do not keep the forest running. The village portal still allows rejoining an unfinished scene and also offers Regenerate scene while no living players are inside. The active scene's Regenerate scene button preserves its dimension and difficulty. Regeneration replaces the old scene with a fresh departure vote and returns any dead participants to the village with restored stats. The server rejects regeneration during voting/countdown or while even one living player remains inside.
+When no living players remain in a generated scene (everyone died or left; interrupted connections retain membership during the existing recovery window), combat and scene time pause. Enemies, projectiles, spawn warnings, debuffs, loot expiry, and companion actions wait; rejoining resumes their remaining durations and the boss timer. Living village players do not keep the forest running. The village portal still allows rejoining an unfinished scene and also offers Regenerate scene to the party leader or solo player while no living players are inside. Regenerate scene opens the dimension and difficulty selectors with Forest and Easy selected. The paused scene remains available for rejoining until the player confirms with Create. Confirmation replaces the old scene with a fresh departure vote for the selected settings and returns any dead participants to the village with restored stats. The server rejects regeneration during voting/countdown or while even one living player remains inside.
 
 ## SCENE-05 — Boss and return
 
@@ -30,7 +30,7 @@ At timer expiry, regular spawning continues and one Brute Boss with 300 Easy HP 
 - Enter together, or join the active scene late without resetting its deadline. Boss defeat closes entry.
 - Cross all four seams in village and forest: player, camera, aim, scenery and navigation stay aligned.
 - Pause an empty/dead scene, advance the test clock, then rejoin: its remaining timers resume rather than expiring during the pause.
-- Regeneration rejects a scene with a living participant and rejects voting/countdown; eligible regeneration restores dead participants and starts a new vote.
+- Regenerate scene opens the selectors and leaves the paused scene intact until Create. Confirming restores dead participants and starts a new vote with the selected settings. The server rejects replacement while a living participant remains inside or a vote/countdown is in progress.
 - After 120 seconds the boss spawns; regular spawning continues until boss death. Each participant receives a fixed nearby return portal.
 - Early scene exit retains world membership; village exit removes it. Buildings remain service placeholders.
 

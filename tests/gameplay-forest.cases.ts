@@ -76,7 +76,10 @@ for (const [difficulty, multiplier] of [
   ['Medium', 2],
   ['Hard', 4],
 ] as const) {
-  test(`portal creates and regenerates ${difficulty} scenes`, async ({ page, game }) => {
+  test(`portal reselects dimension and difficulty for a paused ${difficulty} scene`, async ({
+    page,
+    game,
+  }) => {
     await page.goto('/');
     await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
     await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
@@ -124,16 +127,28 @@ for (const [difficulty, multiplier] of [
     await page.keyboard.press('e');
     await expect(portal.getByRole('button', { name: 'Regenerate scene' })).toBeVisible();
     await portal.getByRole('button', { name: 'Regenerate scene' }).click();
+    await expect(portal.getByRole('combobox', { name: 'Dimension' })).toHaveText('Forest');
+    await expect(portal.getByRole('combobox', { name: 'Difficulty' })).toHaveText('Easy');
+    expect(game.runtime.parties(world).run(player).scene?.id).toBe(sceneId);
+    await portal.screenshot({ path: `test-results/portal-reset-${difficulty.toLowerCase()}.png` });
+    await portal.getByRole('combobox', { name: 'Dimension' }).click();
+    await page.getByRole('option', { name: 'Swamp', exact: true }).click();
+    const replacementDifficulty = difficulty === 'Medium' ? 'Hard' : 'Medium';
+    await portal.getByRole('combobox', { name: 'Difficulty' }).click();
+    await page.getByRole('option', { name: replacementDifficulty, exact: true }).click();
+    await portal.getByRole('button', { name: 'Create', exact: true }).click();
+    await expect(
+      portal.getByRole('heading', { name: new RegExp(`^Swamp · ${replacementDifficulty}`) }),
+    ).toBeVisible();
     await expect
       .poll(() => {
         return game.runtime.parties(world).run([...world.players.values()][0]).scene!.id;
       })
       .not.toBe(sceneId);
-    expect(game.runtime.parties(world).run([...world.players.values()][0]).scene!.difficulty).toBe(
-      difficulty,
-    );
-    await expect(
-      portal.getByRole('heading', { name: new RegExp(`^Forest · ${difficulty}`) }),
-    ).toBeVisible();
+    expect(game.runtime.parties(world).run(player).scene).toMatchObject({
+      dimension: 'swamp',
+      difficulty: replacementDifficulty,
+      phase: 'voting',
+    });
   });
 }
