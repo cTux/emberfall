@@ -43,14 +43,16 @@ for (const graphicsPreset of ['Low', 'High'] as const) {
       };
 
       const hover = async (x: number, y: number, id: string, inRange: boolean) => {
+        const pointer = { x: 0, y: 0 };
         await expect(async () => {
-          await page.mouse.move(
-            720 + wrappedDelta(x, player.x, FOREST.width) * scale,
-            500 + wrappedDelta(y, player.y, FOREST.height) * scale,
-          );
+          pointer.x = 720 + wrappedDelta(x, player.x, FOREST.width) * scale;
+          pointer.y = 500 + wrappedDelta(y, player.y, FOREST.height) * scale;
+          await page.mouse.move(pointer.x, pointer.y);
           await expect(canvas).toHaveAttribute('data-interaction-target', id);
           await expect(canvas).toHaveAttribute('data-interaction-range', String(inRange));
         }).toPass();
+
+        return pointer;
       };
 
       const { yellowPixels, greenPixels, altDefaultsPrevented } = outlineProbes(
@@ -61,9 +63,9 @@ for (const graphicsPreset of ['Low', 'High'] as const) {
 
       player.x = WARDROBE.x - 120;
       player.y = WARDROBE.y + 9;
-      await hover(WARDROBE.x, WARDROBE.y - 30, 'wardrobe', false);
+      const wardrobeFar = await hover(WARDROBE.x, WARDROBE.y - 30, 'wardrobe', false);
       await expect(canvas).toHaveAttribute('data-interaction-prompt', '');
-      const thin = await yellowPixels('wardrobe-out-of-range');
+      const thin = await yellowPixels('wardrobe-out-of-range', wardrobeFar);
       expect(thin).toBeGreaterThan(20);
       const normalGreen = await greenPixels('alt-released');
       await page.clock.install();
@@ -159,12 +161,11 @@ for (const graphicsPreset of ['Low', 'High'] as const) {
       await expect(canvas).toHaveAttribute('data-interaction-prompt', '');
       await chat.blur();
       await expect(canvas).toHaveAttribute('data-interaction-prompt', 'Wardrobe');
-      await hover(WARDROBE.x, WARDROBE.y - 30, 'wardrobe', true);
-      const nearby = await yellowPixels('wardrobe-in-range');
+      const wardrobeNear = await hover(WARDROBE.x, WARDROBE.y - 30, 'wardrobe', true);
+      const nearby = await yellowPixels('wardrobe-in-range', wardrobeNear);
       expect(nearby).toBeGreaterThan(20);
       expect(nearby).toBeLessThan(thin * 1.5);
-      await page.mouse.down();
-      await page.mouse.up();
+      await page.mouse.click(wardrobeNear.x, wardrobeNear.y);
       const wardrobe = page.getByRole('dialog', { name: 'Wardrobe' });
       await expect(wardrobe).toBeVisible();
       await expect(canvas).toHaveAttribute('data-interaction-prompt', '');
@@ -223,9 +224,9 @@ for (const graphicsPreset of ['Low', 'High'] as const) {
       player.x = 110;
       player.y = 300;
       await expect(canvas).toHaveAttribute('aria-label', 'Forest combat scene.');
-      await hover(FOREST.width - 12, 270, 'return', false);
+      const portalFar = await hover(FOREST.width - 12, 270, 'return', false);
       await expect(canvas).toHaveAttribute('data-interaction-prompt', '');
-      const portalThin = await yellowPixels('forest-out-of-range');
+      const portalThin = await yellowPixels('forest-out-of-range', portalFar);
       expect(portalThin).toBeGreaterThan(20);
       const forestGreen = await greenPixels('forest-alt-released');
       await page.keyboard.down('Alt');
@@ -245,9 +246,9 @@ for (const graphicsPreset of ['Low', 'High'] as const) {
       await page.mouse.up();
       expect(player.scene).toBe('forest');
       player.x = 12;
-      await hover(FOREST.width - 12, 270, 'return', true);
+      const portalNear = await hover(FOREST.width - 12, 270, 'return', true);
       await expect(canvas).toHaveAttribute('data-interaction-prompt', 'Return to village');
-      const portalNearby = await yellowPixels('forest-in-range');
+      const portalNearby = await yellowPixels('forest-in-range', portalNear);
       expect(portalNearby).toBeGreaterThan(10);
       await page.mouse.down();
       await page.mouse.up();
