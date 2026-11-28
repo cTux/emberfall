@@ -44,7 +44,7 @@ test('all stories render; desktop and narrow screens fit', async ({ page, reques
   });
   const index = await (await request.get('/index.json')).json();
 
-  for (const entry of Object.values(index.entries) as { id: string; type: string }[]) {
+  for (const entry of Object.values<{ id: string; type: string }>(index.entries)) {
     if (entry.type !== 'story') {
       continue;
     }
@@ -103,7 +103,7 @@ test('all stories render; desktop and narrow screens fit', async ({ page, reques
   }
 
   await page.goto('/iframe.html?id=guide-build-and-reuse--docs&viewMode=docs');
-  await expect(page.getByText('Create a component', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Create a component/ })).toBeVisible();
 });
 
 test('server table keeps headers when empty and prevents full-server joins', async ({ page }) => {
