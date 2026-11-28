@@ -5,7 +5,10 @@ import {
   TRAINING_ZONES,
   BULLSEYE,
   TALENT_TREE,
+  learnTalent,
   talentDescription,
+  talentNodeId,
+  talentRank,
 } from '../packages/core/src/index.ts';
 
 test('talents use one vertical scrollbar and fit desktop, narrow and short windows', async ({
@@ -154,7 +157,44 @@ test('three independent columns support rank learning, custom tooltips, LMB assi
   await page.getByRole('button', { name: 'Choose ability for slot 1: Cleaving Strike' }).click();
   await page.getByRole('menuitem', { name: 'Clear slot', exact: true }).click();
   await expect(bar.getByRole('button', { name: 'Empty ability slot 1' })).toBeVisible();
+});
+
+test('a level one talent reset costs one coin and accepts an exact balance', async ({
+  page,
+  game,
+}) => {
+  await page.goto('/');
+  await page.getByLabel('Your adventurer name').fill('Talent reset');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((entry) => {
+    return entry.players.size === 1;
+  })!;
+  const player = [...world.players.values()][0];
+  const nodeId = talentNodeId('warrior', 0, 0);
+  learnTalent(player, nodeId);
   player.x = BULLSEYE!.x;
   player.y = BULLSEYE!.y - 15;
-  player.coins = 100;
+  const canvas = page.getByLabel('Shared village. Move with WASD or arrow keys.', { exact: true });
+  const { width, height } = page.viewportSize()!;
+  const scale = Math.max(width / 960, height / 640);
+  // Aim above the target's base so the pointer lands on the painted face of the sprite.
+  const targetFaceY = height / 2 - 15 * scale;
+  await page.mouse.move(width / 2, targetFaceY);
+  await expect(canvas).toHaveAttribute('data-interaction-prompt', 'Bullseye');
+  await page.mouse.click(width / 2, targetFaceY);
+  const dialog = page.getByRole('dialog', { name: 'Reset talent points?' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByLabel('Reset cost: 1 coins')).toBeVisible();
+  const reset = dialog.getByRole('button', { name: 'Reset talents' });
+  await expect(reset).toBeDisabled();
+  player.coins = 1;
+  await expect(reset).toBeEnabled();
+  await reset.click();
+  await expect
+    .poll(() => {
+      return talentRank(player, nodeId);
+    })
+    .toBe(0);
+  expect(player.coins).toBe(0);
 });

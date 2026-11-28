@@ -14,7 +14,7 @@ export { availableTalentPoints } from './available-talent-points.ts';
 export { canLearnTalent } from './can-learn-talent.ts';
 export { talentLearningState } from './talent-learning-state.ts';
 export { learnTalent } from './learn-talent.ts';
-export { TALENT_RESET_COST } from './talent-reset-cost.ts';
+export { talentResetCost } from './talent-reset-cost.ts';
 export { resetTalents } from './reset-talents.ts';
 export { normalizeTalents } from './normalize-talents.ts';
 export { equipTalent } from './equip-talent.ts';
