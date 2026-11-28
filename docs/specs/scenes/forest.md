@@ -14,11 +14,15 @@ When the lobby's Portal is off-screen, a blue edge arrow labeled Portal points t
 
 The village Portal offers Forest (default), Swamp and Desert, each with Easy (default), Medium and Hard difficulties. The departure vote shows the selected dimension and difficulty. See [SCENE-07](#scene-07--dimensions) for dimension content and modifiers. The registered difficulty multipliers (1×, 2× and 4× respectively) scale enemy health and damage, including elites and the boss, before party health scaling. The selected difficulty is submitted to the server and shown in the departure vote. Creating allocates a server-owned scene before entry. All current party members (or the solo player) must vote ready, including sessions retained during the disconnect grace period; unanimous readiness starts a five-second countdown. Retracting a vote cancels it. Joins invalidate unanimity; departures restart the countdown with the remaining electorate. At completion, the server teleports the party together and starts a 120-second run. Players may join a world at any time, subject to its password and capacity. Late joiners arrive in the village and can use its portal to join the active scene; players who return early can rejoin the same way. Joining uses the existing scene and deadline, including while the boss is alive. An unfinished scene stays joinable even when every participant returns to the village. Once the boss dies and return portals open, entry is closed; no living players may remain inside before a new scene can be created. Each party or solo player has an independent scene; world departure resets temporary parties. Party members in another dimension use 40% opacity (60% transparency); members in the same dimension remain fully opaque.
 
+The Portal remembers the last dimension and difficulty selected in this browser, even if the player closes the dialog without creating a scene. Create and Regenerate scene both prefill those choices after reopening the dialog or reloading the game. Forest and Easy are the fallbacks for missing or invalid preferences.
+
+![Verified desktop gameplay showing Swamp and Medium restored after reloading the game](../../images/dimensions/portal-remembered-choices.png)
+
 Clicking I'm ready closes the portal dialog; the Portal vote button reopens it to retract. The five-second departure countdown displays large gold digits that grow and fade each second, with animation disabled for reduced-motion preferences. Regular enemy spawning continues through the boss encounter; boss death alone completes the scene and clears hostiles.
 
 ## SCENE-04 — Pause and regeneration
 
-When no living players remain in a generated scene (everyone died or left; interrupted connections retain membership during the existing recovery window), combat and scene time pause. Enemies, projectiles, spawn warnings, debuffs, loot expiry, and companion actions wait; rejoining resumes their remaining durations and the boss timer. Living village players do not keep the forest running. The village portal still allows rejoining an unfinished scene and also offers Regenerate scene to the party leader or solo player while no living players are inside. Regenerate scene opens the dimension and difficulty selectors with Forest and Easy selected. The paused scene remains available for rejoining until the player confirms with Create. Confirmation replaces the old scene with a fresh departure vote for the selected settings and returns any dead participants to the village with restored stats. The server rejects regeneration during voting/countdown or while even one living player remains inside.
+When no living players remain in a generated scene (everyone died or left; interrupted connections retain membership during the existing recovery window), combat and scene time pause. Enemies, projectiles, spawn warnings, debuffs, loot expiry, and companion actions wait; rejoining resumes their remaining durations and the boss timer. Living village players do not keep the forest running. The village portal still allows rejoining an unfinished scene and also offers Regenerate scene to the party leader or solo player while no living players are inside. Regenerate scene opens the dimension and difficulty selectors with the remembered choices. The paused scene remains available for rejoining until the player confirms with Create. Confirmation replaces the old scene with a fresh departure vote for the selected settings and returns any dead participants to the village with restored stats. The server rejects regeneration during voting/countdown or while even one living player remains inside.
 
 ## SCENE-05 — Boss and return
 
@@ -41,8 +45,8 @@ Evidence: [scene transitions](../../../packages/server/src/scenes.test.ts), [vot
 Forest, Swamp and Desert use the same wrapped 4800×2560 geometry, 120-second
 encounter, five-second party vote, pause/rejoin rules and boss-completion return
 portals. The village interaction, navigation arrow and window are named Portal.
-The party leader chooses the dimension before creating a run; regeneration from
-an unfinished run preserves the dimension. Legacy commands without a dimension
+The party leader or solo player chooses the dimension before creating or
+regenerating a run. Legacy commands without a dimension
 create Forest. Unknown dimensions are rejected by the command schema.
 
 | Dimension | Enemy stat multiplier | Equipment rarity multiplier | Resources                                                        |

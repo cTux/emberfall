@@ -2,6 +2,44 @@ import { sharp } from './interaction-outlines.fixture';
 import { test, expect } from './fixtures';
 import { LOBBY_PORTAL, dimensionDefinition, resourceNodes } from '../packages/core/src/index.ts';
 
+test('portal remembers both selections after canceling and reloading', async ({ page, game }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((world) => {
+    return world.players.size;
+  })!;
+  const player = [...world.players.values()][0];
+  player.x = LOBBY_PORTAL.x;
+  player.y = LOBBY_PORTAL.y + 45;
+  const canvas = page.locator('canvas');
+  const portal = page.getByRole('dialog', { name: 'Portal' });
+  const dimension = portal.getByRole('combobox', { name: 'Dimension' });
+  const difficulty = portal.getByRole('combobox', { name: 'Difficulty' });
+  await expect(canvas).toHaveAttribute('data-interaction-prompt', 'Portal');
+  await page.keyboard.press('e');
+  await expect(dimension).toHaveText('Forest');
+  await expect(difficulty).toHaveText('Easy');
+  await dimension.click();
+  await page.getByRole('option', { name: 'Swamp', exact: true }).click();
+  await difficulty.click();
+  await page.getByRole('option', { name: 'Medium', exact: true }).click();
+  await portal.getByRole('button', { name: 'Cancel' }).click();
+  await expect(portal).toBeHidden();
+  await page.keyboard.press('e');
+  await expect(dimension).toHaveText('Swamp');
+  await expect(difficulty).toHaveText('Medium');
+
+  await page.reload();
+  await expect(canvas).toHaveAttribute('data-interaction-prompt', 'Portal');
+  await page.keyboard.press('e');
+  await expect(dimension).toHaveText('Swamp');
+  await expect(difficulty).toHaveText('Medium');
+  await portal.screenshot({ path: 'test-results/portal-remembered-choices.png' });
+  await portal.getByRole('button', { name: 'Create', exact: true }).click();
+  await expect(portal.getByRole('heading', { name: /^Swamp · Medium/ })).toBeVisible();
+});
+
 for (const dimension of ['swamp', 'desert'] as const) {
   test(`${dimension} portal choice enters dedicated terrain, enemies and gatherable resources`, async ({
     page,
