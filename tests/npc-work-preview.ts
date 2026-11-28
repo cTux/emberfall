@@ -3,6 +3,7 @@ import { drawNpcWork } from '../packages/client/src/npc-work';
 import { VILLAGE_DEFINITION } from '../packages/core/src/definitions/worlds/village';
 import type { VillageNpc } from '../packages/core/src/contracts/index';
 import { mageVillageArt } from '../packages/client/src/mage-village-art';
+import { VILLAGE_ATLAS } from '../packages/client/src/village-atlas';
 
 export async function preview() {
   const canvas = document.createElement('canvas');
@@ -96,8 +97,9 @@ export async function preview() {
 
     if (station.id === 'enchanting-station' || station.id === 'scroll-desk') {
       const art = mageVillageArt[station.id];
-      const height = (48 * art.naturalHeight) / art.naturalWidth;
-      ctx.drawImage(art, -24, -height, 48, height);
+      const width = VILLAGE_ATLAS.mageWorkstationWidth;
+      const height = (width * art.naturalHeight) / art.naturalWidth;
+      ctx.drawImage(art, -width / 2, -height, width, height);
     } else {
       ctx.drawImage(image, column * 128, row * 128, 128, 128, -24, -48, 48, 48);
     }

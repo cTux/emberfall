@@ -23,9 +23,11 @@ Oswin the Steward lives at the Hall, Bram the Craftsman at the Workshop, and Nel
 Pathfinder at the Lodge. Storehouse already provides storage and gets no extra resident.
 Iona the Mage lives at the Mage's Tower and trades in scrolls.
 The tower's doorway and outdoor enchanting station both open enchanting. Follow
-the path northeast of the Workshop to reach the tower. The scroll desk is scenery.
+the long path northeast from the Workshop to the tower, about 656 world units
+from the village portal. Iona's starting spot and both outdoor tables are beside
+the tower. The scroll desk is scenery.
 
-![Desktop capture of the interactive Mage's Tower next to the Workshop, with Iona in the Mage class sprite](../../images/mage-tower-entrance.png)
+![Desktop gameplay capture of the Mage's Tower, Iona, and both worktables northeast of town](../../images/mage-tower-entrance.png)
 Each resident has a name, personality and a home building. The server owns their
 positions, walking state and conversations. Nearby players do not interrupt walking.
 Marta, Bram and Iona pause while a living connected village player has their trading window open

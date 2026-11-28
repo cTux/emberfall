@@ -5,6 +5,8 @@ export const VILLAGE_ATLAS = {
   workstationColumns: 4,
   workstationRows: 2,
   workstationSize: 48,
+  // The approved standalone tables match the visible width of the legacy Remedy table.
+  mageWorkstationWidth: 44,
   treeOffsetY: 8,
   torchSourceY: 256,
   torchWidth: 42,

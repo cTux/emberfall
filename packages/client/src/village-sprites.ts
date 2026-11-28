@@ -196,7 +196,7 @@ export function villageSprites(
           `workstation:${station.id}`,
           station.x,
           station.y,
-          VILLAGE_ATLAS.workstationSize,
+          VILLAGE_ATLAS.mageWorkstationWidth,
           mageVillageArt[station.id],
         );
 
