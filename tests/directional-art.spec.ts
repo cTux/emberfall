@@ -54,6 +54,21 @@ test('directional resident and creature atlases have grounded steps and one shar
       const paletteSize = 160;
       // Frames are packed to a common baseline with two deliberate airborne toad poses.
       const ground = 119;
+      // This rejects planted front and rear contacts that stay on nearly the same pixels.
+      const minimumContactSeparation = 4;
+      const alternatingGroundContacts = new Set([
+        'marta',
+        'bram',
+        'oswin',
+        'nell',
+        'iona',
+        'mireling',
+        'moss-golem',
+        'mire-matriarch',
+        'dune-colossus',
+        'sunstone-sovereign',
+        'chicken',
+      ]);
       const canvas = document.createElement('canvas');
       canvas.width = cell;
       canvas.height = cell;
@@ -74,6 +89,7 @@ test('directional resident and creature atlases have grounded steps and one shar
 
         for (let direction = 0; direction < directions; direction++) {
           const steps = new Set<string>();
+          const plantedContacts: number[] = [];
 
           for (let action = 0; action < actions; action++) {
             ctx.clearRect(0, 0, cell, cell);
@@ -121,10 +137,35 @@ test('directional resident and creature atlases have grounded steps and one shar
                 );
               }
             }
+
+            if (
+              (action === 1 || action === 3) &&
+              direction < 2 &&
+              alternatingGroundContacts.has(name)
+            ) {
+              let contactX = 0;
+              let groundPixels = 0;
+
+              for (let x = 0; x < cell; x++) {
+                if (pixels[(ground * cell + x) * 4 + 3] === 255) {
+                  contactX += x;
+                  groundPixels++;
+                }
+              }
+
+              plantedContacts.push(contactX / groundPixels);
+            }
           }
 
           if (steps.size !== 4) {
             failures.push(`${name}: direction ${direction} repeats a step silhouette`);
+          }
+
+          if (
+            plantedContacts.length &&
+            Math.abs(plantedContacts[0] - plantedContacts[1]) < minimumContactSeparation
+          ) {
+            failures.push(`${name}: direction ${direction} repeats the planted contact`);
           }
         }
 

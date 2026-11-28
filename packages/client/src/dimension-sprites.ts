@@ -1,8 +1,8 @@
 export const DIMENSION_SPRITES = {
-  mireling: { dimension: 'swamp', column: 0 },
-  bogToad: { dimension: 'swamp', column: 1 },
-  mossGolem: { dimension: 'swamp', column: 2 },
-  scarab: { dimension: 'desert', column: 0 },
-  sandWisp: { dimension: 'desert', column: 1 },
-  duneColossus: { dimension: 'desert', column: 2 },
+  mireling: { dimension: 'swamp', art: 'mireling' },
+  bogToad: { dimension: 'swamp', art: 'bog-toad' },
+  mossGolem: { dimension: 'swamp', art: 'moss-golem' },
+  scarab: { dimension: 'desert', art: 'scarab' },
+  sandWisp: { dimension: 'desert', art: 'sand-wisp' },
+  duneColossus: { dimension: 'desert', art: 'dune-colossus' },
 } as const;

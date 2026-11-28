@@ -38,7 +38,7 @@ export function npcScenery(npcs: VillageNpc[], now: number): Scenery[] {
     const station = VILLAGE_DEFINITION.workstations.find((s) => {
       return s.id === npc.workstationId;
     });
-    const resident = residentArt[npc.id];
+    const resident = Object.hasOwn(residentArt, npc.id) ? residentArt[npc.id] : undefined;
     const image = resident ?? characterImages.ranger.walk;
 
     if (!image.naturalWidth) {

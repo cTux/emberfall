@@ -3,7 +3,10 @@
   "bram": {
     "reference_rows": 3,
     "action_rows": 2,
-    "repairs": { "0": { "file": "bram-south-contact-b.png", "grid": [1, 1], "cells": { "2": 0 } } }
+    "repairs": {
+      "0": { "file": "bram-south-contact-b.png", "grid": [1, 1], "cells": { "2": 0 } },
+      "1": { "file": "bram-north-contact-b.png", "grid": [1, 1], "cells": { "2": 0 } }
+    }
   },
   "oswin": {
     "reference_rows": 3,
@@ -17,6 +20,7 @@
     "reference_rows": 3,
     "action_rows": 2,
     "repairs": {
+      "0": { "file": "nell-south-contact-b.png", "grid": [1, 1], "cells": { "2": 0 } },
       "2": { "file": "nell-west-repair.png", "cells": { "0": 0, "1": 1, "2": 2, "3": 3 } },
       "3": { "file": "nell-east-repair.png", "cells": { "0": 0, "1": 1, "2": 2, "3": 3 } }
     }
@@ -31,8 +35,18 @@
   },
   "mireling": {},
   "bog-toad": { "height": 83 },
-  "moss-golem": { "height": 98 },
-  "mire-matriarch": { "height": 109 },
+  "moss-golem": {
+    "height": 98,
+    "repairs": {
+      "1": { "file": "moss-golem-north-contact-b.png", "grid": [1, 1], "cells": { "2": 0 } }
+    }
+  },
+  "mire-matriarch": {
+    "height": 109,
+    "repairs": {
+      "1": { "file": "mire-matriarch-north-contact-b.png", "grid": [1, 1], "cells": { "2": 0 } }
+    }
+  },
   "scarab": { "height": 76 },
   "sand-wisp": {},
   "dune-colossus": { "height": 101 },

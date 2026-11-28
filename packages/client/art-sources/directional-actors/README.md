@@ -29,5 +29,6 @@ gait advances in sequence when a chicken changes speed during a panic.
 Rebuild the public atlases using `python packages/client/art-sources/directional-actors/pack-motion.py`
 with Pillow 13. Run the desktop art and gameplay tests against a rebuilt client.
 The artwork tests check all 18 sheets for populated cells, gutters, ground
-bounds, distinct step silhouettes, and the shared palette. Visual playback is
-required to judge the order of limb contacts and the loop seam.
+bounds, distinct step silhouettes, and the shared palette. The front and rear
+contact check catches repeated ground positions. Visual playback is required to
+judge the order of limb contacts and the loop seam.

@@ -1,10 +1,8 @@
 import { dimensionEnemyArt } from './dimension-enemy-art.ts';
 import type { NewDimension } from './new-dimension.ts';
+import { DIMENSION_SPRITES } from './dimension-sprites.ts';
 
-const actors = {
-  swamp: ['mireling', 'bogToad', 'mossGolem'],
-  desert: ['scarab', 'sandWisp', 'duneColossus'],
-} as const;
+const actorIds = Object.keys(DIMENSION_SPRITES) as (keyof typeof DIMENSION_SPRITES)[];
 const decoded = new Set<NewDimension>();
 
 export function dimensionActorArtReady(dimension: NewDimension) {
@@ -12,13 +10,13 @@ export function dimensionActorArtReady(dimension: NewDimension) {
     return true;
   }
 
-  const [first, second, third] = actors[dimension];
-  const images = [
-    dimensionEnemyArt(first),
-    dimensionEnemyArt(second),
-    dimensionEnemyArt(third),
-    dimensionEnemyArt(third, true),
-  ];
+  const ids = actorIds.filter((id) => {
+    return DIMENSION_SPRITES[id].dimension === dimension;
+  });
+  const images = ids.map((id) => {
+    return dimensionEnemyArt(id);
+  });
+  images.push(dimensionEnemyArt(ids[0], true));
 
   const ready = images.every((image) => {
     return image.complete && image.naturalWidth > 0;
