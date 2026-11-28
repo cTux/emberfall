@@ -20,6 +20,7 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
   const inventoryButton = page.getByRole('button', { name: 'Inventory', exact: true });
   await expect(inventoryButton).toBeVisible();
+  await page.keyboard.press('f');
   const world = [...game.runtime.worlds.values()].find((entry) => {
     return entry.players.size;
   })!;
@@ -31,13 +32,9 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   const baselinePower = characterStats(player).power;
   const initialCoins = 145;
   player.coins = initialCoins;
-  player.backpack = [
-    { id: 'plain-helmet', itemId: 'loot-helmet', quantity: 1 },
-    { id: 'starred-helmet', itemId: 'loot-helmet', quantity: 1, stars: 1 },
-  ];
   await page.mouse.move(0, 0);
   await expect(arena).toHaveAttribute('data-workstations', '10');
-  // Match the desktop camera's cover scale to hover the tower from the town spawn.
+  // Match the desktop camera's cover scale when probing the tower sprite.
   const scale = Math.max(1440 / 960, 1000 / 640);
   const hoverTower = async () => {
     await page.mouse.move(
@@ -47,12 +44,18 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
     await expect(arena).toHaveAttribute('data-interaction-target', MAGE_TOWER.id);
   };
 
+  Object.assign(player, { x: MAGE_TOWER.x - 120, y: MAGE_TOWER.y + 84 });
   await hoverTower();
   await expect(arena).toHaveAttribute('data-interaction-range', 'false');
 
   // Stand beside the merchant so the player and NPC sprites stay distinct in the capture.
   Object.assign(player, { x: mage.x + 32, y: mage.y - COLLISION.feetOffset + 24 });
   await expect(arena).toHaveAttribute('data-interaction-prompt', mage.name);
+  await page.screenshot({ path: 'test-results/mage-area-gameplay.png' });
+  player.backpack = [
+    { id: 'plain-helmet', itemId: 'loot-helmet', quantity: 1 },
+    { id: 'starred-helmet', itemId: 'loot-helmet', quantity: 1, stars: 1 },
+  ];
   await page.keyboard.press('e');
   const trade = page.getByRole('dialog', { name: mage.name });
   const stock = trade.getByRole('button', { name: 'Buy Power scroll (5)', exact: true });

@@ -73,8 +73,14 @@ export const VILLAGERS = [
     id: 'mage',
     name: 'Iona the Mage',
     buildingId: 'mage-tower',
-    x: 868,
-    y: 294,
+    x: 1192,
+    y: 219,
+    // Wander on the tower approach so the scroll merchant stays near the new site.
+    stops: [
+      { x: 1138, y: 200 },
+      { x: 1181, y: 198 },
+      { x: 1244, y: 218 },
+    ],
     personality:
       'Curious and dryly amused. Explain magic through everyday mishaps, and treat a smoking quill as a routine expense.',
     background: {

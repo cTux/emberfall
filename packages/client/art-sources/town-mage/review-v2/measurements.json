@@ -1,0 +1,35 @@
+{
+  "mage-tower": {
+    "source": [1122, 1402],
+    "mode": "RGBA",
+    "alpha_bounds_nonzero": [0, 57, 1116, 1402],
+    "comparison_crop_alpha_64": [106, 101, 1018, 1308],
+    "alpha_visible_size": [912, 1207],
+    "world_visible": [96, 127],
+    "export_2x": [192, 254],
+    "ground_contact_source": [562, 1308],
+    "alpha_extrema": [0, 255]
+  },
+  "enchanting-table": {
+    "source": [1402, 1122],
+    "mode": "RGBA",
+    "alpha_bounds_nonzero": [77, 144, 1362, 1084],
+    "comparison_crop_alpha_64": [135, 151, 1268, 968],
+    "alpha_visible_size": [1133, 817],
+    "world_visible": [44, 32],
+    "export_2x": [88, 64],
+    "ground_contact_source": [702, 968],
+    "alpha_extrema": [0, 255]
+  },
+  "scroll-desk": {
+    "source": [1254, 1254],
+    "mode": "RGBA",
+    "alpha_bounds_nonzero": [0, 36, 1232, 1244],
+    "comparison_crop_alpha_64": [167, 285, 1082, 969],
+    "alpha_visible_size": [915, 684],
+    "world_visible": [44, 33],
+    "export_2x": [88, 66],
+    "ground_contact_source": [624, 969],
+    "alpha_extrema": [0, 255]
+  }
+}

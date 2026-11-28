@@ -10,10 +10,13 @@ export function sceneryClearing(x: number, y: number) {
     Math.hypot((x - PLAZA.x) / PLAZA.clearingX, (y - PLAZA.y) / PLAZA.clearingY) < 1 ||
     onPath(x, y, SCENERY_CLEARANCE.path) ||
     BUILDINGS.some((b) => {
+      const width =
+        b.id === 'mage-tower' ? SCENERY_CLEARANCE.mageTower.width : SCENERY_CLEARANCE.buildingX;
+      const below =
+        b.id === 'mage-tower' ? SCENERY_CLEARANCE.mageTower.below : SCENERY_CLEARANCE.buildingBelow;
+
       return (
-        Math.abs(x - b.x) < SCENERY_CLEARANCE.buildingX &&
-        y > b.y - SCENERY_CLEARANCE.buildingAbove &&
-        y < b.y + SCENERY_CLEARANCE.buildingBelow
+        Math.abs(x - b.x) < width && y > b.y - SCENERY_CLEARANCE.buildingAbove && y < b.y + below
       );
     }) ||
     TORCHES.some((t) => {

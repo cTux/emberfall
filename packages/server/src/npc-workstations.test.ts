@@ -8,6 +8,7 @@ import { createPlayers } from './ecs/simulation.ts';
 import { SessionState, projectState, materializeState } from '@emberfall/core/protocol';
 
 import { VILLAGE_DEFINITION } from '@emberfall/core/definitions/worlds/village';
+import { MAGE_TOWER } from '@emberfall/core';
 import { flush, player } from './npcs.fixture.ts';
 
 function workingVillage(
@@ -120,6 +121,42 @@ test('workers return by walking before starting their job and never teleport hom
   const distance = Math.hypot(npc.x - before.x, npc.y - before.y);
   assert(distance <= 38 * 0.05 + 0.001);
   assert(npc.x > before.x, 'uses the short wrapped route home');
+  life.close();
+});
+
+test('Iona walks around the tower and works at both tables on her local route', () => {
+  const world: NpcWorld = { players: createPlayers() };
+  world.players.set('p', player('p', 2000, 2000));
+  const life = new VillageLife(
+    world,
+    {
+      generate: async () => {
+        return { status: 'busy' };
+      },
+    },
+    0,
+    () => {
+      return 0;
+    },
+  );
+  const mage = world.npcs!.find((npc) => {
+    return npc.id === 'mage';
+  })!;
+  const workedAt = new Set<string>();
+  let walked = false;
+
+  for (let ms = 250; ms <= 165_000; ms += 250) {
+    life.tick(ms, 0.25);
+    walked ||= mage.moving;
+    assert(Math.hypot(mage.x - MAGE_TOWER.x, mage.y - MAGE_TOWER.y) < 120);
+
+    if (mage.workstationId) {
+      workedAt.add(mage.workstationId);
+    }
+  }
+
+  assert(walked);
+  assert.deepEqual([...workedAt], ['enchanting-station', 'scroll-desk']);
   life.close();
 });
 

@@ -11,6 +11,9 @@ import {
   moveActor,
   nearbyInteraction,
   nearbyTrader,
+  MAGE_TOWER,
+  LOBBY_PORTAL,
+  buildingDoorway,
 } from '@emberfall/core';
 import { shadowProjection } from '../../client/src/lighting.ts';
 
@@ -31,12 +34,25 @@ test('distant sun is directional; nearby lights cast opposite shadows with bound
 });
 
 test('the nearest trader wins where Iona and Bram overlap, even beside the tower entrance', () => {
-  const atIona = { x: 868, y: 279, hitpoints: 100 };
-  assert.equal(nearbyInteraction(atIona)?.id, 'mage');
+  const door = buildingDoorway(MAGE_TOWER);
+  const npcs = [
+    { id: 'craftsman', name: 'Bram', x: door.x - 30, y: door.y + 10 },
+    { id: 'mage', name: 'Iona', x: door.x + 22, y: door.y + 33 },
+  ];
+  const atIona = { x: npcs[1].x, y: npcs[1].y - 15, hitpoints: 100 };
+  assert.equal(nearbyInteraction(atIona, false, undefined, npcs)?.id, 'mage');
 
-  const atDoor = { x: 844, y: 229, hitpoints: 100 };
-  assert.equal(nearbyInteraction(atDoor)?.id, 'mage-tower');
-  assert.equal(nearbyTrader(atDoor)?.id, 'craftsman');
+  const atDoor = { x: door.x, y: door.y - 15, hitpoints: 100 };
+  assert.equal(nearbyInteraction(atDoor, false, undefined, npcs)?.id, 'mage-tower');
+  assert.equal(nearbyTrader(atDoor, npcs)?.id, 'craftsman');
+});
+
+test('the northeast tower sits about twice as far from the portal', () => {
+  assert.deepEqual({ x: MAGE_TOWER.x, y: MAGE_TOWER.y }, { x: 1168, y: 145 });
+  assert.equal(
+    Math.round(Math.hypot(MAGE_TOWER.x - LOBBY_PORTAL.x, MAGE_TOWER.y - LOBBY_PORTAL.y)),
+    656,
+  );
 });
 
 test('village paths and door approaches are walkable while buildings and torch posts are solid', async () => {

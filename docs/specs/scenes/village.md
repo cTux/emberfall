@@ -23,9 +23,11 @@ Oswin the Steward lives at the Hall, Bram the Craftsman at the Workshop, and Nel
 Pathfinder at the Lodge. Storehouse already provides storage and gets no extra resident.
 Iona the Mage lives at the Mage's Tower and trades in scrolls.
 The tower's doorway and outdoor enchanting station both open enchanting. Follow
-the path northeast of the Workshop to reach the tower. The scroll desk is scenery.
+the long path northeast from the Workshop to the tower, about 656 world units
+from the village portal. Iona's starting spot and both outdoor tables are beside
+the tower. The scroll desk is scenery.
 
-![Desktop capture of the interactive Mage's Tower next to the Workshop, with Iona in the Mage class sprite](../../images/mage-tower-entrance.png)
+![Desktop gameplay capture of the Mage's Tower, Iona, and both worktables northeast of town](../../images/mage-tower-entrance.png)
 Each resident has a name, personality and a home building. The server owns their
 positions, walking state and conversations. Nearby players do not interrupt walking.
 Marta, Bram and Iona pause while a living connected village player has their trading window open
@@ -47,10 +49,11 @@ also pet a nearby cat with E when nothing is hovered. Cat speech opens no window
 also appears once as `Cat` in the petting player’s village chat log and resets
 when leaving the world. Replies stay local and share the chat panel’s ten-message limit.
 
-Residents walk at 38 world units/second between independently chosen shared village stops,
+Residents walk at 38 world units/second between independently chosen village stops,
 avoiding their previous stop and preferring destinations not already chosen by another resident.
 They pause independently for 5–9 seconds initially and at stops, and stop walking while conversing. Movement uses wrapped
 geometry. Village life pauses when no living connected village players remain.
+Iona has a short route around the tower and alternates between its two outdoor tables.
 NPCs never follow players into the forest. Positions, memory, speech and debuffs
 are temporary per-world state, reset when the world empties or the server restarts.
 Marta has dedicated idle art and a directional walking sheet. Iona uses the Mage

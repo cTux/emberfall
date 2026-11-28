@@ -1,5 +1,28 @@
 # Town mage, tower, and scroll artwork
 
+## Approved northeast tower and tables
+
+The current tower, enchanting table, and scroll desk use the second generation
+pass. The selected [originals, prompts, and measurements](../../../art-sources/town-mage/review-v2/PROVENANCE.md)
+record the built-in ImageGen outputs from GPT-6 Astra and the existing village
+building and workstation references.
+
+The public PNGs crop those originals to their alpha-64 comparison bounds.
+Packaging sets alpha below 32 to zero to remove transparent fringe from shadow and
+interaction masks. The crop retains the original raster dimensions and aspect ratio.
+Vite derives the smaller production PNGs from these high-resolution files.
+
+| Runtime asset            | Shipped source PNG | Visible world box, rounded |
+| ------------------------ | ------------------ | -------------------------- |
+| `mage-tower.png`         | 912 × 1207         | 96 × 127                   |
+| `enchanting-station.png` | 1133 × 817         | 44 × 32                    |
+| `scroll-desk.png`        | 915 × 684          | 44 × 33                    |
+
+The [village gameplay capture](../../../../../docs/images/mage-tower-entrance.png)
+shows the assembled area at its approved location.
+
+## Initial generation
+
 Generated on 2026-11-28 with the built-in OpenAI imagegen tool by the delegated
 GPT-6 Astra (`gpt-6-astra`) agent. Existing `innkeeper-walk.png`,
 `building-storehouse.png`, and the collection artwork were visually inspected as
