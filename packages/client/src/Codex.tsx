@@ -36,8 +36,8 @@ function CodexView() {
         // First standing frame of the existing four-column Warden sheet.
         '& .codex-warden img': { width: 448, height: 'auto', maxWidth: 'none' },
         '& .codex-innkeeper': { width: 72, height: 72, overflow: 'hidden', flexShrink: 0 },
-        // The Innkeeper source is a horizontal strip of four square frames.
-        '& .codex-innkeeper img': { width: 288, height: 72, maxWidth: 'none' },
+        // Show the south-facing idle cell from the 4-by-8 resident atlas.
+        '& .codex-innkeeper img': { width: 288, height: 576, maxWidth: 'none' },
         '& a': { color: 'primary.main' },
       }}
     >

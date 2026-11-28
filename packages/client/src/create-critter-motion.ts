@@ -4,6 +4,7 @@ import { CHICKEN_MOTION } from './chicken-motion.ts';
 import { MILLISECONDS_PER_SECOND } from '@emberfall/core/contracts';
 import { wrappedDelta, wrap } from '@emberfall/core/geometry';
 import { ARENA } from '@emberfall/core';
+import { movementFacing } from './facing.ts';
 
 // Existing decorative chicken reactions use hysteresis (70px start/100px stop) so a nearby player does not toggle panic every frame.
 
@@ -11,7 +12,10 @@ type Point = { x: number; y: number };
 
 /** One instance per arena mount; decorative reactions never mutate world state. */
 export function createCritterMotion() {
-  const chickens = new Map<number, Point & { now: number; left: boolean; panicking: boolean }>();
+  const chickens = new Map<
+    number,
+    Point & { now: number; facing: number; panicking: boolean; steps: number }
+  >();
 
   return (now: number, bounds: Bounds, players: readonly Point[], wanderNow = now) => {
     return sampleCritters('village', wanderNow, bounds, (critter, index) => {
@@ -22,7 +26,7 @@ export function createCritterMotion() {
       let state = chickens.get(index);
 
       if (!state) {
-        state = { ...critter, now, panicking: false };
+        state = { ...critter, now, panicking: false, steps: 0 };
         chickens.set(index, state);
       }
 
@@ -41,7 +45,7 @@ export function createCritterMotion() {
 
         if (length < distance) {
           distance = length;
-          away = length > 0 ? { x: dx / length, y: dy / length } : { x: state.left ? -1 : 1, y: 0 };
+          away = length > 0 ? { x: dx / length, y: dy / length } : { x: 1, y: 0 };
         }
       }
 
@@ -57,11 +61,15 @@ export function createCritterMotion() {
         state.x = wrap(state.x + (dx / length) * step, ARENA.width);
         state.y = wrap(state.y + (dy / length) * step, ARENA.height);
 
-        if (Math.abs(dx) > CHICKEN_MOTION.facingEpsilon) {
-          state.left = dx < 0;
-        }
+        state.facing = movementFacing(dx, dy, state.facing);
       }
 
+      const moving = !!away || length > CHICKEN_MOTION.movingThreshold;
+      const stepDuration = away ? CHICKEN_MOTION.panicStepMs : CHICKEN_MOTION.walkingStepMs;
+      // Accumulate fractional steps so switching from a walk to a run continues the same gait phase.
+      state.steps = moving
+        ? (state.steps + (dt * MILLISECONDS_PER_SECOND) / stepDuration) % CHICKEN_MOTION.walkFrames
+        : 0;
       const cx = bounds.x + bounds.width / 2;
       const cy = bounds.y + bounds.height / 2;
 
@@ -69,12 +77,8 @@ export function createCritterMotion() {
         ...critter,
         x: cx + wrappedDelta(state.x, cx, ARENA.width),
         y: cy + wrappedDelta(state.y, cy, ARENA.height),
-        left: length > 0 ? state.left : critter.left,
-        frame: away
-          ? 1 + (Math.floor(now / CHICKEN_MOTION.panicStepMs) % CHICKEN_MOTION.walkFrames)
-          : length > CHICKEN_MOTION.movingThreshold
-            ? 1 + (Math.floor(now / CHICKEN_MOTION.walkingStepMs) % CHICKEN_MOTION.walkFrames)
-            : critter.frame,
+        facing: moving ? state.facing : critter.facing,
+        frame: moving ? 1 + Math.floor(state.steps) : critter.frame,
       };
     });
   };

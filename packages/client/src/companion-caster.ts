@@ -11,17 +11,9 @@ export function companionCaster(bear: Bear, x: number, y: number, now: number, i
     return null;
   }
 
-  const { column, left } = companionFrame(bear, now);
+  const { column, row } = companionFrame(bear, now);
   const scale = (bear.size ?? BEAR_ART.baseSize) / BEAR_ART.baseSize;
-  const mask = spriteMask(
-    image,
-    column % BEAR_ART.columns,
-    Math.floor(column / BEAR_ART.columns),
-    left,
-    BEAR_ART.cell,
-    false,
-    BEAR_ART.cell,
-  );
+  const mask = spriteMask(image, column, row, false, BEAR_ART.cell, false, BEAR_ART.cell);
 
   return mask
     ? {

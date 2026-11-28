@@ -1,4 +1,5 @@
 import { dimensionArt } from './dimension-art';
+import { dimensionActorArtReady } from './dimension-actor-art-ready.ts';
 import { drawForestShadows, drawForestPlayerLights } from './forest-lighting.ts';
 import { drawEnvironment } from './environment-rendering';
 import { createForestActors, forestActorMask } from './forest-actors';
@@ -58,11 +59,12 @@ export function forestRenderer(
     ctx.canvas.dataset.dimension = dimension;
     ctx.canvas.dataset.dimensionArtReady = String(
       dimension === 'forest' ||
-        (['terrain', 'scenery', 'enemies', 'boss'] as const).every((kind) => {
-          const image = dimensionArt(dimension, kind);
+        (dimensionActorArtReady(dimension) &&
+          (['terrain', 'scenery'] as const).every((kind) => {
+            const image = dimensionArt(dimension, kind);
 
-          return image.complete && image.naturalWidth > 0;
-        }),
+            return image.complete && image.naturalWidth > 0;
+          })),
     );
     const serverTime = world?.scene?.pausedAt ?? world?.serverNow ?? 0;
     const cycle = dayNight(world?.serverNow ?? 0);

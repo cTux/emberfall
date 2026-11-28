@@ -24,8 +24,8 @@ Each bundled inventory item has dedicated generated artwork; equipment-slot hint
 are reserved for empty slots. Inventory, trading, storage and ground loot use the
 same item artwork. Plant items retain their matching generated plant silhouettes.
 Storehouse and Lodge have distinct generated building images matching the existing
-buildings' front-facing camera, chunky material detail, palette and proportions;
-existing NPC art is retained.
+buildings' front-facing camera, chunky material detail, palette and proportions.
+Each resident's dedicated directional sprite also shows their role in the village.
 
 Gatherable resources retain their tree, rock, stone and plant artwork until
 depleted. Stone nodes have their own live and depleted images, distinct from rocks.

@@ -5,8 +5,6 @@ export { additionalBuildingArt } from './additional-building-art.ts';
 export { buildingFrames } from './building-frames.ts';
 export { plantArt } from './plant-art.ts';
 export { wardrobeArt } from './wardrobe-art.ts';
-export { innkeeperArt } from './innkeeper-art.ts';
-export { animalArt } from './animal-art.ts';
 export { bearArt } from './bear-sprite.ts';
 export { effectsArt } from './effects-art.ts';
 export { pickupArt } from './pickup-art.ts';

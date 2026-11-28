@@ -5,6 +5,7 @@ import { type Bear, MILLISECONDS_PER_SECOND } from '@emberfall/core/contracts';
 import { bearArt as image } from './art';
 import { drawTargetHit, drawPlayerHealth } from './effects';
 import { spriteMask } from './lighting';
+import { drawArt } from './draw-art.ts';
 
 // Bear sheet rows/columns and display bounds preserve the packaged cub's existing foot anchor and scale.
 import { PLAYER_ATTACK_DURATION } from '@emberfall/core';
@@ -34,45 +35,29 @@ export function drawCompanion(
   }
 
   const angle = bear.attackAngle ?? 0;
-  const { column, left } = companionFrame(bear, now);
+  const { column, row } = companionFrame(bear, now);
   const dead = bear.hitpoints <= 0;
   ctx.globalAlpha = opacity * (dead ? BEAR_ART.deadOpacity : 1);
 
   if (image.naturalWidth) {
-    ctx.save();
-    ctx.translate(x, y);
-
-    if (left) {
-      ctx.scale(-1, 1);
-    }
-
-    ctx.drawImage(
+    drawArt(
+      ctx,
       image,
-      (column % BEAR_ART.columns) * 64,
-      Math.floor(column / BEAR_ART.columns) * 64,
-      64,
-      64,
-      -21.25,
-      -22,
-      42.5,
-      40,
+      column,
+      row,
+      x - BEAR_ART.width / 2,
+      y - BEAR_ART.verticalOffset,
+      BEAR_ART.width,
+      BEAR_ART.height,
+      BEAR_ART.cell,
     );
-    ctx.restore();
     drawTargetHit(
       ctx,
-      spriteMask(
-        image,
-        column % BEAR_ART.columns,
-        Math.floor(column / BEAR_ART.columns),
-        left,
-        BEAR_ART.cell,
-        false,
-        BEAR_ART.cell,
-      )!,
-      x - 21.25,
-      y - 22,
-      42.5,
-      40,
+      spriteMask(image, column, row, false, BEAR_ART.cell, false, BEAR_ART.cell)!,
+      x - BEAR_ART.width / 2,
+      y - BEAR_ART.verticalOffset,
+      BEAR_ART.width,
+      BEAR_ART.height,
       now - (bear.hurtAt ?? -Infinity),
     );
   }

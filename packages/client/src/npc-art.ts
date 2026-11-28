@@ -1,40 +1,30 @@
-import type { ClassId, VillageNpc } from '@emberfall/core/contracts';
-import { innkeeperArt, loadArt } from './art';
-import { characterImages } from './characters';
+import type { VillageNpc } from '@emberfall/core/contracts';
+import { directionalActorArt } from './directional-actor-art.ts';
+import { ACTOR_ROWS } from './actor-rows.ts';
 import { makeMask } from './lighting';
 import { movementFacing } from './facing';
-import { playerFrame } from './animation';
+import { actorFrame } from './actor-frame.ts';
+import { playerFrame } from './player-frame.ts';
+import { characterImages } from './characters';
 import { VILLAGE_DEFINITION } from '@emberfall/core/definitions/worlds/village';
 import type { Scenery } from './village';
 
-// Native NPC sheets use four directions/poses and 64-pixel cells; existing work timing matches their action rows.
+// Keep the native 64-pixel logical cells, 48-unit draw size, and existing work-cycle timing.
 const NPC_POSES = {
-  columns: 4,
-  rows: 4,
   cell: 64,
-  idleFrameMs: 400,
-  walkFrameMs: 160,
   workCycleMs: 1600,
   windupMs: 650,
-  windupRow: 5,
-  releaseRow: 6,
   drawnSize: 48,
-  breathPeriodMs: 180,
-  breathAmplitude: 1.2,
+  // Marta holds each of her two planted idle drawings long enough to read as breathing.
+  idleFrameMs: 400,
 };
 
-const walkingMarta = loadArt(
-  'innkeeper-walk',
-  NPC_POSES.columns,
-  NPC_POSES.rows,
-  NPC_POSES.cell,
-  true,
-);
-const residentClasses: Readonly<Partial<Record<string, ClassId>>> = {
-  hallkeeper: 'druid',
-  craftsman: 'warrior',
-  lodgekeeper: 'ranger',
-  mage: 'mage',
+const residentArt: Readonly<Partial<Record<string, HTMLImageElement>>> = {
+  innkeeper: directionalActorArt('marta'),
+  hallkeeper: directionalActorArt('oswin'),
+  craftsman: directionalActorArt('bram'),
+  lodgekeeper: directionalActorArt('nell'),
+  mage: directionalActorArt('iona'),
 };
 const frames = new WeakMap<
   HTMLImageElement,
@@ -44,39 +34,27 @@ const frames = new WeakMap<
 /** Cache only the finite atlas cells; positions always come from server snapshots. */
 export function npcScenery(npcs: VillageNpc[], now: number): Scenery[] {
   return npcs.flatMap((npc) => {
-    const facing = movementFacing(Math.cos(npc.angle), Math.sin(npc.angle), 0);
-    const marta = npc.id === 'innkeeper';
+    const column = movementFacing(Math.cos(npc.angle), Math.sin(npc.angle), 0);
     const station = VILLAGE_DEFINITION.workstations.find((s) => {
       return s.id === npc.workstationId;
     });
-    const working = !!station;
-    const residentClass = residentClasses[npc.id];
-    const image = marta
-      ? npc.moving
-        ? walkingMarta
-        : innkeeperArt
-      : characterImages[residentClass ?? 'ranger'].walk;
+    const resident = Object.hasOwn(residentArt, npc.id) ? residentArt[npc.id] : undefined;
+    const image = resident ?? characterImages.ranger.walk;
 
-    if (!image.complete || !image.naturalWidth) {
+    if (!image.naturalWidth) {
       return [];
     }
 
-    const column =
-      !npc.moving && marta ? Math.floor(now / NPC_POSES.idleFrameMs) % NPC_POSES.columns : facing;
-    const actionPose =
-      station?.activity === 'forging' ||
-      station?.activity === 'archery' ||
-      station?.activity === 'enchanting';
     const phase = Math.max(0, now - (npc.workStartedAt ?? now));
-    const row = marta
-      ? npc.moving
-        ? Math.floor(now / NPC_POSES.walkFrameMs) % NPC_POSES.rows
-        : 0
-      : actionPose
+    const row = npc.moving
+      ? (resident ? actorFrame : playerFrame)(now, true, true)
+      : station
         ? phase % NPC_POSES.workCycleMs < NPC_POSES.windupMs
-          ? NPC_POSES.windupRow
-          : NPC_POSES.releaseRow
-        : playerFrame(now, npc.moving, true);
+          ? ACTOR_ROWS.windup
+          : ACTOR_ROWS.release
+        : npc.id === 'innkeeper' && Math.floor(now / NPC_POSES.idleFrameMs) % 2
+          ? ACTOR_ROWS.fallen
+          : ACTOR_ROWS.idle;
     let atlas = frames.get(image);
 
     if (!atlas) {
@@ -103,10 +81,7 @@ export function npcScenery(npcs: VillageNpc[], now: number): Scenery[] {
         x: npc.x,
         y: npc.y,
         width: NPC_POSES.drawnSize,
-        height: working
-          ? NPC_POSES.drawnSize +
-            Math.sin(phase / NPC_POSES.breathPeriodMs) * NPC_POSES.breathAmplitude
-          : NPC_POSES.drawnSize,
+        height: NPC_POSES.drawnSize,
         name: npc.name,
         npc,
         ...frame,

@@ -1,7 +1,6 @@
 import { drawTorchFire } from './village';
 import {
   actorArt,
-  animalArt,
   bearArt,
   wardrobeArt,
   environmentArt,
@@ -11,6 +10,8 @@ import {
   drawArt,
   artImages,
 } from './art';
+import { directionalActorArt } from './directional-actor-art.ts';
+import { ACTOR_ROWS } from './actor-rows.ts';
 import { actorFrame, playerFrame, idleBreath } from './animation';
 import { drawStonePortal, drawChimneySmoke } from './ambient-art';
 
@@ -33,31 +34,10 @@ const names = [
   'warden',
 ];
 const actors = names.map(actorArt);
-const animalFrames = new Map([
-  ['fallen', 5],
-  ['attack', 4],
-  ['idle', 0],
-]);
-const bearFrames = new Map<string, (clock: number) => number>([
-  [
-    'fallen',
-    () => {
-      return GALLERY_FRAMES.bearFallen;
-    },
-  ],
-  [
-    'attack',
-    (clock) => {
-      return GALLERY_FRAMES.bearWindup + (Math.floor(clock / GALLERY_TIMING.animalStepMs) % 2);
-    },
-  ],
-  [
-    'idle',
-    () => {
-      return 0;
-    },
-  ],
-]);
+const critterNames = ['Boar', 'Cat', 'Chicken', 'Raccoon'] as const;
+const critters = critterNames.map((name) => {
+  return directionalActorArt(name.toLowerCase());
+});
 
 export function drawAssetGalleryFrame(
   ctx: CanvasRenderingContext2D,
@@ -81,7 +61,7 @@ export function drawAssetGalleryFrame(
           GALLERY_TIMING.attackDurationMs,
         )
       : action === 'fallen'
-        ? GALLERY_FRAMES.bearFallen
+        ? ACTOR_ROWS.fallen
         : actorFrame(clock, action === 'walk', true);
   actors.forEach((image, i) => {
     const x = GALLERY_GRID.actorLeft + (i % GALLERY_GRID.actorColumns) * GALLERY_GRID.actorStrideX,
@@ -107,35 +87,18 @@ export function drawAssetGalleryFrame(
   for (let i = 0; i < GALLERY_FRAMES.animals; i++) {
     drawArt(
       ctx,
-      animalArt,
-      i,
-      animalFrames.get(action) ??
-        1 + (Math.floor(clock / GALLERY_TIMING.animalStepMs) % GALLERY_FRAMES.animalWalk),
+      critters[i],
+      direction,
+      action === 'attack' ? ACTOR_ROWS.windup : action === 'fallen' ? ACTOR_ROWS.release : row,
       55 + i * GALLERY_GRID.animalStride,
       425,
       120,
       120,
     );
-    ctx.fillText(
-      ['Boar', 'Cat', 'Chicken', 'Raccoon'][i],
-      115 + i * GALLERY_GRID.animalStride,
-      565,
-    );
+    ctx.fillText(critterNames[i], 115 + i * GALLERY_GRID.animalStride, 565);
   }
 
-  const bearFrame =
-    bearFrames.get(action)?.(clock) ??
-    1 + (Math.floor(clock / GALLERY_TIMING.animalStepMs) % GALLERY_FRAMES.bearWalk);
-  drawArt(
-    ctx,
-    bearArt,
-    bearFrame % GALLERY_FRAMES.bearColumns,
-    Math.floor(bearFrame / GALLERY_FRAMES.bearColumns),
-    980,
-    440,
-    110,
-    110,
-  );
+  drawArt(ctx, bearArt, direction, row, 980, 440, 110, 110);
   ctx.fillText('Bear cub', 1035, 565);
   const door =
     WARDROBE_PREVIEW_FRAMES[

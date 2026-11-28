@@ -7,6 +7,8 @@ import { ARENA, FOREST, forestTrees } from '@emberfall/core';
 import { type CritterKind, VILLAGE_CRITTERS } from '@emberfall/core/definitions/entities/critters';
 import { MILLISECONDS_PER_SECOND } from '@emberfall/core/contracts';
 import { wrappedDelta, wrap } from '@emberfall/core/geometry';
+import { movementFacing } from './facing.ts';
+import { ACTOR_ROWS } from './actor-rows.ts';
 // Fixed forest cells and seeded phase strides keep decorative homes stable across wrapped camera views.
 // Existing 12-second wander choreography travels 40px out/back with pauses and one idle action near the turn.
 const CRITTER_WANDER = {
@@ -18,7 +20,8 @@ const CRITTER_WANDER = {
   centerOffset: 20,
   actionStartsSeconds: 4.5,
   actionEndsSeconds: 5.5,
-  actionRow: 4,
+  // A settle pose occupies the second pause after the return leg.
+  settleStartsSeconds: 10.5,
 } as const;
 const CRITTER_HOMES = {
   margin: 40,
@@ -38,7 +41,7 @@ type Critter = {
   x: number;
   y: number;
   kind: CritterKind;
-  left: boolean;
+  facing: number;
   frame: number;
 };
 
@@ -115,6 +118,8 @@ export function sampleCritters(
       const moving =
         phase < CRITTER_WANDER.outboundSeconds ||
         (phase >= CRITTER_WANDER.returnStartsSeconds && phase < CRITTER_WANDER.returnEndsSeconds);
+      const walkSeconds =
+        phase < CRITTER_WANDER.outboundSeconds ? phase : phase - CRITTER_WANDER.returnStartsSeconds;
       const offset =
         phase < CRITTER_WANDER.outboundSeconds
           ? phase * CRITTER_WANDER.speed
@@ -127,12 +132,16 @@ export function sampleCritters(
         ...home,
         id: `${home.kind}:${wrap(home.x, ARENA.width)}:${wrap(home.y, ARENA.height)}`,
         x: home.x + offset - CRITTER_WANDER.centerOffset,
-        left: phase >= CRITTER_WANDER.returnStartsSeconds,
+        facing: movementFacing(phase >= CRITTER_WANDER.returnStartsSeconds ? -1 : 1, 0, 0),
         frame: moving
-          ? 1 + (Math.floor(now / CHICKEN_MOTION.walkingStepMs) % CHICKEN_MOTION.walkFrames)
+          ? 1 +
+            (Math.floor((walkSeconds * MILLISECONDS_PER_SECOND) / CHICKEN_MOTION.walkingStepMs) %
+              CHICKEN_MOTION.walkFrames)
           : phase > CRITTER_WANDER.actionStartsSeconds && phase < CRITTER_WANDER.actionEndsSeconds
-            ? CRITTER_WANDER.actionRow
-            : 0,
+            ? ACTOR_ROWS.windup
+            : phase >= CRITTER_WANDER.settleStartsSeconds
+              ? ACTOR_ROWS.release
+              : ACTOR_ROWS.idle,
       };
 
       return react ? react(critter, index) : critter;

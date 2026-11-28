@@ -39,3 +39,12 @@ Wire the dedicated artwork into every affected presentation, including inventory
 and trading for items. Inspect the generated image and verify it at its actual
 display size in the client. Completion requires the asset, provenance and working
 consumer together; a gameplay-only implementation with placeholder art is unfinished.
+
+## Directional sprite palettes
+
+Use one shared color palette for each sprite across every angle, side, and
+animation frame. Establish the palette from the approved reference before
+generation. Keep each recurring material or feature on the same base colors and
+shade ramp as the sprite turns, and use shades from that ramp to show lighting
+and form. When replacing individual frames, match the approved frames' palette.
+Compare all directions side by side before shipping and correct any color drift.

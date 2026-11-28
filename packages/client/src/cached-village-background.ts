@@ -13,7 +13,6 @@ import {
   additionalBuildingArt,
   plantArt,
   wardrobeArt,
-  innkeeperArt,
   terrainArt,
   terrainTile,
 } from './art';
@@ -57,7 +56,6 @@ export function villageBackground(graphics: GraphicsSettings) {
       ...resourceStateArt,
       plantArt,
       wardrobeArt,
-      innkeeperArt,
       workstationArt,
       ...Object.values(mageVillageArt),
     ].some((image) => {
