@@ -8,6 +8,25 @@ The wardrobe opposite the village portal switches between warrior (default), ran
 
 ## CHAR-04 — Equipment (new runtime)
 
+### Mage scrolls and enchanting
+
+Iona the Mage sells Power scrolls for 20 gold each. A living character can
+right-click a Power scroll in the backpack to consume one and gain +1 Power for
+10 minutes. The green-bordered icon uses the same presentation as debuffs.
+Using another Power scroll resets its timer to 10 minutes and keeps the total
+bonus at +1 Power. Different scroll buffs can coexist and expire independently.
+The active class keeps its remaining buff time when leaving or switching classes.
+
+Use the enchanting station beside the Mage's Tower with E or left click while
+in range. Choose a piece of equipped or backpack gear and pay 50 gold to roll
+one random stat from that gear type's eligible stats at its rarity. The enchant
+adds to the item's existing stats and can duplicate one. Re-enchanting costs
+50 gold and replaces the enchant with a fresh roll, which can produce the same
+stat. Anvil stars continue to improve the original stats. Enchants persist with
+the item through storage, trade, equipment changes and reloads.
+
+![Verified desktop enchanting window showing a rolled stat and the reroll price](../../images/mage-enchanting.png)
+
 ### Anvil improvements
 
 The Smithing anvil beside the Workshop opens with E or left click within the
@@ -57,16 +76,16 @@ Training grants no loot. Item pickup is automatic by default and can be disabled
 Consumables stack by type; right-click consumes one. Health potions restore 25 HP,
 clamped to maximum HP, and are not consumed at full health or while dead.
 
-Marta and Bram each have a shared backpack and independent gold balance per world,
+Marta, Bram and Iona each have a shared backpack and independent gold balance per world,
 initially 5000 gold each. Marta stocks five health potions and 200 empty bottles
 at 1 gold each. Bram stocks one independently rolled item of every droppable gear
-definition. Empty bottles are crafting resources that stack to 200; they cannot
-be consumed or equipped. Every 30 minutes, both merchants' regular stock and gold
+definition. Iona stocks five Power scrolls. Empty bottles are crafting resources that stack to 200; they cannot
+be consumed or equipped. Every 30 minutes, each merchant's regular stock and gold
 reset to these initial amounts, preserving each merchant's buybacks. The shared
 refresh deadline persists across restarts; overdue stock refreshes once when
 loaded. Each merchant's successful refresh posts a yellow world system message.
 Existing regular gear stock moves from Marta to Bram with IDs and rolls preserved;
-Marta's existing gold and buybacks remain accessible. Both merchants buy any
+Marta's existing gold and buybacks remain accessible. All three merchants buy any
 backpack item and offer the same trading controls.
 Gear prices rise with rarity and rolled stats; see [ITEM-04](../item-rolls.md#item-04--gear-prices).
 Buy shows regular stock; Buyback shows that merchant's latest 20 sold

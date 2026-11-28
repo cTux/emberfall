@@ -4,6 +4,7 @@ import { Difficulty } from './enums/Difficulty.ts';
 import { storageNameSchema, MAX_ITEM_STARS } from './inventory.ts';
 import { classSchema } from './progress.ts';
 import { CONTRACT_LIMITS } from './limits.ts';
+import { TRADER_IDS } from './trader-ids.ts';
 
 const name = z.string().trim().min(1).max(CONTRACT_LIMITS.nameCharacters);
 const password = z.string().max(CONTRACT_LIMITS.passwordCharacters);
@@ -13,6 +14,12 @@ const characterToken = z
   .regex(/^[a-f0-9]{64}$/)
   .optional();
 export const clientMessage = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('enchantItem'),
+    id: z.string().min(1).max(CONTRACT_LIMITS.instanceIdCharacters),
+    slot: z.string().min(1).max(CONTRACT_LIMITS.contentIdCharacters).optional(),
+    revision: z.uuid().nullable(),
+  }),
   z.object({
     type: z.literal('improveItem'),
     id: z.string().min(1).max(CONTRACT_LIMITS.instanceIdCharacters),
@@ -79,14 +86,14 @@ export const clientMessage = z.discriminatedUnion('type', [
   }),
   z.object({
     type: z.literal('trade'),
-    npcId: z.enum(['innkeeper', 'craftsman']).optional(),
+    npcId: z.enum(TRADER_IDS).optional(),
     id: z.string().min(1).max(CONTRACT_LIMITS.instanceIdCharacters),
     buying: z.boolean(),
     amount: z
       .union([z.literal(1), z.literal(CONTRACT_LIMITS.tradeBundleQuantity), z.literal('stack')])
       .optional(),
   }),
-  z.object({ type: z.literal('sellAll'), npcId: z.enum(['innkeeper', 'craftsman']).optional() }),
+  z.object({ type: z.literal('sellAll'), npcId: z.enum(TRADER_IDS).optional() }),
   z.object({
     type: z.literal('npcInteraction'),
     npcId: z.string().min(1).max(CONTRACT_LIMITS.instanceIdCharacters).nullable(),

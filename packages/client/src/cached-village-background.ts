@@ -22,6 +22,7 @@ import {
 import { resourceStateArt } from './gathering';
 import { ARENA } from '@emberfall/core';
 import { drawVillagePaths } from './paths';
+import { mageVillageArt } from './mage-village-art';
 
 // Retain the shipped deterministic grass painting; these LCG parameters map 32-bit state into [0,1).
 const GRASS_RANDOM = { seed: 7319, multiplier: 1664525, increment: 1013904223, range: 4294967296 };
@@ -58,6 +59,7 @@ export function villageBackground(graphics: GraphicsSettings) {
       wardrobeArt,
       innkeeperArt,
       workstationArt,
+      ...Object.values(mageVillageArt),
     ].some((image) => {
       return !image.complete || !image.naturalWidth || image.dataset.artReady !== 'true';
     }) ||

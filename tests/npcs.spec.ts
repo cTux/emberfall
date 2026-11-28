@@ -124,7 +124,7 @@ test('Marta walks near a player, stops for trading, and resumes when the window 
   npcDialogueState.response = { status: 'busy' };
   await page.goto('/');
   await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
-  await expect(page.locator('canvas').first()).toHaveAttribute('data-npcs', '4');
+  await expect(page.locator('canvas').first()).toHaveAttribute('data-npcs', '5');
   const world = [...game.runtime.worlds.values()].find((w) => {
     return w.players.size;
   })!;
@@ -180,7 +180,7 @@ test('LLM outage gives every villager a visible silence debuff and one red villa
   await page.goto('/');
   await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
   const canvas = page.locator('canvas').first();
-  await expect(canvas).toHaveAttribute('data-npcs', '4');
+  await expect(canvas).toHaveAttribute('data-npcs', '5');
   const world = [...game.runtime.worlds.values()].find((w) => {
     return w.players.size;
   })!;
@@ -192,7 +192,7 @@ test('LLM outage gives every villager a visible silence debuff and one red villa
     { exact: false },
   );
   await expect(warning).toBeVisible({ timeout: 18_000 });
-  await expect(canvas).toHaveAttribute('data-silenced-npcs', '4');
+  await expect(canvas).toHaveAttribute('data-silenced-npcs', '5');
   await expect(page.locator('.chat-danger')).toHaveCSS('color', 'rgb(255, 135, 148)');
   await page.screenshot({ path: 'test-results/npc-silence.png' });
   expect(
@@ -220,7 +220,7 @@ test('players can address Marta, see her answer, and watch her walk after leavin
   const player = [...world.players.values()][0];
   player.x = 300;
   player.y = 260;
-  await expect(page.locator('canvas').first()).toHaveAttribute('data-npcs', '4');
+  await expect(page.locator('canvas').first()).toHaveAttribute('data-npcs', '5');
   await page.keyboard.press('Enter');
   await page.getByRole('textbox', { name: 'Chat message' }).fill('@Marta Hello!');
   await page.keyboard.press('Enter');

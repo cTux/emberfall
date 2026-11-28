@@ -129,7 +129,7 @@ export function createInventoryRules(
     source.splice(index, 1);
   }
 
-  function useBackpackItem(player: Player, id: string) {
+  function useBackpackItem(player: Player, id: string, now = Date.now()) {
     const backpack = (player.backpack ??= []);
     const index = backpack.findIndex((item) => {
       return item.id === id;
@@ -143,11 +143,20 @@ export function createInventoryRules(
     const consumable = CONSUMABLES[item.itemId as keyof typeof CONSUMABLES];
 
     if (consumable) {
-      if (player.hitpoints <= 0 || player.hitpoints >= player.maxHitpoints) {
-        throw new Error('You do not need healing.');
-      }
+      if (consumable.buff) {
+        if (player.hitpoints <= 0) {
+          throw new Error('You must be alive to use scrolls.');
+        }
 
-      applyHealing(player, consumable.healing, player, Date.now());
+        player.scrollBuffs = {
+          ...player.scrollBuffs,
+          [item.itemId]: now + consumable.buff.durationMs,
+        };
+      } else if (player.hitpoints <= 0 || player.hitpoints >= player.maxHitpoints) {
+        throw new Error('You do not need healing.');
+      } else {
+        applyHealing(player, consumable.healing, player, now);
+      }
 
       if (--item.quantity === 0) {
         backpack.splice(index, 1);

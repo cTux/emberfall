@@ -63,6 +63,12 @@ export function startSimulation({
         restoreResources(world.resources, wallTime);
 
         for (const player of world.players.values()) {
+          for (const [id, expiresAt] of Object.entries(player.scrollBuffs ?? {})) {
+            if (expiresAt <= wallTime) {
+              delete player.scrollBuffs![id];
+            }
+          }
+
           syncEquipmentVitals(player);
         }
 

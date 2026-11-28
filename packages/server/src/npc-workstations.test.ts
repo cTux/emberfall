@@ -39,14 +39,14 @@ function workingVillage(
 test('every resident works at two home stations, stays a full minute and alternates jobs', () => {
   const { world, life } = workingVillage();
   const stations = VILLAGE_DEFINITION.workstations;
-  assert.equal(stations.length, 8);
+  assert.equal(stations.length, 10);
   assert.equal(
     new Set(
       stations.map((s) => {
         return s.id;
       }),
     ).size,
-    8,
+    stations.length,
   );
 
   for (const npc of world.npcs!) {

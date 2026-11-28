@@ -30,6 +30,7 @@ import { weaponBadges, rolledBadges } from './equipment/badges';
 import { itemIcon } from './equipment/item-icon';
 import { backpackViews } from './equipment/backpack';
 import { sameInventoryPlayer } from './equipment/same-inventory-player';
+import { enchantBadge } from './equipment/enchant-badge';
 
 export { SLOT_POSITIONS } from './equipment/metadata';
 export { equipmentStatRows } from './equipment/stats';
@@ -52,6 +53,7 @@ function EquipmentView({
       const gear = GEAR_DEFINITIONS[equipment[id] ?? ''];
       const itemClass = gear ? ITEM_CLASSES[gear.id] : undefined;
       const instance = player.equipmentItems?.[id];
+      const enchant = enchantBadge(instance);
 
       return {
         id,
@@ -116,6 +118,7 @@ function EquipmentView({
                 badges: [
                   ...(itemClass ? weaponBadges(player, itemClass, gear.id, instance) : []),
                   ...rolledBadges(instance),
+                  ...(enchant ? [enchant] : []),
                 ],
               }
             : undefined,

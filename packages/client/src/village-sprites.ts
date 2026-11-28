@@ -14,6 +14,7 @@ import { VILLAGE_ATLAS, LODGE_CHIMNEY } from './village-art-layout.ts';
 import { resourceScenery } from './gathering';
 import { BUILDING_SOURCE_SIZES } from '../asset-render-sizes.ts';
 import { VILLAGE_DEFINITION } from '@emberfall/core/definitions/worlds/village';
+import { mageVillageArt } from './mage-village-art';
 
 export function villageSprites(
   _nature: HTMLImageElement,
@@ -87,6 +88,15 @@ export function villageSprites(
     });
   }
 
+  function addNative(id: string, x: number, y: number, width: number, image: HTMLImageElement) {
+    const sw = image.naturalWidth;
+    const sh = image.naturalHeight;
+
+    if (sw) {
+      add(id, x, y, width, (width * sh) / sw, image, 0, 0, sw, sh);
+    }
+  }
+
   if (environmentArt.naturalWidth) {
     TREES.forEach((t, i) => {
       return add(
@@ -128,6 +138,12 @@ export function villageSprites(
 
   if (buildingArt.complete && buildingArt.naturalWidth) {
     BUILDINGS.forEach((b, i) => {
+      if (b.id === 'mage-tower') {
+        addNative(`building:${b.id}`, b.x, b.y, b.sourceWidth * 2, mageVillageArt[b.id]);
+
+        return;
+      }
+
       const additional = additionalBuildingArt[b.id];
       const image = additional ?? buildingArt;
 
@@ -175,6 +191,18 @@ export function villageSprites(
 
   if (workstationArt.naturalWidth) {
     for (const station of VILLAGE_DEFINITION.workstations) {
+      if (station.id === 'enchanting-station' || station.id === 'scroll-desk') {
+        addNative(
+          `workstation:${station.id}`,
+          station.x,
+          station.y,
+          VILLAGE_ATLAS.workstationSize,
+          mageVillageArt[station.id],
+        );
+
+        continue;
+      }
+
       add(
         `workstation:${station.id}`,
         station.x,

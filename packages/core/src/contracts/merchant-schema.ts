@@ -13,4 +13,7 @@ const traderSchema = z.object({
     .optional(),
 });
 
-export const merchantSchema = traderSchema.extend({ craftsman: traderSchema.optional() });
+export const merchantSchema = traderSchema.extend({
+  craftsman: traderSchema.optional(),
+  mage: traderSchema.optional(),
+});

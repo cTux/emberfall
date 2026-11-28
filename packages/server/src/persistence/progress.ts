@@ -157,6 +157,7 @@ export function createProgressCodec(context: ReturnType<typeof createGame>) {
       tactics: next.tactics,
       attackTargetId: undefined,
       equipmentItems: next.equipmentItems,
+      scrollBuffs: next.scrollBuffs,
       attackAt: undefined,
       attackAngle: undefined,
       bear: undefined,

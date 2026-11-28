@@ -12,7 +12,8 @@ import { WorldBrowser } from './WorldBrowser';
 import { useGameSession } from './useGameSession';
 import type { AccountView, WorldSummary } from '@emberfall/core/contracts';
 import { Difficulty } from '@emberfall/core/contracts';
-import { INNKEEPER } from '@emberfall/core';
+import { VILLAGE_DEFINITION } from '@emberfall/core/definitions/worlds/village';
+import { TRADER_IDS } from '@emberfall/core/contracts';
 import { lazy, useCallback, useEffect, useState } from 'react';
 import { DeferredContent } from './DeferredContent';
 import type { Preferences } from './preferences';
@@ -111,11 +112,11 @@ export function Game({
   const unavailable = status !== 'Connected' || pending;
   const tradingNpcId =
     menu === 'building'
-      ? building === INNKEEPER.name
-        ? INNKEEPER.id
-        : building === 'Bram the Craftsman'
-          ? 'craftsman'
-          : null
+      ? (TRADER_IDS.find((id) => {
+          return VILLAGE_DEFINITION.villagers.some((npc) => {
+            return npc.id === id && npc.name === building;
+          });
+        }) ?? null)
       : null;
   useEffect(() => {
     send({ type: 'npcInteraction', npcId: tradingNpcId });

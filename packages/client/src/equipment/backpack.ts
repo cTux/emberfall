@@ -9,11 +9,15 @@ import {
   itemPrice,
   itemStatMultiplier,
 } from '@emberfall/core';
-import type { BackpackItem, Player } from '@emberfall/core/contracts';
+import { MILLISECONDS_PER_SECOND, type BackpackItem, type Player } from '@emberfall/core/contracts';
 import { itemComparison } from '../item-comparison';
 import { number, capitalize, GEAR_LABELS, ITEM_CLASSES } from './metadata';
 import { weaponBadges, rolledBadges } from './badges';
 import { itemIcon } from './item-icon';
+import { enchantBadge } from './enchant-badge';
+
+// Tooltip durations display whole minutes for the current ten-minute scroll.
+const SECONDS_PER_MINUTE = 60;
 
 export function backpackViews(
   items: BackpackItem[],
@@ -22,7 +26,8 @@ export function backpackViews(
   return items.map((item) => {
     const definition = itemDefinition(item.itemId);
     const gear = GEAR_DEFINITIONS[item.itemId];
-    const potion = CONSUMABLES[item.itemId as keyof typeof CONSUMABLES];
+    const consumable = CONSUMABLES[item.itemId];
+    const enchant = enchantBadge(item);
     const equipRestriction =
       gear &&
       !EQUIPMENT_SLOTS.some((slot) => {
@@ -51,10 +56,15 @@ export function backpackViews(
           ? weaponBadges(player, ITEM_CLASSES[item.itemId], gear.id, item)
           : []),
         ...rolledBadges(item),
+        ...(enchant ? [enchant] : []),
       ],
       equipRestriction,
-      useAction: gear ? (equipRestriction ? undefined : 'Equip') : potion ? 'Use' : undefined,
-      details: potion ? `Restores ${potion.healing} health` : '',
+      useAction: gear ? (equipRestriction ? undefined : 'Equip') : consumable ? 'Use' : undefined,
+      details: consumable?.buff
+        ? `+${consumable.buff.amount} ${capitalize(consumable.buff.stat)} for ${consumable.buff.durationMs / MILLISECONDS_PER_SECOND / SECONDS_PER_MINUTE} min`
+        : consumable
+          ? `Restores ${consumable.healing} health`
+          : '',
     };
   });
 }

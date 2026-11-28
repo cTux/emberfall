@@ -10,7 +10,7 @@ const scenery = (id: string, name?: string) => {
 
 test('building interactions retain service names when scenery labels are absent or changed', () => {
   for (const building of BUILDINGS.filter((building) => {
-    return building.id !== 'inn';
+    return building.id !== 'inn' && building.id !== 'mage-tower';
   })) {
     for (const label of [undefined, 'Decorative label']) {
       const target = sceneryInteraction(scenery(`building:${building.id}`, label));
@@ -19,6 +19,17 @@ test('building interactions retain service names when scenery labels are absent 
       assert.deepEqual(target?.reach, { x: building.doorX, y: building.y + 24 });
     }
   }
+});
+
+test('the mage trades and the enchanting station interacts beside its decorative tower and desk', () => {
+  const mage = { ...scenery('npc:mage'), npc: { name: 'Iona the Mage' } } as Scenery;
+  assert.equal(sceneryInteraction(mage)?.source.name, 'Iona the Mage');
+  assert.equal(
+    sceneryInteraction(scenery('workstation:enchanting-station'))?.source.name,
+    'Enchanting station',
+  );
+  assert.equal(sceneryInteraction(scenery('workstation:scroll-desk')), null);
+  assert.equal(sceneryInteraction(scenery('building:mage-tower')), null);
 });
 
 test('wardrobe and trader interactions retain names without scenery labels', () => {

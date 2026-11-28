@@ -1,4 +1,4 @@
-import { game } from '@emberfall/core';
+import { CONSUMABLES, game } from '@emberfall/core';
 
 const itemArt: Partial<Record<string, string>> = {
   ...Object.fromEntries(
@@ -33,5 +33,5 @@ const itemArt: Partial<Record<string, string>> = {
 };
 
 export const itemArtName = (id: string) => {
-  return itemArt[id];
+  return itemArt[id] ?? (CONSUMABLES[id]?.buff ? id : undefined);
 };

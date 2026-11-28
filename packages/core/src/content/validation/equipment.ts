@@ -50,7 +50,11 @@ export function validateEquipment(context: ValidationContext) {
     if (item.kind === 'gear') {
       reference('items', item.id, 'gearTypes', item.gearType);
     } else if (item.kind === 'consumable') {
-      check(positive(item.healing), 'items', item.id, 'invalid healing');
+      if (item.buff) {
+        reference('items', item.id, 'stats', item.buff.stat);
+      } else {
+        check(positive(item.healing), 'items', item.id, 'invalid healing');
+      }
     }
 
     if (item.kind === 'gear' && item.damageType !== undefined) {

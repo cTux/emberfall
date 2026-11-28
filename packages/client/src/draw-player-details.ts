@@ -1,17 +1,19 @@
 import type { DrawingContext } from './rendering/drawing-context';
 import type { Player } from '@emberfall/core/contracts';
 import { drawPlayerHealth } from './effects';
+import { drawDebuffs } from './combat-effects';
 
 // Preserve the world-scale status anchors above the 48-unit actor, with an outlined reconnect label.
 
 // Preserve the world-scale status anchors above the 48-unit actor, with an outlined reconnect label.
-const PLAYER_LABEL = { healthY: 46, reconnectY: 62, outline: 3 };
+const PLAYER_LABEL = { healthY: 46, reconnectY: 62, buffY: 57, buffLeft: 18, outline: 3 };
 
 export function drawPlayerDetails(
   ctx: DrawingContext,
   p: Player,
   x: number,
   y: number,
+  serverTime: number,
   showVitals = true,
 ) {
   if (showVitals) {
@@ -30,5 +32,9 @@ export function drawPlayerDetails(
     ctx.restore();
 
     return;
+  }
+
+  if (p.scrollBuffs && p.hitpoints > 0) {
+    drawDebuffs(ctx, p, x - PLAYER_LABEL.buffLeft, y - PLAYER_LABEL.buffY, serverTime);
   }
 }

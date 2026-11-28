@@ -3,6 +3,7 @@ import type { Messages } from './messages.ts';
 import type { Player, Merchant } from '@emberfall/core/contracts';
 import {
   improveItem,
+  enchantItem,
   learnTalent,
   equipTalent,
   resetTalents,
@@ -15,9 +16,12 @@ import {
 } from '@emberfall/core';
 import { DEFAULT_TACTICS } from '@emberfall/core/contracts';
 type Handlers = {
-  [K in CommandType]: (message: Messages[K], player: Player, trader: Merchant) => void;
+  [K in CommandType]: (message: Messages[K], player: Player, trader: Merchant, now: number) => void;
 };
 export const handlers: Handlers = {
+  enchantItem: (message, next) => {
+    return enchantItem(next, message.id, message.revision, message.slot);
+  },
   improveItem: (message, next) => {
     return improveItem(next, message.id, message.stars, message.slot);
   },
@@ -79,7 +83,7 @@ export const handlers: Handlers = {
   unequip: (message, next) => {
     return unequipItem(next, message.slot);
   },
-  useItem: (message, next) => {
-    return useBackpackItem(next, message.id);
+  useItem: (message, next, _trader, now) => {
+    return useBackpackItem(next, message.id, now);
   },
 };

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { test, expect } from './fixtures';
 
-test('all eight NPC work items render particles in Pixi and respect the particle toggle', async ({
+test('all ten NPC work items render particles in Pixi and respect the particle toggle', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -45,8 +45,8 @@ test('all eight NPC work items render particles in Pixi and respect the particle
       }
     ).NpcWorkPreview.preview();
   });
-  expect(result.disabled).toEqual(Array(8).fill(0));
-  expect(result.counts).toHaveLength(8);
+  expect(result.disabled).toEqual(Array(10).fill(0));
+  expect(result.counts).toHaveLength(10);
 
   for (const count of result.counts) {
     expect(count).toBeGreaterThan(10);

@@ -86,6 +86,14 @@ export function drawNpcWork(
         break;
       }
 
+      case 'enchanting': {
+        ctx.fillStyle = i % 2 ? '#8be7df' : '#eac4ff';
+        px = Math.cos(age * ALCHEMY.orbitRate + i) * ALCHEMY.spread;
+        py = -ALCHEMY.height - age * ALCHEMY.rise;
+        radius = ALCHEMY.radius;
+        break;
+      }
+
       case 'writing': {
         // Tiny ink flecks skip across the page, rather than floating upward.
         ctx.fillStyle = i % 2 ? '#687ba5' : '#39435d';

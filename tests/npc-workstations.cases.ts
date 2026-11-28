@@ -4,7 +4,7 @@ import { test, expect } from './fixtures';
 import { npcDialogueState } from './npcs.fixture';
 
 export function registerWorkstationCases() {
-  test('eight home workstations render and Marta switches from work to trading and speech, then back', async ({
+  test('ten home workstations render and Marta switches from work to trading and speech, then back', async ({
     page,
     game,
   }) => {
@@ -17,7 +17,7 @@ export function registerWorkstationCases() {
     await page.goto('/');
     await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
     const canvas = page.locator('canvas').first();
-    await expect(canvas).toHaveAttribute('data-workstations', '8');
+    await expect(canvas).toHaveAttribute('data-workstations', '10');
     const world = [...game.runtime.worlds.values()].find((w) => {
       return w.players.size;
     })!;

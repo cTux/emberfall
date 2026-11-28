@@ -3,22 +3,27 @@ import { Box, IconButton, Tooltip } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSackDollar } from '@fortawesome/free-solid-svg-icons/faSackDollar';
 import { Backpack, ChapterTabs } from '@emberfall/ui';
-import type { ClientMessage, Player } from '@emberfall/core/contracts';
+import type { ClientMessage, Player, TRADER_IDS } from '@emberfall/core/contracts';
 import { backpackViews } from './backpack';
 import { sameInventoryPlayer } from './same-inventory-player';
 
 // Shift trades ten items, leaving Ctrl for the whole stack and an unmodified click for one item.
 const SHIFT_TRADE_AMOUNT = 10;
+const traderLabels = {
+  innkeeper: "Innkeeper's backpack",
+  craftsman: "Craftsman's backpack",
+  mage: "Mage's backpack",
+};
 
 function TradingView({
   player,
   merchant,
-  craftsman = false,
+  npcId,
   send,
 }: {
   player: Player;
   merchant: import('@emberfall/core/contracts').Merchant;
-  craftsman?: boolean;
+  npcId: (typeof TRADER_IDS)[number];
   send: (message: ClientMessage) => void;
 }) {
   const [tab, setTab] = useState('buy');
@@ -29,7 +34,7 @@ function TradingView({
   ) => {
     return send({
       type: 'trade',
-      npcId: craftsman ? 'craftsman' : 'innkeeper',
+      npcId,
       id,
       buying,
       amount: modifiers.ctrlKey ? 'stack' : modifiers.shiftKey ? SHIFT_TRADE_AMOUNT : 1,
@@ -48,7 +53,7 @@ function TradingView({
           title: 'Buy',
           items: merchant.backpack,
           action: 'Buy',
-          label: craftsman ? "Craftsman's backpack" : "Innkeeper's backpack",
+          label: traderLabels[npcId],
         },
         {
           id: 'buyback',
@@ -106,7 +111,7 @@ function TradingView({
                         onClick={() => {
                           return send({
                             type: 'sellAll',
-                            npcId: craftsman ? 'craftsman' : 'innkeeper',
+                            npcId,
                           });
                         }}
                         sx={{ color: 'primary.main', fontSize: '0.75rem', p: 0.5 }}
@@ -131,7 +136,7 @@ function TradingView({
 export const Trading = memo(TradingView, (previous, next) => {
   return (
     previous.send === next.send &&
-    previous.craftsman === next.craftsman &&
+    previous.npcId === next.npcId &&
     sameInventoryPlayer(previous.player, next.player) &&
     JSON.stringify(previous.merchant) === JSON.stringify(next.merchant)
   );

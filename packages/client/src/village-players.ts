@@ -248,6 +248,6 @@ export class VillagePlayers {
       false,
       !preferences.hideHealthBarsInTown,
     );
-    drawPlayerDetails(ctx, player, pos.x, pos.y, false);
+    drawPlayerDetails(ctx, player, pos.x, pos.y, serverTime, false);
   }
 }

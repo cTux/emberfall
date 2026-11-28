@@ -3,8 +3,12 @@ import { id, positive, nonnegative, point, geometry } from './primitives.ts';
 
 // NPCs alternate dialogue topics and route stops, so each optional list needs a pair.
 const MIN_NPC_CHOICES = 2;
-// The shipped workstation atlas contains eight frames, addressed by indexes 0 through 7.
-const MAX_WORKSTATION_ART_INDEX = 7;
+// Eight atlas frames and two standalone mage props occupy art indexes 0 through 9.
+const MAX_WORKSTATION_ART_INDEX = 9;
+const STANDALONE_WORKSTATION_ART: Readonly<Partial<Record<number, string>>> = {
+  8: 'enchanting-station',
+  9: 'scroll-desk',
+};
 // Existing villages provide two training areas and exactly two jobs per resident.
 const MIN_TRAINING_ZONES = 2;
 // Alternating between two home workstations is the resident lifecycle contract.
@@ -64,6 +68,7 @@ export const worldShapes = {
               'smelting',
               'archery',
               'leatherworking',
+              'enchanting',
             ]),
             art: z.number().int().min(0).max(MAX_WORKSTATION_ART_INDEX),
             worker: point,
@@ -101,6 +106,7 @@ export const worldShapes = {
       const ids = new Set<string>();
 
       for (const [index, station] of village.workstations.entries()) {
+        const standaloneArt = STANDALONE_WORKSTATION_ART[station.art];
         const resident = village.villagers?.find((npc) => {
           return npc.id === station.npcId;
         });
@@ -121,6 +127,14 @@ export const worldShapes = {
         }
 
         ids.add(station.id);
+
+        if (standaloneArt && standaloneArt !== station.id) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['workstations', index, 'art'],
+            message: 'Standalone workstation art must match its station',
+          });
+        }
       }
 
       for (const npc of village.villagers ?? []) {

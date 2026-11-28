@@ -21,6 +21,14 @@ export function createValidationRules(
     return content.classes.has(id);
   }, 'Unknown class');
   const progressSchema = progressShape.superRefine((progress, ctx) => {
+    for (const id of Object.keys(progress.scrollBuffs ?? {})) {
+      const item = content.items.get(id);
+
+      if (item?.kind !== 'consumable' || !item.buff) {
+        ctx.addIssue({ code: 'custom', path: ['scrollBuffs', id], message: 'Unknown scroll buff' });
+      }
+    }
+
     for (const [slot, item] of Object.entries(progress.equipmentItems ?? {})) {
       if (
         !content.slots.has(slot) ||

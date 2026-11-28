@@ -19,6 +19,14 @@ Village merchants: [CHAR-04](../specs/characters/equipment.md#char-04--equipment
 [session validation](../../packages/server/src/anvil-commands.test.ts) and
 [desktop verification](../../tests/anvil.spec.ts).
 
+## Mage scrolls and enchanting
+
+[Village residents and workplaces](../specs/scenes/village.md#scene-06--village-life),
+[scroll and enchant rules](../specs/characters/equipment.md#mage-scrolls-and-enchanting),
+[authoritative enchant rules](../../packages/core/src/content/enchant-rules.ts),
+[server checks](../../packages/server/src/mage-services.test.ts), and
+[desktop purchase, buff, and reroll](../../tests/mage-services.spec.ts).
+
 ## Random gear rarity, stats and prices
 
 Random gear rarity, stats and prices: [ITEM-01–04](../specs/item-rolls.md),

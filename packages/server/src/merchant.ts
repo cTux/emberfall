@@ -18,6 +18,7 @@ export function refreshMerchant(
   const merchant = freshMerchant(now);
   merchant.buyback = world.merchant.buyback;
   merchant.craftsman.buyback = world.merchant.craftsman?.buyback ?? [];
+  merchant.mage.buyback = world.merchant.mage?.buyback ?? [];
   try {
     characters.saveMerchant(world.id, merchant);
   } catch (cause) {
@@ -30,4 +31,5 @@ export function refreshMerchant(
   world.merchant = merchant;
   addChat(world, 'Marta the Innkeeper has refreshed her stock.');
   addChat(world, 'Bram the Craftsman has refreshed his stock.');
+  addChat(world, 'Iona the Mage has refreshed their stock.');
 }

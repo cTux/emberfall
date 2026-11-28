@@ -8,6 +8,8 @@ export { wrap } from '@emberfall/core/geometry';
 export { wrappedDelta } from '@emberfall/core/geometry';
 export { ANVIL } from './anvil.ts';
 export { anvilInRange } from './anvil-in-range.ts';
+export { ENCHANTING_STATION } from './enchanting-station.ts';
+export { enchantingStationInRange } from './enchanting-station-in-range.ts';
 export { forestDistance } from './forest-distance.ts';
 export { forestTrees } from './forest-trees.ts';
 export { moveForestActor } from './move-forest-actor.ts';

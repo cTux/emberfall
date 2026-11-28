@@ -35,7 +35,7 @@ test('inventory equips, unequips and consumes stacks; shared trading transfers i
   await expect(potionIcon).toHaveJSProperty('naturalWidth', 96);
   await backpack.getByRole('button', { name: 'Use Helmet', exact: true }).hover();
   const tooltip = page.getByRole('tooltip').filter({ hasText: 'Helmet' });
-  await expect(tooltip).toContainText('1Armor');
+  await expect(tooltip).toContainText('Armor+1');
   await expect(tooltip).toContainText('1 gold');
   await expect(tooltip).toContainText('Right-click: equip');
   await page.screenshot({ path: 'test-results/item-tooltip-armor.png' });

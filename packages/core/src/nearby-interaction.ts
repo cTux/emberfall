@@ -5,6 +5,9 @@ import { FOREST_PORTAL, INTERACTION_RADIUS, LOBBY_PORTAL } from './definitions/w
 import { COLLISION } from './definitions/collision.ts';
 import { WARDROBE, BUILDINGS } from './world.ts';
 import { VILLAGE_DEFINITION } from './definitions/worlds/village.ts';
+import { ENCHANTING_STATION } from './enchanting-station.ts';
+import { enchantingStationInRange } from './enchanting-station-in-range.ts';
+import { TRADER_IDS } from '@emberfall/core/contracts';
 
 // Existing interaction calibration matches the wardrobe and building doorway artwork.
 const FIXTURE_INTERACTION = { wardrobeRadius: 55, doorwayOffsetY: 24 } as const;
@@ -44,8 +47,19 @@ export function nearbyInteraction(
   }
 
   const trader = (npcs ?? VILLAGE_DEFINITION.villagers).find((npc) => {
-    return (npc.id === 'innkeeper' || npc.id === 'craftsman') && distance(npc) < INTERACTION_RADIUS;
+    return (
+      TRADER_IDS.some((id) => {
+        return id === npc.id;
+      }) && distance(npc) < INTERACTION_RADIUS
+    );
   });
+
+  if (
+    enchantingStationInRange(player) &&
+    (!trader || distance(ENCHANTING_STATION!) < distance(trader))
+  ) {
+    return ENCHANTING_STATION!;
+  }
 
   if (trader) {
     return { id: trader.id, name: trader.name, x: trader.x, y: trader.y };
@@ -54,6 +68,7 @@ export function nearbyInteraction(
   const building = BUILDINGS.find((b) => {
     return (
       b.id !== 'inn' &&
+      b.id !== 'mage-tower' &&
       distance({ x: b.doorX, y: b.y + FIXTURE_INTERACTION.doorwayOffsetY }) < INTERACTION_RADIUS
     );
   });

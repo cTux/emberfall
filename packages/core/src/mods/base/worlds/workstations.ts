@@ -1,5 +1,5 @@
 // Equipment feet and separate worker anchors keep actors in front of their home walls.
-// Authored station/worker coordinates align each job with its home and the eight-frame workstation atlas.
+// Authored station/worker coordinates align each job with its home and dedicated art.
 export const WORKSTATIONS = [
   {
     id: 'inn-cooking',
@@ -88,5 +88,27 @@ export const WORKSTATIONS = [
     x: 795,
     y: 555,
     worker: { x: 820, y: 569 },
+  },
+  {
+    id: 'enchanting-station',
+    npcId: 'mage',
+    buildingId: 'mage-tower',
+    name: 'Enchanting station',
+    activity: 'enchanting',
+    art: 8,
+    x: 897,
+    y: 249,
+    worker: { x: 922, y: 263 },
+  },
+  {
+    id: 'scroll-desk',
+    npcId: 'mage',
+    buildingId: 'mage-tower',
+    name: 'Scroll desk',
+    activity: 'writing',
+    art: 9,
+    x: 996,
+    y: 252,
+    worker: { x: 1021, y: 266 },
   },
 ] as const;

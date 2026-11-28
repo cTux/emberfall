@@ -5,6 +5,12 @@ import { CONTRACT_LIMITS } from './limits.ts';
 
 export const itemRollSchema = z.object({
   stars: z.number().int().min(0).max(MAX_ITEM_STARS).optional(),
+  enchant: z
+    .object({
+      stat: z.string().min(1).max(CONTRACT_LIMITS.contentIdCharacters),
+      revision: z.uuid(),
+    })
+    .optional(),
   rarity: z.string().min(1).max(CONTRACT_LIMITS.rarityIdCharacters).optional(),
   stats: z
     .record(

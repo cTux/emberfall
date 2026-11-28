@@ -35,7 +35,7 @@ test('village paths and door approaches are walkable while buildings and torch p
     assert(result.y >= building.y + 12);
     assert(result.y < building.y + 30);
 
-    if (building.id === 'inn') {
+    if (building.id === 'inn' || building.id === 'mage-tower') {
       continue;
     }
 

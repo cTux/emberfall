@@ -134,20 +134,21 @@ test('stock refresh saves before publishing, preserves buybacks and survives a r
       }),
       LOOT_ITEM_IDS,
     );
-    assert.equal(world.chat?.length, 2);
+    assert.equal(world.merchant.mage?.backpack[0].itemId, 'power-scroll');
+    assert.equal(world.chat?.length, 3);
     assert.equal(world.chat[0].playerId, '');
     assert.match(world.chat[0].text, /Marta.*refreshed her stock/);
     world.merchant = store.merchant(world.id);
     assert.equal(world.merchant.refreshAt, refreshedAt + 30 * 60 * 1000);
     refreshMerchant(world, store, due + 1);
-    assert.equal(world.chat?.length, 2);
+    assert.equal(world.chat?.length, 3);
     refreshMerchant(world, store, due + 3 * 30 * 60 * 1000);
-    assert.equal(world.chat?.length, 4, 'missed intervals produce only one refresh');
+    assert.equal(world.chat?.length, 6, 'missed intervals produce only one refresh');
     delete world.merchant.refreshAt;
     store.saveMerchant(world.id, world.merchant);
     world.merchant = store.merchant(world.id);
     refreshMerchant(world, store, due + 3 * 30 * 60 * 1000);
-    assert.equal(world.chat?.length, 6, 'legacy stock receives a deadline on refresh');
+    assert.equal(world.chat?.length, 9, 'legacy stock receives a deadline on refresh');
   } finally {
     store.close();
   }

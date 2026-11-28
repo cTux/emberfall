@@ -8,9 +8,11 @@ import {
   BUILDINGS,
   BULLSEYE,
   ANVIL,
+  ENCHANTING_STATION,
   INNKEEPER,
   INTERACTION_RADIUS,
 } from '@emberfall/core';
+import { TRADER_IDS } from '@emberfall/core/contracts';
 
 export function sceneryInteraction(object: Scenery): InteractionTarget | null {
   if (/^(tree|forest|plant|rock):/.test(object.id)) {
@@ -37,18 +39,21 @@ export function sceneryInteraction(object: Scenery): InteractionTarget | null {
 
   const id = object.id.replace(/^(building|npc|workstation):/, '');
   const building = BUILDINGS.find((b) => {
-    return b.id === id && b.id !== 'inn';
+    return b.id === id && b.id !== 'inn' && b.id !== 'mage-tower';
   });
   const bullseye = !!BULLSEYE && object.id === `workstation:${BULLSEYE.id}`;
   const anvil = !!ANVIL && object.id === `workstation:${ANVIL.id}`;
+  const enchant = !!ENCHANTING_STATION && object.id === `workstation:${ENCHANTING_STATION.id}`;
 
   if (
     !building &&
     !bullseye &&
     !anvil &&
+    !enchant &&
     object.id !== 'building:wardrobe' &&
-    object.id !== 'npc:innkeeper' &&
-    object.id !== 'npc:craftsman'
+    !TRADER_IDS.some((id) => {
+      return object.id === `npc:${id}`;
+    })
   ) {
     return null;
   }
@@ -60,11 +65,13 @@ export function sceneryInteraction(object: Scenery): InteractionTarget | null {
         ? building.name
         : anvil
           ? ANVIL!.name
-          : bullseye
-            ? 'Bullseye'
-            : id === 'wardrobe'
-              ? 'Wardrobe'
-              : (object.npc?.name ?? INNKEEPER.name),
+          : enchant
+            ? ENCHANTING_STATION!.name
+            : bullseye
+              ? 'Bullseye'
+              : id === 'wardrobe'
+                ? 'Wardrobe'
+                : (object.npc?.name ?? INNKEEPER.name),
       x: object.x,
       y: object.y,
     },

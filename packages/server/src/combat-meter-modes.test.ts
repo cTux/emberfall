@@ -40,12 +40,12 @@ test('healing credits the caster for actual player/companion HP restored and exp
 
 test('consumables count effective self healing', () => {
   const player = hero('warrior');
-  const potion = Object.values(game.rules.CONSUMABLES)[0];
-  const itemId = Object.keys(game.rules.CONSUMABLES)[0];
+  const itemId = 'health-potion';
+  const potion = game.rules.CONSUMABLES[itemId];
   player.backpack = [{ id: 'potion', itemId, quantity: 2 }];
   player.hitpoints = player.maxHitpoints - 1;
   game.rules.useBackpackItem(player, 'potion');
-  assert(potion.healing > 1);
+  assert(potion.healing !== undefined && potion.healing > 1);
   assert.equal(player.healingMeter!.total, 1);
   assert.equal(player.hitpoints, player.maxHitpoints);
   assert.throws(() => {
