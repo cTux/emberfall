@@ -44,7 +44,7 @@ test('all stories render; desktop and narrow screens fit', async ({ page, reques
   });
   const index = await (await request.get('/index.json')).json();
 
-  for (const entry of Object.values(index.entries) as { id: string; type: string }[]) {
+  for (const entry of Object.values<{ id: string; type: string }>(index.entries)) {
     if (entry.type !== 'story') {
       continue;
     }

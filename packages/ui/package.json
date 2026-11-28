@@ -18,15 +18,15 @@
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
-    "@mui/material": "^9.5.0"
+    "@mui/material": "^9.6.0"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "10.6.5",
-    "@storybook/addon-docs": "10.6.5",
-    "@storybook/react-vite": "10.6.5",
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/react-vite": "10.6.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storybook": "10.6.5",
+    "storybook": "10.6.9",
     "vite": "catalog:"
   },
   "peerDependencies": {

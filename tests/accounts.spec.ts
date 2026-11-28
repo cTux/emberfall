@@ -90,9 +90,10 @@ test('Steam players see the server list during an outage and resume automaticall
     };
   });
   await login(page);
+  await page.getByRole('textbox', { name: 'Nickname' }).fill('SteamHero');
   await page.getByRole('button', { name: 'Save nickname', exact: true }).click();
   await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
-  await expect(page.locator('.party')).toContainText('Steam Hero');
+  await expect(page.locator('.party')).toContainText('SteamHero');
   const world = [...game.runtime.worlds.values()].find((world) => {
     return world.players.size;
   })!;
@@ -123,7 +124,7 @@ test('Steam players see the server list during an outage and resume automaticall
     })
     .toBeGreaterThanOrEqual(2);
   unavailable = false;
-  await expect(page.locator('.party')).toContainText('Steam Hero');
+  await expect(page.locator('.party')).toContainText('SteamHero');
   await expect(page.getByRole('region', { name: 'Emberfall', exact: true })).toBeHidden();
   expect(world.players.size).toBe(1);
   expect([...world.players.values()][0]).toBe(player);
@@ -143,27 +144,36 @@ test("Steam onboarding, repeat login, shared rename dialog and another player's 
   await page.screenshot({ path: info.outputPath('nickname-onboarding.png') });
   await page.reload();
   await expect(page.getByRole('textbox', { name: 'Nickname' })).toHaveValue('Steam Hero');
-  await page.getByRole('textbox', { name: 'Nickname' }).fill('Ember Hero');
+  await page.getByRole('textbox', { name: 'Nickname' }).fill('EmberHero');
   await page.getByRole('button', { name: 'Save nickname', exact: true }).click();
   await expect(page.getByRole('button', { name: /^Join Playtest Default/ })).toBeVisible();
-  expect((await (await page.request.get('/api/account')).json()).nickname).toBe('Ember Hero');
+  expect((await (await page.request.get('/api/account')).json()).nickname).toBe('EmberHero');
   await expect(page.getByText(/^Playing as /)).toHaveCount(0);
   await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
-  await expect(page.locator('.party')).toContainText('Ember Hero');
+  await expect(page.locator('.party')).toContainText('EmberHero');
   const context = await browser.newContext({ baseURL, ignoreHTTPSErrors: true });
   try {
     const friend = await context.newPage();
     await login(friend, friendId);
+    await friend.getByRole('textbox', { name: 'Nickname' }).fill('SteamFriend');
     await friend.getByRole('button', { name: 'Save nickname', exact: true }).click();
     await friend.getByRole('button', { name: /^Join Playtest Default/ }).click();
-    await expect(friend.locator('.party')).toContainText('Ember Hero');
+    await expect(friend.getByRole('button', { name: 'Leave world' })).toBeVisible();
+    await page.keyboard.press('Enter');
+    await page.locator('.chat-input input').fill('/party @SteamFriend');
+    await page.locator('.chat-input input').press('Enter');
+    await expect(friend.getByRole('log')).toContainText('invited SteamFriend');
+    await friend.keyboard.press('Enter');
+    await friend.locator('.chat-input input').fill('/accept @EmberHero');
+    await friend.locator('.chat-input input').press('Enter');
+    await expect(friend.locator('.party')).toContainText('EmberHero');
     await edit(page);
-    await expect(page.getByRole('textbox', { name: 'Nickname' })).toHaveValue('Ember Hero');
+    await expect(page.getByRole('textbox', { name: 'Nickname' })).toHaveValue('EmberHero');
     await page.getByRole('textbox', { name: 'Nickname' }).fill('Cancelled');
     await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-    expect(game.runtime.characters.steamAccount(heroId)?.nickname).toBe('Ember Hero');
+    expect(game.runtime.characters.steamAccount(heroId)?.nickname).toBe('EmberHero');
     await edit(page);
-    await page.getByRole('textbox', { name: 'Nickname' }).fill('Renamed Hero');
+    await page.getByRole('textbox', { name: 'Nickname' }).fill('RenamedHero');
     await page.route(
       '**/api/account/nickname',
       (route) => {
@@ -174,12 +184,12 @@ test("Steam onboarding, repeat login, shared rename dialog and another player's 
     await page.getByRole('button', { name: 'Save nickname', exact: true }).click();
     await expect(page.getByRole('log')).toContainText('System: Save unavailable. Retry.');
     await expect(page.getByRole('alert')).toHaveCount(0);
-    expect(game.runtime.characters.steamAccount(heroId)?.nickname).toBe('Ember Hero');
+    expect(game.runtime.characters.steamAccount(heroId)?.nickname).toBe('EmberHero');
     await page.getByRole('button', { name: 'Save nickname', exact: true }).click();
-    await expect(friend.locator('.party')).toContainText('Renamed Hero');
+    await expect(friend.locator('.party')).toContainText('RenamedHero');
     await page.screenshot({ path: info.outputPath('renamed-village.png') });
     await page.reload();
-    await expect(page.locator('.party')).toContainText('Renamed Hero');
+    await expect(page.locator('.party')).toContainText('RenamedHero');
     await expect(page.getByRole('dialog', { name: 'Choose your nickname' })).toHaveCount(0);
     expect(
       await page.evaluate(() => {
@@ -194,7 +204,7 @@ test("Steam onboarding, repeat login, shared rename dialog and another player's 
     await expect(page.getByRole('link', { name: 'Sign in through Steam' })).toBeVisible();
     await login(page);
     await expect(page.getByRole('button', { name: /^Join Playtest Default/ })).toBeVisible();
-    expect((await (await page.request.get('/api/account')).json()).nickname).toBe('Renamed Hero');
+    expect((await (await page.request.get('/api/account')).json()).nickname).toBe('RenamedHero');
     await expect(page.getByText(/^Playing as /)).toHaveCount(0);
     await expect(page.getByRole('dialog', { name: 'Choose your nickname' })).toHaveCount(0);
     await page.close();
@@ -203,7 +213,7 @@ test("Steam onboarding, repeat login, shared rename dialog and another player's 
       const next = await device.newPage();
       await login(next);
       await expect(next.getByRole('button', { name: /^Join Playtest Default/ })).toBeVisible();
-      expect((await (await next.request.get('/api/account')).json()).nickname).toBe('Renamed Hero');
+      expect((await (await next.request.get('/api/account')).json()).nickname).toBe('RenamedHero');
       await expect(next.getByText(/^Playing as /)).toHaveCount(0);
       await expect(next.getByRole('dialog', { name: 'Choose your nickname' })).toHaveCount(0);
       expect(
