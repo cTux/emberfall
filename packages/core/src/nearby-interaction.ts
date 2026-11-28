@@ -4,13 +4,14 @@ import { ANVIL } from './anvil.ts';
 import { FOREST_PORTAL, INTERACTION_RADIUS, LOBBY_PORTAL } from './definitions/worlds/forest.ts';
 import { COLLISION } from './definitions/collision.ts';
 import { WARDROBE, BUILDINGS } from './world.ts';
-import { VILLAGE_DEFINITION } from './definitions/worlds/village.ts';
 import { ENCHANTING_STATION } from './enchanting-station.ts';
-import { enchantingStationInRange } from './enchanting-station-in-range.ts';
-import { TRADER_IDS } from '@emberfall/core/contracts';
+import { MAGE_TOWER } from './mage-tower.ts';
+import { buildingDoorway } from './building-doorway.ts';
+import { nearbyTrader } from './nearby-trader.ts';
 
 // Existing interaction calibration matches the wardrobe and building doorway artwork.
-const FIXTURE_INTERACTION = { wardrobeRadius: 55, doorwayOffsetY: 24 } as const;
+const WARDROBE_RADIUS = 55;
+const mageTowerDoorway = buildingDoorway(MAGE_TOWER);
 
 export function nearbyInteraction(
   player: { x: number; y: number; scene?: string; hitpoints: number },
@@ -38,7 +39,7 @@ export function nearbyInteraction(
     return { id: 'portal', name: 'Portal', ...LOBBY_PORTAL };
   }
 
-  if (distance(WARDROBE) < FIXTURE_INTERACTION.wardrobeRadius) {
+  if (distance(WARDROBE) < WARDROBE_RADIUS) {
     return { id: 'wardrobe', name: 'Wardrobe', ...WARDROBE };
   }
 
@@ -46,19 +47,16 @@ export function nearbyInteraction(
     return ANVIL!;
   }
 
-  const trader = (npcs ?? VILLAGE_DEFINITION.villagers).find((npc) => {
-    return (
-      TRADER_IDS.some((id) => {
-        return id === npc.id;
-      }) && distance(npc) < INTERACTION_RADIUS
-    );
-  });
+  const trader = nearbyTrader(player, npcs);
 
-  if (
-    enchantingStationInRange(player) &&
-    (!trader || distance(ENCHANTING_STATION!) < distance(trader))
-  ) {
-    return ENCHANTING_STATION!;
+  const towerDistance = distance(mageTowerDoorway);
+  const stationDistance = ENCHANTING_STATION ? distance(ENCHANTING_STATION) : Infinity;
+  const serviceDistance = Math.min(towerDistance, stationDistance);
+
+  if (serviceDistance < INTERACTION_RADIUS && (!trader || serviceDistance < distance(trader))) {
+    return towerDistance < stationDistance
+      ? { id: MAGE_TOWER.id, name: MAGE_TOWER.name, x: MAGE_TOWER.doorX, y: MAGE_TOWER.y }
+      : ENCHANTING_STATION!;
   }
 
   if (trader) {
@@ -67,9 +65,7 @@ export function nearbyInteraction(
 
   const building = BUILDINGS.find((b) => {
     return (
-      b.id !== 'inn' &&
-      b.id !== 'mage-tower' &&
-      distance({ x: b.doorX, y: b.y + FIXTURE_INTERACTION.doorwayOffsetY }) < INTERACTION_RADIUS
+      b.id !== 'inn' && b.id !== 'mage-tower' && distance(buildingDoorway(b)) < INTERACTION_RADIUS
     );
   });
 

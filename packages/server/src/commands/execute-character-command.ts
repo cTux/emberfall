@@ -8,6 +8,7 @@ import {
   anvilInRange,
   enchantingStationInRange,
   nearbyInteraction,
+  nearbyTrader,
   traderInRange,
   BULLSEYE,
   forestDistance,
@@ -52,14 +53,12 @@ export function executeCharacterCommand(
   }
 
   if (message.type === 'enchantItem' && !enchantingStationInRange(player)) {
-    error('Use the enchanting station in the village.');
+    error("Use the Mage's Tower or the enchanting station in the village.");
 
     return;
   }
 
-  const traderId = trading
-    ? (message.npcId ?? nearbyInteraction(player, false, undefined, world.npcs)?.id)
-    : undefined;
+  const traderId = trading ? (message.npcId ?? nearbyTrader(player, world.npcs)?.id) : undefined;
 
   if (trading && (!traderId || !traderInRange(player, traderId, world.npcs))) {
     error('Trade near Marta the Innkeeper or Bram the Craftsman in the village, or Iona the Mage.');

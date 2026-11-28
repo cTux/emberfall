@@ -5,6 +5,7 @@ import type { Scenery } from './village';
 // Existing interaction geometry aligns door/wardrobe reach with their visible entry points.
 import {
   GATHER_RANGE,
+  buildingDoorway,
   BUILDINGS,
   BULLSEYE,
   ANVIL,
@@ -39,7 +40,7 @@ export function sceneryInteraction(object: Scenery): InteractionTarget | null {
 
   const id = object.id.replace(/^(building|npc|workstation):/, '');
   const building = BUILDINGS.find((b) => {
-    return b.id === id && b.id !== 'inn' && b.id !== 'mage-tower';
+    return b.id === id && b.id !== 'inn';
   });
   const bullseye = !!BULLSEYE && object.id === `workstation:${BULLSEYE.id}`;
   const anvil = !!ANVIL && object.id === `workstation:${ANVIL.id}`;
@@ -80,9 +81,7 @@ export function sceneryInteraction(object: Scenery): InteractionTarget | null {
     width: object.width,
     height: object.height,
     mask: object.mask as HTMLCanvasElement,
-    reach: building
-      ? { x: building.doorX, y: building.y + INTERACTION_GEOMETRY.doorOffset }
-      : object,
+    reach: building ? buildingDoorway(building) : object,
     radius: id === 'wardrobe' ? INTERACTION_GEOMETRY.wardrobeRadius : INTERACTION_RADIUS,
   };
 }

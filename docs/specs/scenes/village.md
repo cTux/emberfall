@@ -22,11 +22,10 @@ Innkeeper starts beside its right wall and walks between village stops with paus
 Oswin the Steward lives at the Hall, Bram the Craftsman at the Workshop, and Nell the
 Pathfinder at the Lodge. Storehouse already provides storage and gets no extra resident.
 Iona the Mage lives at the Mage's Tower and trades in scrolls.
-The tower and scroll desk are scenery. The outdoor enchanting station is interactive.
+The tower's doorway and outdoor enchanting station both open enchanting. Follow
+the path northeast of the Workshop to reach the tower. The scroll desk is scenery.
 
-![Mage, tower, workplaces, and Power scroll artwork preview](../../images/mage-art-preview.png)
-
-Artwork preview. The images show the generated sprites.
+![Desktop capture of the interactive Mage's Tower next to the Workshop, with Iona in the Mage class sprite](../../images/mage-tower-entrance.png)
 Each resident has a name, personality and a home building. The server owns their
 positions, walking state and conversations. Nearby players do not interrupt walking.
 Marta, Bram and Iona pause while a living connected village player has their trading window open
@@ -54,8 +53,8 @@ They pause independently for 5–9 seconds initially and at stops, and stop walk
 geometry. Village life pauses when no living connected village players remain.
 NPCs never follow players into the forest. Positions, memory, speech and debuffs
 are temporary per-world state, reset when the world empties or the server restarts.
-Marta and Iona have dedicated idle art and directional walking sheets. Oswin, Bram
-and Nell use existing character art with distinct names.
+Marta has dedicated idle art and a directional walking sheet. Iona uses the Mage
+class art. Oswin, Bram and Nell use Druid, Warrior and Ranger art respectively.
 
 Each resident has two outdoor workstations beside their home: Marta cooks and brews,
 Oswin mixes remedies and keeps records, Bram forges and smelts, and Nell practices

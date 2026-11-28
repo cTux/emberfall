@@ -2,6 +2,8 @@ import { ENCHANTING_STATION } from './enchanting-station.ts';
 import { forestDistance } from './forest-distance.ts';
 import { COLLISION } from './definitions/collision.ts';
 import { INTERACTION_RADIUS } from './definitions/worlds/forest.ts';
+import { MAGE_TOWER } from './mage-tower.ts';
+import { buildingDoorway } from './building-doorway.ts';
 
 export function enchantingStationInRange(player: {
   x: number;
@@ -9,11 +11,13 @@ export function enchantingStationInRange(player: {
   scene?: string;
   hitpoints: number;
 }) {
-  return (
-    !player.scene &&
-    player.hitpoints > 0 &&
-    !!ENCHANTING_STATION &&
-    forestDistance({ x: player.x, y: player.y + COLLISION.feetOffset }, ENCHANTING_STATION) <
-      INTERACTION_RADIUS
-  );
+  if (player.scene || player.hitpoints <= 0) {
+    return false;
+  }
+
+  const feet = { x: player.x, y: player.y + COLLISION.feetOffset };
+
+  return [buildingDoorway(MAGE_TOWER), ENCHANTING_STATION].some((point) => {
+    return !!point && forestDistance(feet, point) < INTERACTION_RADIUS;
+  });
 }

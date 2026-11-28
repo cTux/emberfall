@@ -1,6 +1,5 @@
-import type { VillageNpc } from '@emberfall/core/contracts';
+import type { ClassId, VillageNpc } from '@emberfall/core/contracts';
 import { innkeeperArt, loadArt } from './art';
-import { loadNativeArt } from './art-loader';
 import { characterImages } from './characters';
 import { makeMask } from './lighting';
 import { movementFacing } from './facing';
@@ -13,8 +12,6 @@ const NPC_POSES = {
   columns: 4,
   rows: 4,
   cell: 64,
-  // The dedicated mage atlases have stable pivots in prepacked 128px cells.
-  mageCell: 128,
   idleFrameMs: 400,
   walkFrameMs: 160,
   workCycleMs: 1600,
@@ -33,8 +30,12 @@ const walkingMarta = loadArt(
   NPC_POSES.cell,
   true,
 );
-const mageIdle = loadNativeArt('town-mage');
-const mageWalk = loadNativeArt('town-mage-walk');
+const residentClasses: Readonly<Partial<Record<string, ClassId>>> = {
+  hallkeeper: 'druid',
+  craftsman: 'warrior',
+  lodgekeeper: 'ranger',
+  mage: 'mage',
+};
 const frames = new WeakMap<
   HTMLImageElement,
   Map<string, { sprite: HTMLCanvasElement; mask: HTMLCanvasElement }>
@@ -45,43 +46,37 @@ export function npcScenery(npcs: VillageNpc[], now: number): Scenery[] {
   return npcs.flatMap((npc) => {
     const facing = movementFacing(Math.cos(npc.angle), Math.sin(npc.angle), 0);
     const marta = npc.id === 'innkeeper';
-    const mage = npc.id === 'mage';
     const station = VILLAGE_DEFINITION.workstations.find((s) => {
       return s.id === npc.workstationId;
     });
     const working = !!station;
+    const residentClass = residentClasses[npc.id];
     const image = marta
       ? npc.moving
         ? walkingMarta
         : innkeeperArt
-      : mage
-        ? npc.moving || working
-          ? mageWalk
-          : mageIdle
-        : characterImages[
-            npc.id === 'hallkeeper' ? 'druid' : npc.id === 'craftsman' ? 'warrior' : 'ranger'
-          ].walk;
+      : characterImages[residentClass ?? 'ranger'].walk;
 
     if (!image.complete || !image.naturalWidth) {
       return [];
     }
 
     const column =
-      !npc.moving && (marta || (mage && !working))
-        ? Math.floor(now / NPC_POSES.idleFrameMs) % NPC_POSES.columns
-        : facing;
-    const actionPose = station?.activity === 'forging' || station?.activity === 'archery';
+      !npc.moving && marta ? Math.floor(now / NPC_POSES.idleFrameMs) % NPC_POSES.columns : facing;
+    const actionPose =
+      station?.activity === 'forging' ||
+      station?.activity === 'archery' ||
+      station?.activity === 'enchanting';
     const phase = Math.max(0, now - (npc.workStartedAt ?? now));
-    const row =
-      marta || mage
-        ? npc.moving
-          ? Math.floor(now / NPC_POSES.walkFrameMs) % NPC_POSES.rows
-          : 0
-        : actionPose
-          ? phase % NPC_POSES.workCycleMs < NPC_POSES.windupMs
-            ? NPC_POSES.windupRow
-            : NPC_POSES.releaseRow
-          : playerFrame(now, npc.moving, true);
+    const row = marta
+      ? npc.moving
+        ? Math.floor(now / NPC_POSES.walkFrameMs) % NPC_POSES.rows
+        : 0
+      : actionPose
+        ? phase % NPC_POSES.workCycleMs < NPC_POSES.windupMs
+          ? NPC_POSES.windupRow
+          : NPC_POSES.releaseRow
+        : playerFrame(now, npc.moving, true);
     let atlas = frames.get(image);
 
     if (!atlas) {
@@ -93,9 +88,7 @@ export function npcScenery(npcs: VillageNpc[], now: number): Scenery[] {
 
     if (!frame) {
       const sprite = document.createElement('canvas');
-      const cell = mage
-        ? NPC_POSES.mageCell
-        : NPC_POSES.cell * Number(image.dataset.artResolution ?? 1);
+      const cell = NPC_POSES.cell * Number(image.dataset.artResolution ?? 1);
       sprite.width = sprite.height = cell;
       sprite
         .getContext('2d')!

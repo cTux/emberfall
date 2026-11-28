@@ -10,6 +10,7 @@ import {
   ARENA,
   moveActor,
   nearbyInteraction,
+  nearbyTrader,
 } from '@emberfall/core';
 import { shadowProjection } from '../../client/src/lighting.ts';
 
@@ -29,13 +30,22 @@ test('distant sun is directional; nearby lights cast opposite shadows with bound
   assert(low && Number.isFinite(low.x) && Math.abs(low.x) <= 88);
 });
 
+test('the nearest trader wins where Iona and Bram overlap, even beside the tower entrance', () => {
+  const atIona = { x: 868, y: 279, hitpoints: 100 };
+  assert.equal(nearbyInteraction(atIona)?.id, 'mage');
+
+  const atDoor = { x: 844, y: 229, hitpoints: 100 };
+  assert.equal(nearbyInteraction(atDoor)?.id, 'mage-tower');
+  assert.equal(nearbyTrader(atDoor)?.id, 'craftsman');
+});
+
 test('village paths and door approaches are walkable while buildings and torch posts are solid', async () => {
   for (const building of BUILDINGS) {
     const result = moveActor({ x: building.doorX, y: building.y + 30 }, 0, -80, 12);
     assert(result.y >= building.y + 12);
     assert(result.y < building.y + 30);
 
-    if (building.id === 'inn' || building.id === 'mage-tower') {
+    if (building.id === 'inn') {
       continue;
     }
 

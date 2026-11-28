@@ -73,8 +73,8 @@ export const VILLAGERS = [
     id: 'mage',
     name: 'Iona the Mage',
     buildingId: 'mage-tower',
-    x: 962,
-    y: 260,
+    x: 868,
+    y: 294,
     personality:
       'Curious and dryly amused. Explain magic through everyday mishaps, and treat a smoking quill as a routine expense.',
     background: {

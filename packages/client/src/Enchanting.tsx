@@ -88,7 +88,7 @@ export function Enchanting({
         </Typography>
       )}
       {!inRange && (
-        <Typography color='error'>Use the enchanting station in the village.</Typography>
+        <Typography color='error'>Approach the Mage’s Tower or enchanting station.</Typography>
       )}
       {item && coins < ITEM_ENCHANT_PRICE && (
         <Typography color='error'>Not enough gold.</Typography>
