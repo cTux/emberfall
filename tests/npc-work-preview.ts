@@ -2,17 +2,23 @@ import { PixiContext } from '../packages/client/src/rendering/pixi-context';
 import { drawNpcWork } from '../packages/client/src/npc-work';
 import { VILLAGE_DEFINITION } from '../packages/core/src/definitions/worlds/village';
 import type { VillageNpc } from '../packages/core/src/contracts/index';
+import { mageVillageArt } from '../packages/client/src/mage-village-art';
 
 export async function preview() {
   const canvas = document.createElement('canvas');
   document.body.append(canvas);
   const pixi = new PixiContext(canvas);
-  pixi.resize(1040, 480);
+  const height = Math.ceil(VILLAGE_DEFINITION.workstations.length / 4) * 240;
+  pixi.resize(1040, height);
   await pixi.ready;
   const ctx = pixi as unknown as CanvasRenderingContext2D;
   const image = new Image();
   image.src = '/assets/wardrobe-style/workstations.png';
   await image.decode();
+  await Promise.all([
+    mageVillageArt['enchanting-station'].decode(),
+    mageVillageArt['scroll-desk'].decode(),
+  ]);
   const counts: number[] = [];
   const disabled: number[] = [];
 
@@ -50,7 +56,7 @@ export async function preview() {
     pixi.present();
     const capture = document.createElement('canvas');
     capture.width = 1040;
-    capture.height = 480;
+    capture.height = height;
     const pixels = capture.getContext('2d')!;
     pixels.drawImage(canvas, 0, 0);
 
@@ -76,7 +82,7 @@ export async function preview() {
   // Leave a readable gallery with the real workstation art for visual review.
   pixi.begin();
   ctx.fillStyle = '#323b2d';
-  ctx.fillRect(0, 0, 1040, 480);
+  ctx.fillRect(0, 0, 1040, height);
 
   for (const station of VILLAGE_DEFINITION.workstations) {
     const column = station.art % 4,
@@ -87,7 +93,15 @@ export async function preview() {
     ctx.font = '16px sans-serif';
     ctx.fillText(station.name, -100, 35);
     ctx.scale(3, 3);
-    ctx.drawImage(image, column * 128, row * 128, 128, 128, -24, -48, 48, 48);
+
+    if (station.id === 'enchanting-station' || station.id === 'scroll-desk') {
+      const art = mageVillageArt[station.id];
+      const height = (48 * art.naturalHeight) / art.naturalWidth;
+      ctx.drawImage(art, -24, -height, 48, height);
+    } else {
+      ctx.drawImage(image, column * 128, row * 128, 128, 128, -24, -48, 48, 48);
+    }
+
     drawNpcWork(
       ctx,
       {

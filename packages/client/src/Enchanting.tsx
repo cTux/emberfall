@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { GoldBalance } from '@emberfall/ui';
-import type { ClientMessage, Player } from '@emberfall/core/contracts';
+import {
+  MAX_ITEM_STARS,
+  type BackpackItem,
+  type ClientMessage,
+  type Player,
+} from '@emberfall/core/contracts';
 import {
   eligibleItemStats,
   enchantingStationInRange,
@@ -12,7 +17,18 @@ import {
 } from '@emberfall/core';
 import { GearPicker } from './equipment/GearPicker';
 import { enchantBadge } from './equipment/enchant-badge';
-import { SLOT_LABELS } from './equipment/metadata';
+import { capitalize, SLOT_LABELS } from './equipment/metadata';
+import { rolledBadges } from './equipment/rolled-badges';
+
+function describeItem(item: BackpackItem) {
+  return [
+    capitalize(itemRarity(item)),
+    `${item.stars ?? 0}/${MAX_ITEM_STARS} stars`,
+    ...rolledBadges(item).map(({ label, value }) => {
+      return `${label} ${value}`;
+    }),
+  ].join(' · ');
+}
 
 export function Enchanting({
   player,
@@ -46,6 +62,13 @@ export function Enchanting({
           entries={entries}
           item={item}
           action='enchant'
+          describe={(entry) => {
+            const enchant = enchantBadge(entry);
+
+            return enchant
+              ? `${describeItem(entry)} · ${enchant.label} ${enchant.value}`
+              : describeItem(entry);
+          }}
           onPick={(entry) => {
             setSelection({ id: entry.item.id, slot: entry.slot });
           }}
@@ -54,7 +77,7 @@ export function Enchanting({
           <Typography>{item ? GEAR_DEFINITIONS[item.itemId].name : 'Choose an item'}</Typography>
           {item && (
             <Typography variant='body2' color='text.secondary'>
-              {selected?.slot ? SLOT_LABELS[selected.slot] : 'Backpack'}
+              {selected?.slot ? SLOT_LABELS[selected.slot] : 'Backpack'} · {describeItem(item)}
             </Typography>
           )}
         </Box>

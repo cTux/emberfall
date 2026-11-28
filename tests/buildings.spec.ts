@@ -80,7 +80,7 @@ test('buildings retain native crops, source proportions and matching grounded sh
     });
     const preview = document.createElement('canvas');
     preview.id = 'building-shadows';
-    preview.width = 1800;
+    preview.width = buildings.length * 340;
     preview.height = 650;
     preview.style.cssText = 'position:static;width:1800px;height:650px;object-fit:contain';
     document.body.replaceChildren(preview);
@@ -109,7 +109,9 @@ test('buildings retain native crops, source proportions and matching grounded sh
     }
 
     return buildings.map((object) => {
-      const additional = fixture.additionalBuildingArt[object.id.replace('building:', '')];
+      const id = object.id.replace('building:', '');
+      const additional =
+        id === 'mage-tower' ? fixture.mageVillageArt[id] : fixture.additionalBuildingArt[id];
       const image = additional ?? fixture.buildingArt;
       const resolution = Number(image.dataset.artResolution ?? 1);
       const frame = additional

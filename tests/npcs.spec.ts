@@ -192,7 +192,7 @@ test('LLM outage gives every villager a visible silence debuff and one red villa
     { exact: false },
   );
   await expect(warning).toBeVisible({ timeout: 18_000 });
-  await expect(canvas).toHaveAttribute('data-silenced-npcs', '4');
+  await expect(canvas).toHaveAttribute('data-silenced-npcs', '5');
   await expect(page.locator('.chat-danger')).toHaveCSS('color', 'rgb(255, 135, 148)');
   await page.screenshot({ path: 'test-results/npc-silence.png' });
   expect(

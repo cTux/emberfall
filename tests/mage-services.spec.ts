@@ -26,6 +26,10 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   const baselinePower = characterStats(player).power;
   const initialCoins = 145;
   player.coins = initialCoins;
+  player.backpack = [
+    { id: 'plain-helmet', itemId: 'loot-helmet', quantity: 1 },
+    { id: 'starred-helmet', itemId: 'loot-helmet', quantity: 1, stars: 1 },
+  ];
   await page.mouse.move(0, 0);
   await expect(arena).toHaveAttribute('data-workstations', '10');
   // Stand beside the merchant so the player and NPC sprites stay distinct in the capture.
@@ -72,6 +76,8 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   await page.keyboard.press('e');
   const enchanting = page.getByRole('dialog', { name: station.name });
   await enchanting.getByRole('button', { name: 'Choose item to enchant' }).click();
+  await expect(page.getByRole('menuitem', { name: /helmet.*backpack.*0\/5 stars/i })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: /helmet.*backpack.*1\/5 stars/i })).toBeVisible();
   await page.getByRole('menuitem', { name: /sword.*weapon/i }).click();
   await enchanting.getByRole('button', { name: 'Enchant · 50 gold', exact: true }).click();
   await expect(enchanting.getByRole('status')).toContainText('Enchant');

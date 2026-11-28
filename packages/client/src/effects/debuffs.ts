@@ -3,12 +3,18 @@ import type { DebuffIndicator, Player } from '@emberfall/core/contracts';
 import { statusImages } from '../combat-assets';
 import { load } from '../load';
 import { artUrl } from '../art-url';
+import { CONSUMABLES } from '@emberfall/core';
+import { itemArtName } from '../item-art-name';
 
 // Twelve-pixel icons plus a two-pixel gap keep the compact status row legible at game scale.
 const DEBUFF_STYLE = { size: 12, stride: 14, stroke: 2, stackRight: 11 } as const;
-const buffImages: Record<string, HTMLImageElement> = {
-  'power-scroll': load(artUrl('power-scroll')),
-};
+const buffImages = new Map(
+  Object.values(CONSUMABLES).flatMap((item) => {
+    const art = item.buff ? itemArtName(item.id) : undefined;
+
+    return art ? [[item.id, load(artUrl(art))] as const] : [];
+  }),
+);
 
 export function drawDebuffs(
   ctx: DrawingContext,
@@ -47,7 +53,7 @@ export function drawDebuffs(
   let nextX = x + debuffs.length * DEBUFF_STYLE.stride;
 
   for (const [id, expiresAt] of Object.entries(target.scrollBuffs ?? {})) {
-    const image = buffImages[id];
+    const image = buffImages.get(id);
 
     if (expiresAt <= now || !image?.naturalWidth) {
       continue;

@@ -8,7 +8,8 @@ Scroll definitions declare a temporary stat bonus and duration. Per-class
 progress stores expiration timestamps keyed by scroll item ID. Consumption
 replaces that ID's deadline in the same save that removes the scroll.
 Authoritative stat calculation ignores elapsed deadlines, and the renderer uses
-those deadlines to show active status icons. Wall-clock time continues while
+those deadlines to show active status icons. Each scroll's inventory and status
+icon use its item ID as the artwork filename. Wall-clock time continues while
 offline. Old saves read without scroll buffs.
 
 Enchanting uses the existing item picker and detached character transaction.

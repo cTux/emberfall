@@ -3,8 +3,9 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { test, expect } from './fixtures';
 import { IMAGE_RENDER_BOUNDS } from '../packages/client/asset-render-sizes.ts';
+import { BUILDINGS } from '../packages/core/src/index.ts';
 
-test('resized terrain keeps seamless edges and all five building crops and chimney anchors', async ({
+test('resized terrain keeps seamless edges and every building crop and chimney anchor', async ({
   page,
 }) => {
   const require = createRequire(resolve('packages/client/package.json'));
@@ -122,7 +123,7 @@ test('resized terrain keeps seamless edges and all five building crops and chimn
     };
   });
   expect(result.seams).toEqual([true, true, true]);
-  expect(result.buildings).toHaveLength(5);
+  expect(result.buildings).toHaveLength(BUILDINGS.length);
 
   for (const [name, scale] of Object.entries(result.sampling)) {
     if (IMAGE_RENDER_BOUNDS[name]) {
@@ -137,10 +138,13 @@ test('resized terrain keeps seamless edges and all five building crops and chimn
 
   for (const building of result.buildings) {
     expect(building.opaque, building.id).toBeGreaterThan(1000);
-    expect(building.width, building.id).toBe(building.id === 'building:lodge' ? 96 : 128);
+    const definition = BUILDINGS.find(({ id }) => {
+      return building.id === `building:${id}`;
+    })!;
+    expect(building.width, building.id).toBe(definition.sourceWidth * 2);
     expect(building.height, building.id).toBeGreaterThan(90);
 
-    if (building.id === 'building:storehouse') {
+    if (definition.id === 'storehouse' || definition.id === 'mage-tower') {
       expect(building.chimney).toBeUndefined();
     } else {
       expect(building.chimney!.x).toBeGreaterThan(-building.width / 2);
