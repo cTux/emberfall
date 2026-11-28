@@ -75,7 +75,7 @@ export function PartyHud({
               }
               portrait={<img src={classSprite(p.classId)} alt='' />}
               local={p.id === playerId}
-              host={p.id === me?.partyLeaderId}
+              host={p.id === (me?.partyLeaderId ?? world.hostId)}
               away={p.scene !== me?.scene || p.runId !== me?.runId}
             />
           );

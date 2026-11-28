@@ -115,12 +115,14 @@ test('the permanent world is public, shared and remains joinable after everyone 
   await page.goto('/');
   await page.getByRole('button', { name: /Playtest Default.*0\/32/ }).click();
   await expect(page.getByRole('complementary', { name: /Playtest Default/ })).toBeVisible();
+  await expect(page.getByLabel('Host', { exact: true })).toBeVisible();
   const context = await browser.newContext();
   try {
     const guest = await context.newPage();
     await guest.goto('/');
     await guest.getByRole('button', { name: /Playtest Default.*1\/32/ }).click();
     await expect(guest.getByRole('complementary', { name: /2\/32 adventurers/ })).toBeVisible();
+    await expect(guest.getByLabel('Host', { exact: true })).toHaveCount(0);
     await page.getByRole('button', { name: 'Leave world' }).click();
     await page.getByRole('button', { name: 'Leave', exact: true }).click();
     await expect(guest.getByLabel('Host', { exact: true })).toBeVisible();
