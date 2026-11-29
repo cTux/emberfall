@@ -25,7 +25,8 @@ the existing entity payload; suspended sessions remain private to `VillageLife`.
 The client reuses actor action poses and draws timed work tools/effects without combat
 commands. Workstation art uses the scenery atlas cache, wrapping, depth and shadow path.
 The server advances walking on the fixed tick and starts bounded asynchronous
-requests through one shared `OllamaNpcDialogue` provider. Player mentions and NPC
+requests through one shared `OllamaNpcDialogue` provider. Its system prompt instructs
+villagers to reply in English even when the player uses another language. Player mentions and NPC
 continuations carry a simulation-time deadline two seconds after the triggering
 message; the scheduler waits until that deadline and revalidates participants
 before generation. One pending player reply can wait behind an active request;

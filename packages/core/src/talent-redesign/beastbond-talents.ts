@@ -6,75 +6,75 @@ export const beastbondTalents = {
     {
       name: 'Predatory Bond',
       kind: 'extension',
-      ranks: ['+15% шкоди базових атак Bear', '+25%'],
+      ranks: ["Bear's basic attacks deal 15% more damage", '+25%'],
     },
     {
       name: 'Pounce',
       kind: 'ability',
       ranks: [
-        'Bear робить charge до досяжної цілі, 150% від його базової шкоди',
-        '210%; позиція обмежена колізією',
+        'Bear charges a reachable target for 150% of its basic attack damage',
+        '210% of basic attack damage. Obstacles limit the charge',
       ],
     },
     {
       name: 'Pack Howl',
       kind: 'ability',
       ranks: [
-        'Bear taunt до 3 звичайних цілей на 2 с; бар’єр 8% його Maximum Health',
-        'До 4 цілей на 3 с; бар’єр 12%',
+        'Bear taunts up to 3 ordinary targets for 2 seconds and gains a barrier equal to 8% of its Maximum Health',
+        'Taunts up to 4 targets for 3 seconds and gains a barrier equal to 12% of its Maximum Health',
       ],
     },
     {
       name: 'Hunting Ground',
       kind: 'extension',
       ranks: [
-        'Перший звичайний удар Bear по ворогу під його taunt отримує +10% шкоди',
-        '+18%; одна така атака на Pack Howl',
+        "Bear's first basic hit against a target it taunted deals 10% more damage",
+        '18% more damage on one attack per Pack Howl',
       ],
     },
     {
       name: 'Raking Claws',
       kind: 'extension',
-      ranks: ['Pounce додає 1 стек Bleed', 'Додає 2'],
+      ranks: ['Pounce applies 1 stack of Bleed', 'Applies 2 stacks of Bleed'],
     },
     {
       name: 'Maul Command',
       kind: 'ability',
       ranks: [
-        'Bear б’є одну доступну ціль на 130% базової шкоди й накладає 1 стек Bleed',
-        '160% й 2 стеки; без переміщення Bear',
+        'Bear hits one target in reach for 130% of its basic attack damage and applies 1 stack of Bleed',
+        'Bear deals 160% of its basic attack damage and applies 2 stacks of Bleed while staying in place',
       ],
     },
     {
       name: 'Savage Rush',
       kind: 'ability',
       ranks: [
-        'Ближня дуга Bear по 120% його базової шкоди до 3 цілей і 1 стек Bleed',
-        '160% до 4 цілей, по 2 стеки',
+        'Bear sweeps up to 3 nearby targets for 120% of its basic attack damage and applies 1 stack of Bleed to each',
+        '160% of basic attack damage to up to 4 targets and 2 stacks of Bleed each',
       ],
     },
     {
       name: 'Shared Prey',
       kind: 'extension',
       ranks: [
-        'Після Maul Command по цілі з власним Bleed наступний базовий удар Bear у неї за 3 с сильніший на 8%',
-        'На 15%; один заряд',
+        "After Maul Command hits a target affected by your Bleed, Bear's next basic hit against that target within 3 seconds deals 8% more damage",
+        '15% more damage, with one charge',
       ],
     },
     {
       name: 'Savage Wounds',
       kind: 'extension',
       ranks: [
-        'До 10 власних стеків Bleed від Bear на цілі',
-        'До 15 власних стеків Bleed від Bear на цілі',
+        'Bear can apply up to 10 of your Bleed stacks to each target',
+        'Bear can apply up to 15 of your Bleed stacks to each target',
       ],
     },
     {
       name: 'Pack Instinct',
       kind: 'extension',
       ranks: [
-        'За першого прямого удару по Bear під taunt Pack Howl він отримує 5% зменшення шкоди',
-        '10% на перший удар; лікування не запускається',
+        'Bear takes 5% less damage from the first direct hit it receives during its Pack Howl taunt',
+        '10% less damage on the first hit. This effect grants no healing',
       ],
     },
   ],

@@ -21,6 +21,7 @@ test('native Ollama requests use local generation without API credentials', asyn
     assert.equal(body.options.num_predict, 64);
     assert.equal(body.options.num_ctx, 4096);
     assert.equal(body.messages[1].content, 'fictional context');
+    assert.match(body.messages[0].content, /Speak only in English/);
     assert.match(body.messages[0].content, /at most 120 characters/);
     assert.match(body.messages[0].content, /fantasy humor/);
     assert.match(body.messages[0].content, /personality shape your vocabulary, rhythm, opinions/);

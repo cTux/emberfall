@@ -6,69 +6,78 @@ export const fieldcraftTalents = {
     {
       name: 'Evasive Instinct',
       kind: 'extension',
-      ranks: ['Перший ворожий снаряд раз на 10 с завдає на 12% менше шкоди', 'На 20% менше'],
+      ranks: [
+        'Once every 10 seconds, take 12% less damage from the first enemy projectile that hits you',
+        'Take 20% less damage',
+      ],
     },
     {
       name: 'Repelling Shot',
       kind: 'ability',
-      ranks: ['Одна ціль, slow 20% на 2 с', 'Slow 30% на 2 с'],
+      ranks: ['Slows one target by 20% for 2 seconds', 'Slows by 30% for 2 seconds'],
     },
     {
       name: 'Precision Call',
       kind: 'ability',
-      ranks: ['Груповий Critical Chance +2,5 в. п.', '+5 в. п.'],
+      ranks: [
+        'Party members gain 2.5 percentage points of Critical Chance',
+        'Grants 5 percentage points of Critical Chance',
+      ],
     },
     {
       name: 'Wind Reading',
       kind: 'extension',
       ranks: [
-        'Repelling Shot по ворогу, який готує дальню атаку, дає йому slow на 0,5 с довше',
-        'На 1 с довше; підготовка атаки триває',
+        'Repelling Shot slows an enemy for 0.5 seconds longer if it is preparing a ranged attack',
+        'Slows for 1 second longer. The enemy continues preparing its attack',
       ],
     },
     {
       name: 'Countershot',
       kind: 'extension',
       ranks: [
-        'Після Evasive Instinct наступна базова стріла за 3 с +10% шкоди',
-        '+18%; один заряд',
+        'After Evasive Instinct triggers, your next basic arrow within 3 seconds deals 10% more damage',
+        '18% more damage, with one charge',
       ],
     },
     {
       name: 'Covering Fire',
       kind: 'ability',
       ranks: [
-        'Прицільне влучання на 80% Power, на 3 с наступний прямий постріл цієї цілі завдає гравцям на 12% менше шкоди',
-        '95% Power і на 18% менше шкоди; один постріл цілі, боси імунні',
+        "Hits for 80% Power. The target's next direct shot within 3 seconds deals 12% less damage to players",
+        '95% Power and 18% less damage from one shot. Bosses are immune to the damage reduction',
       ],
     },
     {
       name: 'Wind Screen',
       kind: 'ability',
       ranks: [
-        'Зона 160 одиниць, 4 с, на 15% менша шкода від снарядів для гравців',
-        'Зона 180, зниження 22%',
+        'Creates a 160-unit zone for 4 seconds where players take 15% less projectile damage',
+        'Creates a 180-unit zone that reduces projectile damage by 22%',
       ],
     },
     {
       name: 'Screen Drill',
       kind: 'extension',
-      ranks: ['Wind Screen триває на 0,5 с довше', 'На 1 с довше, величина захисту та сама'],
+      ranks: [
+        'Wind Screen lasts 0.5 seconds longer',
+        'Lasts 1 second longer with the same protection',
+      ],
     },
     {
       name: 'Shared Cover',
       kind: 'extension',
       ranks: [
-        'На 2 с після виходу із Wind Screen лишається 5% захисту від снарядів',
-        'Лишається 8%; покриття повторно не додається',
+        'For 2 seconds after leaving Wind Screen, take 5% less projectile damage',
+        'Take 8% less projectile damage. This protection cannot stack with Wind Screen',
       ],
     },
     {
       name: 'Quick Signals',
       kind: 'extension',
       ranks: [
-        'Перший критичний удар Ranger під Precision Call дає +6% Movement Speed самому Ranger на 2 с',
-        '+10% на 2 с; одна активація за вікно бафа',
+        'Your first critical hit under Precision Call grants you 6% Movement Speed for 2 seconds',
+        '10% Movement Speed for 2 seconds, once per buff duration',
       ],
     },
   ],

@@ -7,74 +7,74 @@ export const restorationTalents = {
       name: 'Overflow',
       kind: 'extension',
       ranks: [
-        '20% надлишку Mending Seed стає бар’єром до 3% Maximum Health на 3 с',
-        '35% надлишку, до 5% Maximum Health',
+        "Converts 20% of Mending Seed overhealing into a 3-second barrier capped at 3% of the target's Maximum Health",
+        'Converts 35% of overhealing into a barrier capped at 5% of Maximum Health',
       ],
     },
     {
       name: 'Mending Seed',
       kind: 'ability',
-      ranks: ['Лікує одну травмовану ціль на 12% її Maximum Health', '18%'],
+      ranks: ['Heals one injured target for 12% of its Maximum Health', '18%'],
     },
     {
       name: 'Vital Canopy',
       kind: 'ability',
-      ranks: ['Груповий Maximum Health +10%', '+20%'],
+      ranks: ['Party members gain 10% Maximum Health', '+20%'],
     },
     {
       name: 'Grasping Sanctuary',
       kind: 'extension',
       ranks: [
-        'Перший імпульс Healing Grove, який знайшов поранену ціль, дає їй бар’єр 2% Maximum Health на 2 с',
-        '3,5%; один бар’єр за зону',
+        'The first Healing Grove pulse to find an injured target grants it a barrier equal to 2% of its Maximum Health for 2 seconds',
+        'Grants a barrier equal to 3.5% of Maximum Health once per area',
       ],
     },
     {
       name: 'Shared Roots',
       kind: 'extension',
       ranks: [
-        'Якщо Mending Seed лікує компаньйона, травмований власник поруч отримує 15% фактичного лікування',
-        'Отримує 25%; один раз, без повторних ефектів',
+        'When Mending Seed heals a companion, its injured owner nearby receives 15% of the effective healing',
+        'Receives 25% of the effective healing. This happens once and cannot trigger additional healing effects',
       ],
     },
     {
       name: 'Renewal',
       kind: 'ability',
       ranks: [
-        'Одна травмована ціль в межах 700 отримує по 3% її Maximum Health за 3 тики протягом 3 с',
-        'По 4% за тик; той самий отримувач, припиняється при його смерті або виході зі сцени',
+        'Heals one injured target within 700 units for 3% of its Maximum Health per tick, for 3 ticks over 3 seconds',
+        'Heals for 4% per tick. Stays on the same target and ends if it dies or leaves the scene',
       ],
     },
     {
       name: 'Healing Grove',
       kind: 'ability',
       ranks: [
-        '4 с, раз на секунду одна травмована ціль зцілюється на 4% її Maximum Health',
-        '4 с по 6%',
+        'Heals one injured target per second for 4% of its Maximum Health for 4 seconds',
+        'Heals for 6% per second for 4 seconds',
       ],
     },
     {
       name: 'Thorn Shelter',
       kind: 'extension',
       ranks: [
-        'Перший прямий удар по цілі під Renewal на 5% слабший',
-        'На 9% слабший; один удар на каст',
+        'The first direct hit against a target affected by Renewal deals 5% less damage',
+        '9% less damage on one hit per cast',
       ],
     },
     {
       name: 'Budding Life',
       kind: 'extension',
       ranks: [
-        'Mending Seed по цілі нижче 25% HP має +10% до суми лікування',
-        '+20%; без нового імпульсу',
+        'Mending Seed heals for 10% more when the target is below 25% HP',
+        'Heals for 20% more with the same number of pulses',
       ],
     },
     {
       name: 'Steady Growth',
       kind: 'extension',
       ranks: [
-        'Перший імпульс Healing Grove може дати +8% до зцілення однієї цілі, якщо вона нижче 25% HP',
-        '+14%; бонус не створює нового імпульсу',
+        'The first Healing Grove pulse can heal one target for 8% more if it is below 25% HP',
+        'Heals for 14% more with the same number of pulses',
       ],
     },
   ],

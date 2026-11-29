@@ -4,9 +4,7 @@ import { test, expect } from './fixtures';
 import {
   TRAINING_ZONES,
   BULLSEYE,
-  TALENT_TREE,
   learnTalent,
-  talentDescription,
   talentNodeId,
   talentRank,
 } from '../packages/core/src/index.ts';
@@ -77,7 +75,7 @@ test('four independent columns support rank learning, custom tooltips, LMB assig
   const wounds = tree.locator('[data-talent-node="v3:warrior:1:0"]');
   await wounds.hover();
   await expect(page.getByRole('tooltip').filter({ hasText: 'Open Wounds' })).toContainText(
-    '+20 в. п. до шансу Bleed',
+    'Rank 1 — Increases the Bleed chance of basic weapon attacks by 20 percentage points.',
   );
   await wounds.click();
   await expect(wounds).toHaveAccessibleName(/rank 1 of 2/);
@@ -103,11 +101,7 @@ test('four independent columns support rank learning, custom tooltips, LMB assig
   await cast.hover();
   const tooltip = page.getByRole('tooltip');
   await expect(tooltip).toContainText(
-    talentDescription(
-      TALENT_TREE.find((node) => {
-        return node.id === 'v3:warrior:0:1';
-      })!,
-    ),
+    'Rank 1 — Sweeps up to 3 targets in an arc in front of you for 125% Power. Rank 2 — 150% Power to up to 4 targets.',
   );
   await expect(tooltip).not.toContainText(/LMB|RMB|auto-cast|to cast/);
   await cast.focus();

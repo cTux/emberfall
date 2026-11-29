@@ -6,72 +6,81 @@ export const frostTalents = {
     {
       name: 'Ice Shards',
       kind: 'extension',
-      ranks: ['Ice Lance додає 1 додатковий Chill', 'Додає 2'],
+      ranks: [
+        'Ice Lance applies 1 additional stack of Chill',
+        'Applies 2 additional stacks of Chill',
+      ],
     },
     {
       name: 'Frost Nova',
       kind: 'ability',
       ranks: [
-        'До 5 цілей у радіусі 125, 3 Chill і 15% slow на 2 с',
-        'Радіус 150, 4 Chill і 20% slow на 2 с',
+        'Applies 3 stacks of Chill and a 15% slow for 2 seconds to up to 5 targets within a radius of 125 units',
+        'Applies 4 stacks of Chill and a 20% slow for 2 seconds within a radius of 150 units',
       ],
     },
     {
       name: 'Ice Lance',
       kind: 'ability',
-      ranks: ['145% Power одній цілі та 2 Chill', '175% Power та 3 Chill'],
+      ranks: [
+        'Hits one target for 145% Power and applies 2 stacks of Chill',
+        '175% Power and 3 stacks of Chill',
+      ],
     },
     {
       name: 'Cold Reversal',
       kind: 'extension',
       ranks: [
-        'Після Frost Nova наступний прямий удар звичайного ворога, сповільненого цією Nova, слабший на 8% протягом 2 с',
-        'На 12%; один захисний ефект на каст',
+        'The next direct hit within 2 seconds from an ordinary enemy slowed by Frost Nova deals 8% less damage',
+        '12% less damage, once per cast',
       ],
     },
     {
       name: 'Frozen Perimeter',
       kind: 'extension',
       ranks: [
-        'Frost Nova дає цілі ще 1 Chill, якщо вона лишилась у зоні 1 с',
-        'Дає ще 2 Chill; один раз на ціль і каст',
+        'Frost Nova applies 1 additional stack of Chill if the target stays in the area for 1 second',
+        'Applies 2 additional stacks of Chill, once per target per cast',
       ],
     },
     {
       name: 'Glacial Wall',
       kind: 'ability',
       ranks: [
-        'Лінія Frost на 3 с, перші 3 звичайні вороги, що її перетнуть, отримують slow 20% на 1,5 с',
-        'До 4 ворогів, slow 25%; без Chill, стіна не блокує рух',
+        'Creates a line of frost for 3 seconds. The first 3 ordinary enemies to cross it are slowed by 20% for 1.5 seconds',
+        'Slows up to 4 enemies by 25%. The wall allows movement through it and applies no Chill',
       ],
     },
     {
       name: 'Deep Freeze',
       kind: 'extension',
-      ranks: ['10 власних Chill споживаються для freeze на 1 с', 'Freeze на 2 с'],
+      ranks: [
+        'Consumes 10 of your Chill stacks to freeze the target for 1 second',
+        'Freezes the target for 2 seconds',
+      ],
     },
     {
       name: 'Frostbite',
       kind: 'extension',
       ranks: [
-        'Ice Lance додає 1 Chill, якщо ціль стояла в зоні Frost Nova в момент влучання',
-        'Додає 2; один раз на влучання',
+        'Ice Lance applies 1 additional stack of Chill if the target is inside Frost Nova when hit',
+        'Applies 2 additional stacks, once per hit',
       ],
     },
     {
       name: 'Shattering Ice',
       kind: 'extension',
       ranks: [
-        'Ice Lance +15% по цілі із 6+ власних Chill або власним freeze',
-        '+25%; бонус оцінюється до додавання стеків',
+        'Ice Lance deals 15% more damage to targets with at least 6 of your Chill stacks or frozen by you',
+        '25% more damage. The bonus checks existing stacks before applying new ones',
       ],
     },
     {
       name: 'Fracture Point',
       kind: 'extension',
       ranks: [
-        'Перший Ice Lance по еліті або босу з 10 власними Chill отримує +10% шкоди, раз на 8 с на ціль',
-        '+18%; не знімає імунітет до freeze',
+        'Your first Ice Lance against an elite or boss with 10 of your Chill stacks deals 10% more damage, once every 8 seconds per target',
+        '18% more damage. Freeze immunity still applies',
       ],
     },
   ],

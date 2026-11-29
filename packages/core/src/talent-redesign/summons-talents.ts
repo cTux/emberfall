@@ -7,68 +7,77 @@ export const summonsTalents = {
       name: 'Elemental Bond',
       kind: 'extension',
       ranks: [
-        'Постійний Fire Elemental ближнього бою з власною HP і вогняним ударом',
-        '+15% шкоди базового удару Elemental',
+        'Summons a permanent melee Fire Elemental with its own health and a fiery attack',
+        "The Fire Elemental's basic attack deals 15% more damage",
       ],
     },
     {
       name: 'Summon Imp',
       kind: 'ability',
-      ranks: ['Один дальній Imp на 10 с', 'Один на 20 с; новий каст замінює попереднього'],
+      ranks: [
+        'Summons one ranged Imp for 10 seconds',
+        'Summons one Imp for 20 seconds. Recasting replaces the previous Imp',
+      ],
     },
     {
       name: 'Scholar’s Insight',
       kind: 'ability',
-      ranks: ['Групова XP +25%', 'XP +50%'],
+      ranks: ['Party members gain 25% XP', 'XP +50%'],
     },
     {
       name: 'Stable Embers',
       kind: 'extension',
-      ranks: ['Fire Elemental отримує +8% Maximum Health', '+15% до його власної незбафаної бази'],
+      ranks: [
+        'The Fire Elemental gains 8% Maximum Health',
+        'Gains 15% of its unbuffed Maximum Health',
+      ],
     },
     {
       name: 'Ember Aura',
       kind: 'extension',
-      ranks: ['Ворог у 90 одиницях від Elemental отримує 20% slow', '30% slow; боси імунні'],
+      ranks: [
+        'Slows an enemy within 90 units of the Fire Elemental by 20%',
+        'Slows by 30%. Bosses are immune',
+      ],
     },
     {
       name: 'Recall Elemental',
       kind: 'ability',
       ranks: [
-        'Живий Elemental перериває свою атаку й 2 с повертається до власника з +20% швидкості',
-        '+30% швидкості; таймер повернення після смерті не змінюється',
+        'Your living Fire Elemental interrupts its attack and returns to you for 2 seconds with 20% increased movement speed',
+        '30% increased movement speed. The respawn timer stays the same',
       ],
     },
     {
       name: 'Elemental Flare',
       kind: 'ability',
       ranks: [
-        'Команда живому Elemental: AoE на 100% його базового удару до 4 цілей',
-        '130% до 5 цілей; без Burn',
+        'Commands your living Fire Elemental to hit up to 4 targets for 100% of its basic attack damage',
+        '130% of basic attack damage to up to 5 targets, with no Burn',
       ],
     },
     {
       name: 'Flare Reach',
       kind: 'extension',
       ranks: [
-        'Elemental Flare має радіус на 12 одиниць більший',
-        'На 22 одиниці; ліміт цілей і правила Burn без змін',
+        "Increases Elemental Flare's radius by 12 units",
+        'Increases the radius by 22 units, with the same target limit and Burn rules',
       ],
     },
     {
       name: 'Imp Focus',
       kind: 'extension',
       ranks: [
-        'Перший залп кожного Imp +15% шкоди',
-        '+25% на першому залпі; без зміни шансу Ignite',
+        'The first volley from each Imp deals 15% more damage',
+        '25% more damage on the first volley, with the same Ignite chance',
       ],
     },
     {
       name: 'Controlled Conjuring',
       kind: 'extension',
       ranks: [
-        'Перший прямий удар по Fire Elemental після призову Imp слабший на 10% протягом 3 с',
-        'На 18%; одне спрацювання на призов',
+        'The first direct hit against your Fire Elemental within 3 seconds of summoning an Imp deals 10% less damage',
+        '18% less damage, once per summon',
       ],
     },
   ],

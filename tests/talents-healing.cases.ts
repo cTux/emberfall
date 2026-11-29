@@ -86,10 +86,7 @@ test('Mending Seed heals a party teammate through the server and shows its targe
     await page.getByRole('button', { name: 'Talents' }).click();
     await page.locator(`[data-talent-node='${nodeId}']`).hover();
     await expect(page.getByRole('tooltip').filter({ hasText: 'Mending Seed' })).toContainText(
-      'Defensive Tactics',
-    );
-    await expect(page.getByRole('tooltip').filter({ hasText: 'Mending Seed' })).toContainText(
-      'компаньйона',
+      'Defensive Tactics selects an injured ally or an eligible companion within 700 units.',
     );
     await page.screenshot({ path: 'test-results/party-healing-tooltip.png' });
   } finally {

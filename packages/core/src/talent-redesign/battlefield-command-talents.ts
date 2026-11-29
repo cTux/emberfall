@@ -6,72 +6,75 @@ export const battlefieldCommandTalents = {
     {
       name: 'Steady Orders',
       kind: 'extension',
-      ranks: ['Після Repulse 10% зменшення наступного прямого удару за 2 с', '15% за 2 с'],
+      ranks: [
+        'After Repulse, take 10% less damage from the next direct hit within 2 seconds',
+        '15% less damage within 2 seconds',
+      ],
     },
     {
       name: 'Repulse',
       kind: 'ability',
       ranks: [
-        'Штовхнути до 3 звичайних ворогів на 45 одиниць; 12 с відновлення до CDR',
-        'До 4 ворогів на 65; 12 с',
+        'Pushes up to 3 ordinary enemies 45 units. Base cooldown: 12 seconds',
+        'Pushes up to 4 enemies 65 units. Base cooldown: 12 seconds',
       ],
     },
     {
       name: 'Power Shout',
       kind: 'ability',
-      ranks: ['Груповий Power +1', 'Power +2'],
+      ranks: ['Party members gain 1 Power', 'Power +2'],
     },
     {
       name: 'Clear the Line',
       kind: 'extension',
       ranks: [
-        'Відсуваючи двох або більше ворогів через Repulse, Warrior отримує +6% Movement Speed на 2 с',
-        '+10% на 2 с; лише швидкість добровільного руху',
+        'Pushing two or more enemies with Repulse gives you 6% Movement Speed for 2 seconds',
+        '10% Movement Speed for 2 seconds, applied to voluntary movement only',
       ],
     },
     {
       name: 'Hold the Line',
       kind: 'extension',
-      ranks: ['Ворог після Repulse на 15% повільніший 1 с', 'На 20% протягом 1 с'],
+      ranks: ['Repulse slows enemies by 15% for 1 second', 'Slows by 20% for 1 second'],
     },
     {
       name: 'Warning Call',
       kind: 'ability',
       ranks: [
-        'Позначає одного звичайного ворога, що готує удар, для групи на 2 с',
-        'На 3 с; позначка зникає після удару або смерті',
+        'Marks one ordinary enemy preparing an attack for the party for 2 seconds',
+        'Marks for 3 seconds, ending when the enemy attacks or dies',
       ],
     },
     {
       name: 'Rallying Banner',
       kind: 'ability',
       ranks: [
-        'Зона 140 одиниць на 4 с: перший прямий ближній удар по кожному союзному гравцю в зоні на 12% слабший',
-        'Зона 170 одиниць, перший ближній удар на 18% слабший; один захист на гравця',
+        'Creates a 140-unit zone for 4 seconds. The first direct melee hit each ally takes inside it deals 12% less damage',
+        'Creates a 170-unit zone and reduces the first melee hit by 18%, once per player',
       ],
     },
     {
       name: 'Banner Reach',
       kind: 'extension',
       ranks: [
-        'Rallying Banner покриває ще 10 одиниць радіуса',
-        'Ще 20 одиниць, тривалість без змін',
+        "Increases Rallying Banner's radius by 10 units",
+        'Increases the radius by 20 units for the same duration',
       ],
     },
     {
       name: 'Covering Counter',
       kind: 'extension',
       ranks: [
-        'Після відштовхування ворога наступний базовий slash за 3 с завдає йому +10% шкоди',
-        '+20%; одна ціль на каст',
+        'After pushing an enemy back, your next basic slash against it within 3 seconds deals 10% more damage',
+        '20% more damage to one target per cast',
       ],
     },
     {
       name: 'Disciplined Retreat',
       kind: 'extension',
       ranks: [
-        'Після спрацювання захисту Rallying Banner гравець отримує +6% Movement Speed на 1 с',
-        '+10% на 1 с; один раз на гравця за стяг',
+        'When Rallying Banner protects a player, they gain 6% Movement Speed for 1 second',
+        '10% Movement Speed for 1 second, once per player per banner',
       ],
     },
   ],

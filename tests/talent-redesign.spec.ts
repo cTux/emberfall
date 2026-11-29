@@ -58,7 +58,9 @@ test('four columns, ten rows and both ranks render for each class', async ({ pag
     await button.hover();
   }
 
-  await expect(page.getByRole('tooltip')).toContainText('15 власних стеків Bleed від Bear');
+  await expect(page.getByRole('tooltip')).toContainText(
+    'Rank 2 — Bear can apply up to 15 of your Bleed stacks to each target.',
+  );
   await page.screenshot({ path: 'test-results/debuff-cap-talents.png' });
 });
 
@@ -141,7 +143,7 @@ test('right-click auto-casts Vital Canopy in training without a weapon', async (
   await slot.hover();
   const tooltip = page.getByRole('tooltip');
   await expect(tooltip).toContainText('Maximum Health');
-  await expect(tooltip).not.toContainText(/Тільки ручний каст|manual.cast only/i);
+  await expect(tooltip).not.toContainText('Manual cast only');
   await expect(slot).toHaveAttribute('data-auto-cast', 'false');
   expect(player.talentBuffIndicators?.maximumHealth).toBeUndefined();
 

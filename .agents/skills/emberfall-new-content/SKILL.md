@@ -10,6 +10,8 @@ the [mod design](../../../docs/design/mods.md), and the affected
 [game specification](../../../docs/README.md). Read
 [PROG-01](../../../docs/specs/progression.md) before changing progression.
 
+When creating or reviewing player-facing content, apply the [in-game language rule](../../../docs/specs/interface-and-audio.md#in-game-language) to bundled names, descriptions, rank effects, and dialogue. Trace each string to the view that displays it.
+
 Register plain content through `core/src/mods/base.mod.ts` or an additional
 bundled module listed in `core/src/mods/index.ts`. Definition views are derived
 from the ready catalog. Do not import the default game or its views inside a mod.
