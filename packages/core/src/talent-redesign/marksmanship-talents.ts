@@ -7,36 +7,39 @@ export const marksmanshipTalents = {
       name: 'Steady Rhythm',
       kind: 'extension',
       ranks: [
-        'Після двох базових влучань наступна базова стріла +10% шкоди',
-        '+15%; один заряд на постріл',
+        'After two basic hits, your next basic arrow deals 10% more damage',
+        '15% more damage, with one charge per shot',
       ],
     },
     {
       name: 'Piercing Volley',
       kind: 'ability',
       ranks: [
-        'Одна стріла: 120% Power першій цілі, 80% наступній',
-        '140% першій, 90% наступним двом',
+        'Fires one arrow that hits the first target for 120% Power and the next for 80% Power',
+        '140% Power to the first target and 90% Power to the next two',
       ],
     },
     {
       name: 'Rain of Arrows',
       kind: 'ability',
-      ranks: ['Зона на 2 с, два удари по 50% Power', 'Два удари по 65% Power'],
+      ranks: [
+        'Creates an area for 2 seconds that hits twice for 50% Power each',
+        'Hits twice for 65% Power each',
+      ],
     },
     {
       name: 'Crossfire',
       kind: 'extension',
       ranks: [
-        'Перша пробита ціль Piercing Volley отримує +8% від шкоди, яку отримала б після пробиття',
-        '+14%; кількість снарядів і пробиттів не змінюється',
+        'The first target Piercing Volley hits after piercing takes 8% more damage from the hit',
+        '14% more damage, with the same number of projectiles and pierces',
       ],
     },
     {
       name: 'Marked Quarry',
       kind: 'extension',
       ranks: [
-        'Piercing Volley позначає першу ціль на 4 с, наступний Heartseeker +10%',
+        'Piercing Volley marks the first target for 4 seconds. The next Heartseeker deals 10% more damage to it',
         'Heartseeker +20%',
       ],
     },
@@ -44,37 +47,37 @@ export const marksmanshipTalents = {
       name: 'Ricochet Shot',
       kind: 'ability',
       ranks: [
-        'Одна стріла влучає на 105% Power і відскакує один раз на 55% Power у межах 110 одиниць',
-        '125% і 70%; один відскок, без самоповтору',
+        'Fires one arrow for 105% Power that bounces once within 110 units for 55% Power',
+        '125% Power on the first hit and 70% Power on the single bounce. The arrow hits each target once',
       ],
     },
     {
       name: 'Heartseeker',
       kind: 'ability',
-      ranks: ['Одна ціль, 165% Power', '200% Power'],
+      ranks: ['Hits one target for 165% Power', '200% Power'],
     },
     {
       name: 'Clear Skies',
       kind: 'extension',
       ranks: [
-        'Перший імпульс Rain of Arrows +10% шкоди, якщо гравець стояв у момент касту',
-        '+18% лише першому імпульсу',
+        'The first Rain of Arrows pulse deals 10% more damage if you were standing still when you cast it',
+        '18% more damage on the first pulse only',
       ],
     },
     {
       name: 'Clean Finish',
       kind: 'extension',
       ranks: [
-        'Після вбивства Heartseeker наступний Piercing Volley за 5 с +10% шкоди',
-        '+18%; один заряд',
+        'After a Heartseeker kill, your next Piercing Volley within 5 seconds deals 10% more damage',
+        '18% more damage, with one charge',
       ],
     },
     {
       name: 'Perfect Sequence',
       kind: 'extension',
       ranks: [
-        'Два різні прямі активні таланти за 5 с дають Heartseeker +8% шкоди',
-        '+14%; один заряд і одна витрата',
+        'Using two different direct active talents within 5 seconds increases Heartseeker damage by 8%',
+        '14% more damage, with one charge consumed once',
       ],
     },
   ],

@@ -7,68 +7,74 @@ export const elementalTalents = {
       name: 'Living Thorns',
       kind: 'extension',
       ranks: [
-        'Перший прямий удар Druid по цілі з власним Roots +10% шкоди, раз на 3 с на ціль',
+        'Your first direct hit on a target affected by your Roots deals 10% more damage, once every 3 seconds per target',
         '+16%',
       ],
     },
     {
       name: 'Thorn Spear',
       kind: 'ability',
-      ranks: ['Основна ціль 130% Power', '160% Power'],
+      ranks: ['130% Power to the primary target', '160% Power'],
     },
     {
       name: 'Moonfall',
       kind: 'ability',
-      ranks: ['Зона 120, удар 120% Power до 4 цілей', 'Зона 150, 140% Power до 5'],
+      ranks: [
+        'Hits up to 4 targets for 120% Power in a 120-unit area',
+        'Hits up to 5 targets for 140% Power in a 150-unit area',
+      ],
     },
     {
       name: 'Overgrowth',
       kind: 'extension',
       ranks: [
-        'Перше влучання Moonfall по цілі з власним Roots завдає їй +8% шкоди',
-        '+14% першій такій цілі за каст',
+        'The first Moonfall hit against a target affected by your Roots deals 8% more damage',
+        '14% more damage to the first eligible target per cast',
       ],
     },
     {
       name: 'Forked Growth',
       kind: 'extension',
       ranks: [
-        'Thorn Spear б’є ще одну ближню до основної ціль на 35% первинної шкоди',
-        '50%; одна вторинна ціль',
+        'Thorn Spear hits one enemy near the primary target for 35% of the initial damage',
+        '50% of the initial damage to one secondary target',
       ],
     },
     {
       name: 'Vine Chain',
       kind: 'ability',
       ranks: [
-        'Пряме влучання 100% Power і один відскок 45% Power у межах 90 одиниць',
-        '120% і 60%; один відскок, без рекурсії',
+        'Hits for 100% Power and bounces once within 90 units for 45% Power',
+        '120% Power on the first hit and 60% Power on the single bounce',
       ],
     },
     {
       name: 'Wild Tempest',
       kind: 'ability',
-      ranks: ['3 зональні імпульси по 55% Power', '3 по 70% Power'],
+      ranks: ['Three area pulses deal 55% Power each', 'Three area pulses deal 70% Power each'],
     },
     {
       name: 'Natural Cycle',
       kind: 'extension',
       ranks: [
-        'Після Vine Chain наступний Thorn Spear протягом 4 с завдає +8% головній цілі',
-        '+14%; один заряд',
+        'After Vine Chain, your next Thorn Spear within 4 seconds deals 8% more damage to its primary target',
+        '14% more damage, with one charge',
       ],
     },
     {
       name: 'Lunar Bloom',
       kind: 'extension',
-      ranks: ['Moonfall дає +15% шкоди першому імпульсу Wild Tempest за 4 с', '+25%; один заряд'],
+      ranks: [
+        'Moonfall increases the damage of the first Wild Tempest pulse within 4 seconds by 15%',
+        '25% more damage, with one charge',
+      ],
     },
     {
       name: 'Lunar Focus',
       kind: 'extension',
       ranks: [
-        'Якщо перший імпульс Wild Tempest влучив тільки в одну ціль, він на 10% сильніший',
-        'На 18%; другий і третій імпульси без змін',
+        'If the first Wild Tempest pulse hits exactly one target, it deals 10% more damage',
+        '18% more damage on the first pulse only',
       ],
     },
   ],

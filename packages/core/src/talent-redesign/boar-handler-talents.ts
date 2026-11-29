@@ -7,68 +7,77 @@ export const boarHandlerTalents = {
       name: 'Boar Bond',
       kind: 'extension',
       ranks: [
-        'Відкриває постійного кабана; тестова шкода за удар ≈70% базового Bear за рівного спорядження',
-        'Шкода базової атаки кабана +12% до його рангу 1',
+        "Unlocks a permanent Boar. In testing, each hit deals about 70% of Bear's basic attack damage with equal gear",
+        "Boar's basic attacks deal 12% more damage than at rank 1",
       ],
     },
     {
       name: 'Tusk Bash',
       kind: 'ability',
-      ranks: ['Кабан б’є доступну ближню ціль; stun 0,6 с звичайній цілі', 'Stun 0,9 с; одна ціль'],
+      ranks: [
+        'Boar hits one target in melee range and stuns ordinary targets for 0.6 seconds',
+        'Stuns one target for 0.9 seconds',
+      ],
     },
     {
       name: 'Bristled Hide',
       kind: 'extension',
-      ranks: ['+10% Maximum Health кабана', '+20%'],
+      ranks: ['Boar gains 10% Maximum Health', '+20%'],
     },
     {
       name: 'Keen Scent',
       kind: 'extension',
       ranks: [
-        'Кабан переслідує ціль із власним Poison на 5% швидше у межах чинної зони полювання',
-        '+10% швидкості переслідування; зона не збільшується',
+        'Boar chases targets affected by your Poison 5% faster within its existing hunting area',
+        'Chases 10% faster within the same area',
       ],
     },
     {
       name: 'Stout Frame',
       kind: 'extension',
-      ranks: ['Розмір спрайта +10%', '+20%; без автоматичної зміни дальності або колізії'],
+      ranks: [
+        "Increases Boar's sprite size by 10%",
+        'Increases sprite size by 20%, with the same range and collision',
+      ],
     },
     {
       name: 'Recall Boar',
       kind: 'ability',
       ranks: [
-        'Кабан перериває власну атаку й 2 с повертається до власника з +20% швидкості руху',
-        '+30% швидкості й бар’єр 5% власного Maximum Health на 2 с; не воскресає',
+        'Boar interrupts its attack and returns to you for 2 seconds with 20% increased movement speed',
+        "30% increased movement speed and a barrier equal to 5% of Boar's Maximum Health for 2 seconds. Requires a living Boar",
       ],
     },
     {
       name: 'Tusk Sweep',
       kind: 'ability',
-      ranks: ['Дуга кабана, 100% його базового удару до 2 ворогів', '115% до 3 ворогів, без stun'],
+      ranks: [
+        'Boar sweeps up to 2 enemies for 100% of its basic attack damage',
+        '115% of basic attack damage to up to 3 enemies, without a stun',
+      ],
     },
     {
       name: 'Guarded Approach',
       kind: 'extension',
       ranks: [
-        'Перший прямий удар по кабану під час повернення слабший на 10%',
-        'На 18% слабший; один раз за команду',
+        'The first direct hit against Boar while it returns deals 10% less damage',
+        '18% less damage, once per command',
       ],
     },
     {
       name: 'Closing Tusk',
       kind: 'extension',
       ranks: [
-        'Перший базовий удар кабана після Tusk Bash +15% шкоди',
-        '+25%; один заряд на команду',
+        "Boar's first basic hit after Tusk Bash deals 15% more damage",
+        '25% more damage, with one charge per command',
       ],
     },
     {
       name: 'Tusk Discipline',
       kind: 'extension',
       ranks: [
-        'Tusk Sweep по цілі, яку кабан успішно оглушив за останні 4 с, має +12% шкоди',
-        '+20% цій цілі; контроль не подовжується',
+        'Tusk Sweep deals 12% more damage to a target Boar stunned in the last 4 seconds',
+        '20% more damage to that target, with the same stun duration',
       ],
     },
   ],

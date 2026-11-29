@@ -6,66 +6,81 @@ export const bloodlettingTalents = {
     {
       name: 'Open Wounds',
       kind: 'extension',
-      ranks: ['+20 в. п. до шансу Bleed базовою зброєю', '+35 в. п.'],
+      ranks: [
+        'Increases the Bleed chance of basic weapon attacks by 20 percentage points',
+        'Increases Bleed chance by 35 percentage points',
+      ],
     },
     {
       name: 'Rending Slash',
       kind: 'ability',
-      ranks: ['Удар 75% Power, 2 стеки Bleed на головну ціль', '95% Power, 3 стеки'],
+      ranks: [
+        'Hits for 75% Power and applies 2 stacks of Bleed to the primary target',
+        '95% Power and 3 stacks of Bleed',
+      ],
     },
     {
       name: 'Crimson Cyclone',
       kind: 'ability',
-      ranks: ['Один круговий удар, по 1 стеку до 4 цілей', 'По 2 стеки до 4 цілей'],
+      ranks: [
+        'One circular attack applies 1 stack of Bleed each to up to 4 targets',
+        'Applies 2 stacks of Bleed each to up to 4 targets',
+      ],
     },
     {
       name: 'Trailing Blood',
       kind: 'extension',
       ranks: [
-        'Якщо головна ціль уже має власний Bleed, Crimson Cyclone поновлює його щонайменше до 3 с',
-        'Поновлює щонайменше до 4 с',
+        'Crimson Cyclone refreshes your existing Bleed on the primary target to at least 3 seconds',
+        'Refreshes Bleed to at least 4 seconds',
       ],
     },
     {
       name: 'Serrated Edge',
       kind: 'extension',
       ranks: [
-        'Cleaving Strike додає 1 стек до основної цілі',
-        'Додає 1 стек також до першої вторинної',
+        'Cleaving Strike applies 1 stack of Bleed to the primary target',
+        'Also applies 1 stack of Bleed to the first secondary target',
       ],
     },
     {
       name: 'Blood Offering',
       kind: 'ability',
       ranks: [
-        'Позначає одну ціль з власним Bleed на 3 с; її наступний тик Bleed завдає +20% шкоди',
-        '+30% до наступних двох тиків за 3 с; повтор замінює ефект',
+        'Marks one target affected by your Bleed for 3 seconds. Its next Bleed tick deals 20% more damage',
+        '30% more damage on the next two Bleed ticks within 3 seconds. Recasting replaces the effect',
       ],
     },
     {
       name: 'Rupture',
       kind: 'ability',
-      ranks: ['Спожити до 2 власних стеків, по 30% Power за стек', 'До 3 стеків, по 35% Power'],
+      ranks: [
+        'Consumes up to 2 of your Bleed stacks for 30% Power per stack',
+        'Consumes up to 3 stacks for 35% Power per stack',
+      ],
     },
     {
       name: 'Contagious Wounds',
       kind: 'extension',
       ranks: [
-        'Якщо ціль помирає від Rupture, одна сусідня ціль у 90 одиницях отримує 1 стек Bleed',
-        'По 1 стеку до двох сусідніх ворогів; без ланцюга від смертей',
+        'If Rupture kills the target, applies 1 stack of Bleed to one nearby target within 90 units',
+        'Applies 1 stack each to up to two nearby enemies. Deaths from the spread cannot trigger it again',
       ],
     },
     {
       name: 'Bloodletting Mastery',
       kind: 'extension',
-      ranks: ['До 10 власних стеків Bleed на цілі', 'До 15 власних стеків Bleed на цілі'],
+      ranks: [
+        'You can apply up to 10 Bleed stacks to each target',
+        'You can apply up to 15 Bleed stacks to each target',
+      ],
     },
     {
       name: 'Deep Cuts',
       kind: 'extension',
       ranks: [
-        'Перший тик після накладання 5-го власного стека Bleed завдає +15% шкоди, раз на 6 с на ціль',
-        '+25%; той самий поріг за будь-якої межі 5/10/15',
+        'The first tick after you apply your fifth Bleed stack deals 15% more damage, once every 6 seconds per target',
+        '25% more damage. The fifth stack triggers the bonus at caps of 5, 10, or 15',
       ],
     },
   ],

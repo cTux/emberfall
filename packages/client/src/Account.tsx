@@ -57,14 +57,14 @@ function NicknameDialog({
             const result = await response.json();
 
             if (!response.ok) {
-              throw new Error(result.error ?? 'Could not save nickname.');
+              reportError(result.error ?? 'Could not save nickname.');
+
+              return;
             }
 
             onSaved(result);
-          } catch (cause) {
-            reportError(
-              cause instanceof Error ? cause.message : 'Could not save nickname. Try again.',
-            );
+          } catch {
+            reportError('Could not save nickname. Try again.');
           } finally {
             setPending(false);
           }

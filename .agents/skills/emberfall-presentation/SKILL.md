@@ -14,6 +14,7 @@ Choose the existing owner: Canvas world rendering in client helpers, screen/netw
 - Preserve cache lifetime and offscreen culling. Keep high-frequency actor drawing out of React state.
 - Keep gameplay warnings readable at every graphics preset. Settings and effects must not change collision or simulation.
 - Preserve text-entry/modal input boundaries, keyboard focus, reduced motion, audio gesture unlock and hidden-tab behavior.
+- Apply the [in-game language rule](../../../docs/specs/interface-and-audio.md#in-game-language) to labels, tooltips, accessibility text, and messages. Review the final rendered copy, including strings supplied by core content or the server.
 - Progression feedback must not take focus, require a choice or block controls; see [PROG-01](../../../docs/specs/progression.md).
 - Keep imported asset provenance and shipped credits in sync with [asset guidance](../../../docs/assets.md).
 
