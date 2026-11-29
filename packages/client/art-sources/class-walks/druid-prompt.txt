@@ -1,0 +1,15 @@
+Use case: identity-preserve. Generate a SIX FRAME RIGHT-FACING walking animation sprite sheet of the exact hooded olive-green druid in reference 1, using reference 2 as diagnostic continuity. Only the RIGHT-facing side profile, facing screen RIGHT in every frame. This is a new sheet with SIX COLUMNS and ONE ROW. All 6 characters share identical head size, torso dimensions, upright height and baseline. Actual transparent RGBA background, no ground shadows or labels.
+
+Approved identity: short druid, deep olive hood with pale nose pointed right, layered leaf cloak, cream sleeves and shirt, gold round belt clasp, brown trousers and thick brown boots. Leafy crooked wooden staff with green gem held in anatomical right hand (the NEAR arm, clearly visible on right-facing character). Same restrained olive/brown/cream palette and crisp shaded painted fantasy sprite style as approved atlas. Do not shrink body or legs compared to its approved idle frame.
+
+CRITICAL LEG IDENTITY: The NEAR/right leg is LIGHT warm brown and stays that color; the FAR/left leg is DARK brown and stays that color. The near thigh visually occludes far thigh when crossing. Draw exactly two complete legs, connected at hips and clearly visible below parted cloak hem.
+
+Draw these 6 distinct ordered poses left to right:
+1 CONTACT A: LIGHT NEAR boot extends FORWARD to screen RIGHT with heel down, DARK FAR boot extends BACKWARD to screen LEFT with toe down. Wide grounded stride.
+2 RECOIL A: LIGHT NEAR leg forward is bent under weight, DARK FAR boot lifts from behind.
+3 PASSING A: LIGHT NEAR boot supports directly below pelvis, DARK FAR knee and boot lift FORWARD to screen RIGHT, crossing in front direction but behind the near shin in overlap.
+4 CONTACT B: reverse support completely. DARK FAR boot extends FORWARD to screen RIGHT with heel down. LIGHT NEAR boot extends BACKWARD to screen LEFT with toe down. The foreground light leg goes LEFT, not right. This must visibly differ from frame 1.
+5 RECOIL B: DARK FAR leg forward is bent under weight. LIGHT NEAR boot lifts behind to screen LEFT.
+6 PASSING B: DARK FAR boot supports directly below pelvis, LIGHT NEAR knee/boot lifts FORWARD to screen RIGHT, overlapping in front of dark shin.
+
+Keep foot floor level the same across all six poses, mild body bob only. Staff remains in right near hand with subtle swing. Frame 6 loops smoothly to frame 1. Ensure no repeated first-half poses in second half. Do not reverse facing, do not mirror whole sprites, do not move staff to other hand. Six equal square cells with generous transparent gutters. Requested source size 1536x256 or larger equivalent wide sheet.
