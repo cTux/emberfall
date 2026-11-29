@@ -67,6 +67,11 @@ pause and background controls. Raw sheets and prompts remain with the assets.
 with travel, pause, speed and frame controls. Walking must visibly alternate
 planted and lifted feet, including beneath robes. Torso changes alone do not count.
 
+The revised walks cover Warrior down and up, Ranger up and both side views,
+and Druid right. See the [generated source art and packaging notes](../../../packages/client/art-sources/class-walks/README.md).
+
+![Before and after at desktop preview size and game size](../../images/class-walk-comparison.gif)
+
 Animation selection follows the existing movement and confirmed/predicted action
 timestamps, never changes simulation timing, and uses the same frame for sprite
 and shadow/hit masks. Direction changes must not crop sprites or expose another

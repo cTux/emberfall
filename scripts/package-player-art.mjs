@@ -7,12 +7,18 @@ import { matchPlayerPalette } from './art/match-player-palette.mjs';
 // Art and handedness are authored in the sources; packaging locks walk colors
 // to the standing pose so separately generated sheets cannot change materials.
 const root = 'packages/client/public/assets/wardrobe-style';
+const revisedWalks = 'packages/client/art-sources/class-walks';
 // Row counts and approved direction IDs match the shipped source sheets; keep approved art unchanged.
 const classes = {
-  warrior: { rows: 9, extraRows: 3, approved: [2, 3] },
-  ranger: { rows: 10, extraRows: 0, approved: [0] },
+  warrior: {
+    rows: 9,
+    extraRows: 3,
+    approved: [2, 3],
+    repair: `${revisedWalks}/warrior-packed.png`,
+  },
+  ranger: { rows: 10, extraRows: 0, approved: [0], repair: `${revisedWalks}/ranger-packed.png` },
   mage: { rows: 10, extraRows: 1, approved: [] },
-  druid: { rows: 10, extraRows: 10, approved: [] },
+  druid: { rows: 10, extraRows: 10, approved: [], repair: `${revisedWalks}/druid-packed.png` },
 };
 // Two-space JSON keeps generated atlas metadata consistent with the committed assets.
 const METADATA_INDENT = 2;
@@ -23,7 +29,7 @@ try {
   for (const [name, config] of Object.entries(classes)) {
     const source = await readFile(`${root}/${name}-complete.png`);
     const stride = await readFile(`${root}/${name}-stride.png`);
-    const repair = await readFile(`${root}/${name}-stride-revised.png`);
+    const repair = await readFile(config.repair ?? `${root}/${name}-stride-revised.png`);
     const extra = config.extraRows ? await readFile(`${root}/${name}-extra.png`) : null;
     const isolated = await page.evaluateHandle(isolatePlayerFrames, {
       source: source.toString('base64'),
