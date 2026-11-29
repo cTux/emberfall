@@ -21,7 +21,7 @@ export function tickPlayerCombat(
   tickTalentEffects(scene, alive, now);
 
   for (const player of alive) {
-    const stats = context.rules.characterStats(player);
+    const stats = context.rules.characterStats(player, now);
     player.attackTargetId =
       player.autoTarget === false
         ? undefined

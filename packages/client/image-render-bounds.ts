@@ -44,5 +44,14 @@ export const IMAGE_RENDER_BOUNDS: Readonly<Record<string, readonly [number, numb
   'talents/ranger-icons.png': [600, 720],
   'talents/mage-icons.png': [600, 720],
   'talents/druid-icons.png': [600, 720],
+  // A packed 112px visible sprite needs the 128px cell at twice the largest rendered size.
+  'talents/redesign/boar.png': [512, 512],
+  'talents/redesign/elemental.png': [512, 512],
+  'talents/redesign/imp.png': [384, 384],
+  // Uniform five-by-eight icon cells retain two pixels per 52px action icon.
+  'talents/redesign/warrior-icons.png': [520, 832],
+  'talents/redesign/ranger-icons.png': [520, 832],
+  'talents/redesign/mage-icons.png': [520, 832],
+  'talents/redesign/druid-icons.png': [520, 832],
   'action-bar/clear.png': [104, 104],
 };

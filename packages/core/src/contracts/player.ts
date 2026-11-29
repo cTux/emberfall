@@ -20,6 +20,7 @@ export interface Player extends CharacterProgress {
     abilities: Record<string, { damage: number; dps: number }>;
   };
   bear?: Bear;
+  imp?: Bear;
   classId?: ClassId;
   classes?: Record<ClassId, CharacterProgress>;
   id: string;
@@ -32,6 +33,9 @@ export interface Player extends CharacterProgress {
   /** Last processed manual request and the request that started the current attack. */
   castSeq?: number;
   talentCooldowns?: Record<string, number>;
+  talentBuffIndicators?: Record<string, number>;
+  talentHealthBonus?: number;
+  talentSpeed?: { fraction: number; until: number };
   attackId?: number;
   attackAngle?: number;
   attackTargetId?: number;
@@ -55,7 +59,11 @@ export interface CombatTotal {
   perSecond: number;
 }
 export interface Bear {
+  talentBuffIndicators?: Record<string, number>;
+  talentHealthBonus?: number;
+  species?: 'bear' | 'boar' | 'elemental' | 'imp';
   size?: number;
+  renderSize?: number;
   range?: number;
   id: string;
   name: string;

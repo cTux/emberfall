@@ -10,15 +10,17 @@ export function companionShadows(
   const casters: Caster[] = [];
 
   for (const player of players) {
-    if (!player.bear) {
-      continue;
-    }
+    for (const companion of [player.bear, player.imp]) {
+      if (!companion) {
+        continue;
+      }
 
-    const point = project(player.bear.x, player.bear.y);
-    const caster = companionCaster(player.bear, point.x, point.y, now, `bear:${player.id}`);
+      const point = project(companion.x, companion.y);
+      const caster = companionCaster(companion, point.x, point.y, now, companion.id);
 
-    if (caster) {
-      casters.push(caster);
+      if (caster) {
+        casters.push(caster);
+      }
     }
   }
 

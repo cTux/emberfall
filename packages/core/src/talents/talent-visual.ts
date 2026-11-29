@@ -10,6 +10,8 @@ export function talentVisual(
   column: number,
   point: { x: number; y: number },
   now: number,
+  durationMs = TALENT_VISUAL_MS,
+  redesignEffect = false,
 ) {
   appendSceneEntities(scene, 'explosions', {
     ownerId: player.id,
@@ -19,6 +21,7 @@ export function talentVisual(
     at: now,
     talentClass: player.classId ?? 'warrior',
     talentColumn: column,
-    durationMs: TALENT_VISUAL_MS,
+    redesignEffect,
+    durationMs,
   });
 }

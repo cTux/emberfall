@@ -1,2 +1,2 @@
-// Version two identifies the current tree layout; older allocations must be refunded.
-export const TALENT_VERSION = 2;
+// Version three separates the redesigned four-column allocations from the old three-column IDs.
+export const TALENT_VERSION = 3;

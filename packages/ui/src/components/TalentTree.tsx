@@ -26,6 +26,13 @@ export interface TalentTreeProps {
   onLearn: (id: string) => void;
 }
 export function TalentTree({ nodes, points, columns = [], onLearn }: TalentTreeProps) {
+  const columnCount = nodes.reduce(
+    (count, node) => {
+      return Math.max(count, node.column + 1);
+    },
+    Math.max(1, columns.length),
+  );
+
   return (
     <Stack spacing={2}>
       <Typography role='status'>
@@ -35,7 +42,7 @@ export function TalentTree({ nodes, points, columns = [], onLearn }: TalentTreeP
         data-talent-map
         sx={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+          gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
           gap: 1,
           overflowWrap: 'anywhere',
         }}

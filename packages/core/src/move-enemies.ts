@@ -7,6 +7,7 @@ import { forestDistance, FOREST, forestTrees, moveForestActor } from './scene.ts
 import { ENEMY_RULES } from './definitions/entities/enemies.ts';
 import { AILMENT_DEFINITIONS } from './definitions/effects/ailments.ts';
 import { COLLISION } from './definitions/collision.ts';
+import { combatMemory } from './talent-redesign/combat-memory.ts';
 
 // Existing forty-pixel spatial bins cover neighboring crowd bodies without scanning every enemy.
 // The 120-by-64 key grid preserves the established wrapping/hash behavior.
@@ -101,13 +102,11 @@ export function moveEnemies(
       enemy.debuffs?.some((d) => {
         return d.kind === 'roots' && d.expiresAt > now;
       });
-    const distance = Math.min(
-      stats.speed *
-        speedMultiplier *
-        dt *
-        (rooted ? 1 - (AILMENT_DEFINITIONS.roots.slowFraction ?? 0) : 1),
-      targetDistance,
+    const slow = Math.max(
+      rooted ? (AILMENT_DEFINITIONS.roots.slowFraction ?? 0) : 0,
+      combatMemory.slowFraction(enemy, now),
     );
+    const distance = Math.min(stats.speed * speedMultiplier * dt * (1 - slow), targetDistance);
     const steps = Math.max(1, Math.ceil(distance / ENEMY_STEP_PIXELS));
 
     for (let step = 0; step < steps && distance > 0; step++) {

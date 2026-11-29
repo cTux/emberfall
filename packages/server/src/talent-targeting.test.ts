@@ -2,10 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  talentNodeId,
-  learnTalent,
   castTalentAbility,
-  resetTalents,
   TRAINING_ZONES,
   FOREST,
   tickCompanion,
@@ -15,55 +12,31 @@ import { modelHitbox } from '../../core/src/hitboxes.ts';
 
 import { hero, arena, ability } from './talents.fixture.ts';
 
-test('learned Pack Howl boosts Bear size, claw reach and health at either rank until reset', () => {
-  for (const training of [false, true]) {
-    for (const learned of [1, 2]) {
-      const player = hero('druid'),
-        scene = arena();
-      player.scene = training ? undefined : 'forest';
-      scene.training = training;
-      tickCompanion(player, scene, 10000, 0);
-      const bear = player.bear!;
-      const baseHealth = player.maxHitpoints * 1.5;
-      assert.equal(bear.maxHitpoints, baseHealth);
-      bear.hitpoints = baseHealth - 20;
-      assert.equal(bear.size, 48);
-      assert.equal(companionStats(player).range, 75);
-
-      for (let i = 0; i < learned; i++) {
-        learnTalent(player, talentNodeId('druid', 1, 3));
-      }
-
-      // No cast or action-bar assignment is needed; test the wrapped outer edge.
-      player.x = bear.x = FOREST.width - 40;
-      scene.enemies = [{ id: 1, x: 72, y: bear.y + 6, angle: 0, hitpoints: 1000 }];
-      tickCompanion(player, scene, 11000, 0);
-      assert.equal(bear.size, 96);
-      assert.equal(bear.maxHitpoints, baseHealth * 1.3);
-      assert.equal(bear.hitpoints, baseHealth * 1.3 - 20);
-      assert.equal(bear.range, 97.5);
-      assert.equal(companionStats(player).manualRange, 97.5);
-      assert.equal(modelHitbox(bear).radius, 48);
-      assert(scene.enemies[0].hitpoints < 1000, 'claws hit beyond the base 75-unit reach');
-      bear.hitpoints = 0;
-      bear.resurrectAt = 12000;
-      tickCompanion(player, scene, 12000, 0);
-      assert.equal(bear.maxHitpoints, baseHealth * 1.3);
-      assert.equal(bear.hitpoints, baseHealth * 1.3);
-      assert.equal(bear.size, 96);
-      assert.equal(bear.range, 97.5);
-      player.coins = 50;
-      resetTalents(player);
-      scene.enemies[0].hitpoints = 1000;
-      tickCompanion(player, scene, 13000, 0);
-      assert.equal(bear.maxHitpoints, baseHealth);
-      assert.equal(bear.hitpoints, baseHealth);
-      assert.equal(bear.size, 48);
-      assert.equal(bear.range, 75);
-      assert.equal(modelHitbox(bear).radius, 24);
-      assert.equal(scene.enemies[0].hitpoints, 1000, 'reset removes the extended claw reach');
-    }
-  }
+test('Pack Howl taunts enemies toward Bear while keeping its base size and reach', () => {
+  const player = hero('druid'),
+    scene = arena();
+  tickCompanion(player, scene, 1000, 0);
+  const bear = player.bear!;
+  ability(player, 1, 2, 2);
+  assert(
+    castTalentAbility(
+      scene,
+      player,
+      {
+        slot: 0,
+        classId: 'druid',
+        epoch: scene.id,
+        aimX: 1050,
+        aimY: 1000,
+      },
+      1100,
+    ),
+  );
+  assert.equal(scene.enemies[0].challengedBy, bear.id);
+  assert.equal(scene.enemies[0].challengedUntil, 4100);
+  assert.equal(modelHitbox(bear).radius, 24);
+  assert.equal(companionStats(player).range, 75);
+  assert.equal(bear.maxHitpoints, 150);
 });
 
 test('talent auto-target selects a living enemy in range across seams and preserves manual aim', () => {

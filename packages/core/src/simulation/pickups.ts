@@ -3,6 +3,7 @@ import { wrappedDelta, wrap } from '@emberfall/core/geometry';
 import { FOREST, forestDistance } from '../scene.ts';
 import { addItem, INVENTORY_SLOTS } from '../inventory.ts';
 import type { Player, SceneState } from '@emberfall/core/contracts';
+import { partyTalentBuffs } from '../talent-redesign/party-talent-buffs.ts';
 
 export function tickPickups(scene: SceneState, players: Player[], now: number, dt: number) {
   const collectors = players.filter((p) => {
@@ -47,7 +48,8 @@ export function tickPickups(scene: SceneState, players: Player[], now: number, d
     if (distance <= PICKUP_RULES.collectRadius || distance - travel <= PICKUP_RULES.collectRadius) {
       if (drop.kind === 'experience') {
         for (const player of collectors) {
-          player.experience += drop.amount ?? 1;
+          player.experience +=
+            (drop.amount ?? 1) * (1 + partyTalentBuffs.value(player, 'experience', now, scene));
         }
       } else if (drop.kind === 'item' && drop.itemId) {
         addItem((target.backpack ??= []), {

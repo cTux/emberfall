@@ -3,7 +3,6 @@ import { COLLISION } from '../definitions/collision.ts';
 import { game, type createGame } from '../game.ts';
 import { DEFAULT_TACTICS, PERCENT } from '@emberfall/core/contracts';
 import { wrappedDelta, wrap } from '@emberfall/core/geometry';
-import { talentNodeId, talentRank } from '../talent-tree.ts';
 import { BEAR_DEFINITION } from '../definitions/entities/companions.ts';
 import { FOREST, forestDistance } from '../scene.ts';
 import { ARENA, moveActor } from '../world.ts';
@@ -13,11 +12,12 @@ import { companionDecisions, decideCompanion } from './companion-decision.ts';
 import { PLAYER_ATTACK_DURATION } from './constants.ts';
 import { nearestEnemyAngle } from './aim.ts';
 import { slash } from './melee.ts';
+import { partyTalentBuffs } from '../talent-redesign/party-talent-buffs.ts';
+import { tickTalentCompanions } from '../talent-redesign/tick-talent-companions.ts';
+import { redesignRank } from '../talent-redesign/redesign-rank.ts';
 
-// The middle-column fourth row owns the druid bear-growth talent in the saved talent grid.
-const BEAR_GROWTH_NODE = { column: 1, row: 3 } as const;
-// The growth talent doubles the existing forty-eight-pixel bear model.
-const COMPANION_SIZE = { normal: 48, grown: 96 } as const;
+// Preserve the Bear's 48-unit damage body throughout Beastbond.
+const BEAR_SIZE = 48;
 // Existing distance presets map the tactics labels to increasing hundred-pixel hunt bands.
 const COMPANION_HUNT_RADIUS = { close: 100, medium: 200, far: 300 } as const;
 // Ignore sub-millipixel movement so numerical jitter does not play walking animations.
@@ -31,6 +31,14 @@ export function tickCompanion(
   dt: number,
   context: Game = game,
 ) {
+  if (redesignRank(player, 'Boar Bond') || redesignRank(player, 'Elemental Bond') || player.imp) {
+    tickTalentCompanions(player, scene, now, dt, context);
+
+    if (player.classId !== 'druid') {
+      return;
+    }
+  }
+
   if (!context.registries.classes.require(player.classId ?? 'warrior').companion) {
     player.bear = undefined;
 
@@ -47,19 +55,17 @@ export function tickCompanion(
     returning: false,
   });
   bear.moving = false;
-  const stats = context.rules.companionStats(player);
+  const stats = context.rules.companionStats(player, now);
   bear.range = stats.range;
-  bear.size =
-    talentRank(player, talentNodeId('druid', BEAR_GROWTH_NODE.column, BEAR_GROWTH_NODE.row)) > 0
-      ? COMPANION_SIZE.grown
-      : COMPANION_SIZE.normal;
+  bear.size = BEAR_SIZE;
   const max = stats.maxHitpoints;
 
   if (bear.hitpoints > 0) {
-    bear.hitpoints = Math.min(max, bear.hitpoints + Math.max(0, max - bear.maxHitpoints));
+    bear.hitpoints += Math.max(0, max - partyTalentBuffs.unbuffedMaximum(bear));
   }
 
-  bear.maxHitpoints = max;
+  partyTalentBuffs.reconcileHealth(bear, now, scene, max);
+  bear.hitpoints = Math.min(bear.hitpoints, bear.maxHitpoints);
 
   if (bear.hitpoints <= 0) {
     companionDecisions.delete(bear);

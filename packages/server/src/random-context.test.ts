@@ -171,7 +171,7 @@ test('scheduled talent hits retain the casting context', (t) => {
     scene = arena();
   scene.training = true;
   scene.enemies.push({ id: 1, x: 1050, y: 1000, angle: 0, hitpoints: 1000 });
-  const id = talentNodeId('warrior', 0, 3);
+  const id = talentNodeId('warrior', 0, 2);
   learnTalent(player, id);
   assert.equal(talentRank(player, id), 1);
   equipTalent(player, 0, id);
@@ -193,5 +193,5 @@ test('scheduled talent hits retain the casting context', (t) => {
   const before = scene.enemies[0].hitpoints;
   tickTalentEffects(scene, [player], 2000);
   assert(scene.enemies[0].hitpoints < before);
-  assert(draws >= 3, 'all scheduled critical rolls use the captured context');
+  assert(draws >= 2, 'all scheduled critical rolls use the captured context');
 });

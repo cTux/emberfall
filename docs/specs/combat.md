@@ -40,7 +40,19 @@ projectile collection and launch-time damage. Training retains base behavior.
 
 Each Druid has a permanent companion named Bear in village and forest, with its own health bar and 1.5x the player's maximum HP. By default, Bear targets and chases the nearest living enemy within 200 units of its owner, using its 75-unit forward slash geometry and the owner's equipment-derived damage and cadence. Bear moves at player speed for chasing, returning, and dodging in both areas. Bear approaches an 80-unit gap instead of the enemy center, retreats to restore that spacing when enemies close in, and prioritizes escaping telegraphed attack circles and sidestepping projectiles predicted to pass within 30 units in the next 0.35 seconds. Bear chooses its target and movement destination once per second, then moves smoothly toward that point; short warnings between decisions, hazards, and blocked escape routes can still damage Bear. Movement retains tree avoidance; village buildings, wardrobe and torch posts do not block the companion. A companion created, resurrected or teleported inside a trunk can move out without entering trees from outside. Its walking animation plays only while it moves. Beyond its selected combat radius (200 units by default) of wrapped distance from its owner it stops attacking and returns; within 20 units it resumes hunting on its next decision. Beyond 500 pixels it immediately teleports to its owner, using wrapped distance in both areas. Party healing abilities can target living injured Bears, comparing their health percentage alongside players and using each Bear's position for range. Enemies can target and damage Bear with melee and projectiles; death schedules full-health resurrection at the owner exactly five seconds later. A dead owner suspends hunting. Companion state is temporary, server-owned Player state, interpolated in snapshots and repositioned on area transfers; character saves continue to persist class progress, with fresh Druid progress added automatically to older saves.
 
-In the new runtime, Warrior has a 75-unit base slash range. Bear inherits the player's equipment stats, including power, attack speed, critical chance and multiplier, and armor, with physical damage, a base 75-pixel claw range (97.5 while Pack Howl is learned) and 1.5× the player's maximum HP (multiplied by 1.3 while either rank of Pack Howl is learned). Bear moves at player speed. Each claw hit has a 10% chance to inflict the same stacking five-second bleed as Warrior; damage and bleed credit the owner. An unarmed owner gives Bear no weapon attack. Tactics (T) can change the owner hunt/return radius, target priorities, stance and hazard avoidance; see [UI-01](interface/hud.md#tactics). The 80-unit spacing, decision timing, 500-unit teleport tether and resurrection rules remain the same.
+In the new runtime, Warrior has a 75-unit base slash range. Bear inherits the player's equipment stats, including power, attack speed, critical chance and multiplier, and armor, with physical damage, a base 75-pixel claw range and 1.5× the player's maximum HP. Bear moves at player speed. Each claw hit has a 10% chance to inflict the same stacking five-second bleed as Warrior; damage and bleed credit the owner. An unarmed owner gives Bear no weapon attack. Tactics (T) can change the owner hunt/return radius, target priorities, stance and hazard avoidance; see [UI-01](interface/hud.md#tactics). The 80-unit spacing, decision timing, 500-unit teleport tether and resurrection rules remain the same.
+
+Beastbond grants Bear commands including Pounce and Pack Howl. Pack Howl
+taunts eligible enemies toward Bear for a limited duration and gives Bear
+a temporary barrier. It keeps Bear's base size, health and claw range.
+
+A Ranger can learn Boar Bond for a persistent melee Boar. A Mage can learn
+Elemental Bond for a persistent Fire Elemental and separately summon a
+temporary ranged Imp. Boar's stun, the Elemental's optional slow aura
+and the Imp's separately credited fireball damage use distinct effects.
+Persistent companions can be healed and can receive compatible party
+buffs at their own positions. Imp is temporary, and the owner's party
+buffs are excluded from its launch-time damage snapshot.
 
 ## COMBAT-04 — Training
 
@@ -61,7 +73,7 @@ target's remaining HP. Fully absorbed hits and zero-damage effects emit no damag
 number. Floating numbers round to whole numbers with a minimum of 1 for positive
 damage, including finishing hits against targets with less than 1 HP remaining.
 
-In the new runtime, players, enemies, training dummies and Bear have one circular damage hitbox centered on the whole visible model. Its diameter matches the rendered model size (48 units for players and base Bear, 96 for Bear while Pack Howl is learned; 32–68 for enemy archetypes). Projectiles and melee overlap these bodies using wrapped geometry in both forest and training. Debug mode draws the same damage bodies without feet or projectile terrain overlays. Movement separation and terrain avoidance retain their existing rules; player movement still passes through scenery. Decorative scenery remains non-damageable.
+In the new runtime, players, enemies, training dummies and Bear have one circular damage hitbox centered on the whole visible model. Its diameter matches the rendered model size (48 units for players and Bear; 32–68 for enemy archetypes). Projectiles and melee overlap these bodies using wrapped geometry in both forest and training. Debug mode draws the same damage bodies without feet or projectile terrain overlays. Movement separation and terrain avoidance retain their existing rules; player movement still passes through scenery. Decorative scenery remains non-damageable.
 
 ## New-runtime equipment
 

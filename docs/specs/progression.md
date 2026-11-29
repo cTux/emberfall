@@ -35,93 +35,48 @@ displays server-confirmed progress and uses the shared requirement formula.
 
 ## PROG-03 — Talents
 
-Each class has three independent columns with ten rows. Rows unlock at normal
-levels 1, 2, 4, 6, 8, 10, 12, 14, 16 and 18. Every talent has two ranks, costing
-one point per rank. There are no prerequisite nodes or required column spending;
-extensions may be purchased before the abilities they affect. Talents change
-combat mechanics rather than permanently increasing character stats.
+Each class has four specialization columns and ten rows, one node per column
+per row. The first row is available immediately. Rows then unlock at levels
+3, 5, 7, 9, 11, 13, 15, 17 and 19. Both ranks cost one point each. No node
+requires another allocation. An extension that names an ability takes effect
+when that ability is used. The four nodes that depend on the separate 5/10/15
+ailment-cap feature are visible and locked until that feature is integrated.
 
-The earned point budget equals normal level, including one point at level 1 and
-20 at level 20; paragon grants none. Unspent points equal that budget minus valid
-spent ranks. N or the HUD opens the voluntary three-column window. Each node
-shows its rank and level, with themed tooltips describing both ranks and affected
-abilities. Level-up never opens this window or waits for allocation.
-Only learned talents have a visible card border. Unlearned talents have no visible
-card border, whether available or locked; keyboard focus remains outlined.
-Active ability icons have a blue outline and an active-ability tooltip hint;
-passive icons keep their existing presentation. Both the tree and action bar
-crop artwork to its authored frame, without neighboring icon strips.
+The earned budget equals normal level, including one point at level 1 and
+20 at level 20. Paragon adds no points. Opening N and spending points are
+voluntary. A level-up keeps movement, targeting and attacking available.
+Active abilities are learned at rank 1 and improved at rank 2. The four action
+slots can independently equip learned abilities, and duplicate assignments
+share the ability's server cooldown. Left-click or F2 opens the picker and
+RMB toggles eligible automatic casts. The four party buffs require manual
+casting. Training uses the same combat rules and grants no rewards.
 
-![Verified talent window with blue active-ability frames](../images/talent-icon-alignment.png)
+| Class   | Specializations                                             | Manual party buff, rank 1 / rank 2                          |
+| ------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
+| Warrior | Weapon Mastery, Bloodletting, Guardian, Battlefield Command | Power Shout, +1 / +2 Power                                  |
+| Ranger  | Marksmanship, Venom, Fieldcraft, Boar Handler               | Precision Call, +2.5 / +5 percentage points Critical Chance |
+| Mage    | Fire, Arcane, Frost, Summons                                | Scholar’s Insight, +25% / +50% personal XP                  |
+| Druid   | Elemental, Beastbond, Restoration, Trailwarden              | Vital Canopy, +10% / +20% Maximum Health                    |
 
-Every column has abilities in rows unlocked at levels 2, 6, 10 and 14. Rank 1
-unlocks an ability; rank 2 improves its effects. Left-clicking an action-bar slot,
-or pressing F2 while it is focused, opens an icon picker of learned abilities and an equally sized generated red X
-clear tile. Names remain available in tooltips and accessible labels. Four slots can be assigned independently. Cooldowns belong to the
-ability, so assigning it to another slot or to multiple slots cannot bypass its
-cooldown. Assignments and ranks save independently per class; the server validates
-ownership, life, class, area epoch, training eligibility and cooldowns.
+Party buffs select the caster and nearby living party members and eligible
+permanent companions when cast. Selection checks each combatant's own
+position with a 1,000-unit wrapped range. Buffs last 15 seconds and have a
+30-second base cooldown with a 22.5-second floor. A stronger same-name rank
+replaces a weaker rank, an equal rank refreshes, and a weaker rank cannot
+refresh a stronger one. Mage XP applies at the grant event to the player
+receiving kill credit or shared-shard XP, including fractional amounts.
+Temporary Maximum Health adds the difference to current and maximum HP.
+On removal it subtracts the temporary portion and leaves living targets at
+a minimum of 1 HP. The temporary Imp receives no party buff.
 
-Right-clicking an equipped ability toggles its browser-saved auto-cast choice.
-The saved Auto-attack option (F) is the master switch; disabling it pauses talent
-auto-casts without clearing those choices. RMB on the base ability toggles that
-master switch. Enabled abilities show an animated dashed border, steady under
-reduced motion. Manual casts use 1-4. Talent auto-casts request the existing
-server-validated cast at most once per slot per 250 ms when ready, alive, equipped,
-and in the forest or training area. Open game windows and the picker, unavailable
-connections, and hidden tabs pause requests. With auto-target enabled, the server
-aims talent casts at a living enemy within the ability's registered range using
-the caster's Offensive Tactics (nearest first by default),
-using wrapped distance in forest and training. With auto-target disabled or no
-eligible enemy, casts use cursor aim. Self-centered and ally-healing effects retain
-their existing targeting rules.
+At the village bullseye, a reset costs one account coin per normal level and
+clears ranks and equipped actions after a successful save. Allocation version
+3 refunds previous talent trees once for every saved class, including on first
+load of an old character. It keeps identity, levels, Paragon, XP, equipment,
+inventory and account currency. Invalid ranks, cross-class allocations and
+over-budget saves are rejected or refunded by the existing validation path.
 
-![Verified icon picker and generated red clear tile](../images/action-bar-icon-picker.png)
-
-Warrior columns are Weapon Mastery, Bloodletting and Guardian. Open Wounds adds
-20 or 35 percentage points to the existing weapon Bleed chance. Ranger columns
-are Marksmanship, Venom and Survival; Mage columns are Fire, Arcane and Frost
-Ward; Druid columns are Nature Magic, Beastbond and Restoration. Every third
-column provides defensive effects. Beastbond commands require a living Bear.
-Learning either rank of Pack Howl permanently doubles Bear's rendered size and
-damage-body diameter and multiplies its claw range (75 to 97.5 units) and maximum HP by 1.3,
-without requiring a cast or action-bar assignment. The bonuses do not stack at
-rank 2, survive resurrection, and disappear when talents are reset. Its cast
-still heals Bear and roots nearby ordinary enemies.
-
-![Pack Howl size, range and health concept, not a gameplay capture](../images/pack-howl-bear.svg)
-
-Effects use shared authoritative forest/training combat and wrapped geometry;
-training never grants rewards. Cast feedback uses class/column animation sheets
-and particles from confirmed events. The catalog and tooltips define the current
-rank effects; they are initial balance values.
-
-Targeted healing chooses a living injured party member or Bear companion according
-to Defensive Tactics (lowest remaining health percentage first by default) within
-the effect's wrapped radius, including the
-caster and their Bear. Bears use their own position and maximum HP and their owner's party, area and run membership. Equal percentages retain player order, checking each player before their Bear. Mending Seed and Renewal use
-their registered 700-unit range around the caster; Healing Grove chooses one
-recipient per second within 200 units of its fixed cast position. Healing
-opportunities choose one recipient within 60 units of the consumed enemy.
-Disconnected players, players in other areas or forest runs and players outside the caster's party
-are excluded. Tactics can exclude companions, prefer self/players, and set an
-automatic healing threshold; manual casts and later healing pulses ignore that
-threshold. Solo players can heal themselves. Passive self-healing and Bear's
-own heal retain their dedicated recipients; Renewal's damage reduction stays
-on the caster. No eligible recipient means no healing, without refunding the cast.
-
-![Healing target selection concept, not a gameplay capture](../images/healing-target-selection.svg)
-
-At the village bullseye, a talent reset costs one account coin per normal level
-of the active class. A level 12 character pays 12 coins regardless of paragon.
-The character must be alive and within range. The server saves the new balance
-and talent state before publishing them. Reset refunds spent ranks and clears
-equipped abilities. Existing ability cooldowns remain.
-Allocation version 2 refunds all old talent trees once, for every saved class,
-including offline players when their save is loaded. Normal level, paragon, XP,
-items, account currency and identity are preserved. Invalid class allocations,
-locked ranks and over-budget records are refunded rather than granting effects.
-The migration is idempotent, so new valid allocations survive later loads.
+See the combat feature guide for the specialization effects and artwork.
 
 ## Acceptance for any future implementation
 

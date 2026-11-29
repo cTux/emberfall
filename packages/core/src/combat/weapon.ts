@@ -1,3 +1,4 @@
+import { TALENT_VERSION } from '../talent-version.ts';
 import { PERCENT } from '@emberfall/core/contracts';
 import { game, type createGame } from '../game.ts';
 type Game = ReturnType<typeof createGame>;
@@ -7,6 +8,9 @@ import type { CharacterStats } from '../content/rules.ts';
 import { isChanced } from '../utils/isChanced.ts';
 import { hitEnemy } from './damage.ts';
 import { talentWeaponHit } from '../talent-effects.ts';
+import { redesignWeaponEffect } from '../talent-redesign/redesign-weapon-effect.ts';
+import { combatMemory } from '../talent-redesign/combat-memory.ts';
+import { applyHealing } from './apply-healing.ts';
 
 /** Called only by authoritative hit resolution, never by cast prediction. */
 export function hitWithWeapon(
@@ -16,7 +20,7 @@ export function hitWithWeapon(
   now: number,
   ailment?: DebuffKind,
   powerScale = 1,
-  stats: CharacterStats = characterStats(owner),
+  stats: CharacterStats = characterStats(owner, now),
   companion = false,
   context: Game = game,
 ) {
@@ -35,10 +39,28 @@ export function hitWithWeapon(
 
   for (let attack = 0; attack < attacks && enemy.hitpoints > 0; attack++) {
     const critical = isChanced(stats.criticalChance * PERCENT, context.random);
+    const modifier = redesignWeaponEffect(
+      scene,
+      owner,
+      enemy,
+      now,
+      critical,
+      companion,
+      attack > 0,
+    );
+
+    if (!companion && owner.classId === 'warrior') {
+      const reprisal = combatMemory.consume(scene, owner, 'reprisal-heal', now);
+
+      if (reprisal) {
+        applyHealing(owner, owner.maxHitpoints * reprisal, owner, now);
+      }
+    }
+
     hitEnemy(
       scene,
       enemy,
-      stats.power * powerScale * (critical ? stats.criticalMultiplier : 1),
+      stats.power * powerScale * modifier * (critical ? stats.criticalMultiplier : 1),
       owner,
       now,
       ailment,
@@ -50,6 +72,9 @@ export function hitWithWeapon(
       stats,
       context,
     );
-    talentWeaponHit(scene, owner, enemy, now, companion, stats, context);
+
+    if (owner.talentVersion !== TALENT_VERSION) {
+      talentWeaponHit(scene, owner, enemy, now, companion, stats, context);
+    }
   }
 }

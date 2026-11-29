@@ -3,7 +3,7 @@ const LEGACY_LEVEL_CAP = 20;
 // Version two is the persisted format that moves shared storage outside individual classes.
 const STOREHOUSE_FORMAT_VERSION = 2;
 
-import { normalizeTalents, type createGame } from '@emberfall/core';
+import { normalizeTalents, saveTalentVitals, type createGame } from '@emberfall/core';
 import type { CharacterProgress, ClassId, Player } from '@emberfall/core/contracts';
 
 export function createProgressCodec(context: ReturnType<typeof createGame>) {
@@ -137,10 +137,10 @@ export function createProgressCodec(context: ReturnType<typeof createGame>) {
 
   function selectClassProgress(player: Player, classId: ClassId) {
     const previousId = player.classId ?? 'warrior';
-    const classes = { ...player.classes, [previousId]: progressSchema.parse(player) } as Record<
-      ClassId,
-      CharacterProgress
-    >;
+    const classes = {
+      ...player.classes,
+      [previousId]: progressSchema.parse(saveTalentVitals(player)),
+    } as Record<ClassId, CharacterProgress>;
     const next = classProgress(classes[classId] ?? freshProgress(classId), classId);
     delete next.coins;
     delete next.storages;
@@ -161,6 +161,10 @@ export function createProgressCodec(context: ReturnType<typeof createGame>) {
       attackAt: undefined,
       attackAngle: undefined,
       bear: undefined,
+      imp: undefined,
+      talentSpeed: undefined,
+      talentBuffIndicators: undefined,
+      talentHealthBonus: undefined,
     };
 
     return updated;

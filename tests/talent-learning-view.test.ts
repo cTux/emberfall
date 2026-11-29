@@ -17,7 +17,7 @@ test('batched talent views agree with authoritative eligibility across classes, 
         })!;
         const progress = { classId, level, talents: { [first.id]: rank, unknown: 99 } };
         const state = talentLearningState(progress);
-        assert.equal(state.nodes.length, 30);
+        assert.equal(state.nodes.length, 40);
 
         for (const node of state.nodes) {
           assert.equal(node.available, canLearnTalent(progress, node.id));

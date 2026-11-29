@@ -62,8 +62,15 @@ export function PartyHud({
                           role='img'
                           aria-label={`${p.bear.name} portrait`}
                           sx={{
-                            backgroundImage: `url("${clientAsset('/assets/wardrobe-style/directional/bear-cub.png')}")`,
-                            backgroundSize: '400% 800%',
+                            backgroundImage: `url("${clientAsset(
+                              p.bear.species && p.bear.species !== 'bear'
+                                ? `/assets/talents/redesign/${p.bear.species}.png`
+                                : '/assets/wardrobe-style/directional/bear-cub.png',
+                            )}")`,
+                            backgroundSize:
+                              p.bear.species && p.bear.species !== 'bear'
+                                ? '400% 400%'
+                                : '400% 800%',
                             backgroundPosition: 'left top',
                             backgroundRepeat: 'no-repeat',
                             imageRendering: 'pixelated',

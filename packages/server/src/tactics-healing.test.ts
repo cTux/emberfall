@@ -78,7 +78,7 @@ test('automatic healing waits below threshold without spending cooldown; manual 
     p.hitpoints = p.maxHitpoints * 0.4;
     assert(castTalentAbility(s, p, request, 2000));
     assert(p.hitpoints > p.maxHitpoints * 0.4);
-    const grove = talentNodeId('druid', 2, 3);
+    const grove = talentNodeId('druid', 2, 6);
     learnTalent(p, grove);
     equipTalent(p, 0, grove);
     assert(castTalentAbility(s, p, { ...request, automatic: false }, 10000));

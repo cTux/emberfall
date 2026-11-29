@@ -18,6 +18,7 @@ export function normalizeTalents(progress: CharacterProgress, classId: string) {
 
       return (
         !!node &&
+        !node.requiresDebuffCap &&
         node.classId === classId &&
         node.level <= progress.level &&
         Number.isInteger(rank) &&

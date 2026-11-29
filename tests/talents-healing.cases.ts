@@ -86,10 +86,10 @@ test('Mending Seed heals a party teammate through the server and shows its targe
     await page.getByRole('button', { name: 'Talents' }).click();
     await page.locator(`[data-talent-node='${nodeId}']`).hover();
     await expect(page.getByRole('tooltip').filter({ hasText: 'Mending Seed' })).toContainText(
-      'selected by Defensive Tactics',
+      'Defensive Tactics',
     );
     await expect(page.getByRole('tooltip').filter({ hasText: 'Mending Seed' })).toContainText(
-      'party member or Bear',
+      'компаньйона',
     );
     await page.screenshot({ path: 'test-results/party-healing-tooltip.png' });
   } finally {

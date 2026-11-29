@@ -42,7 +42,7 @@ export function slash(
         now,
         context.registries.classes.require(owner.classId ?? 'warrior').ailment,
         1,
-        context.rules.characterStats(owner),
+        context.rules.characterStats(owner, now),
         false,
         context,
       );
@@ -54,7 +54,7 @@ export function slash(
         now,
         'bleed',
         1,
-        context.rules.companionStats(owner),
+        context.rules.companionStats(owner, now),
         true,
         context,
       );

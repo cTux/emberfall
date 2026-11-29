@@ -1,66 +1,72 @@
 import type { AbilityDefinition } from '../../../content/contracts.ts';
-import {
-  TALENT_NAMES,
-  TALENT_ABILITY_ROWS,
-  TALENT_ABILITIES_PER_COLUMN,
-} from '../../../talent-catalog.ts';
+import { TALENT_TREE } from '../../../talent-tree-nodes.ts';
 import { BASE_ATTACK_TIMING } from './attacks.ts';
 
-// These per-tier tables retain the existing talent balance, not newly benchmarked optimal values.
-const TALENT_TUNING = {
-  warriorRange: [125, 110, 185, 85],
-  rangedAutoRange: 700,
-  rangedManualRange: 1000,
-  powerScale: [1.5, 1.35, 1.8, 1.8],
-  // Higher-tier abilities preserve their existing longer six/ten/fourteen/eighteen-second cooldowns.
-  intervalMs: [6000, 10000, 14000, 18000],
-  rangerSpeed: 700,
-  spellSpeed: 420,
-  projectileCount: [3, 4, 1, 5],
-  spreadRadians: 0.12,
-  splashRadius: [100, 120, 160, 140],
-  splashDamage: [0.75, 0.6, 1.2, 1],
-  bounces: [0, 3, 1, 4],
-  bounceRadius: 300,
+// The approved progression has four normal cooldown tiers. These starting values leave tactical gaps.
+const TUNING = {
+  cooldownByRow: new Map([
+    [1, 8000],
+    [2, 12000],
+    [5, 14000],
+    [6, 18000],
+  ]),
+  cooldownByName: new Map([
+    ['Arcane Black Hole', 20000],
+    ['Summon Imp', 40000],
+    ['Repulse', 12000],
+    ['Power Shout', 30000],
+    ['Precision Call', 30000],
+    ['Scholar’s Insight', 30000],
+    ['Vital Canopy', 30000],
+  ]),
+  warriorRange: 350,
+  rangedRange: 700,
+  manualRange: 1000,
+  minimumProjectileSpeed: 420,
+  supportedSplashRadius: 100,
+  supportedBounceRadius: 90,
 } as const;
-const attackKinds = new Map<string, AbilityDefinition['kind']>([
+
+const kinds = new Map<string, AbilityDefinition['kind']>([
   ['warrior', 'slash'],
   ['ranger', 'arrow'],
   ['mage', 'fireball'],
 ]);
-export const TALENT_ABILITIES: readonly AbilityDefinition[] = Object.entries(TALENT_NAMES).flatMap(
-  ([classId, columns]) => {
-    return columns.flatMap((names, column) => {
-      return TALENT_ABILITY_ROWS.map((row, tier) => {
-        return {
-          id: `talent:${classId}:${column * TALENT_ABILITIES_PER_COLUMN + tier}`,
-          name: names[row],
-          classId,
-          talentSlot: column * TALENT_ABILITIES_PER_COLUMN + tier,
-          kind: attackKinds.get(classId) ?? 'roots',
-          range:
-            classId === 'warrior'
-              ? TALENT_TUNING.warriorRange[tier]
-              : TALENT_TUNING.rangedAutoRange,
-          manualRange:
-            classId === 'warrior'
-              ? TALENT_TUNING.warriorRange[tier]
-              : TALENT_TUNING.rangedManualRange,
-          damage: TALENT_TUNING.powerScale[tier],
-          powerScale: TALENT_TUNING.powerScale[tier],
-          intervalMs: TALENT_TUNING.intervalMs[tier],
-          durationMs: BASE_ATTACK_TIMING.durationMs,
-          aimSmoothingSeconds: BASE_ATTACK_TIMING.aimSmoothingSeconds,
-          speed: classId === 'ranger' ? TALENT_TUNING.rangerSpeed : TALENT_TUNING.spellSpeed,
-          count: classId === 'warrior' ? 0 : TALENT_TUNING.projectileCount[tier],
-          spreadRadians: TALENT_TUNING.spreadRadians,
-          piercing: classId === 'ranger',
-          splashRadius: TALENT_TUNING.splashRadius[tier],
-          splashDamage: TALENT_TUNING.splashDamage[tier],
-          bounces: TALENT_TUNING.bounces[tier],
-          bounceRadius: TALENT_TUNING.bounceRadius,
-        };
-      });
-    });
-  },
-);
+
+export const TALENT_ABILITIES: readonly AbilityDefinition[] = TALENT_TREE.flatMap((node) => {
+  if (node.slot === undefined) {
+    return [];
+  }
+
+  const kind = kinds.get(node.classId) ?? 'roots';
+  const range = kind === 'slash' ? TUNING.warriorRange : TUNING.rangedRange;
+  const intervalMs = TUNING.cooldownByName.get(node.name) ?? TUNING.cooldownByRow.get(node.row);
+
+  if (!intervalMs) {
+    throw new Error(`Missing base cooldown for ${node.name}`);
+  }
+
+  return [
+    {
+      id: `talent:${node.id}`,
+      name: node.name,
+      classId: node.classId,
+      talentSlot: node.slot,
+      kind,
+      range,
+      manualRange: kind === 'slash' ? range : TUNING.manualRange,
+      damage: 0,
+      intervalMs,
+      durationMs: BASE_ATTACK_TIMING.durationMs,
+      aimSmoothingSeconds: BASE_ATTACK_TIMING.aimSmoothingSeconds,
+      speed: TUNING.minimumProjectileSpeed,
+      count: kind === 'slash' ? 0 : 1,
+      spreadRadians: 0,
+      piercing: kind === 'arrow',
+      splashRadius: TUNING.supportedSplashRadius,
+      splashDamage: 0,
+      bounces: 0,
+      bounceRadius: TUNING.supportedBounceRadius,
+    },
+  ];
+});

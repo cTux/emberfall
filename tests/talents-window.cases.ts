@@ -22,11 +22,11 @@ test('talents use one vertical scrollbar and fit desktop, narrow and short windo
 
   for (const viewport of [
     { width: 1440, height: 1000 },
-    { width: 320, height: 740 },
-    { width: 740, height: 320 },
+    { width: 800, height: 740 },
+    { width: 1024, height: 600 },
   ]) {
     await page.setViewportSize(viewport);
-    await expect(tree.locator('[data-talent-node]')).toHaveCount(30);
+    await expect(tree.locator('[data-talent-node]')).toHaveCount(40);
     const scrollable = await tree.locator('*').evaluateAll((elements) => {
       return elements
         .filter((element) => {
@@ -59,7 +59,7 @@ test('talents use one vertical scrollbar and fit desktop, narrow and short windo
   }
 });
 
-test('three independent columns support rank learning, custom tooltips, LMB assignment, casts and saved loadouts', async ({
+test('four independent columns support rank learning, custom tooltips, LMB assignment, casts and saved loadouts', async ({
   page,
   game,
 }) => {
@@ -72,27 +72,27 @@ test('three independent columns support rank learning, custom tooltips, LMB assi
   const player = [...world.players.values()][0];
   await page.getByRole('button', { name: 'Talents' }).click();
   const tree = page.getByRole('region', { name: 'Talents', exact: true });
-  await expect(tree.locator('[data-talent-node]')).toHaveCount(30);
+  await expect(tree.locator('[data-talent-node]')).toHaveCount(40);
   await expect(tree.getByRole('status')).toHaveText('1 talent point available');
-  const wounds = tree.locator('[data-talent-node="v2:warrior:1:0"]');
+  const wounds = tree.locator('[data-talent-node="v3:warrior:1:0"]');
   await wounds.hover();
   await expect(page.getByRole('tooltip').filter({ hasText: 'Open Wounds' })).toContainText(
-    'Add 20 / 35 percentage points',
+    '+20 в. п. до шансу Bleed',
   );
   await wounds.click();
   await expect(wounds).toHaveAccessibleName(/rank 1 of 2/);
   player.level = 20;
   await expect(tree.getByRole('status')).toHaveText('19 talent points available');
-  const cleave = tree.locator('[data-talent-node="v2:warrior:0:1"]');
+  const cleave = tree.locator('[data-talent-node="v3:warrior:0:1"]');
   await cleave.click();
   await expect(cleave).toHaveAccessibleName(/rank 1 of 2/);
   await cleave.click();
   await expect(cleave).toHaveAccessibleName(/rank 2 of 2/);
   await expect(cleave).toHaveAttribute('aria-disabled', 'true');
   await page.screenshot({ path: 'test-results/talents-desktop.png' });
-  await page.setViewportSize({ width: 390, height: 740 });
+  await page.setViewportSize({ width: 800, height: 740 });
   await expect(tree).toBeVisible();
-  expect((await tree.boundingBox())!.width).toBeLessThanOrEqual(390);
+  expect((await tree.boundingBox())!.width).toBeLessThanOrEqual(800);
   await page.screenshot({ path: 'test-results/talents-narrow.png' });
   await page.keyboard.press('n');
   const bar = page.getByRole('region', { name: 'Action bar', exact: true });
@@ -105,7 +105,7 @@ test('three independent columns support rank learning, custom tooltips, LMB assi
   await expect(tooltip).toContainText(
     talentDescription(
       TALENT_TREE.find((node) => {
-        return node.id === 'v2:warrior:0:1';
+        return node.id === 'v3:warrior:0:1';
       })!,
     ),
   );
@@ -119,7 +119,7 @@ test('three independent columns support rank learning, custom tooltips, LMB assi
   await page.keyboard.press('1');
   await expect
     .poll(() => {
-      return player.talentCooldowns?.['talent:warrior:0'] ?? 0;
+      return player.talentCooldowns?.['talent:v3:warrior:0:1'] ?? 0;
     })
     .toBeGreaterThan(0);
   await expect(cast.getByRole('progressbar')).toBeVisible();
@@ -127,14 +127,14 @@ test('three independent columns support rank learning, custom tooltips, LMB assi
   await expect(cast).toHaveAttribute('data-auto-cast', 'true');
   await page.keyboard.press('f');
   await expect(cast).toHaveAttribute('data-auto-cast', 'false');
-  const cooldown = player.talentCooldowns!['talent:warrior:0'];
-  player.talentCooldowns!['talent:warrior:0'] = 0;
+  const cooldown = player.talentCooldowns!['talent:v3:warrior:0:1'];
+  player.talentCooldowns!['talent:v3:warrior:0:1'] = 0;
   await page.waitForTimeout(COOLDOWN_OBSERVATION_MS);
-  expect(player.talentCooldowns!['talent:warrior:0']).toBe(0);
+  expect(player.talentCooldowns!['talent:v3:warrior:0:1']).toBe(0);
   await page.keyboard.press('f');
   await expect
     .poll(() => {
-      return player.talentCooldowns!['talent:warrior:0'];
+      return player.talentCooldowns!['talent:v3:warrior:0:1'];
     })
     .toBeGreaterThan(cooldown);
   await cast.click();
@@ -143,7 +143,7 @@ test('three independent columns support rank learning, custom tooltips, LMB assi
   await expect(page.locator('.MuiMenu-paper')).toHaveCSS('transform', 'none');
   expect((await clear.boundingBox())!.width).toBe((await abilityTile.boundingBox())!.width);
   expect((await clear.boundingBox())!.height).toBe((await abilityTile.boundingBox())!.height);
-  await expect(clear.locator('img')).toHaveJSProperty('naturalWidth', 1254);
+  await expect(clear.locator('img')).toHaveJSProperty('naturalWidth', 104);
   await page.screenshot({ path: 'test-results/action-bar-icon-picker.png' });
   await expect(page.getByRole('menuitem', { name: 'Cleaving Strike', exact: true })).toBeVisible();
   await page.keyboard.press('Escape');

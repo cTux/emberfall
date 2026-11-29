@@ -1,4 +1,5 @@
 import { talentCastArt } from './talent-cast-art.ts';
+import { redesignCastArt } from './redesign-cast-art.ts';
 import type { DrawingContext } from '../rendering/drawing-context';
 import { pickupArt, effectsArt, drawArt } from '../art';
 import { PROJECTILE_STYLE as STYLE } from './projectile-style.ts';
@@ -152,14 +153,20 @@ export function drawClassProjectiles(
 
     if (explosion.talentClass) {
       const classIndex = ['warrior', 'ranger', 'mage', 'druid'].indexOf(explosion.talentClass);
-      const row = Math.max(0, classIndex) * STYLE.talentColumns + (explosion.talentColumn ?? 0);
+      const defaultRow =
+        Math.max(0, classIndex) * STYLE.talentColumns +
+        Math.min(STYLE.talentColumns - 1, explosion.talentColumn ?? 0);
+      const special =
+        explosion.redesignEffect || (explosion.talentColumn ?? 0) >= STYLE.talentColumns;
+      const atlas = special ? redesignCastArt : talentCastArt;
+      const row = special ? Math.max(0, classIndex) : defaultRow;
 
-      if (talentCastArt.complete && talentCastArt.naturalWidth > 0) {
-        const width = talentCastArt.naturalWidth / STYLE.talentFrames,
-          height = talentCastArt.naturalHeight / STYLE.talentRows;
+      if (atlas.complete && atlas.naturalWidth > 0) {
+        const width = atlas.naturalWidth / STYLE.talentFrames,
+          height = atlas.naturalHeight / (special ? STYLE.redesignTalentRows : STYLE.talentRows);
         ctx.globalAlpha = opacity * (1 - age * 0.5);
         ctx.drawImage(
-          talentCastArt,
+          atlas,
           Math.min(STYLE.talentLastFrame, Math.floor(age * STYLE.talentFrames)) * width,
           row * height,
           width,
@@ -185,7 +192,7 @@ export function drawClassProjectiles(
         '#d8bb83',
         '#82e6b3',
       ];
-      ctx.fillStyle = colors[row];
+      ctx.fillStyle = colors[defaultRow];
       ctx.globalAlpha = opacity * (1 - age);
 
       for (let index = 0; particles && index < STYLE.talentParticles; index++) {

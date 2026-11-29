@@ -1,8 +1,9 @@
 import { wrappedDelta, wrap } from '@emberfall/core/geometry';
 import { FOREST, moveActor, moveForestActor, ENEMY_STATS } from '@emberfall/core';
 import type { WorldState } from '@emberfall/core/contracts';
+import { interpolateCompanionSnapshots } from './interpolate-companion-snapshots.ts';
 
-// Keep two ticks (100 ms) buffered; 50/150 ms thresholds and ±10% clock rates gently recover that depth.
+// Keep two ticks (100 ms) buffered; 50/150 ms thresholds and Â±10% clock rates gently recover that depth.
 const INTERPOLATION = {
   delayMs: 100,
   capacity: 20,
@@ -13,7 +14,6 @@ const INTERPOLATION = {
   teleportDistance: 96,
   feetOffset: 15,
   actorRadius: 12,
-  bearRadius: 8,
   movementEpsilon: 0.001,
 };
 
@@ -138,6 +138,7 @@ export class SnapshotBuffer {
       return {
         ...a,
         bear: a.bear ? { ...a.bear } : undefined,
+        imp: a.imp ? { ...a.imp } : undefined,
         x: point.x,
         y: point.y,
         inputX: b.inputX ? point.dx : 0,
@@ -255,25 +256,7 @@ export class SnapshotBuffer {
       }
     }
 
-    for (const player of players) {
-      const next = newer.players.find((p) => {
-        return p.id === player.id;
-      })?.bear;
-
-      if (!player.bear || !next || player.bear.hitpoints <= 0 || next.hitpoints <= 0) {
-        continue;
-      }
-
-      const point = interpolate(
-        player.bear,
-        next,
-        player.scene === 'forest',
-        INTERPOLATION.bearRadius,
-      );
-      player.bear.x = point.x;
-      player.bear.y = point.y;
-      player.bear.moving = Math.hypot(point.dx, point.dy) > INTERPOLATION.movementEpsilon;
-    }
+    interpolateCompanionSnapshots(players, newer.players, interpolate);
 
     const training = older.training
       ? {

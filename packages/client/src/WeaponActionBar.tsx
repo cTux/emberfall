@@ -66,6 +66,7 @@ export function WeaponActionBar({
 
       if (
         node &&
+        !node.manualOnly &&
         ability &&
         isTalentLearned(player, node.id) &&
         preferences.autoCastAbilities?.includes(node.id) &&
@@ -107,19 +108,23 @@ export function WeaponActionBar({
                 cooldownMs: talentCooldownMs(player, node.slot!),
                 remainingMs: (player.talentCooldowns?.[ability.id] ?? 0) - now,
                 autoCast:
-                  preferences.autoAttack && !!preferences.autoCastAbilities?.includes(node.id),
-                onToggleAutoCast: () => {
-                  return setPreferences((value) => {
-                    return {
-                      ...value,
-                      autoCastAbilities: value.autoCastAbilities?.includes(node.id)
-                        ? value.autoCastAbilities.filter((id) => {
-                            return id !== node.id;
-                          })
-                        : [...(value.autoCastAbilities ?? []), node.id],
-                    };
-                  });
-                },
+                  !node.manualOnly &&
+                  preferences.autoAttack &&
+                  !!preferences.autoCastAbilities?.includes(node.id),
+                onToggleAutoCast: node.manualOnly
+                  ? undefined
+                  : () => {
+                      return setPreferences((value) => {
+                        return {
+                          ...value,
+                          autoCastAbilities: value.autoCastAbilities?.includes(node.id)
+                            ? value.autoCastAbilities.filter((id) => {
+                                return id !== node.id;
+                              })
+                            : [...(value.autoCastAbilities ?? []), node.id],
+                        };
+                      });
+                    },
               }
             : undefined;
         })}

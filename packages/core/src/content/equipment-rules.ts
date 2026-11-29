@@ -1,5 +1,4 @@
 import { recoveryCooldownMs } from '../utils/recoveryCooldownMs.ts';
-import { talentNodeId, talentRank } from '../talent-tree.ts';
 import { z } from 'zod';
 import { ItemStat } from '../item-stats.ts';
 import { MILLISECONDS_PER_SECOND, PERCENT } from '@emberfall/core/contracts';
@@ -15,11 +14,10 @@ import type {
 import type { Registries } from './contracts.ts';
 import { itemStatMultiplier } from '../item-improvement.ts';
 import { itemBonuses } from '../item-bonuses.ts';
+import { partyTalentBuffs } from '../talent-redesign/party-talent-buffs.ts';
 
 // Existing armor curve: 100 armor reduces incoming damage by exactly one half.
 const ARMOR_FOR_HALF_REDUCTION = 100;
-// The registered druid node at column 1/row 3 grants the existing 30% Bear range/health boost.
-const PACK_HOWL = { column: 1, row: 3, multiplier: 1.3 } as const;
 
 export interface CharacterStats extends GearStats {
   bonuses: Readonly<Record<ItemStat, number>>;
@@ -32,7 +30,7 @@ export interface CharacterStats extends GearStats {
 }
 export type EquipmentOwner = Pick<
   Player,
-  'classId' | 'equipment' | 'equipmentItems' | 'talents' | 'scrollBuffs'
+  'classId' | 'equipment' | 'equipmentItems' | 'talents' | 'scrollBuffs' | 'talentSpeed'
 >;
 export function createEquipmentRules(content: Registries) {
   const EQUIPMENT_SLOTS = content.slots.values().map((slot) => {
@@ -115,7 +113,11 @@ export function createEquipmentRules(content: Registries) {
   }
 
   /** Definitions stay immutable; equipped instances preserve each item's rolled stats. */
-  function characterStats(player: EquipmentOwner, now = Date.now()): CharacterStats {
+  function characterStats(
+    player: EquipmentOwner,
+    now = Date.now(),
+    includePartyBuff = true,
+  ): CharacterStats {
     const stats = { ...INNATE_STATS };
     const bonuses = Object.fromEntries(
       Object.values(ItemStat).map((stat) => {
@@ -165,6 +167,16 @@ export function createEquipmentRules(content: Registries) {
     stats.maxHitpoints += bonuses.maximumHealth;
     stats.criticalChance += bonuses.criticalChance / PERCENT;
     stats.criticalMultiplier += bonuses.criticalDamage / PERCENT;
+
+    if (includePartyBuff) {
+      stats.power += partyTalentBuffs.value(player, 'power', now);
+      stats.criticalChance += partyTalentBuffs.value(player, 'criticalChance', now);
+    }
+
+    if (player.talentSpeed && player.talentSpeed.until > now) {
+      bonuses.movementSpeed += player.talentSpeed.fraction * PERCENT;
+    }
+
     stats.attacksPerSecond *= 1 + bonuses.attackSpeed / PERCENT;
     stats.range *= 1 + bonuses.range / PERCENT;
     stats.manualRange *= 1 + bonuses.range / PERCENT;
@@ -194,24 +206,25 @@ export function createEquipmentRules(content: Registries) {
 
   function syncEquipmentVitals(player: Player) {
     const stats = characterStats(player);
-    player.maxHitpoints = stats.maxHitpoints;
+    partyTalentBuffs.reconcileHealth(player, Date.now(), undefined, stats.maxHitpoints);
     player.hitpoints = Math.min(player.hitpoints, player.maxHitpoints);
   }
 
-  function companionStats(player: Player): CharacterStats {
-    const packHowl =
-      player.classId === 'druid' &&
-      talentRank(player, talentNodeId('druid', PACK_HOWL.column, PACK_HOWL.row)) > 0;
+  function companionStats(player: Player, now = Date.now()): CharacterStats {
+    const stats = characterStats(player, now, false);
+    const body = player.bear;
 
     return {
-      ...characterStats(player),
+      ...stats,
+      power: stats.power + (body ? partyTalentBuffs.value(body, 'power', now) : 0),
+      criticalChance: Math.min(
+        1,
+        stats.criticalChance + (body ? partyTalentBuffs.value(body, 'criticalChance', now) : 0),
+      ),
       damageType: BEAR_DEFINITION.damageType,
-      range: BEAR_DEFINITION.range * (packHowl ? PACK_HOWL.multiplier : 1),
-      manualRange: BEAR_DEFINITION.range * (packHowl ? PACK_HOWL.multiplier : 1),
-      maxHitpoints:
-        player.maxHitpoints *
-        BEAR_DEFINITION.healthMultiplier *
-        (packHowl ? PACK_HOWL.multiplier : 1),
+      range: BEAR_DEFINITION.range,
+      manualRange: BEAR_DEFINITION.range,
+      maxHitpoints: partyTalentBuffs.unbuffedMaximum(player) * BEAR_DEFINITION.healthMultiplier,
     };
   }
 

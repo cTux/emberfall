@@ -3,13 +3,13 @@ import test from 'node:test';
 import type { Player } from '@emberfall/core/contracts';
 import { TRAINING_ZONES, FOREST } from '@emberfall/core';
 
-import { talentIncomingDamage } from '../../core/src/talent-effects.ts';
+import { tickTalentEffects } from '../../core/src/talent-effects.ts';
 
 import { hero, arena, ability, cast } from './talents.fixture.ts';
 
 test('Mending Seed and Renewal heal the lowest HP percentage in range, including wrapped party members', () => {
   for (const training of [false, true]) {
-    for (const row of [1, 7]) {
+    for (const row of [1, 5]) {
       for (const learned of [1, 2]) {
         const player = hero('druid'),
           scene = arena();
@@ -58,7 +58,13 @@ test('Mending Seed and Renewal heal the lowest HP percentage in range, including
           ally,
         ];
         assert(cast(player, scene, 1000, players));
-        const fraction = row === 1 ? (learned === 2 ? 0.2 : 0.12) : learned === 2 ? 0.35 : 0.2;
+
+        if (row === 5) {
+          assert.equal(ally.hitpoints, 200);
+          tickTalentEffects(scene, players, 4000);
+        }
+
+        const fraction = row === 1 ? (learned === 2 ? 0.18 : 0.12) : learned === 2 ? 0.12 : 0.09;
         assert.equal(ally.hitpoints, 200 + 1000 * fraction);
         assert.equal(player.hitpoints, 80);
         assert.equal(lessInjured.hitpoints, 30);
@@ -71,10 +77,6 @@ test('Mending Seed and Renewal heal the lowest HP percentage in range, including
         assert.equal(full.hitpoints, 100);
         assert.equal(scene.explosions?.[0].x, ally.x);
         assert.equal(scene.explosions?.[0].ownerId, player.id);
-
-        if (row === 7) {
-          assert.equal(talentIncomingDamage(scene, player, 100, 1001), learned === 2 ? 25 : 40);
-        }
       }
     }
   }
@@ -94,13 +96,13 @@ test('targeted healing handles solo, full health, ties and overhealing', () => {
   player.hitpoints = 50;
   const ally = { ...player, id: 'ally' };
   assert(cast(player, scene, 20000, [player, ally]));
-  assert.equal(player.hitpoints, 70);
+  assert.equal(player.hitpoints, 68);
   assert.equal(ally.hitpoints, 50);
 });
 
 test('direct heals select own and party Bears by health percentage in forest and training', () => {
   for (const training of [false, true]) {
-    for (const row of [1, 7]) {
+    for (const row of [1, 5]) {
       for (const ownBear of [false, true]) {
         const player = hero('druid'),
           scene = arena();
@@ -128,7 +130,12 @@ test('direct heals select own and party Bears by health percentage in forest and
         };
         ability(player, 2, row, 2);
         assert(cast(player, scene, 1000, [player, ally]));
-        assert.equal(owner.bear.hitpoints, 30 + 150 * (row === 1 ? 0.2 : 0.35));
+
+        if (row === 5) {
+          tickTalentEffects(scene, [player, ally], 4000);
+        }
+
+        assert.equal(owner.bear.hitpoints, 30 + 150 * (row === 1 ? 0.18 : 0.12));
         assert.equal(player.hitpoints, 50);
         assert.equal(scene.explosions?.[0].x, owner.bear.x);
       }

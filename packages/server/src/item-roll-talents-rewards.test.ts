@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import type { Enemy } from '@emberfall/core/contracts';
 import {
   randomSource,
   Rarity,
@@ -17,94 +16,68 @@ import {
   talentNodeId,
   castTalentAbility,
 } from '@emberfall/core';
-import { executeTalent } from '../../core/src/talent-effects.ts';
 
 import { hero, instance, equip, arena } from './item-rolls.fixture.ts';
 
-test('compatible offensive talents repeat attacks and extend pierces/bounces, and scale area/range', (t) => {
+test('Additional Attack still applies to weapon hits without multiplying named cleaves', (t) => {
   t.mock.method(randomSource, 'next', () => {
     return 0.5;
   });
-
-  for (const [classId, weapon, stat] of [
-    ['warrior', 'warrior-sword', ItemStat.AdditionalAttack],
-    ['mage', 'mage-staff', ItemStat.MoreProjectiles],
-    ['ranger', 'ranger-bow', ItemStat.ProjectilePierce],
-    ['druid', 'druid-staff', ItemStat.ProjectilesBounce],
-  ] as const) {
-    const player = hero(classId);
-    equip(player, 'weapon', weapon, stat);
-    const scene = arena();
-    scene.enemies = [
-      { id: 1, x: player.x + 30, y: player.y, hitpoints: 1000, angle: 0 },
-      { id: 2, x: player.x + 230, y: player.y, hitpoints: 1000, angle: 0 },
-    ];
-    executeTalent(scene, player, 0, talentNodeId(classId, 0, 1), 1, scene.enemies[0], 1000);
-    assert.equal(scene.damage.length, 2, classId);
-
-    if (classId === 'ranger' || classId === 'druid') {
-      assert.equal(scene.damage[1].target, 'enemy:2');
-    }
-  }
-
-  const player = hero('mage');
-  equip(player, 'weapon', 'mage-staff', ItemStat.Range);
-  equip(player, 'amulet', 'loot-amulet', ItemStat.AreaOfEffect);
-  const node = talentNodeId('mage', 0, 1);
-  learnTalent(player, node);
-  equipTalent(player, 0, node);
-  player.autoTarget = true;
+  const attacker = hero();
+  equip(attacker, 'weapon', 'warrior-sword', ItemStat.AdditionalAttack);
   const scene = arena(false);
-  scene.enemies = [{ id: 1, x: player.x + 800, y: player.y, hitpoints: 1000, angle: 0 }];
+  const enemy = { id: 1, x: attacker.x + 30, y: attacker.y, hitpoints: 1000, angle: 0 };
+  scene.enemies = [enemy];
+  hitWithWeapon(scene, enemy, attacker, 1000);
+  assert.equal(scene.damage.length, 2);
+  const node = talentNodeId('warrior', 0, 1);
+  learnTalent(attacker, node);
+  equipTalent(attacker, 0, node);
   assert(
     castTalentAbility(
       scene,
-      player,
-      { slot: 0, classId: 'mage', epoch: scene.id, aimX: 0, aimY: 0 },
+      attacker,
+      {
+        slot: 0,
+        classId: 'warrior',
+        epoch: scene.id,
+        aimX: enemy.x,
+        aimY: enemy.y,
+      },
+      2000,
+    ),
+  );
+  assert.equal(scene.damage.length, 3);
+});
+
+test('Range and Area of Effect gear still affect the Arcane Orb', () => {
+  const attacker = hero('mage');
+  equip(attacker, 'weapon', 'mage-staff', ItemStat.Range);
+  equip(attacker, 'amulet', 'loot-amulet', ItemStat.AreaOfEffect);
+  const node = talentNodeId('mage', 1, 1);
+  learnTalent(attacker, node);
+  equipTalent(attacker, 0, node);
+  attacker.autoTarget = true;
+  const scene = arena(false);
+  const primary = { id: 1, x: attacker.x + 800, y: attacker.y, hitpoints: 1000, angle: 0 };
+  const side = { ...primary, id: 2, y: primary.y + 110 };
+  scene.enemies = [primary, side];
+  assert(
+    castTalentAbility(
+      scene,
+      attacker,
+      {
+        slot: 0,
+        classId: 'mage',
+        epoch: scene.id,
+        aimX: 0,
+        aimY: 0,
+      },
       1000,
     ),
   );
-  assert(scene.enemies[0].hitpoints < 1000);
-});
-
-test('passive talent areas scale and extra talent attacks independently apply on-hit procs', (t) => {
-  t.mock.method(randomSource, 'next', () => {
-    return 0.5;
-  });
-  const player = hero();
-  equip(player, 'amulet', 'loot-amulet', ItemStat.AreaOfEffect);
-  learnTalent(player, talentNodeId('warrior', 0, 0));
-  const scene = arena();
-  const target: Enemy = { id: 1, x: player.x + 30, y: player.y, hitpoints: 1000, angle: 0 };
-  scene.enemies = [target, { ...target, id: 2, x: target.x + 110 }];
-
-  for (let hit = 0; hit < 3; hit++) {
-    hitWithWeapon(scene, target, player, 1000 + hit);
-  }
-
-  assert.equal(
-    scene.damage.filter((hit) => {
-      return hit.target === 'enemy:2';
-    }).length,
-    1,
-  );
-  t.mock.restoreAll();
-  t.mock.method(randomSource, 'next', () => {
-    return 0.1;
-  });
-  const warrior = hero();
-  equip(warrior, 'weapon', 'warrior-sword', ItemStat.AdditionalAttack);
-  learnTalent(warrior, talentNodeId('warrior', 1, 2));
-  const other = arena();
-  other.enemies = [{ ...target }];
-  executeTalent(other, warrior, 0, talentNodeId('warrior', 0, 1), 1, other.enemies[0], 1000);
-  assert.equal(other.damage.length, 2);
-  assert.equal(
-    other.enemies[0].debuffs?.find((entry) => {
-      return entry.kind === 'bleed';
-    })?.stacks,
-    2,
-  );
+  assert.ok(primary.hitpoints < 1000);
+  assert.ok(side.hitpoints < 1000);
 });
 
 test('whole party bonuses add once at drop generation, with guaranteed extras and fractional chance; training stays reward-free', (t) => {
