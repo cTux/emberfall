@@ -34,8 +34,9 @@ Player frames have transparent gutters and a stable scale and foot anchor;
 heads and weapons must stay entirely within their own frame.
 Runner and caster still reuse one of three poses. Druid standing/walking body
 height matches the other classes instead of being scaled down by its raised staff.
-The companion uses a juvenile bear smaller than the druid; the boar remains in
-the asset collection and gallery. Belt lanterns use the generated flame frames.
+The druid's companion uses a juvenile bear sprite. The ranger's Boar companion
+uses its own directional sprite in the village and in combat. Belt lanterns
+use the generated flame frames.
 
 The five village residents, the swamp and desert enemies and bosses, the four
 critter art sets, and the bear use distinct south, north, west, and east
