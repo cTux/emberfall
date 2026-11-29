@@ -3,8 +3,8 @@ import { PERCENT } from '@emberfall/core/contracts';
 import type { RegistryName } from '../contracts.ts';
 import { id, positive, nonnegative, data } from './primitives.ts';
 
-// Three talent columns each have four active abilities, encoded as stable slots 0 through 11.
-const MAX_TALENT_SLOT = 11;
+// Four ten-row talent columns reserve one registry position per grid cell, encoded 0 through 39.
+const MAX_TALENT_SLOT = 39;
 // Eight shots cover a complete colossus sunburst while bounding per-attack entities.
 const MAX_ENEMY_VOLLEY = 8;
 

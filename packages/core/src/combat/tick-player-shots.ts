@@ -11,6 +11,7 @@ import { COLLISION } from '../definitions/collision.ts';
 import { hitWithWeapon } from './weapon.ts';
 import { forestDistance } from '../scene.ts';
 import { appendSceneEntities } from '@emberfall/core/contracts';
+import { impImpact } from '../talent-redesign/imp-impact.ts';
 
 function applyRoots(target: Enemy, ownerId: string, now: number) {
   if (target.kind === 'boss') {
@@ -57,7 +58,7 @@ export function tickPlayerShots(
       context.registries.abilities.require(shot.abilityId ?? shot.kind),
       context,
     );
-    const stats = context.rules.characterStats(owner);
+    const stats = context.rules.characterStats(owner, now);
     const impacted = advancePlayerShot(
       shot,
       scene.enemies,
@@ -102,6 +103,18 @@ export function tickPlayerShots(
     );
 
     if (impacted) {
+      if (shot.imp) {
+        const target = scene.enemies.find((enemy) => {
+          return enemy.id === shot.hitIds[0];
+        });
+
+        if (target) {
+          impImpact(scene, target, owner, shot, now, context);
+        }
+
+        return false;
+      }
+
       if (shot.kind === 'roots') {
         const target = scene.enemies.find((enemy) => {
           return enemy.id === shot.hitIds.at(-1);

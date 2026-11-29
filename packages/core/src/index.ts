@@ -3,6 +3,8 @@ export * from './tactics.ts';
 export * from './talent-description.ts';
 export * from './talent-combat.ts';
 export { clearTalentEffects } from './talent-effects.ts';
+export { clearTemporaryTalentEffects } from './talent-redesign/clear-temporary-talent-effects.ts';
+export { saveTalentVitals } from './talent-redesign/save-talent-vitals.ts';
 export { recoveryCooldownMs } from './utils/recoveryCooldownMs.ts';
 export { isChanced } from './utils/isChanced.ts';
 export { isMultiChanced } from './utils/isMultiChanced.ts';

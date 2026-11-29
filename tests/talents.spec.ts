@@ -1,7 +1,3 @@
-// Allow the confirmed talent snapshot to reach the renderer.
-const TALENT_RENDER_SETTLE_MS = 300;
-// Allow scene artwork to finish loading before comparison capture.
-const SCENE_ART_WARMUP_MS = 1500;
 import { test, expect } from './fixtures';
 import {
   TRAINING_ZONES,
@@ -16,54 +12,43 @@ import {
 
 import './talents-healing.cases.ts';
 import './talents-window.cases.ts';
-test('learning Pack Howl enlarges Bear without casting and shows the permanent bonus', async ({
+test('trained Boar follows in the village and Stout Frame changes its appearance', async ({
   page,
   game,
 }) => {
   await page.goto('/');
-  await page.getByLabel('Your adventurer name').fill('Pack Howl');
+  await page.getByLabel('Your adventurer name').fill('Boar Handler');
   await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
   await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
-  const world = [...game.runtime.worlds.values()].find((world) => {
-    return world.players.size === 1;
+  const world = [...game.runtime.worlds.values()].find((entry) => {
+    return entry.players.size === 1;
   })!;
   const player = [...world.players.values()][0];
   Object.assign(player, {
-    classId: 'druid',
+    classId: 'ranger',
     level: 20,
-    equipment: starterEquipment('druid'),
+    equipment: starterEquipment('ranger'),
     talents: {},
     talentSlots: [null, null, null, null],
     autoAttack: false,
   });
+  learnTalent(player, talentNodeId('ranger', 3, 0));
   await expect
     .poll(() => {
-      return player.bear?.size;
+      return player.bear?.species;
     })
-    .toBe(48);
-  const baseHealth = player.bear!.maxHitpoints;
-  await page.waitForTimeout(SCENE_ART_WARMUP_MS); // Let scene artwork finish loading before the comparison capture.
-  await page.screenshot({ path: 'test-results/pack-howl-before.png' });
-  learnTalent(player, talentNodeId('druid', 1, 3));
+    .toBe('boar');
+  await expect(page.getByLabel('Boar portrait')).toBeVisible();
+  const body = player.bear!;
+  const base = body.size!;
+  learnTalent(player, talentNodeId('ranger', 3, 4));
   await expect
     .poll(() => {
-      return player.bear?.size;
+      return player.bear?.renderSize;
     })
-    .toBe(96);
-  await expect
-    .poll(() => {
-      return player.bear?.maxHitpoints;
-    })
-    .toBe(baseHealth * 1.3);
-  expect(player.bear!.range).toBe(97.5);
-  await page.waitForTimeout(TALENT_RENDER_SETTLE_MS); // Allow the confirmed snapshot to reach the renderer.
-  await page.screenshot({ path: 'test-results/pack-howl-learned.png' });
-  await page.getByRole('button', { name: 'Talents', exact: true }).click();
-  const card = page.locator(`[data-talent-node='${talentNodeId('druid', 1, 3)}']`);
-  await card.hover();
-  await expect(page.getByRole('tooltip', { name: /^Pack Howl/ })).toContainText(
-    'increases its claw range and maximum health by 30%',
-  );
+    .toBe(base * 1.1);
+  expect(player.bear?.size).toBe(base);
+  await page.screenshot({ path: 'test-results/talent-redesign-boar.png' });
 });
 
 test('all class columns, generated icons and confirmed cast effects render in the game', async ({
@@ -84,7 +69,7 @@ test('all class columns, generated icons and confirmed cast effects render in th
       level: 20,
       talents: {},
       talentSlots: [null, null, null, null],
-      talentVersion: 2,
+      talentVersion: 3,
       equipment: starterEquipment(classId),
       x: TRAINING_ZONES[0].x,
       y: TRAINING_ZONES[0].y - 15,
@@ -103,7 +88,7 @@ test('all class columns, generated icons and confirmed cast effects render in th
       await expect(tree.getByText(column, { exact: true })).toBeVisible();
     }
 
-    await expect(tree.locator('[data-talent-node]')).toHaveCount(30);
+    await expect(tree.locator('[data-talent-node]')).toHaveCount(40);
 
     for (const node of TALENT_TREE.filter((node) => {
       return node.classId === classId;
@@ -112,20 +97,34 @@ test('all class columns, generated icons and confirmed cast effects render in th
       await expect(icon).toHaveCSS('outline-style', node.kind === 'ability' ? 'solid' : 'none');
     }
 
-    // The last authored row is taller than the preceding rows, not a 229px cell.
-    const lastIcon = tree.locator(`[data-talent-node="v2:${classId}:2:9"] span[aria-hidden]`);
+    // Forty authored icons use five columns and eight rows of uniform frames.
+    const lastIcon = tree.locator(`[data-talent-node="v3:${classId}:3:9"] span[aria-hidden]`);
     const size = await lastIcon.evaluate((element) => {
       return getComputedStyle(element).backgroundSize;
     });
-    expect(Number.parseFloat(size.split(' ')[1])).toBeLessThan(550);
+    expect(Number.parseFloat(size.split(' ')[1])).toBe(800);
     await page.mouse.move(0, 0);
     await page.screenshot({ path: `test-results/talents-${classId}.png` });
     await page.keyboard.press('n');
 
-    for (let column = 0; column < 3; column++) {
+    if (classId === 'ranger') {
+      learnTalent(player, talentNodeId('ranger', 3, 0));
+      await expect
+        .poll(() => {
+          return player.bear?.species;
+        })
+        .toBe('boar');
+    }
+
+    for (let column = 0; column < 4; column++) {
       const node = TALENT_TREE.find((node) => {
         return node.classId === classId && node.column === column && node.row === 1;
       })!;
+
+      if (classId === 'druid' && column === 2) {
+        player.hitpoints = player.maxHitpoints * 0.75;
+      }
+
       equipTalent(player, 0, node.id);
       player.talentCooldowns = {};
       await expect(

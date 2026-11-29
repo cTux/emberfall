@@ -42,19 +42,21 @@ export function villageLayers(
       };
     }),
     ...players.flatMap((p) => {
-      return p.bear
-        ? [
-            {
-              y: p.bear.y + 18,
-              object: null,
-              player: null,
-              bear: p.bear,
-              critter: null,
-              portal: null,
-              dummy: null,
-            },
-          ]
-        : [];
+      return [p.bear, p.imp].flatMap((body) => {
+        return body
+          ? [
+              {
+                y: body.y + 18,
+                object: null,
+                player: null,
+                bear: body,
+                critter: null,
+                portal: null,
+                dummy: null,
+              },
+            ]
+          : [];
+      });
     }),
     ...critters.map((critter) => {
       return {

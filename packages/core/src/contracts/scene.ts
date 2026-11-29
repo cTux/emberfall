@@ -23,6 +23,7 @@ export interface PlayerShot {
   abilityId?: string;
   /** Launch-time ailment when it differs from the built-in mechanic default. */
   ailment?: DebuffKind;
+  imp?: { damage: number; igniteChance: number };
   x: number;
   y: number;
   angle: number;
@@ -33,6 +34,7 @@ export interface PlayerShot {
   targetY?: number;
 }
 export interface Enemy {
+  talentStatusIndicators?: Record<string, { expiresAt: number; stacks?: number }>;
   controlledUntil?: number;
   challengedBy?: string;
   challengedUntil?: number;
@@ -97,6 +99,7 @@ export interface SceneState {
     at: number;
     talentClass?: string;
     talentColumn?: number;
+    redesignEffect?: boolean;
     durationMs?: number;
   }[];
   drops?: LootDrop[];

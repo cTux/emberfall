@@ -114,7 +114,10 @@ test('duplicates, bad references, values and unsupported mechanics fail with mod
 });
 
 test('talent ability metadata rejects unknown classes, partial slots and duplicate slots', () => {
-  const ability = game.registries.abilities.require('talent:mage:0');
+  const ability = game.registries.abilities.values().find((candidate) => {
+    return candidate.classId === 'mage' && candidate.talentSlot !== undefined;
+  });
+  assert.ok(ability);
 
   for (const [change, message] of [
     [{ classId: 'missing' }, /unknown classes reference/],

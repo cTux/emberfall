@@ -127,21 +127,21 @@ test('confirmed talent projectiles coexist with predicted basic attacks without 
     { ...source.players[0], attackAt: 10000 },
     10000,
     undefined,
-    'talent:mage:1',
+    'talent:v3:mage:0:1',
   );
   const count = source.scene!.playerShots!.length;
   const movement = new LocalMovement('p', () => {});
   const first = frame(movement, source, 0);
   assert.equal(
     first.scene.playerShots!.filter((shot) => {
-      return shot.abilityId === 'talent:mage:1';
+      return shot.abilityId === 'talent:v3:mage:0:1';
     }).length,
     count,
   );
   const next = frame(movement, source, 50);
   assert.equal(
     next.scene.playerShots!.filter((shot) => {
-      return shot.abilityId === 'talent:mage:1';
+      return shot.abilityId === 'talent:v3:mage:0:1';
     }).length,
     count,
   );

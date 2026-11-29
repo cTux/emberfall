@@ -12,7 +12,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { drizzle } from 'drizzle-orm/node-sqlite';
 import { getTableName } from 'drizzle-orm';
 import { GameDatabase, VersionConflictError } from '@colyseus/database';
-import { game, type createGame } from '@emberfall/core';
+import { game, saveTalentVitals, type createGame } from '@emberfall/core';
 import type { CharacterProgress, ClassId, Player, Merchant } from '@emberfall/core/contracts';
 
 export function createCharacterPersistence(context: ReturnType<typeof createGame> = game) {
@@ -214,7 +214,7 @@ export function createCharacterPersistence(context: ReturnType<typeof createGame
       const classes = {
         ...previous.classes,
         ...progress.classes,
-        [classId]: progressSchema.parse(progress),
+        [classId]: progressSchema.parse(saveTalentVitals(progress)),
       };
 
       for (const id of CLASS_IDS) {

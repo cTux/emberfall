@@ -57,6 +57,7 @@ export function commitCharacterCommand<K extends CommandType>(
       coins: next.coins,
       hitpoints: next.hitpoints,
       maxHitpoints: next.maxHitpoints,
+      talentHealthBonus: next.talentHealthBonus,
     });
 
     if (message.type === 'setTactics' || message.type === 'moveTacticsPriority') {

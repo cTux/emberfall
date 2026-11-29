@@ -105,5 +105,5 @@ test('flat and percentage bonuses sum across equipment with exact fractional att
   assert.equal(stats.maxHitpoints, 120);
   assert.equal(stats.attacksPerSecond, 1.064);
   assert.equal(stats.attackIntervalMs, 1000 / 1.064);
-  assert.equal(talentCooldownMs(player, 0), 6000 / 1.064);
+  assert.equal(talentCooldownMs(player, 1), 8000 / 1.064);
 });

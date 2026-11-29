@@ -1,3 +1,4 @@
+import { TALENT_VERSION } from '../talent-version.ts';
 import { dimensionDefinition } from '../dimensions.ts';
 import { tickEnemyProjectiles } from './enemy-projectiles.ts';
 import { game, type createGame } from '../game.ts';
@@ -9,11 +10,13 @@ import { appendSceneEntities } from '@emberfall/core/contracts';
 import { wrappedDelta } from '@emberfall/core/geometry';
 import { FOREST, forestDistance } from '../scene.ts';
 import { moveEnemies } from '../enemies.ts';
-import type { Player, Bear, SceneState } from '@emberfall/core/contracts';
+import type { Player, Bear, Enemy, SceneState } from '@emberfall/core/contracts';
 import { EnemyKind, EnemyType } from '@emberfall/core/enums';
 import { enemyAttributes } from '../utils/enemyAttributes.ts';
 import { recordCombatTotal } from '../combat/meters.ts';
 import type { EnemyDefinition } from '../content/contracts.ts';
+import { redesignIncomingDamage } from '../talent-redesign/redesign-incoming-damage.ts';
+import { combatMemory } from '../talent-redesign/combat-memory.ts';
 
 // A missed windup retries after 150 ms rather than imposing the full successful-attack cooldown.
 const MISSED_ATTACK_RETRY_MS = 150;
@@ -33,11 +36,13 @@ export function tickEnemyCombat(
   const combatants = [
     ...alive,
     ...alive.flatMap((p) => {
-      return p.bear && p.bear.hitpoints > 0 ? [p.bear] : [];
+      return [p.bear, p.imp].filter((body) => {
+        return body && body.hitpoints > 0;
+      }) as Bear[];
     }),
   ];
   moveEnemies(scene.enemies, combatants, dt, now, context, scene.difficulty, scene.dimension);
-  const hurt = (target: Player | Bear, damage: number) => {
+  const hurt = (target: Player | Bear, damage: number, ranged = false, enemy?: Enemy) => {
     if (target.hitpoints <= 0 || now - (target.hurtAt ?? 0) < ENEMY_RULES.damageCooldownMs) {
       return;
     }
@@ -45,13 +50,15 @@ export function tickEnemyCombat(
     const owner =
       'returning' in target
         ? alive.find((p) => {
-            return p.bear === target;
+            return p.bear === target || p.imp === target;
           })
         : target;
     const reduction = owner ? context.rules.characterStats(owner).damageReduction : 0;
     damage *= 1 - reduction;
 
-    if (!('returning' in target)) {
+    if (owner?.talentVersion === TALENT_VERSION) {
+      damage = redesignIncomingDamage(scene, owner, target, damage, now, ranged, enemy);
+    } else if (!('returning' in target)) {
       damage = talentIncomingDamage(scene, target, damage, now, context);
     } else if (damage > 0) {
       damage = Math.max(1, damage);
@@ -131,6 +138,7 @@ export function tickEnemyCombat(
       }
 
       if (attack.ranged) {
+        const weakened = combatMemory.consume(scene, enemy, 'covering-fire', now);
         const angle = Math.atan2(
           wrappedDelta(attack.y, enemy.y, FOREST.height),
           wrappedDelta(attack.x, enemy.x, FOREST.width),
@@ -152,13 +160,13 @@ export function tickEnemyCombat(
             vx: Math.cos(heading) * ENEMY_RULES.projectileSpeed * scale,
             vy: Math.sin(heading) * ENEMY_RULES.projectileSpeed * scale,
             expiresAt: now + ENEMY_RULES.projectileLifetimeMs,
-            damage,
+            damage: damage * (1 - weakened),
           });
         }
       } else {
         for (const player of combatants) {
           if (overlapsBody(attack, attack.radius, modelHitbox(player))) {
-            hurt(player, damage);
+            hurt(player, damage, false, enemy);
           }
         }
       }
@@ -181,5 +189,7 @@ export function tickEnemyCombat(
     }
   }
 
-  tickEnemyProjectiles(scene, combatants, now, dt, hurt);
+  tickEnemyProjectiles(scene, combatants, now, dt, (target, damage) => {
+    hurt(target, damage, true);
+  });
 }

@@ -1,9 +1,10 @@
 import type { SceneWorld } from './scenes.ts';
 import type { Player } from '@emberfall/core/contracts';
 import { addChat } from './chat.ts';
-import { FOREST_PORTAL } from '@emberfall/core';
+import { clearTemporaryTalentEffects, FOREST_PORTAL } from '@emberfall/core';
 
 export function enterScene(world: SceneWorld, player: Player, offset = 0) {
+  clearTemporaryTalentEffects(player);
   addChat(
     world,
     `${player.name} joined the scene. Everyone became stronger.`,

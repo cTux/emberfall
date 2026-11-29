@@ -2,10 +2,11 @@ import { BEAR_ART } from './bear-art.ts';
 import { companionFrame } from './companion-frame.ts';
 import type { DrawingContext } from './rendering/drawing-context';
 import { type Bear, MILLISECONDS_PER_SECOND } from '@emberfall/core/contracts';
-import { bearArt as image } from './art';
+import { talentCompanionArt } from './talent-companion-art.ts';
 import { drawTargetHit, drawPlayerHealth } from './effects';
 import { spriteMask } from './lighting';
 import { drawArt } from './draw-art.ts';
+import { drawBarStatuses } from './draw-bar-statuses.ts';
 
 // Bear sheet rows/columns and display bounds preserve the packaged cub's existing foot anchor and scale.
 import { PLAYER_ATTACK_DURATION } from '@emberfall/core';
@@ -21,8 +22,9 @@ export function drawCompanion(
   opacity = 1,
   showHealth = true,
 ) {
+  const { image, cell, width, height } = talentCompanionArt(bear);
   ctx.save();
-  const scale = (bear.size ?? BEAR_ART.baseSize) / BEAR_ART.baseSize;
+  const scale = (bear.renderSize ?? bear.size ?? BEAR_ART.baseSize) / BEAR_ART.baseSize;
   ctx.translate(x, y + BEAR_ART.footOffset);
   ctx.scale(scale, scale);
   ctx.translate(-x, -y - BEAR_ART.footOffset);
@@ -45,19 +47,19 @@ export function drawCompanion(
       image,
       column,
       row,
-      x - BEAR_ART.width / 2,
+      x - width / 2,
       y - BEAR_ART.verticalOffset,
-      BEAR_ART.width,
-      BEAR_ART.height,
-      BEAR_ART.cell,
+      width,
+      height,
+      cell,
     );
     drawTargetHit(
       ctx,
-      spriteMask(image, column, row, false, BEAR_ART.cell, false, BEAR_ART.cell)!,
-      x - BEAR_ART.width / 2,
+      spriteMask(image, column, row, false, cell, false, cell)!,
+      x - width / 2,
       y - BEAR_ART.verticalOffset,
-      BEAR_ART.width,
-      BEAR_ART.height,
+      width,
+      height,
       now - (bear.hurtAt ?? -Infinity),
     );
   }
@@ -65,22 +67,33 @@ export function drawCompanion(
   ctx.restore();
   ctx.save();
   ctx.globalAlpha = 1;
-  drawPlayerHealth(
+  const bar = drawPlayerHealth(
     ctx,
     x,
     y + BEAR_ART.footOffset - BEAR_ART.healthOffset * scale,
     bear.hitpoints,
     bear.maxHitpoints,
     dead
-      ? `Bear · ${Math.max(0, Math.ceil(((bear.resurrectAt ?? now) - now) / MILLISECONDS_PER_SECOND))}s`
-      : 'Bear',
+      ? `${bear.name} · ${Math.max(0, Math.ceil(((bear.resurrectAt ?? now) - now) / MILLISECONDS_PER_SECOND))}s`
+      : bear.name,
     undefined,
     false,
     showHealth,
   );
+
+  if (showHealth && bear.talentBuffIndicators) {
+    drawBarStatuses(ctx, bear, bar.left, bar.bottom, now);
+  }
+
   const age = now - (bear.attackAt ?? -Infinity);
 
-  if (!dead && !bear.returning && age >= 0 && age < PLAYER_ATTACK_DURATION) {
+  if (
+    (!bear.species || bear.species === 'bear') &&
+    !dead &&
+    !bear.returning &&
+    age >= 0 &&
+    age < PLAYER_ATTACK_DURATION
+  ) {
     ctx.translate(x, y);
     ctx.rotate(angle - Math.PI / 2 + (age / PLAYER_ATTACK_DURATION) * Math.PI);
     ctx.strokeStyle = `rgba(255,235,196,${1 - age / PLAYER_ATTACK_DURATION})`;

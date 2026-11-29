@@ -131,7 +131,8 @@ test('aimed talents choose the preferred enemy and companion hazard avoidance ca
       1000,
     ),
   );
-  assert.equal(p.bear!.x, 1350);
+  assert(p.bear!.x > p.x);
+  assert(s.enemies[1].hitpoints < 10);
   assert.equal(s.enemies[0].hitpoints, nearbyHealth);
 
   for (const avoidHazards of [true, false]) {

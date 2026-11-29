@@ -1,8 +1,13 @@
 import { scheduled } from './scheduled-definition.ts';
 import { fighters } from './fighters.ts';
 import type { SceneState, Player } from '@emberfall/core/contracts';
+import { battlefieldControl } from '../talent-redesign/battlefield-control.ts';
+import { frostControl } from '../talent-redesign/frost-control.ts';
 
 export function shiftTalentEffects(scene: SceneState, players: Player[], delay: number) {
+  battlefieldControl.shift(scene, delay);
+  frostControl.shift(scene, delay);
+
   for (const entry of scheduled.get(scene) ?? []) {
     entry.at += delay;
     entry.until += delay;

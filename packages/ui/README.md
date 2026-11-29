@@ -91,7 +91,7 @@ Use MUI directly for Button, IconButton, TextField, Select/MenuItem, Checkbox, S
 - [Equipment and item tooltips](#equipment-and-item-tooltips)
 - [Talent tree and ability assignment](#talent-tree-and-ability-assignment)
 
-`TalentTree` keeps its three columns within the available width, stacking each
+`TalentTree` keeps its host-supplied columns within the available width, stacking each
 icon above its text on narrow screens. Its host window owns vertical scrolling;
 the tree does not create a nested scroll area. The window title and close button
 remain visible while scrolling through all ten rows.

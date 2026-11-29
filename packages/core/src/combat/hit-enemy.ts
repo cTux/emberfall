@@ -1,3 +1,4 @@
+import { TALENT_VERSION } from '../talent-version.ts';
 import { damagePerSecond } from './damage-per-second.ts';
 import { damageHistory } from './damage-history.ts';
 import { rewardPlayers } from './reward-players.ts';
@@ -22,8 +23,12 @@ import { LOOT_ITEM_IDS } from '../definitions/equipment.ts';
 import { dimensionDefinition } from '../dimensions.ts';
 import { zoneRarityMultiplier } from '../configs/zoneRarityMultiplier.ts';
 import { difficultyRarityMultiplier } from '../configs/difficultyRarityMultiplier.ts';
+import { partyTalentBuffs } from '../talent-redesign/party-talent-buffs.ts';
+import { redesignAilmentEffect } from '../talent-redesign/redesign-ailment-effect.ts';
 
 type Game = ReturnType<typeof createGame>;
+// Secondary spell damage needs fractional tuning to distinguish early Imp and explosion ranks.
+const fractionalSources = new Set(['Imp', 'Unstable Magic']);
 
 export function hitEnemy(
   scene: SceneState,
@@ -42,7 +47,7 @@ export function hitEnemy(
     return;
   }
 
-  amount = Math.max(1, amount);
+  amount = fractionalSources.has(ability) ? amount : Math.max(1, amount);
   const dealt = Math.min(enemy.hitpoints, amount);
   enemy.hitpoints = Math.max(0, enemy.hitpoints - amount);
 
@@ -87,7 +92,11 @@ export function hitEnemy(
     ailment !== 'roots' &&
     owner &&
     isChanced(
-      (AILMENT_DEFINITIONS[ailment].chance + talentAilmentChance(owner, ailment)) * PERCENT,
+      (AILMENT_DEFINITIONS[ailment].chance +
+        (owner.talentVersion === TALENT_VERSION
+          ? redesignAilmentEffect.chance(owner, ailment)
+          : talentAilmentChance(owner, ailment))) *
+        PERCENT,
       context.random,
     )
   ) {
@@ -121,7 +130,7 @@ export function hitEnemy(
     return;
   }
 
-  if (owner) {
+  if (owner && owner.talentVersion !== TALENT_VERSION) {
     talentEnemyDeath(scene, owner, enemy, now, stats);
   }
 
@@ -130,7 +139,7 @@ export function hitEnemy(
   }
 
   if (owner) {
-    owner.experience++;
+    owner.experience += 1 + partyTalentBuffs.value(owner, 'experience', now, scene);
   }
 
   const members = new Map(

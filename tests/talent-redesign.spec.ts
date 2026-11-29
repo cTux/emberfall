@@ -1,0 +1,93 @@
+import { test, expect } from './fixtures.ts';
+import {
+  CLASS_IDS,
+  TALENT_TREE,
+  TRAINING_ZONES,
+  equipTalent,
+  learnTalent,
+  starterEquipment,
+} from '../packages/core/src/index.ts';
+
+test('four columns, ten rows and both ranks render for each class', async ({ page, game }) => {
+  await page.goto('/');
+  await page.getByLabel('Your adventurer name').fill('Talent redesign');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((entry) => {
+    return entry.players.size === 1;
+  })!;
+  const hero = [...world.players.values()][0];
+  await page.getByRole('button', { name: 'Talents', exact: true }).click();
+  const grid = page.locator('[data-talent-map]');
+
+  for (const classId of CLASS_IDS) {
+    Object.assign(hero, {
+      classId,
+      level: 1,
+      talents: {},
+      talentSlots: [null, null, null, null],
+      equipment: starterEquipment(classId),
+    });
+    await expect(grid.locator(`[data-talent-node^="v3:${classId}:"]`)).toHaveCount(40);
+    await expect(grid.getByRole('button', { name: /Available/ })).toHaveCount(4);
+    await expect(grid.getByText('Lv 19 · 0/2', { exact: true })).toHaveCount(4);
+    const columnCount = await grid.evaluate((el) => {
+      return getComputedStyle(el).gridTemplateColumns.split(' ').length;
+    });
+    expect(columnCount).toBe(4);
+  }
+
+  await page.screenshot({ path: 'test-results/talent-redesign-tree.png' });
+});
+
+test('training accepts a real action-bar cast of Arcane Black Hole and renders its new art', async ({
+  page,
+  game,
+}) => {
+  await page.goto('/');
+  await page.getByLabel('Your adventurer name').fill('Field mage');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((entry) => {
+    return entry.players.size === 1;
+  })!;
+  const hero = [...world.players.values()][0];
+  const node = TALENT_TREE.find((talent) => {
+    return talent.name === 'Arcane Black Hole';
+  })!;
+  Object.assign(hero, {
+    classId: 'mage',
+    level: 20,
+    equipment: starterEquipment('mage'),
+    talents: {},
+    talentSlots: [null, null, null, null],
+    autoAttack: false,
+    autoTarget: false,
+    x: TRAINING_ZONES[0].x,
+    y: TRAINING_ZONES[0].y,
+  });
+  learnTalent(hero, node.id);
+  equipTalent(hero, 0, node.id);
+  await expect(page.getByRole('button', { name: /Arcane Black Hole/ })).toBeVisible();
+  await page.mouse.move(780, 480);
+  await page.keyboard.press('Digit1');
+  await expect
+    .poll(() => {
+      return hero.talentCooldowns?.[`talent:${node.id}`] ?? 0;
+    })
+    .toBeGreaterThan(0);
+  await expect
+    .poll(() => {
+      return (
+        world.training?.explosions?.some((effect) => {
+          return effect.talentClass === 'mage' && effect.redesignEffect;
+        }) ?? false
+      );
+    })
+    .toBe(true);
+  expect(hero.experience).toBe(0);
+  // The displayed snapshot trails the server, and the vortex grows over the first animation frames.
+  const castArtSettleMs = 450;
+  await page.waitForTimeout(castArtSettleMs);
+  await page.screenshot({ path: 'test-results/talent-redesign-black-hole.png' });
+});

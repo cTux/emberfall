@@ -12,7 +12,6 @@ import {
   tickPlayerShots,
   fireClassAttack,
   effectiveAbility,
-  talentAbility,
   FOREST,
 } from '@emberfall/core';
 
@@ -123,5 +122,4 @@ test('mage projectile counts, splash radii and druid bounce limits consume their
   equip(druid, 'weapon', 'druid-staff', ItemStat.ProjectilesBounce);
   equip(druid, 'offHand', 'loot-natureFocus', ItemStat.ProjectilesBounce);
   assert.equal(effectiveAbility(druid, game.registries.abilities.require('roots')).bounces, 5);
-  assert.equal(effectiveAbility(druid, talentAbility(druid, 1)!).bounces, 5);
 });

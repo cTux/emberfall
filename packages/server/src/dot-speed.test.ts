@@ -20,8 +20,6 @@ import {
   createGame,
   baseMod,
   GEAR_DEFINITIONS,
-  learnTalent,
-  talentNodeId,
 } from '@emberfall/core';
 import { applyTalentAilment } from '../../core/src/talent-effects.ts';
 import { freshProgress } from './characters.ts';
@@ -70,7 +68,7 @@ test('DOT Speed is a regular offensive roll, validates exact values and leaves a
   assert.equal(characterStats(player).bonuses.dotSpeed, 2);
   assert.equal(companionStats(player).bonuses.dotSpeed, 2);
   assert.equal(characterStats(player).attackIntervalMs, 1000);
-  assert.equal(talentCooldownMs(player, 0), talentAbility(player, 0)!.intervalMs);
+  assert.equal(talentCooldownMs(player, 1), talentAbility(player, 1)!.intervalMs);
   const item = player.equipmentItems!.weapon;
   assert(!game.rules.backpackSchema.safeParse([{ ...item, stats: { dotSpeed: 100 } }]).success);
   unequipItem(player, 'weapon');
@@ -180,11 +178,8 @@ test('mod weapon and talent ailments use supplied context stats', (t) => {
     [1000 / 1.02, 1000 / 1.02],
   );
   player.level = 20;
-  learnTalent(player, talentNodeId('warrior', 1, 6));
-  const nearby: Enemy = { ...enemy, id: 2, x: 1020, debuffs: undefined };
-  scene.enemies.push(nearby);
   enemy.hitpoints = 1;
   tickDebuffs(scene, [player], 1000 / 1.02, context);
   assert.equal(enemy.hitpoints, 0);
-  assert.equal(nearby.debuffs![0].tickIntervalMs, 1000 / 1.02);
+  assert.equal(scene.damage.at(-1)?.target, 'enemy:1');
 });

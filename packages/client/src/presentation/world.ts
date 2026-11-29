@@ -49,11 +49,14 @@ export class PresentationWorld {
 
     world?.players.forEach((confirmed, order) => {
       const local = confirmed.id === playerId;
-      const player = local && predicted ? { ...predicted, bear: confirmed.bear } : confirmed;
+      const player =
+        local && predicted ? { ...predicted, bear: confirmed.bear, imp: confirmed.imp } : confirmed;
       put(`player:${player.id}`, 'player', player, order, local);
 
-      if (player.bear) {
-        put(`companion:${player.bear.id}`, 'companion', player.bear, order);
+      for (const companion of [player.bear, player.imp]) {
+        if (companion) {
+          put(`companion:${companion.id}`, 'companion', companion, order);
+        }
       }
     });
 

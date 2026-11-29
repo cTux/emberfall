@@ -1,0 +1,42 @@
+{
+  "boar": {
+    "generated": "exec-7c9c62c5-fe42-4863-a90c-9d5314797f97.png",
+    "source": [1328, 1184],
+    "packed": [512, 512]
+  },
+  "elemental": {
+    "generated": "exec-f49938ab-6679-47de-aa2e-395242886ca0.png",
+    "source": [1254, 1254],
+    "packed": [512, 512]
+  },
+  "imp": {
+    "generated": "exec-d0929e54-9f62-49ce-8712-e19d4f3bfd3c.png",
+    "source": [1262, 1246],
+    "packed": [512, 512]
+  },
+  "warrior-icons": {
+    "generated": "exec-8dbcf150-daa0-4caa-896d-4a22fa2ef1f7.png",
+    "source": [1448, 1086],
+    "packed": [640, 1024]
+  },
+  "ranger-icons": {
+    "generated": "exec-c8f21db0-ef2e-4044-a22b-9637ecbe5df8.png",
+    "source": [1122, 1402],
+    "packed": [640, 1024]
+  },
+  "mage-icons": {
+    "generated": "exec-27f6d909-9b0e-431e-a5d4-857610cab4f7.png",
+    "source": [1122, 1402],
+    "packed": [640, 1024]
+  },
+  "druid-icons": {
+    "generated": "exec-ddca6dd7-fc92-40fd-a7ab-0bc086bfd312.png",
+    "source": [1254, 1254],
+    "packed": [640, 1024]
+  },
+  "cast-effects": {
+    "generated": "exec-fe330c23-fd2f-4623-a1e2-e8029a9a12ae.png",
+    "source": [1312, 1199],
+    "packed": [1024, 1024]
+  }
+}

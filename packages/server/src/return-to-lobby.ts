@@ -2,12 +2,14 @@ import type { SceneWorld } from './scenes.ts';
 import type { Player } from '@emberfall/core/contracts';
 import { addChat } from './chat.ts';
 import { VILLAGE_DEFINITION } from '@emberfall/core/definitions/worlds/village';
+import { clearTemporaryTalentEffects } from '@emberfall/core';
 
 export function returnToLobby(world: SceneWorld, player: Player) {
   if (player.scene) {
     addChat(world, `${player.name} left the scene. Everyone became weaker.`, undefined, player.id);
   }
 
+  clearTemporaryTalentEffects(player);
   player.scene = undefined;
   delete player.dimension;
   player.x = VILLAGE_DEFINITION.returnSpawn.x;

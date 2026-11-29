@@ -33,10 +33,33 @@ The right-click menu selects damage done, healing done and damage received:
 
 ## Talents
 
-Talents: [rules](../specs/progression.md#prog-03--talents),
-[design](../design/runtime/combat.md#talent-configuration),
-[authoritative tests](../../packages/server/src/talents.test.ts) and
-[browser scenario](../../tests/talents.spec.ts).
+The talent window gives Warrior, Ranger, Mage and Druid four specialization
+columns, ten unlock rows, two ranks per node and twenty points at level 20.
+The four action slots allow combinations across specializations. See
+[PROG-03](../specs/progression.md#prog-03--talents) for the unlock, allocation
+and party buff rules.
+
+![Verified desktop capture of the Druid talent window with four specialization columns](../images/talent-redesign.png)
+
+- Warrior can choose direct cleave, Bleed payoff, personal defense or tactical
+  space and Power Shout. Repulse moves enemies. Warrior movement continues to
+  be controlled by the player.
+- Ranger chooses weapon shots, Poison, ranged cover or a persistent melee Boar
+  with its own stun and recall.
+- Mage has separate Burn, Arcane, Frost and summon effects. Arcane Black Hole
+  pulls enemies in pulses. Frost builds Chill for a bounded Freeze. Fire
+  Elemental stays in melee and Imp fires a short-lived ranged volley.
+- Druid stays with Bear. Beastbond adds companion commands and taunt.
+  Restoration heals allies and permanent companions. Trailwarden supplies
+  movement routes, a slowing gate and a fallback team speed window for
+  Clear Path. Sure Footing responds to damage and Route Memory extends this
+  fallback while hostile player slows are absent from these encounters.
+
+![Concept preview of the generated companion and talent ability artwork](../../packages/client/public/assets/talents/redesign/cast-effects.png)
+
+This atlas is an artwork preview. A game capture and playtest tuning have
+their own verification. The four 5/10/15 stack-cap talents are displayed as
+dependencies. See [art sources](../../packages/client/art-sources/talent-redesign/README.md).
 
 ## Explicit parties
 

@@ -41,7 +41,7 @@ export function drawPlayerDetails(
     return;
   }
 
-  if (p.hitpoints > 0 && p.scrollBuffs) {
+  if (p.hitpoints > 0 && (p.scrollBuffs || p.talentBuffIndicators)) {
     drawBarStatuses(ctx, p, bar.left, bar.bottom, serverTime);
   }
 }

@@ -3,14 +3,18 @@ import test from 'node:test';
 
 import { randomSource, talentNodeId, learnTalent } from '@emberfall/core';
 
-import { talentIncomingDamage, tickTalentEffects } from '../../core/src/talent-effects.ts';
+import { tickTalentEffects } from '../../core/src/talent-effects.ts';
+import { redesignIncomingDamage } from '../../core/src/talent-redesign/redesign-incoming-damage.ts';
 
 import { hero, arena, ability, cast } from './talents.fixture.ts';
 
-test('Rupture consumes only its owner wounds and spreads only at rank two', () => {
+test('Rupture consumes only its owner wounds and leaves nearby enemies untouched without contagion', (t) => {
+  t.mock.method(randomSource, 'next', () => {
+    return 0.5;
+  });
   const player = hero(),
     scene = arena();
-  ability(player, 1, 5, 2);
+  ability(player, 1, 6, 2);
   const target = scene.enemies[0];
   target.debuffs = [
     { kind: 'bleed', ownerId: player.id, stacks: 3, nextTick: 2000, expiresAt: 6000 },
@@ -18,16 +22,19 @@ test('Rupture consumes only its owner wounds and spreads only at rank two', () =
   ];
   scene.enemies.push({ id: 2, x: 1100, y: 1000, hitpoints: 1000, angle: 0 });
   assert(cast(player, scene));
-  assert.equal(target.hitpoints, 970);
-  assert.equal(scene.enemies[1].hitpoints, 985);
+  assert.equal(target.hitpoints, 994.75);
+  assert.equal(scene.enemies[1].hitpoints, 1000);
   assert.equal(target.debuffs.length, 1);
   assert.equal(target.debuffs[0].ownerId, 'teammate');
 });
 
-test('Rupture includes DOT Speed in the remaining wound damage', () => {
+test('Rupture pays out from stacks independently of remaining DOT time', (t) => {
+  t.mock.method(randomSource, 'next', () => {
+    return 0.5;
+  });
   const player = hero(),
     scene = arena();
-  ability(player, 1, 5, 2);
+  ability(player, 1, 6, 2);
   const target = scene.enemies[0];
   target.debuffs = [
     {
@@ -40,7 +47,7 @@ test('Rupture includes DOT Speed in the remaining wound damage', () => {
     },
   ];
   assert(cast(player, scene));
-  assert.equal(target.hitpoints, 940);
+  assert.equal(target.hitpoints, 994.75);
   assert.equal(target.debuffs.length, 0);
 });
 
@@ -52,7 +59,7 @@ test('Second Impact repeats once, and clearing a reset invalidates queued effect
   const player = hero(),
     scene = arena();
   ability(player, 0, 1);
-  learnTalent(player, talentNodeId('warrior', 0, 2));
+  learnTalent(player, talentNodeId('warrior', 0, 4));
   assert(cast(player, scene));
   assert.equal(scene.damage.length, 1);
   tickTalentEffects(scene, [player], 1300);
@@ -66,28 +73,13 @@ test('Second Impact repeats once, and clearing a reset invalidates queued effect
   assert.equal(scene.damage.length, 3);
 });
 
-test('defensive shelter protects nearby teammates without stacking barriers, and healing never revives dead players', () => {
-  const player = hero(),
-    ally = { ...hero(), id: 'ally' },
-    scene = arena();
-  ability(player, 2, 3, 2);
-  assert(cast(player, scene));
-  tickTalentEffects(scene, [player, ally], 1000);
-  const protectedDamage = talentIncomingDamage(scene, ally, 50, 1001);
-  assert.equal(protectedDamage, 50 - player.maxHitpoints * 0.1);
-  const druid = hero('druid');
-  ability(druid, 2, 3, 2);
-  ally.hitpoints = 0;
-  assert(cast(druid, scene));
-  tickTalentEffects(scene, [player, druid, ally], 1000);
-  assert.equal(ally.hitpoints, 0);
-});
-
-test('minimum incoming damage triggers Rebirth before a fractional-HP lethal hit', () => {
-  const player = hero('druid');
+test('Rallying Banner reduces only the first direct melee hit on a nearby party member', () => {
+  const player = { ...hero(), partyId: 'group' };
+  const ally = { ...hero(), id: 'ally', partyId: 'group' };
   const scene = arena();
-  learnTalent(player, talentNodeId('druid', 2, 9));
-  player.hitpoints = 0.8;
-  assert.equal(talentIncomingDamage(scene, player, 0.2, 1000), 0);
-  assert.equal(talentIncomingDamage(scene, player, 0.2, 1001), 1);
+  ability(player, 3, 6, 2);
+  assert(cast(player, scene, 1000, [player, ally]));
+  assert.equal(redesignIncomingDamage(scene, ally, ally, 50, 1001, true), 50);
+  assert.equal(redesignIncomingDamage(scene, ally, ally, 50, 1001, false), 41);
+  assert.equal(redesignIncomingDamage(scene, ally, ally, 50, 1002, false), 50);
 });

@@ -61,8 +61,8 @@ test('gear recovery applies to attacks and equipped talent casts in training and
         }
 
         assert.equal(context.rules.companionStats(player).attackIntervalMs, stats.attackIntervalMs);
-        const ability = talentAbility(player, 0, context)!;
-        const cooldown = talentCooldownMs(player, 0, context);
+        const ability = talentAbility(player, 1, context)!;
+        const cooldown = talentCooldownMs(player, 1, context);
 
         if (multiplier > 0) {
           assert(Math.abs(cooldown - ability.intervalMs / multiplier) < 1e-9);

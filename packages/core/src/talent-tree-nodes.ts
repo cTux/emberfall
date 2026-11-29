@@ -1,26 +1,22 @@
 import type { TalentNode } from './talent-node.ts';
-import {
-  TALENT_NAMES,
-  talentNodeId,
-  TALENT_LEVELS,
-  TALENT_ABILITY_ROWS,
-  TALENT_ABILITIES_PER_COLUMN,
-} from './talent-catalog.ts';
+import { talentNodeId } from './talent-node-id.ts';
+import { redesignedTalents } from './talent-redesign/redesigned-talents.ts';
+import { partyTalentBuffNames } from './talent-redesign/party-talent-buff-names.ts';
 
 export const TALENT_TREE: readonly Readonly<TalentNode>[] = Object.freeze(
-  Object.entries(TALENT_NAMES).flatMap(([classId, columns]) => {
-    return columns.flatMap((names, column) => {
-      return names.map((name, row) => {
+  Object.entries(redesignedTalents.branches).flatMap(([classId, branches]) => {
+    return branches.flatMap((branch, column) => {
+      return branch.talents.map((talent, row) => {
         return Object.freeze({
+          ...talent,
           id: talentNodeId(classId, column, row),
           classId,
           column,
           row,
-          name,
-          level: TALENT_LEVELS[row],
-          kind: TALENT_ABILITY_ROWS.includes(row) ? ('ability' as const) : ('extension' as const),
-          ...(TALENT_ABILITY_ROWS.includes(row)
-            ? { slot: column * TALENT_ABILITIES_PER_COLUMN + (row - 1) / 2 }
+          level: redesignedTalents.levels[row],
+          ...(partyTalentBuffNames.has(talent.name) ? { manualOnly: true as const } : {}),
+          ...(talent.kind === 'ability'
+            ? { slot: column * redesignedTalents.levels.length + row }
             : {}),
         });
       });

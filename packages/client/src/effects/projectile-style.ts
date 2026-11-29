@@ -23,6 +23,7 @@ export const PROJECTILE_STYLE = {
   // Talent art contains four animation frames and three columns for each of four classes.
   talentColumns: 3,
   talentRows: 12,
+  redesignTalentRows: 4,
   talentFrames: 4,
   talentLastFrame: 3,
   talentPixels: 200,
