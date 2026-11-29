@@ -8,6 +8,13 @@ import {
   starterEquipment,
 } from '../packages/core/src/index.ts';
 
+const stackCaps = new Map([
+  ['warrior', 'Bloodletting Mastery'],
+  ['ranger', 'Concentrated Venom'],
+  ['mage', 'Stoked Flames'],
+  ['druid', 'Savage Wounds'],
+]);
+
 test('four columns, ten rows and both ranks render for each class', async ({ page, game }) => {
   await page.goto('/');
   await page.getByLabel('Your adventurer name').fill('Talent redesign');
@@ -35,9 +42,24 @@ test('four columns, ten rows and both ranks render for each class', async ({ pag
       return getComputedStyle(el).gridTemplateColumns.split(' ').length;
     });
     expect(columnCount).toBe(4);
+
+    const cap = TALENT_TREE.find((node) => {
+      return node.classId === classId && node.name === stackCaps.get(classId);
+    })!;
+    const button = grid.locator(`[data-talent-node="${cap.id}"]`);
+    await expect(button).toHaveAccessibleName(/rank 0 of 2, Locked/);
+    hero.level = 17;
+    await expect(button).toHaveAccessibleName(/rank 0 of 2, Available/);
+    await button.click();
+    await expect(button).toHaveAccessibleName(/rank 1 of 2, Available/);
+    await button.click();
+    await expect(button).toHaveAccessibleName(/rank 2 of 2/);
+    expect(hero.talents?.[cap.id]).toBe(2);
+    await button.hover();
   }
 
-  await page.screenshot({ path: 'test-results/talent-redesign-tree.png' });
+  await expect(page.getByRole('tooltip')).toContainText('15 власних стеків Bleed від Bear');
+  await page.screenshot({ path: 'test-results/debuff-cap-talents.png' });
 });
 
 test('training accepts a real action-bar cast of Arcane Black Hole and renders its new art', async ({

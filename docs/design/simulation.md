@@ -6,6 +6,8 @@ base interval. `tickDebuffs` advances by that stored interval, including catch-u
 ticks through expiry; absent interval metadata retains the base cadence. Refreshes
 retain cadence. Consuming wounds scales remaining damage by the stored interval.
 Roots, silence and scheduled talent effects do not use DOT Speed.
+Weapon and talent applications share the same per-owner Bleed, Poison and
+Burn cap. A successful application refreshes the timer even at the cap.
 
 Status: implemented. Implements [village/scenes](../specs/scenes-and-village.md), [combat](../specs/combat.md), and the combat side of [controls](../specs/interface/controls.md#ui-02--combat-controls).
 

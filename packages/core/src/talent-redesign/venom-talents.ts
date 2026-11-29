@@ -61,11 +61,7 @@ export const venomTalents = {
     {
       name: 'Concentrated Venom',
       kind: 'extension',
-      ranks: [
-        'Власна межа Poison 10 за інтегрованої залежності',
-        'Межа 15 за інтегрованої залежності',
-      ],
-      requiresDebuffCap: true,
+      ranks: ['До 10 власних стеків Poison на цілі', 'До 15 власних стеків Poison на цілі'],
     },
     {
       name: 'Virulent Reaction',

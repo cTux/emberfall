@@ -10,6 +10,7 @@ import { wrap } from '@emberfall/core/geometry';
 import { isChanced } from '../utils/isChanced.ts';
 import { AILMENT_DEFINITIONS } from '../definitions/effects/ailments.ts';
 import { talentAilmentChance, talentEnemyDeath } from '../talent-ailments.ts';
+import { debuffStackCap } from '../debuff-stack-cap.ts';
 import { dotTickIntervalMs, characterStats } from '../equipment.ts';
 import { isMultiChanced } from '../utils/isMultiChanced.ts';
 import { ENEMY_RULES } from '../definitions/entities/enemies.ts';
@@ -121,7 +122,7 @@ export function hitEnemy(
       enemy.debuffs.push(debuff);
     }
 
-    debuff.stacks++;
+    debuff.stacks = Math.min(debuff.stacks + 1, debuffStackCap(owner, ailment) ?? Infinity);
     debuff.expiresAt = now + AILMENT_DEFINITIONS[ailment].durationMs;
     debuff.ownerId = owner.id;
   }

@@ -65,10 +65,9 @@ export const beastbondTalents = {
       name: 'Savage Wounds',
       kind: 'extension',
       ranks: [
-        'Власна межа Bleed 10 за інтегрованої залежності',
-        'Межа 15 за інтегрованої залежності',
+        'До 10 власних стеків Bleed від Bear на цілі',
+        'До 15 власних стеків Bleed від Bear на цілі',
       ],
-      requiresDebuffCap: true,
     },
     {
       name: 'Pack Instinct',

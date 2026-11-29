@@ -6,6 +6,5 @@ export interface TalentBranch {
     name: string;
     kind: TalentKind;
     ranks: readonly [rankOne: string, rankTwo: string];
-    requiresDebuffCap?: true;
   }[];
 }

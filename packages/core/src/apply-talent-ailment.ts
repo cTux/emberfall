@@ -2,6 +2,7 @@ import { TALENT_AILMENTS } from './talent-ailment-tuning.ts';
 import type { Enemy, Player, DebuffKind } from '@emberfall/core/contracts';
 import type { CharacterStats } from './content/rules.ts';
 import { dotTickIntervalMs } from './equipment.ts';
+import { debuffStackCap } from './debuff-stack-cap.ts';
 
 export function applyTalentAilment(
   enemy: Enemy,
@@ -37,6 +38,7 @@ export function applyTalentAilment(
     enemy.debuffs.push(entry);
   }
 
-  entry.stacks = kind === 'roots' ? 1 : Math.min(TALENT_AILMENTS.maxStacks, entry.stacks + stacks);
+  const cap = debuffStackCap(player, kind) ?? TALENT_AILMENTS.maxStacks;
+  entry.stacks = kind === 'roots' ? 1 : Math.min(cap, entry.stacks + stacks);
   entry.expiresAt = now + duration;
 }
