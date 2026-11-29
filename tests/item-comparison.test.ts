@@ -15,11 +15,13 @@ test('weapon comparison uses only the active range and never exposes attack-spee
       }).length,
       1,
     );
-    assert.equal(
+    assert.deepEqual(
       rows.find((row) => {
         return row.label === 'Range';
-      })?.value,
-      autoTarget ? '+250' : '+1,000',
+      }),
+      autoTarget
+        ? { label: 'Range', value: '250', delta: { value: '+250', improved: true } }
+        : { label: 'Range', value: '1,000', delta: { value: '+1,000', improved: true } },
     );
     assert(
       !rows.some((row) => {
@@ -29,7 +31,28 @@ test('weapon comparison uses only the active range and never exposes attack-spee
   }
 });
 
-test('item comparison includes gained and lost bonuses without unchanged base stats', () => {
+test('starter weapon shows its own critical chance and the loss against improved gear', () => {
+  const weapon = { id: 'sword', itemId: 'warrior-sword', quantity: 1 };
+  const rows = itemComparison(weapon, {
+    equipment: { weapon: weapon.itemId },
+    equipmentItems: { weapon: { ...weapon, id: 'improved-sword', stars: 5 } },
+  })!.rows;
+
+  assert.deepEqual(
+    rows.find((row) => {
+      return row.label === 'Critical Chance';
+    }),
+    { label: 'Critical Chance', value: '5%', delta: { value: '-2.5%', improved: false } },
+  );
+  const cooldown = rows.find((row) => {
+    return row.label === 'Cooldown';
+  });
+  assert.match(cooldown?.value ?? '', /^\d+(\.\d+)? sec$/);
+  assert.match(cooldown?.delta?.value ?? '', /^\+\d+(\.\d+)? sec$/);
+  assert.equal(cooldown?.delta?.improved, false);
+});
+
+test('item comparison shows unchanged base stats alongside gained and lost bonuses', () => {
   const comparison = itemComparison(item, {
     equipment: { amulet: 'loot-amulet' },
     equipmentItems: {
@@ -38,8 +61,9 @@ test('item comparison includes gained and lost bonuses without unchanged base st
   });
   assert.deepEqual(comparison, {
     rows: [
-      { label: 'Exp increase', value: '+20%', improved: true },
-      { label: 'Gold increase', value: '-10%', improved: false },
+      { label: 'Armor', value: '1', delta: undefined },
+      { label: 'Exp increase', value: '20%', delta: { value: '+20%', improved: true } },
+      { label: 'Gold increase', value: '0%', delta: { value: '-10%', improved: false } },
     ],
   });
 });
@@ -48,15 +72,18 @@ test('empty slots, equal stats and flat bonuses retain their units', () => {
   assert.deepEqual(
     itemComparison({ ...item, stats: { armor: 2, moreProjectiles: 1 } }, { equipment: {} })?.rows,
     [
-      { label: 'Armor', value: '+1', improved: true },
-      { label: 'Armor', value: '+2', improved: true },
-      { label: 'More projectiles', value: '+1', improved: true },
+      { label: 'Armor', value: '1', delta: { value: '+1', improved: true } },
+      { label: 'Armor', value: '2', delta: { value: '+2', improved: true } },
+      { label: 'More projectiles', value: '1', delta: { value: '+1', improved: true } },
     ],
   );
   assert.deepEqual(
     itemComparison(item, { equipment: { amulet: item.itemId }, equipmentItems: { amulet: item } })
       ?.rows,
-    [],
+    [
+      { label: 'Armor', value: '1', delta: undefined },
+      { label: 'Exp increase', value: '20%', delta: undefined },
+    ],
   );
 });
 
@@ -71,6 +98,6 @@ test('resources and incompatible weapons have no comparison; stale instances are
       equipment: { amulet: 'loot-amulet' },
       equipmentItems: { amulet: { ...item, itemId: 'loot-ring', stats: { goldIncrease: 99 } } },
     })?.rows.length,
-    1,
+    2,
   );
 });

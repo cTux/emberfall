@@ -22,14 +22,16 @@ test('backpack item tooltips share weapon details and compact resource cards', a
   ];
   player.equipment = { weapon: 'warrior-sword', amulet: 'loot-amulet' };
   player.equipmentItems = {
+    weapon: { id: 'old-sword', itemId: 'warrior-sword', quantity: 1, stars: 5 },
     amulet: { id: 'old-amulet', itemId: 'loot-amulet', quantity: 1, stats: { goldIncrease: 10 } },
   };
   await page.keyboard.press('i');
   const backpack = page.getByRole('region', { name: 'Your backpack' });
   await backpack.getByRole('button', { name: 'Use Amulet', exact: true }).hover();
   const comparison = page.getByRole('tooltip').filter({ hasText: 'Amulet' });
-  await expect(comparison).toContainText('Exp increase+20%');
-  await expect(comparison).toContainText('Gold increase-10%');
+  await expect(comparison).toContainText('Armor1');
+  await expect(comparison).toContainText('Exp increase20% (+20%)');
+  await expect(comparison).toContainText('Gold increase0% (-10%)');
   await expect(comparison).not.toContainText('Bonus');
 
   for (const [name, quantity] of [
@@ -65,7 +67,10 @@ test('backpack item tooltips share weapon details and compact resource cards', a
   await sword.focus();
   const tooltip = page.getByRole('tooltip').filter({ hasText: "Warrior's sword" });
   await expect(tooltip).toContainText('Right-click: equip');
-  await expect(tooltip).toContainText('Same stats');
+  await expect(tooltip).toContainText('Critical Chance5% (-2.5%)');
+  await tooltip.locator('.MuiTooltip-tooltip').screenshot({
+    path: 'test-results/item-tooltip-weapon-comparison.png',
+  });
   await expect(tooltip.getByRole('button', { name: 'Power: 5', exact: true })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Inventory', exact: true })).toHaveCount(0);
