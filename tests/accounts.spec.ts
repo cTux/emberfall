@@ -162,7 +162,7 @@ test("Steam onboarding, repeat login, shared rename dialog and another player's 
     await page.keyboard.press('Enter');
     await page.locator('.chat-input input').fill('/party @SteamFriend');
     await page.locator('.chat-input input').press('Enter');
-    await expect(friend.getByRole('log')).toContainText('invited SteamFriend');
+    await expect(friend.getByRole('log')).toContainText('EmberHero invited you to a party.');
     await friend.keyboard.press('Enter');
     await friend.locator('.chat-input input').fill('/accept @EmberHero');
     await friend.locator('.chat-input input').press('Enter');
