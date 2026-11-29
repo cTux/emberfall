@@ -1,753 +1,644 @@
 {
-  "scale": 0.28865979381443296,
   "frames": [
     {
-      "left": 41,
-      "top": 12,
-      "width": 126,
-      "height": 190,
-      "area": 15633,
+      "file": "standing.png",
+      "rect": {
+        "left": 173,
+        "top": 51,
+        "width": 314,
+        "height": 473
+      },
+      "scale": 0.236786,
       "row": 0,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 27,
+      "top": 10,
+      "width": 74,
+      "height": 112
     },
     {
-      "left": 236,
+      "file": "druid-walk.png",
+      "rect": {
+        "left": 63,
+        "top": 13,
+        "width": 158,
+        "height": 243
+      },
+      "scale": 0.459677,
+      "row": 1,
+      "col": 0,
+      "left": 28,
+      "top": 10,
+      "width": 73,
+      "height": 112
+    },
+    {
+      "file": "druid-walk.png",
+      "rect": {
+        "left": 64,
+        "top": 264,
+        "width": 156,
+        "height": 248
+      },
+      "scale": 0.459677,
+      "row": 2,
+      "col": 0,
+      "left": 28,
+      "top": 8,
+      "width": 72,
+      "height": 114
+    },
+    {
+      "file": "druid-walk.png",
+      "rect": {
+        "left": 64,
+        "top": 521,
+        "width": 156,
+        "height": 246
+      },
+      "scale": 0.459677,
+      "row": 3,
+      "col": 0,
+      "left": 28,
+      "top": 9,
+      "width": 72,
+      "height": 113
+    },
+    {
+      "file": "druid-walk.png",
+      "rect": {
+        "left": 64,
+        "top": 779,
+        "width": 155,
+        "height": 242
+      },
+      "scale": 0.459677,
+      "row": 4,
+      "col": 0,
+      "left": 28,
       "top": 11,
-      "width": 132,
-      "height": 189,
-      "area": 16666,
+      "width": 71,
+      "height": 111
+    },
+    {
+      "file": "druid-walk.png",
+      "rect": {
+        "left": 64,
+        "top": 1027,
+        "width": 157,
+        "height": 247
+      },
+      "scale": 0.459677,
+      "row": 8,
+      "col": 0,
+      "left": 28,
+      "top": 8,
+      "width": 72,
+      "height": 114
+    },
+    {
+      "file": "druid-walk.png",
+      "rect": {
+        "left": 64,
+        "top": 1282,
+        "width": 158,
+        "height": 243
+      },
+      "scale": 0.459677,
+      "row": 9,
+      "col": 0,
+      "left": 28,
+      "top": 10,
+      "width": 73,
+      "height": 112
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 97,
+        "top": 60,
+        "width": 218,
+        "height": 296
+      },
+      "scale": 0.366559,
+      "row": 5,
+      "col": 0,
+      "left": 24,
+      "top": 13,
+      "width": 80,
+      "height": 109
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 31,
+        "top": 432,
+        "width": 292,
+        "height": 292
+      },
+      "scale": 0.366559,
+      "row": 6,
+      "col": 0,
+      "left": 10,
+      "top": 15,
+      "width": 107,
+      "height": 107
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 31,
+        "top": 824,
+        "width": 307,
+        "height": 226
+      },
+      "scale": 0.366559,
+      "row": 7,
+      "col": 0,
+      "left": 8,
+      "top": 39,
+      "width": 113,
+      "height": 83
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 762,
+        "top": 53,
+        "width": 305,
+        "height": 471
+      },
+      "scale": 0.237792,
       "row": 0,
       "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 28,
+      "top": 10,
+      "width": 73,
+      "height": 112
     },
     {
-      "left": 439,
-      "top": 12,
-      "width": 112,
-      "height": 189,
-      "area": 13905,
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 69,
+        "top": 11,
+        "width": 180,
+        "height": 281
+      },
+      "scale": 0.405694,
+      "row": 1,
+      "col": 1,
+      "left": 27,
+      "top": 8,
+      "width": 73,
+      "height": 114
+    },
+    {
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 69,
+        "top": 307,
+        "width": 180,
+        "height": 281
+      },
+      "scale": 0.405694,
+      "row": 2,
+      "col": 1,
+      "left": 27,
+      "top": 8,
+      "width": 73,
+      "height": 114
+    },
+    {
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 69,
+        "top": 603,
+        "width": 179,
+        "height": 281
+      },
+      "scale": 0.405694,
+      "row": 3,
+      "col": 1,
+      "left": 28,
+      "top": 8,
+      "width": 73,
+      "height": 114
+    },
+    {
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 69,
+        "top": 899,
+        "width": 179,
+        "height": 280
+      },
+      "scale": 0.405694,
+      "row": 4,
+      "col": 1,
+      "left": 28,
+      "top": 8,
+      "width": 73,
+      "height": 114
+    },
+    {
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 69,
+        "top": 1194,
+        "width": 179,
+        "height": 281
+      },
+      "scale": 0.405694,
+      "row": 8,
+      "col": 1,
+      "left": 28,
+      "top": 8,
+      "width": 73,
+      "height": 114
+    },
+    {
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 69,
+        "top": 1490,
+        "width": 180,
+        "height": 280
+      },
+      "scale": 0.405694,
+      "row": 9,
+      "col": 1,
+      "left": 27,
+      "top": 8,
+      "width": 73,
+      "height": 114
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 428,
+        "top": 60,
+        "width": 230,
+        "height": 297
+      },
+      "scale": 0.366559,
+      "row": 5,
+      "col": 1,
+      "left": 22,
+      "top": 13,
+      "width": 84,
+      "height": 109
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 398,
+        "top": 422,
+        "width": 291,
+        "height": 297
+      },
+      "scale": 0.366559,
+      "row": 6,
+      "col": 1,
+      "left": 11,
+      "top": 13,
+      "width": 107,
+      "height": 109
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 408,
+        "top": 824,
+        "width": 304,
+        "height": 209
+      },
+      "scale": 0.366559,
+      "row": 7,
+      "col": 1,
+      "left": 8,
+      "top": 45,
+      "width": 111,
+      "height": 77
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 191,
+        "top": 683,
+        "width": 278,
+        "height": 492
+      },
+      "scale": 0.227642,
       "row": 0,
       "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 32,
+      "top": 10,
+      "width": 63,
+      "height": 112
     },
     {
-      "left": 621,
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 356,
+        "top": 18,
+        "width": 162,
+        "height": 274
+      },
+      "scale": 0.405694,
+      "row": 1,
+      "col": 2,
+      "left": 31,
       "top": 11,
-      "width": 133,
-      "height": 189,
-      "area": 14997,
-      "row": 0,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "width": 66,
+      "height": 111
     },
     {
-      "left": 40,
-      "top": 210,
-      "width": 127,
-      "height": 184,
-      "area": 15311,
-      "row": 1,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 239,
-      "top": 211,
-      "width": 128,
-      "height": 180,
-      "area": 15678,
-      "row": 1,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 439,
-      "top": 212,
-      "width": 113,
-      "height": 178,
-      "area": 13219,
-      "row": 1,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 623,
-      "top": 213,
-      "width": 133,
-      "height": 178,
-      "area": 14326,
-      "row": 1,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 39,
-      "top": 405,
-      "width": 128,
-      "height": 184,
-      "area": 15107,
-      "row": 2,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 240,
-      "top": 408,
-      "width": 127,
-      "height": 181,
-      "area": 15823,
-      "row": 2,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 439,
-      "top": 407,
-      "width": 111,
-      "height": 180,
-      "area": 13399,
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 379,
+        "top": 314,
+        "width": 133,
+        "height": 274
+      },
+      "scale": 0.405694,
       "row": 2,
       "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 633,
-      "top": 409,
-      "width": 122,
-      "height": 181,
-      "area": 14216,
-      "row": 2,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 39,
-      "top": 602,
-      "width": 128,
-      "height": 188,
-      "area": 15592,
-      "row": 3,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 237,
-      "top": 604,
-      "width": 130,
-      "height": 186,
-      "area": 16306,
-      "row": 3,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 440,
-      "top": 605,
-      "width": 110,
-      "height": 184,
-      "area": 13742,
-      "row": 3,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 621,
-      "top": 606,
-      "width": 133,
-      "height": 183,
-      "area": 14893,
-      "row": 3,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 39,
-      "top": 801,
-      "width": 128,
-      "height": 188,
-      "area": 15661,
-      "row": 4,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 238,
-      "top": 803,
-      "width": 129,
-      "height": 187,
-      "area": 16178,
-      "row": 4,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 440,
-      "top": 807,
-      "width": 111,
-      "height": 181,
-      "area": 13629,
-      "row": 4,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 620,
-      "top": 806,
-      "width": 135,
-      "height": 183,
-      "area": 14685,
-      "row": 4,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 40,
-      "top": 1000,
-      "width": 127,
-      "height": 191,
-      "area": 15916,
-      "row": 5,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 237,
-      "top": 1001,
-      "width": 130,
-      "height": 190,
-      "area": 16457,
-      "row": 5,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 440,
-      "top": 1004,
-      "width": 113,
-      "height": 186,
-      "area": 13914,
-      "row": 5,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 621,
-      "top": 1005,
-      "width": 134,
-      "height": 185,
-      "area": 14919,
-      "row": 5,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 39,
-      "top": 1201,
-      "width": 128,
-      "height": 189,
-      "area": 15454,
-      "row": 6,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 238,
-      "top": 1203,
-      "width": 131,
-      "height": 188,
-      "area": 16407,
-      "row": 6,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 440,
-      "top": 1206,
-      "width": 115,
-      "height": 186,
-      "area": 14088,
-      "row": 6,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 621,
-      "top": 1204,
-      "width": 132,
-      "height": 189,
-      "area": 14997,
-      "row": 6,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
       "left": 37,
-      "top": 1402,
-      "width": 130,
-      "height": 194,
-      "area": 15808,
-      "row": 7,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "top": 11,
+      "width": 54,
+      "height": 111
     },
     {
-      "left": 238,
-      "top": 1406,
-      "width": 128,
-      "height": 189,
-      "area": 16444,
-      "row": 7,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 440,
-      "top": 1206,
-      "width": 115,
-      "height": 186,
-      "area": 14088,
-      "row": 7,
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 379,
+        "top": 610,
+        "width": 134,
+        "height": 274
+      },
+      "scale": 0.405694,
+      "row": 3,
       "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 37,
+      "top": 11,
+      "width": 54,
+      "height": 111
     },
     {
-      "left": 620,
-      "top": 1411,
-      "width": 133,
-      "height": 184,
-      "area": 14544,
-      "row": 7,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 357,
+        "top": 906,
+        "width": 155,
+        "height": 273
+      },
+      "scale": 0.405694,
+      "row": 4,
+      "col": 2,
+      "left": 33,
+      "top": 11,
+      "width": 63,
+      "height": 111
     },
     {
-      "left": 25,
-      "top": 1617,
-      "width": 158,
-      "height": 160,
-      "area": 14368,
-      "row": 8,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 207,
-      "top": 1628,
-      "width": 181,
-      "height": 147,
-      "area": 15304,
-      "row": 8,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 440,
-      "top": 1206,
-      "width": 115,
-      "height": 186,
-      "area": 14088,
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 379,
+        "top": 1201,
+        "width": 133,
+        "height": 274
+      },
+      "scale": 0.405694,
       "row": 8,
       "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 37,
+      "top": 11,
+      "width": 54,
+      "height": 111
     },
     {
-      "left": 594,
-      "top": 1626,
-      "width": 184,
-      "height": 148,
-      "area": 13545,
-      "row": 8,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 18,
-      "top": 1834,
-      "width": 177,
-      "height": 112,
-      "area": 11426,
-      "row": 9,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 207,
-      "top": 1841,
-      "width": 190,
-      "height": 106,
-      "area": 12025,
-      "row": 9,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 401,
-      "top": 1851,
-      "width": 178,
-      "height": 92,
-      "area": 8968,
+      "file": "druid-walk-fix.png",
+      "rect": {
+        "left": 378,
+        "top": 1497,
+        "width": 134,
+        "height": 273
+      },
+      "scale": 0.405694,
       "row": 9,
       "col": 2,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 1
+      "left": 37,
+      "top": 11,
+      "width": 54,
+      "height": 111
     },
     {
-      "left": 587,
-      "top": 1851,
-      "width": 183,
-      "height": 93,
-      "area": 9324,
-      "row": 9,
-      "col": 3,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 1
-    }
-  ],
-  "strideScale": 0.26116838487972505,
-  "repairScale": 0.22663372241629035,
-  "strides": [
-    {
-      "left": 97,
-      "top": 22,
-      "width": 151,
-      "height": 220,
-      "area": 22033,
-      "row": 0,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 331,
-      "top": 17,
-      "width": 152,
-      "height": 225,
-      "area": 23860,
-      "row": 0,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 542,
-      "top": 16,
-      "width": 184,
-      "height": 226,
-      "area": 21495,
-      "row": 0,
+      "file": "druid-action.png",
+      "rect": {
+        "left": 839,
+        "top": 56,
+        "width": 173,
+        "height": 311
+      },
+      "scale": 0.366559,
+      "row": 5,
       "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 32,
+      "top": 8,
+      "width": 63,
+      "height": 114
     },
     {
-      "left": 814,
+      "file": "druid-action.png",
+      "rect": {
+        "left": 748,
+        "top": 430,
+        "width": 272,
+        "height": 301
+      },
+      "scale": 0.366559,
+      "row": 6,
+      "col": 2,
+      "left": 14,
       "top": 12,
-      "width": 170,
-      "height": 233,
-      "area": 22132,
+      "width": 100,
+      "height": 110
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 747,
+        "top": 828,
+        "width": 286,
+        "height": 217
+      },
+      "scale": 0.366559,
+      "row": 7,
+      "col": 2,
+      "left": 12,
+      "top": 42,
+      "width": 105,
+      "height": 80
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 781,
+        "top": 681,
+        "width": 272,
+        "height": 494
+      },
+      "scale": 0.226721,
       "row": 0,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 33,
+      "top": 10,
+      "width": 62,
+      "height": 112
     },
     {
-      "left": 97,
-      "top": 254,
-      "width": 151,
-      "height": 228,
-      "area": 21978,
-      "row": 1,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 329,
-      "top": 254,
-      "width": 154,
-      "height": 229,
-      "area": 23468,
-      "row": 1,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 575,
-      "top": 253,
-      "width": 129,
-      "height": 229,
-      "area": 19372,
-      "row": 1,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 834,
-      "top": 268,
-      "width": 143,
-      "height": 233,
-      "area": 20152,
+      "file": "druid-right-contact.png",
+      "rect": {
+        "left": 217,
+        "top": 15,
+        "width": 436,
+        "height": 672
+      },
+      "scale": 0.168889,
       "row": 1,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 27,
+      "top": 9,
+      "width": 74,
+      "height": 113
     },
     {
-      "left": 97,
-      "top": 503,
-      "width": 151,
-      "height": 235,
-      "area": 22266,
-      "row": 2,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 330,
-      "top": 503,
-      "width": 153,
-      "height": 235,
-      "area": 24126,
-      "row": 2,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 578,
-      "top": 502,
-      "width": 129,
-      "height": 236,
-      "area": 20176,
-      "row": 2,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 828,
-      "top": 524,
-      "width": 147,
-      "height": 235,
-      "area": 20310,
+      "file": "druid-right-contact.png",
+      "rect": {
+        "left": 884,
+        "top": 15,
+        "width": 400,
+        "height": 675
+      },
+      "scale": 0.168889,
       "row": 2,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 30,
+      "top": 8,
+      "width": 68,
+      "height": 114
     },
     {
-      "left": 98,
-      "top": 759,
-      "width": 150,
-      "height": 231,
-      "area": 21859,
-      "row": 3,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 330,
-      "top": 758,
-      "width": 153,
-      "height": 232,
-      "area": 23702,
-      "row": 3,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 533,
-      "top": 759,
-      "width": 184,
-      "height": 226,
-      "area": 21843,
-      "row": 3,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 814,
-      "top": 780,
-      "width": 171,
-      "height": 233,
-      "area": 21978,
+      "file": "druid-right-passing.png",
+      "rect": {
+        "left": 763,
+        "top": 104,
+        "width": 278,
+        "height": 492
+      },
+      "scale": 0.231707,
       "row": 3,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 32,
+      "top": 8,
+      "width": 64,
+      "height": 114
     },
     {
-      "left": 97,
-      "top": 1004,
-      "width": 151,
-      "height": 236,
-      "area": 22471,
-      "row": 4,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 331,
-      "top": 1009,
-      "width": 152,
-      "height": 231,
-      "area": 23680,
-      "row": 4,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 572,
-      "top": 1009,
-      "width": 140,
-      "height": 238,
-      "area": 21013,
-      "row": 4,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 836,
-      "top": 1036,
-      "width": 141,
-      "height": 234,
-      "area": 20278,
+      "file": "druid-right-half.png",
+      "rect": {
+        "left": 187,
+        "top": 34,
+        "width": 438,
+        "height": 655
+      },
+      "scale": 0.174046,
       "row": 4,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 26,
+      "top": 8,
+      "width": 76,
+      "height": 114
     },
     {
-      "left": 97,
-      "top": 1262,
-      "width": 151,
-      "height": 242,
-      "area": 22969,
-      "row": 5,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
+      "file": "druid-right-half.png",
+      "rect": {
+        "left": 882,
+        "top": 34,
+        "width": 421,
+        "height": 655
+      },
+      "scale": 0.174046,
+      "row": 8,
+      "col": 3,
+      "left": 27,
+      "top": 8,
+      "width": 73,
+      "height": 114
     },
     {
-      "left": 331,
-      "top": 1262,
-      "width": 152,
-      "height": 242,
-      "area": 24538,
-      "row": 5,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
+      "file": "druid-right-half.png",
+      "rect": {
+        "left": 1546,
+        "top": 34,
+        "width": 418,
+        "height": 655
+      },
+      "scale": 0.174046,
+      "row": 9,
+      "col": 3,
+      "left": 28,
+      "top": 8,
+      "width": 73,
+      "height": 114
     },
     {
-      "left": 579,
-      "top": 1264,
-      "width": 128,
-      "height": 238,
-      "area": 20527,
-      "row": 5,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 830,
-      "top": 1292,
-      "width": 146,
-      "height": 233,
-      "area": 20480,
+      "file": "druid-action.png",
+      "rect": {
+        "left": 1150,
+        "top": 59,
+        "width": 201,
+        "height": 307
+      },
+      "scale": 0.366559,
       "row": 5,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 27,
+      "top": 9,
+      "width": 74,
+      "height": 113
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 1136,
+        "top": 435,
+        "width": 281,
+        "height": 296
+      },
+      "scale": 0.366559,
+      "row": 6,
+      "col": 3,
+      "left": 12,
+      "top": 13,
+      "width": 103,
+      "height": 109
+    },
+    {
+      "file": "druid-action.png",
+      "rect": {
+        "left": 1107,
+        "top": 828,
+        "width": 300,
+        "height": 215
+      },
+      "scale": 0.366559,
+      "row": 7,
+      "col": 3,
+      "left": 9,
+      "top": 43,
+      "width": 110,
+      "height": 79
     }
   ]
 }

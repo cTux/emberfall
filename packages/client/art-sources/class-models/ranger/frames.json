@@ -1,0 +1,238 @@
+{
+  "standing": {
+    "down": [
+      {
+        "file": "standing.png",
+        "rect": [191, 62, 282, 509],
+        "scale": 0.208251
+      }
+    ],
+    "up": [
+      {
+        "file": "standing.png",
+        "rect": [787, 62, 273, 509],
+        "scale": 0.208251
+      }
+    ],
+    "left": [
+      {
+        "file": "standing.png",
+        "rect": [190, 686, 278, 514],
+        "scale": 0.206226
+      }
+    ],
+    "right": [
+      {
+        "file": "standing.png",
+        "rect": [789, 689, 240, 511],
+        "scale": 0.207436
+      }
+    ]
+  },
+  "walk": {
+    "down": [
+      {
+        "file": "ranger-walk.png",
+        "rect": [69, 16, 145, 237],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [70, 272, 144, 235],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [70, 528, 148, 233],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [70, 785, 144, 233],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [70, 1042, 144, 232],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [70, 1298, 144, 227],
+        "scale": 0.455696
+      }
+    ],
+    "up": [
+      {
+        "file": "ranger-walk.png",
+        "rect": [316, 16, 145, 237],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [317, 271, 144, 231],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [314, 531, 147, 226],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [317, 786, 142, 232],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [317, 1043, 144, 230],
+        "scale": 0.455696
+      },
+      {
+        "file": "ranger-walk.png",
+        "rect": [317, 1299, 144, 226],
+        "scale": 0.455696
+      }
+    ],
+    "left": [
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [202, 14, 138, 235],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [208, 269, 132, 237],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [205, 525, 136, 236],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [201, 782, 143, 234],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [208, 1039, 132, 235],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [207, 1294, 134, 235],
+        "scale": 0.453782
+      }
+    ],
+    "right": [
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [685, 14, 137, 235],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [685, 269, 131, 238],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [684, 525, 136, 236],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [680, 782, 143, 234],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [684, 1039, 132, 235],
+        "scale": 0.453782
+      },
+      {
+        "file": "ranger-profile-walk.png",
+        "rect": [683, 1294, 133, 235],
+        "scale": 0.453782
+      }
+    ]
+  },
+  "action": {
+    "down": [
+      {
+        "file": "ranger-action.png",
+        "rect": [55, 59, 246, 305],
+        "scale": 0.367213
+      },
+      {
+        "file": "ranger-action.png",
+        "rect": [80, 426, 231, 304],
+        "scale": 0.367213
+      },
+      {
+        "file": "ranger-action.png",
+        "rect": [50, 882, 284, 133],
+        "scale": 0.367213
+      }
+    ],
+    "up": [
+      {
+        "file": "ranger-action.png",
+        "rect": [406, 59, 260, 304],
+        "flip": true,
+        "scale": 0.367213
+      },
+      {
+        "file": "ranger-action.png",
+        "rect": [424, 424, 253, 305],
+        "flip": true,
+        "scale": 0.367213
+      },
+      {
+        "file": "ranger-action.png",
+        "rect": [398, 876, 287, 134],
+        "scale": 0.367213
+      }
+    ],
+    "left": [
+      {
+        "file": "ranger-action.png",
+        "rect": [765, 61, 243, 303],
+        "scale": 0.367213
+      },
+      {
+        "file": "ranger-action.png",
+        "rect": [785, 426, 237, 304],
+        "scale": 0.367213
+      },
+      {
+        "file": "ranger-action.png",
+        "rect": [754, 882, 300, 133],
+        "scale": 0.367213
+      }
+    ],
+    "right": [
+      {
+        "file": "ranger-action.png",
+        "rect": [1158, 61, 240, 303],
+        "scale": 0.367213
+      },
+      {
+        "file": "ranger-action.png",
+        "rect": [1146, 426, 235, 304],
+        "scale": 0.367213
+      },
+      {
+        "file": "ranger-action.png",
+        "rect": [1110, 882, 296, 133],
+        "scale": 0.367213
+      }
+    ]
+  },
+  "portrait": {
+    "file": "standing.png",
+    "rect": [220, 54, 218, 218]
+  }
+}

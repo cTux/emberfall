@@ -149,3 +149,4 @@ See [topic detail](prompts/scenery.md#pickups).
 <a id="panel"></a>
 
 See [topic detail](prompts/scenery.md#panel).
+`*-atlas.png` and the four class portraits now use the [regenerated class art manifests](../../../art-sources/class-models/README.md). Earlier raw class sheets are retained as references.

@@ -1,753 +1,646 @@
 {
-  "scale": 0.30434782608695654,
   "frames": [
     {
-      "left": 41,
-      "top": 51,
-      "width": 129,
-      "height": 177,
-      "area": 15196,
+      "file": "standing.png",
+      "rect": {
+        "left": 191,
+        "top": 62,
+        "width": 282,
+        "height": 509
+      },
+      "scale": 0.208251,
       "row": 0,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 35,
+      "top": 16,
+      "width": 59,
+      "height": 106
     },
     {
-      "left": 243,
-      "top": 51,
-      "width": 127,
-      "height": 176,
-      "area": 14581,
-      "row": 0,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 437,
-      "top": 58,
-      "width": 109,
-      "height": 170,
-      "area": 13292,
-      "row": 0,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 624,
-      "top": 54,
-      "width": 124,
-      "height": 174,
-      "area": 14765,
-      "row": 0,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 42,
-      "top": 242,
-      "width": 127,
-      "height": 182,
-      "area": 15142,
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 69,
+        "top": 16,
+        "width": 145,
+        "height": 237
+      },
+      "scale": 0.455696,
       "row": 1,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 31,
+      "top": 14,
+      "width": 66,
+      "height": 108
     },
     {
-      "left": 243,
-      "top": 246,
-      "width": 127,
-      "height": 178,
-      "area": 14603,
-      "row": 1,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 438,
-      "top": 255,
-      "width": 113,
-      "height": 168,
-      "area": 13550,
-      "row": 1,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 624,
-      "top": 247,
-      "width": 125,
-      "height": 176,
-      "area": 14902,
-      "row": 1,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 45,
-      "top": 438,
-      "width": 125,
-      "height": 182,
-      "area": 15010,
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 70,
+        "top": 272,
+        "width": 144,
+        "height": 235
+      },
+      "scale": 0.455696,
       "row": 2,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 31,
+      "top": 15,
+      "width": 66,
+      "height": 107
     },
     {
-      "left": 243,
-      "top": 441,
-      "width": 127,
-      "height": 180,
-      "area": 14754,
-      "row": 2,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 443,
-      "top": 450,
-      "width": 108,
-      "height": 171,
-      "area": 13433,
-      "row": 2,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 624,
-      "top": 446,
-      "width": 125,
-      "height": 173,
-      "area": 14835,
-      "row": 2,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 42,
-      "top": 635,
-      "width": 128,
-      "height": 184,
-      "area": 15244,
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 70,
+        "top": 528,
+        "width": 148,
+        "height": 233
+      },
+      "scale": 0.455696,
       "row": 3,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 243,
-      "top": 639,
-      "width": 127,
-      "height": 180,
-      "area": 14791,
-      "row": 3,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 437,
-      "top": 647,
-      "width": 120,
-      "height": 171,
-      "area": 13747,
-      "row": 3,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 624,
-      "top": 644,
-      "width": 124,
-      "height": 173,
-      "area": 14812,
-      "row": 3,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 42,
-      "top": 834,
-      "width": 129,
-      "height": 183,
-      "area": 15359,
-      "row": 4,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 243,
-      "top": 836,
-      "width": 127,
-      "height": 180,
-      "area": 14801,
-      "row": 4,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 437,
-      "top": 844,
-      "width": 112,
-      "height": 172,
-      "area": 13606,
-      "row": 4,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 624,
-      "top": 840,
-      "width": 124,
-      "height": 176,
-      "area": 14900,
-      "row": 4,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 42,
-      "top": 1032,
-      "width": 128,
-      "height": 183,
-      "area": 15402,
-      "row": 5,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 243,
-      "top": 1034,
-      "width": 127,
-      "height": 180,
-      "area": 14756,
-      "row": 5,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 436,
-      "top": 1040,
-      "width": 112,
-      "height": 173,
-      "area": 13681,
-      "row": 5,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 624,
-      "top": 1037,
-      "width": 124,
-      "height": 177,
-      "area": 15077,
-      "row": 5,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 41,
-      "top": 1232,
-      "width": 130,
-      "height": 180,
-      "area": 15347,
-      "row": 6,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 243,
-      "top": 1234,
-      "width": 127,
-      "height": 178,
-      "area": 14704,
-      "row": 6,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 436,
-      "top": 1241,
-      "width": 110,
-      "height": 171,
-      "area": 13540,
-      "row": 6,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 624,
-      "top": 1238,
-      "width": 124,
-      "height": 174,
-      "area": 14844,
-      "row": 6,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 17,
-      "top": 1433,
-      "width": 157,
-      "height": 176,
-      "area": 16133,
-      "row": 7,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 242,
-      "top": 1435,
-      "width": 122,
-      "height": 175,
-      "area": 14360,
-      "row": 7,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 394,
-      "top": 1435,
-      "width": 156,
-      "height": 175,
-      "area": 16421,
-      "row": 7,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 613,
-      "top": 1436,
-      "width": 161,
-      "height": 175,
-      "area": 16725,
-      "row": 7,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 16,
-      "top": 1628,
-      "width": 159,
-      "height": 176,
-      "area": 15403,
-      "row": 8,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 241,
-      "top": 1628,
-      "width": 126,
-      "height": 179,
-      "area": 14828,
-      "row": 8,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 386,
-      "top": 1632,
-      "width": 165,
-      "height": 176,
-      "area": 16098,
-      "row": 8,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 610,
-      "top": 1632,
-      "width": 169,
-      "height": 176,
-      "area": 16398,
-      "row": 8,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
       "left": 30,
-      "top": 1851,
-      "width": 148,
-      "height": 91,
-      "area": 9532,
-      "row": 9,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "top": 16,
+      "width": 67,
+      "height": 106
     },
     {
-      "left": 232,
-      "top": 1847,
-      "width": 151,
-      "height": 100,
-      "area": 10471,
-      "row": 9,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 408,
-      "top": 1853,
-      "width": 169,
-      "height": 89,
-      "area": 10281,
-      "row": 9,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 600,
-      "top": 1852,
-      "width": 159,
-      "height": 90,
-      "area": 9979,
-      "row": 9,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    }
-  ],
-  "strideScale": 0.25410172272354387,
-  "repairScale": 0.225395670365654,
-  "strides": [
-    {
-      "left": 57,
-      "top": 34,
-      "width": 151,
-      "height": 212,
-      "area": 20883,
-      "row": 0,
-      "col": 0,
-      "sourceIndex": 1,
-      "isStride": true
-    },
-    {
-      "left": 57,
-      "top": 283,
-      "width": 151,
-      "height": 211,
-      "area": 20268,
-      "row": 1,
-      "col": 0,
-      "sourceIndex": 1,
-      "isStride": true
-    },
-    {
-      "left": 57,
-      "top": 526,
-      "width": 150,
-      "height": 211,
-      "area": 19901,
-      "row": 2,
-      "col": 0,
-      "sourceIndex": 1,
-      "isStride": true
-    },
-    {
-      "left": 56,
-      "top": 782,
-      "width": 151,
-      "height": 208,
-      "area": 19824,
-      "row": 3,
-      "col": 0,
-      "sourceIndex": 1,
-      "isStride": true
-    },
-    {
-      "left": 57,
-      "top": 1033,
-      "width": 151,
-      "height": 209,
-      "area": 19910,
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 70,
+        "top": 785,
+        "width": 144,
+        "height": 233
+      },
+      "scale": 0.455696,
       "row": 4,
       "col": 0,
-      "sourceIndex": 1,
-      "isStride": true
+      "left": 31,
+      "top": 16,
+      "width": 66,
+      "height": 106
     },
     {
-      "left": 58,
-      "top": 1281,
-      "width": 150,
-      "height": 210,
-      "area": 20072,
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 70,
+        "top": 1042,
+        "width": 144,
+        "height": 232
+      },
+      "scale": 0.455696,
+      "row": 8,
+      "col": 0,
+      "left": 31,
+      "top": 16,
+      "width": 66,
+      "height": 106
+    },
+    {
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 70,
+        "top": 1298,
+        "width": 144,
+        "height": 227
+      },
+      "scale": 0.455696,
+      "row": 9,
+      "col": 0,
+      "left": 31,
+      "top": 19,
+      "width": 66,
+      "height": 103
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 55,
+        "top": 59,
+        "width": 246,
+        "height": 305
+      },
+      "scale": 0.367213,
       "row": 5,
       "col": 0,
-      "sourceIndex": 1,
-      "isStride": true
+      "left": 19,
+      "top": 10,
+      "width": 90,
+      "height": 112
     },
     {
-      "left": 378,
-      "top": 35,
-      "width": 160,
-      "height": 234,
-      "area": 23741,
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 80,
+        "top": 426,
+        "width": 231,
+        "height": 304
+      },
+      "scale": 0.367213,
+      "row": 6,
+      "col": 0,
+      "left": 22,
+      "top": 10,
+      "width": 85,
+      "height": 112
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 50,
+        "top": 882,
+        "width": 284,
+        "height": 133
+      },
+      "scale": 0.367213,
+      "row": 7,
+      "col": 0,
+      "left": 12,
+      "top": 73,
+      "width": 104,
+      "height": 49
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 787,
+        "top": 62,
+        "width": 273,
+        "height": 509
+      },
+      "scale": 0.208251,
       "row": 0,
       "col": 1,
-      "sourceIndex": 2,
-      "isStride": true
+      "left": 36,
+      "top": 16,
+      "width": 57,
+      "height": 106
     },
     {
-      "left": 645,
-      "top": 41,
-      "width": 175,
-      "height": 230,
-      "area": 23549,
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 316,
+        "top": 16,
+        "width": 145,
+        "height": 237
+      },
+      "scale": 0.455696,
+      "row": 1,
+      "col": 1,
+      "left": 31,
+      "top": 14,
+      "width": 66,
+      "height": 108
+    },
+    {
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 317,
+        "top": 271,
+        "width": 144,
+        "height": 231
+      },
+      "scale": 0.455696,
+      "row": 2,
+      "col": 1,
+      "left": 31,
+      "top": 17,
+      "width": 66,
+      "height": 105
+    },
+    {
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 314,
+        "top": 531,
+        "width": 147,
+        "height": 226
+      },
+      "scale": 0.455696,
+      "row": 3,
+      "col": 1,
+      "left": 31,
+      "top": 19,
+      "width": 67,
+      "height": 103
+    },
+    {
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 317,
+        "top": 786,
+        "width": 142,
+        "height": 232
+      },
+      "scale": 0.455696,
+      "row": 4,
+      "col": 1,
+      "left": 32,
+      "top": 16,
+      "width": 65,
+      "height": 106
+    },
+    {
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 317,
+        "top": 1043,
+        "width": 144,
+        "height": 230
+      },
+      "scale": 0.455696,
+      "row": 8,
+      "col": 1,
+      "left": 31,
+      "top": 17,
+      "width": 66,
+      "height": 105
+    },
+    {
+      "file": "ranger-walk.png",
+      "rect": {
+        "left": 317,
+        "top": 1299,
+        "width": 144,
+        "height": 226
+      },
+      "scale": 0.455696,
+      "row": 9,
+      "col": 1,
+      "left": 31,
+      "top": 19,
+      "width": 66,
+      "height": 103
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 406,
+        "top": 59,
+        "width": 260,
+        "height": 304
+      },
+      "flip": true,
+      "scale": 0.367213,
+      "row": 5,
+      "col": 1,
+      "left": 16,
+      "top": 10,
+      "width": 95,
+      "height": 112
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 424,
+        "top": 424,
+        "width": 253,
+        "height": 305
+      },
+      "flip": true,
+      "scale": 0.367213,
+      "row": 6,
+      "col": 1,
+      "left": 18,
+      "top": 10,
+      "width": 93,
+      "height": 112
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 398,
+        "top": 876,
+        "width": 287,
+        "height": 134
+      },
+      "scale": 0.367213,
+      "row": 7,
+      "col": 1,
+      "left": 11,
+      "top": 73,
+      "width": 105,
+      "height": 49
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 190,
+        "top": 686,
+        "width": 278,
+        "height": 514
+      },
+      "scale": 0.206226,
       "row": 0,
       "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
+      "left": 35,
+      "top": 16,
+      "width": 57,
+      "height": 106
     },
     {
-      "left": 926,
-      "top": 37,
-      "width": 184,
-      "height": 235,
-      "area": 26181,
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 202,
+        "top": 14,
+        "width": 138,
+        "height": 235
+      },
+      "scale": 0.453782,
+      "row": 1,
+      "col": 2,
+      "left": 33,
+      "top": 15,
+      "width": 63,
+      "height": 107
+    },
+    {
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 208,
+        "top": 269,
+        "width": 132,
+        "height": 237
+      },
+      "scale": 0.453782,
+      "row": 2,
+      "col": 2,
+      "left": 34,
+      "top": 14,
+      "width": 60,
+      "height": 108
+    },
+    {
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 205,
+        "top": 525,
+        "width": 136,
+        "height": 236
+      },
+      "scale": 0.453782,
+      "row": 3,
+      "col": 2,
+      "left": 33,
+      "top": 15,
+      "width": 62,
+      "height": 107
+    },
+    {
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 201,
+        "top": 782,
+        "width": 143,
+        "height": 234
+      },
+      "scale": 0.453782,
+      "row": 4,
+      "col": 2,
+      "left": 32,
+      "top": 16,
+      "width": 65,
+      "height": 106
+    },
+    {
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 208,
+        "top": 1039,
+        "width": 132,
+        "height": 235
+      },
+      "scale": 0.453782,
+      "row": 8,
+      "col": 2,
+      "left": 34,
+      "top": 15,
+      "width": 60,
+      "height": 107
+    },
+    {
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 207,
+        "top": 1294,
+        "width": 134,
+        "height": 235
+      },
+      "scale": 0.453782,
+      "row": 9,
+      "col": 2,
+      "left": 34,
+      "top": 15,
+      "width": 61,
+      "height": 107
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 765,
+        "top": 61,
+        "width": 243,
+        "height": 303
+      },
+      "scale": 0.367213,
+      "row": 5,
+      "col": 2,
+      "left": 19,
+      "top": 11,
+      "width": 89,
+      "height": 111
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 785,
+        "top": 426,
+        "width": 237,
+        "height": 304
+      },
+      "scale": 0.367213,
+      "row": 6,
+      "col": 2,
+      "left": 20,
+      "top": 10,
+      "width": 87,
+      "height": 112
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 754,
+        "top": 882,
+        "width": 300,
+        "height": 133
+      },
+      "scale": 0.367213,
+      "row": 7,
+      "col": 2,
+      "left": 9,
+      "top": 73,
+      "width": 110,
+      "height": 49
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 789,
+        "top": 689,
+        "width": 240,
+        "height": 511
+      },
+      "scale": 0.207436,
       "row": 0,
       "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
+      "left": 39,
+      "top": 16,
+      "width": 50,
+      "height": 106
     },
     {
-      "left": 378,
-      "top": 330,
-      "width": 160,
-      "height": 237,
-      "area": 23951,
-      "row": 1,
-      "col": 1,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 671,
-      "top": 338,
-      "width": 145,
-      "height": 234,
-      "area": 21972,
-      "row": 1,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 934,
-      "top": 333,
-      "width": 161,
-      "height": 239,
-      "area": 24464,
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 685,
+        "top": 14,
+        "width": 137,
+        "height": 235
+      },
+      "scale": 0.453782,
       "row": 1,
       "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
+      "left": 33,
+      "top": 15,
+      "width": 62,
+      "height": 107
     },
     {
-      "left": 378,
-      "top": 626,
-      "width": 160,
-      "height": 234,
-      "area": 23983,
-      "row": 2,
-      "col": 1,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 659,
-      "top": 633,
-      "width": 158,
-      "height": 230,
-      "area": 21844,
-      "row": 2,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 934,
-      "top": 629,
-      "width": 166,
-      "height": 234,
-      "area": 24274,
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 685,
+        "top": 269,
+        "width": 131,
+        "height": 238
+      },
+      "scale": 0.453782,
       "row": 2,
       "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
+      "left": 34,
+      "top": 14,
+      "width": 59,
+      "height": 108
     },
     {
-      "left": 378,
-      "top": 922,
-      "width": 160,
-      "height": 234,
-      "area": 24100,
-      "row": 3,
-      "col": 1,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 645,
-      "top": 928,
-      "width": 172,
-      "height": 224,
-      "area": 22931,
-      "row": 3,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 935,
-      "top": 926,
-      "width": 173,
-      "height": 227,
-      "area": 25143,
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 684,
+        "top": 525,
+        "width": 136,
+        "height": 236
+      },
+      "scale": 0.453782,
       "row": 3,
       "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
+      "left": 33,
+      "top": 15,
+      "width": 62,
+      "height": 107
     },
     {
-      "left": 378,
-      "top": 1218,
-      "width": 160,
-      "height": 234,
-      "area": 23767,
-      "row": 4,
-      "col": 1,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 671,
-      "top": 1224,
-      "width": 140,
-      "height": 231,
-      "area": 22369,
-      "row": 4,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 940,
-      "top": 1221,
-      "width": 156,
-      "height": 234,
-      "area": 24388,
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 680,
+        "top": 782,
+        "width": 143,
+        "height": 234
+      },
+      "scale": 0.453782,
       "row": 4,
       "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
+      "left": 32,
+      "top": 16,
+      "width": 65,
+      "height": 106
     },
     {
-      "left": 378,
-      "top": 1513,
-      "width": 160,
-      "height": 233,
-      "area": 23737,
-      "row": 5,
-      "col": 1,
-      "sourceIndex": 2,
-      "isStride": true
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 684,
+        "top": 1039,
+        "width": 132,
+        "height": 235
+      },
+      "scale": 0.453782,
+      "row": 8,
+      "col": 3,
+      "left": 34,
+      "top": 15,
+      "width": 60,
+      "height": 107
     },
     {
-      "left": 656,
-      "top": 1520,
-      "width": 167,
-      "height": 227,
-      "area": 22712,
-      "row": 5,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
+      "file": "ranger-profile-walk.png",
+      "rect": {
+        "left": 683,
+        "top": 1294,
+        "width": 133,
+        "height": 235
+      },
+      "scale": 0.453782,
+      "row": 9,
+      "col": 3,
+      "left": 34,
+      "top": 15,
+      "width": 60,
+      "height": 107
     },
     {
-      "left": 927,
-      "top": 1517,
-      "width": 173,
-      "height": 230,
-      "area": 24788,
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 1158,
+        "top": 61,
+        "width": 240,
+        "height": 303
+      },
+      "scale": 0.367213,
       "row": 5,
       "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
+      "left": 20,
+      "top": 11,
+      "width": 88,
+      "height": 111
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 1146,
+        "top": 426,
+        "width": 235,
+        "height": 304
+      },
+      "scale": 0.367213,
+      "row": 6,
+      "col": 3,
+      "left": 21,
+      "top": 10,
+      "width": 86,
+      "height": 112
+    },
+    {
+      "file": "ranger-action.png",
+      "rect": {
+        "left": 1110,
+        "top": 882,
+        "width": 296,
+        "height": 133
+      },
+      "scale": 0.367213,
+      "row": 7,
+      "col": 3,
+      "left": 10,
+      "top": 73,
+      "width": 109,
+      "height": 49
     }
   ]
 }

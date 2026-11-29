@@ -1,753 +1,644 @@
 {
-  "scale": 0.30601092896174864,
   "frames": [
     {
-      "left": 48,
-      "top": 214,
-      "width": 130,
-      "height": 176,
-      "area": 14950,
+      "file": "standing.png",
+      "rect": {
+        "left": 200,
+        "top": 93,
+        "width": 262,
+        "height": 451
+      },
+      "scale": 0.235033,
+      "row": 0,
+      "col": 0,
+      "left": 33,
+      "top": 16,
+      "width": 62,
+      "height": 106
+    },
+    {
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 84,
+        "top": 14,
+        "width": 136,
+        "height": 233
+      },
+      "scale": 0.455696,
       "row": 1,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 33,
+      "top": 16,
+      "width": 62,
+      "height": 106
     },
     {
-      "left": 220,
-      "top": 216,
-      "width": 129,
-      "height": 174,
-      "area": 14757,
-      "row": 1,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 409,
-      "top": 214,
-      "width": 100,
-      "height": 175,
-      "area": 11964,
-      "row": 1,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 575,
-      "top": 214,
-      "width": 130,
-      "height": 175,
-      "area": 14283,
-      "row": 1,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 48,
-      "top": 404,
-      "width": 130,
-      "height": 179,
-      "area": 15377,
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 83,
+        "top": 270,
+        "width": 137,
+        "height": 237
+      },
+      "scale": 0.455696,
       "row": 2,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 33,
+      "top": 14,
+      "width": 62,
+      "height": 108
     },
     {
-      "left": 221,
-      "top": 406,
-      "width": 128,
-      "height": 177,
-      "area": 14929,
-      "row": 2,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 410,
-      "top": 404,
-      "width": 101,
-      "height": 178,
-      "area": 12147,
-      "row": 2,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 579,
-      "top": 404,
-      "width": 126,
-      "height": 179,
-      "area": 14450,
-      "row": 2,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 48,
-      "top": 603,
-      "width": 130,
-      "height": 179,
-      "area": 15236,
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 83,
+        "top": 527,
+        "width": 137,
+        "height": 233
+      },
+      "scale": 0.455696,
       "row": 3,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 33,
+      "top": 16,
+      "width": 62,
+      "height": 106
     },
     {
-      "left": 221,
-      "top": 604,
-      "width": 128,
-      "height": 177,
-      "area": 15023,
-      "row": 3,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 405,
-      "top": 602,
-      "width": 110,
-      "height": 178,
-      "area": 12405,
-      "row": 3,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 572,
-      "top": 603,
-      "width": 132,
-      "height": 178,
-      "area": 14585,
-      "row": 3,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 48,
-      "top": 797,
-      "width": 129,
-      "height": 179,
-      "area": 15037,
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 84,
+        "top": 782,
+        "width": 136,
+        "height": 235
+      },
+      "scale": 0.455696,
       "row": 4,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 33,
+      "top": 15,
+      "width": 62,
+      "height": 107
     },
     {
-      "left": 220,
-      "top": 799,
-      "width": 129,
-      "height": 177,
-      "area": 14968,
-      "row": 4,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 403,
-      "top": 797,
-      "width": 112,
-      "height": 178,
-      "area": 12586,
-      "row": 4,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 574,
-      "top": 798,
-      "width": 132,
-      "height": 177,
-      "area": 14755,
-      "row": 4,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 48,
-      "top": 994,
-      "width": 130,
-      "height": 180,
-      "area": 15186,
-      "row": 5,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 220,
-      "top": 996,
-      "width": 129,
-      "height": 178,
-      "area": 14929,
-      "row": 5,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 405,
-      "top": 993,
-      "width": 111,
-      "height": 180,
-      "area": 12777,
-      "row": 5,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 572,
-      "top": 994,
-      "width": 133,
-      "height": 178,
-      "area": 14891,
-      "row": 5,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 48,
-      "top": 1192,
-      "width": 130,
-      "height": 180,
-      "area": 15068,
-      "row": 6,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 219,
-      "top": 1194,
-      "width": 130,
-      "height": 177,
-      "area": 14978,
-      "row": 6,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 405,
-      "top": 1192,
-      "width": 111,
-      "height": 178,
-      "area": 12881,
-      "row": 6,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 572,
-      "top": 1194,
-      "width": 134,
-      "height": 176,
-      "area": 14739,
-      "row": 6,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 48,
-      "top": 1393,
-      "width": 132,
-      "height": 180,
-      "area": 15169,
-      "row": 7,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 211,
-      "top": 1395,
-      "width": 138,
-      "height": 180,
-      "area": 15396,
-      "row": 7,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 405,
-      "top": 1192,
-      "width": 111,
-      "height": 178,
-      "area": 12881,
-      "row": 7,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 568,
-      "top": 1393,
-      "width": 138,
-      "height": 181,
-      "area": 15288,
-      "row": 7,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 40,
-      "top": 1596,
-      "width": 156,
-      "height": 183,
-      "area": 15634,
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 84,
+        "top": 1039,
+        "width": 136,
+        "height": 233
+      },
+      "scale": 0.455696,
       "row": 8,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 33,
+      "top": 16,
+      "width": 62,
+      "height": 106
     },
     {
-      "left": 202,
-      "top": 1598,
-      "width": 165,
-      "height": 181,
-      "area": 15400,
-      "row": 8,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 405,
-      "top": 1192,
-      "width": 111,
-      "height": 178,
-      "area": 12881,
-      "row": 8,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 562,
-      "top": 1596,
-      "width": 173,
-      "height": 181,
-      "area": 15346,
-      "row": 8,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 15,
-      "top": 1820,
-      "width": 175,
-      "height": 96,
-      "area": 9779,
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 84,
+        "top": 1295,
+        "width": 136,
+        "height": 228
+      },
+      "scale": 0.455696,
       "row": 9,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 33,
+      "top": 18,
+      "width": 62,
+      "height": 104
     },
     {
-      "left": 201,
-      "top": 1820,
-      "width": 169,
-      "height": 102,
-      "area": 10302,
-      "row": 9,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 381,
-      "top": 1830,
-      "width": 165,
-      "height": 84,
-      "area": 9275,
-      "row": 9,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 551,
-      "top": 1830,
-      "width": 183,
-      "height": 87,
-      "area": 10652,
-      "row": 9,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 114,
-      "top": 79,
-      "width": 402,
-      "height": 560,
-      "area": 147949,
-      "row": 0,
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 58,
+        "top": 40,
+        "width": 212,
+        "height": 315
+      },
+      "scale": 0.339394,
+      "row": 5,
       "col": 0,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.3196428571428571
+      "left": 28,
+      "top": 15,
+      "width": 72,
+      "height": 107
     },
     {
-      "left": 635,
-      "top": 79,
-      "width": 412,
-      "height": 557,
-      "area": 151891,
-      "row": 0,
-      "col": 1,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.3196428571428571
-    },
-    {
-      "left": 1209,
-      "top": 81,
-      "width": 320,
-      "height": 557,
-      "area": 125667,
-      "row": 0,
-      "col": 2,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.3196428571428571
-    },
-    {
-      "left": 1691,
-      "top": 81,
-      "width": 405,
-      "height": 557,
-      "area": 143633,
-      "row": 0,
-      "col": 3,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.3196428571428571
-    }
-  ],
-  "strideScale": 0.255962412542771,
-  "repairScale": 0.24673854182050903,
-  "strides": [
-    {
-      "left": 87,
-      "top": 31,
-      "width": 154,
-      "height": 220,
-      "area": 22215,
-      "row": 0,
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 100,
+        "top": 419,
+        "width": 182,
+        "height": 325
+      },
+      "scale": 0.339394,
+      "row": 6,
       "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 33,
+      "top": 12,
+      "width": 62,
+      "height": 110
     },
     {
-      "left": 307,
-      "top": 31,
-      "width": 173,
-      "height": 217,
-      "area": 22889,
-      "row": 0,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 544,
-      "top": 31,
-      "width": 192,
-      "height": 214,
-      "area": 19802,
-      "row": 0,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 785,
-      "top": 31,
-      "width": 164,
-      "height": 220,
-      "area": 22284,
-      "row": 0,
-      "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 87,
-      "top": 259,
-      "width": 155,
-      "height": 219,
-      "area": 22069,
-      "row": 1,
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 22,
+        "top": 884,
+        "width": 309,
+        "height": 142
+      },
+      "scale": 0.339394,
+      "row": 7,
       "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 308,
-      "top": 255,
-      "width": 172,
-      "height": 222,
-      "area": 23424,
-      "row": 1,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 583,
-      "top": 258,
-      "width": 122,
-      "height": 221,
-      "area": 17213,
-      "row": 1,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 797,
-      "top": 261,
-      "width": 148,
-      "height": 217,
-      "area": 19853,
-      "row": 1,
-      "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 87,
-      "top": 493,
-      "width": 155,
-      "height": 220,
-      "area": 22234,
-      "row": 2,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 307,
-      "top": 493,
-      "width": 173,
-      "height": 220,
-      "area": 23548,
-      "row": 2,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 590,
-      "top": 495,
+      "left": 12,
+      "top": 74,
       "width": 105,
-      "height": 216,
-      "area": 16847,
+      "height": 48
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 790,
+        "top": 93,
+        "width": 256,
+        "height": 449
+      },
+      "scale": 0.23608,
+      "row": 0,
+      "col": 1,
+      "left": 34,
+      "top": 16,
+      "width": 60,
+      "height": 106
+    },
+    {
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 323,
+        "top": 17,
+        "width": 133,
+        "height": 232
+      },
+      "scale": 0.455696,
+      "row": 1,
+      "col": 1,
+      "left": 34,
+      "top": 16,
+      "width": 61,
+      "height": 106
+    },
+    {
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 323,
+        "top": 271,
+        "width": 133,
+        "height": 236
+      },
+      "scale": 0.455696,
+      "row": 2,
+      "col": 1,
+      "left": 34,
+      "top": 14,
+      "width": 61,
+      "height": 108
+    },
+    {
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 323,
+        "top": 527,
+        "width": 133,
+        "height": 232
+      },
+      "scale": 0.455696,
+      "row": 3,
+      "col": 1,
+      "left": 34,
+      "top": 16,
+      "width": 61,
+      "height": 106
+    },
+    {
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 323,
+        "top": 784,
+        "width": 133,
+        "height": 228
+      },
+      "scale": 0.455696,
+      "row": 4,
+      "col": 1,
+      "left": 34,
+      "top": 18,
+      "width": 61,
+      "height": 104
+    },
+    {
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 323,
+        "top": 1040,
+        "width": 133,
+        "height": 228
+      },
+      "scale": 0.455696,
+      "row": 8,
+      "col": 1,
+      "left": 34,
+      "top": 18,
+      "width": 61,
+      "height": 104
+    },
+    {
+      "file": "mage-walk-v2.png",
+      "rect": {
+        "left": 323,
+        "top": 1297,
+        "width": 133,
+        "height": 226
+      },
+      "scale": 0.455696,
+      "row": 9,
+      "col": 1,
+      "left": 34,
+      "top": 19,
+      "width": 61,
+      "height": 103
+    },
+    {
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 456,
+        "top": 30,
+        "width": 195,
+        "height": 325
+      },
+      "scale": 0.339394,
+      "row": 5,
+      "col": 1,
+      "left": 31,
+      "top": 12,
+      "width": 66,
+      "height": 110
+    },
+    {
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 439,
+        "top": 414,
+        "width": 200,
+        "height": 330
+      },
+      "scale": 0.339394,
+      "row": 6,
+      "col": 1,
+      "left": 30,
+      "top": 10,
+      "width": 68,
+      "height": 112
+    },
+    {
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 396,
+        "top": 874,
+        "width": 289,
+        "height": 161
+      },
+      "scale": 0.339394,
+      "row": 7,
+      "col": 1,
+      "left": 15,
+      "top": 67,
+      "width": 98,
+      "height": 55
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 196,
+        "top": 714,
+        "width": 244,
+        "height": 448
+      },
+      "scale": 0.236607,
+      "row": 0,
+      "col": 2,
+      "left": 35,
+      "top": 16,
+      "width": 58,
+      "height": 106
+    },
+    {
+      "file": "mage-profile-walk.png",
+      "rect": {
+        "left": 179,
+        "top": 11,
+        "width": 152,
+        "height": 242
+      },
+      "scale": 0.433735,
+      "row": 1,
+      "col": 2,
+      "left": 31,
+      "top": 17,
+      "width": 66,
+      "height": 105
+    },
+    {
+      "file": "mage-profile-walk.png",
+      "rect": {
+        "left": 179,
+        "top": 264,
+        "width": 137,
+        "height": 243
+      },
+      "scale": 0.433735,
       "row": 2,
       "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 34,
+      "top": 17,
+      "width": 59,
+      "height": 105
     },
     {
-      "left": 807,
-      "top": 495,
-      "width": 138,
-      "height": 221,
-      "area": 20588,
+      "file": "mage-profile-walk.png",
+      "rect": {
+        "left": 179,
+        "top": 520,
+        "width": 138,
+        "height": 239
+      },
+      "scale": 0.433735,
+      "row": 3,
+      "col": 2,
+      "left": 34,
+      "top": 18,
+      "width": 60,
+      "height": 104
+    },
+    {
+      "file": "mage-profile-walk.png",
+      "rect": {
+        "left": 179,
+        "top": 771,
+        "width": 160,
+        "height": 242
+      },
+      "scale": 0.433735,
+      "row": 4,
+      "col": 2,
+      "left": 29,
+      "top": 17,
+      "width": 69,
+      "height": 105
+    },
+    {
+      "file": "mage-profile-walk.png",
+      "rect": {
+        "left": 179,
+        "top": 1028,
+        "width": 138,
+        "height": 249
+      },
+      "scale": 0.433735,
+      "row": 8,
+      "col": 2,
+      "left": 34,
+      "top": 14,
+      "width": 60,
+      "height": 108
+    },
+    {
+      "file": "mage-profile-walk.png",
+      "rect": {
+        "left": 179,
+        "top": 1289,
+        "width": 139,
+        "height": 238
+      },
+      "scale": 0.433735,
+      "row": 9,
+      "col": 2,
+      "left": 34,
+      "top": 19,
+      "width": 60,
+      "height": 103
+    },
+    {
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 834,
+        "top": 26,
+        "width": 169,
+        "height": 329
+      },
+      "scale": 0.339394,
+      "row": 5,
+      "col": 2,
+      "left": 35,
+      "top": 10,
+      "width": 57,
+      "height": 112
+    },
+    {
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 756,
+        "top": 422,
+        "width": 257,
+        "height": 321
+      },
+      "scale": 0.339394,
+      "row": 6,
+      "col": 2,
+      "left": 20,
+      "top": 13,
+      "width": 87,
+      "height": 109
+    },
+    {
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 742,
+        "top": 888,
+        "width": 299,
+        "height": 138
+      },
+      "scale": 0.339394,
+      "row": 7,
+      "col": 2,
+      "left": 13,
+      "top": 75,
+      "width": 101,
+      "height": 47
+    },
+    {
+      "file": "standing-right.png",
+      "rect": {
+        "left": 255,
+        "top": 170,
+        "width": 545,
+        "height": 1122
+      },
+      "scale": 0.094474,
+      "row": 0,
+      "col": 3,
+      "left": 38,
+      "top": 16,
+      "width": 51,
+      "height": 106
+    },
+    {
+      "file": "mage-right-final.png",
+      "rect": {
+        "left": 253,
+        "top": 17,
+        "width": 212,
+        "height": 336
+      },
+      "scale": 0.320475,
+      "row": 1,
+      "col": 3,
+      "left": 30,
+      "top": 14,
+      "width": 68,
+      "height": 108
+    },
+    {
+      "file": "mage-right-final.png",
+      "rect": {
+        "left": 273,
+        "top": 379,
+        "width": 192,
+        "height": 337
+      },
+      "scale": 0.320475,
       "row": 2,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 33,
+      "top": 14,
+      "width": 62,
+      "height": 108
     },
     {
-      "left": 87,
-      "top": 744,
-      "width": 155,
-      "height": 216,
-      "area": 22117,
-      "row": 3,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 308,
-      "top": 743,
-      "width": 172,
-      "height": 217,
-      "area": 23354,
-      "row": 3,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 538,
-      "top": 738,
-      "width": 188,
-      "height": 219,
-      "area": 19216,
-      "row": 3,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 799,
-      "top": 744,
-      "width": 146,
-      "height": 220,
-      "area": 21507,
+      "file": "mage-right-final.png",
+      "rect": {
+        "left": 276,
+        "top": 741,
+        "width": 189,
+        "height": 335
+      },
+      "scale": 0.320475,
       "row": 3,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 34,
+      "top": 15,
+      "width": 61,
+      "height": 107
     },
     {
-      "left": 83,
-      "top": 977,
-      "width": 158,
-      "height": 221,
-      "area": 22319,
-      "row": 4,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 305,
-      "top": 977,
-      "width": 175,
-      "height": 221,
-      "area": 23865,
-      "row": 4,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 585,
-      "top": 978,
-      "width": 103,
-      "height": 221,
-      "area": 18173,
-      "row": 4,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 800,
-      "top": 979,
-      "width": 144,
-      "height": 219,
-      "area": 20410,
+      "file": "mage-right-final.png",
+      "rect": {
+        "left": 246,
+        "top": 1103,
+        "width": 219,
+        "height": 335
+      },
+      "scale": 0.320475,
       "row": 4,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 29,
+      "top": 15,
+      "width": 70,
+      "height": 107
     },
     {
-      "left": 84,
-      "top": 1227,
-      "width": 158,
-      "height": 218,
-      "area": 22269,
-      "row": 5,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
+      "file": "mage-right-final.png",
+      "rect": {
+        "left": 276,
+        "top": 1465,
+        "width": 189,
+        "height": 337
+      },
+      "scale": 0.320475,
+      "row": 8,
+      "col": 3,
+      "left": 34,
+      "top": 14,
+      "width": 61,
+      "height": 108
     },
     {
-      "left": 305,
-      "top": 1227,
-      "width": 175,
-      "height": 218,
-      "area": 23933,
-      "row": 5,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
+      "file": "mage-right-final.png",
+      "rect": {
+        "left": 263,
+        "top": 1827,
+        "width": 202,
+        "height": 335
+      },
+      "scale": 0.320475,
+      "row": 9,
+      "col": 3,
+      "left": 32,
+      "top": 15,
+      "width": 65,
+      "height": 107
     },
     {
-      "left": 589,
-      "top": 1224,
-      "width": 106,
-      "height": 222,
-      "area": 17578,
-      "row": 5,
-      "col": 2,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 808,
-      "top": 1229,
-      "width": 138,
-      "height": 216,
-      "area": 20411,
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 1175,
+        "top": 45,
+        "width": 179,
+        "height": 310
+      },
+      "scale": 0.339394,
       "row": 5,
       "col": 3,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 34,
+      "top": 17,
+      "width": 61,
+      "height": 105
+    },
+    {
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 1143,
+        "top": 421,
+        "width": 261,
+        "height": 322
+      },
+      "scale": 0.339394,
+      "row": 6,
+      "col": 3,
+      "left": 20,
+      "top": 13,
+      "width": 89,
+      "height": 109
+    },
+    {
+      "file": "mage-action-v2.png",
+      "rect": {
+        "left": 1103,
+        "top": 884,
+        "width": 318,
+        "height": 147
+      },
+      "scale": 0.339394,
+      "row": 7,
+      "col": 3,
+      "left": 10,
+      "top": 72,
+      "width": 108,
+      "height": 50
     }
   ]
 }

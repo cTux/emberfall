@@ -1,0 +1,236 @@
+{
+  "standing": {
+    "down": [
+      {
+        "file": "standing.png",
+        "rect": [200, 93, 262, 451],
+        "scale": 0.235033
+      }
+    ],
+    "up": [
+      {
+        "file": "standing.png",
+        "rect": [790, 93, 256, 449],
+        "scale": 0.23608
+      }
+    ],
+    "left": [
+      {
+        "file": "standing.png",
+        "rect": [196, 714, 244, 448],
+        "scale": 0.236607
+      }
+    ],
+    "right": [
+      {
+        "file": "standing-right.png",
+        "rect": [255, 170, 545, 1122],
+        "scale": 0.094474
+      }
+    ]
+  },
+  "walk": {
+    "down": [
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [84, 14, 136, 233],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [83, 270, 137, 237],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [83, 527, 137, 233],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [84, 782, 136, 235],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [84, 1039, 136, 233],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [84, 1295, 136, 228],
+        "scale": 0.455696
+      }
+    ],
+    "up": [
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [323, 17, 133, 232],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [323, 271, 133, 236],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [323, 527, 133, 232],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [323, 784, 133, 228],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [323, 1040, 133, 228],
+        "scale": 0.455696
+      },
+      {
+        "file": "mage-walk-v2.png",
+        "rect": [323, 1297, 133, 226],
+        "scale": 0.455696
+      }
+    ],
+    "left": [
+      {
+        "file": "mage-profile-walk.png",
+        "rect": [179, 11, 152, 242],
+        "scale": 0.433735
+      },
+      {
+        "file": "mage-profile-walk.png",
+        "rect": [179, 264, 137, 243],
+        "scale": 0.433735
+      },
+      {
+        "file": "mage-profile-walk.png",
+        "rect": [179, 520, 138, 239],
+        "scale": 0.433735
+      },
+      {
+        "file": "mage-profile-walk.png",
+        "rect": [179, 771, 160, 242],
+        "scale": 0.433735
+      },
+      {
+        "file": "mage-profile-walk.png",
+        "rect": [179, 1028, 138, 249],
+        "scale": 0.433735
+      },
+      {
+        "file": "mage-profile-walk.png",
+        "rect": [179, 1289, 139, 238],
+        "scale": 0.433735
+      }
+    ],
+    "right": [
+      {
+        "file": "mage-right-final.png",
+        "rect": [253, 17, 212, 336],
+        "scale": 0.320475
+      },
+      {
+        "file": "mage-right-final.png",
+        "rect": [273, 379, 192, 337],
+        "scale": 0.320475
+      },
+      {
+        "file": "mage-right-final.png",
+        "rect": [276, 741, 189, 335],
+        "scale": 0.320475
+      },
+      {
+        "file": "mage-right-final.png",
+        "rect": [246, 1103, 219, 335],
+        "scale": 0.320475
+      },
+      {
+        "file": "mage-right-final.png",
+        "rect": [276, 1465, 189, 337],
+        "scale": 0.320475
+      },
+      {
+        "file": "mage-right-final.png",
+        "rect": [263, 1827, 202, 335],
+        "scale": 0.320475
+      }
+    ]
+  },
+  "action": {
+    "down": [
+      {
+        "file": "mage-action-v2.png",
+        "rect": [58, 40, 212, 315],
+        "scale": 0.339394
+      },
+      {
+        "file": "mage-action-v2.png",
+        "rect": [100, 419, 182, 325],
+        "scale": 0.339394
+      },
+      {
+        "file": "mage-action-v2.png",
+        "rect": [22, 884, 309, 142],
+        "scale": 0.339394
+      }
+    ],
+    "up": [
+      {
+        "file": "mage-action-v2.png",
+        "rect": [456, 30, 195, 325],
+        "scale": 0.339394
+      },
+      {
+        "file": "mage-action-v2.png",
+        "rect": [439, 414, 200, 330],
+        "scale": 0.339394
+      },
+      {
+        "file": "mage-action-v2.png",
+        "rect": [396, 874, 289, 161],
+        "scale": 0.339394
+      }
+    ],
+    "left": [
+      {
+        "file": "mage-action-v2.png",
+        "rect": [834, 26, 169, 329],
+        "scale": 0.339394
+      },
+      {
+        "file": "mage-action-v2.png",
+        "rect": [756, 422, 257, 321],
+        "scale": 0.339394
+      },
+      {
+        "file": "mage-action-v2.png",
+        "rect": [742, 888, 299, 138],
+        "scale": 0.339394
+      }
+    ],
+    "right": [
+      {
+        "file": "mage-action-v2.png",
+        "rect": [1175, 45, 179, 310],
+        "scale": 0.339394
+      },
+      {
+        "file": "mage-action-v2.png",
+        "rect": [1143, 421, 261, 322],
+        "scale": 0.339394
+      },
+      {
+        "file": "mage-action-v2.png",
+        "rect": [1103, 884, 318, 147],
+        "scale": 0.339394
+      }
+    ]
+  },
+  "portrait": {
+    "file": "standing.png",
+    "rect": [250, 85, 188, 188]
+  }
+}

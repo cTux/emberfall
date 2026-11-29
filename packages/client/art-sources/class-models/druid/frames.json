@@ -1,0 +1,236 @@
+{
+  "standing": {
+    "down": [
+      {
+        "file": "standing.png",
+        "rect": [173, 51, 314, 473],
+        "scale": 0.236786
+      }
+    ],
+    "up": [
+      {
+        "file": "standing.png",
+        "rect": [762, 53, 305, 471],
+        "scale": 0.237792
+      }
+    ],
+    "left": [
+      {
+        "file": "standing.png",
+        "rect": [191, 683, 278, 492],
+        "scale": 0.227642
+      }
+    ],
+    "right": [
+      {
+        "file": "standing.png",
+        "rect": [781, 681, 272, 494],
+        "scale": 0.226721
+      }
+    ]
+  },
+  "walk": {
+    "down": [
+      {
+        "file": "druid-walk.png",
+        "rect": [63, 13, 158, 243],
+        "scale": 0.459677
+      },
+      {
+        "file": "druid-walk.png",
+        "rect": [64, 264, 156, 248],
+        "scale": 0.459677
+      },
+      {
+        "file": "druid-walk.png",
+        "rect": [64, 521, 156, 246],
+        "scale": 0.459677
+      },
+      {
+        "file": "druid-walk.png",
+        "rect": [64, 779, 155, 242],
+        "scale": 0.459677
+      },
+      {
+        "file": "druid-walk.png",
+        "rect": [64, 1027, 157, 247],
+        "scale": 0.459677
+      },
+      {
+        "file": "druid-walk.png",
+        "rect": [64, 1282, 158, 243],
+        "scale": 0.459677
+      }
+    ],
+    "up": [
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [69, 11, 180, 281],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [69, 307, 180, 281],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [69, 603, 179, 281],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [69, 899, 179, 280],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [69, 1194, 179, 281],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [69, 1490, 180, 280],
+        "scale": 0.405694
+      }
+    ],
+    "left": [
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [356, 18, 162, 274],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [379, 314, 133, 274],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [379, 610, 134, 274],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [357, 906, 155, 273],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [379, 1201, 133, 274],
+        "scale": 0.405694
+      },
+      {
+        "file": "druid-walk-fix.png",
+        "rect": [378, 1497, 134, 273],
+        "scale": 0.405694
+      }
+    ],
+    "right": [
+      {
+        "file": "druid-right-contact.png",
+        "rect": [217, 15, 436, 672],
+        "scale": 0.168889
+      },
+      {
+        "file": "druid-right-contact.png",
+        "rect": [884, 15, 400, 675],
+        "scale": 0.168889
+      },
+      {
+        "file": "druid-right-passing.png",
+        "rect": [763, 104, 278, 492],
+        "scale": 0.231707
+      },
+      {
+        "file": "druid-right-half.png",
+        "rect": [187, 34, 438, 655],
+        "scale": 0.174046
+      },
+      {
+        "file": "druid-right-half.png",
+        "rect": [882, 34, 421, 655],
+        "scale": 0.174046
+      },
+      {
+        "file": "druid-right-half.png",
+        "rect": [1546, 34, 418, 655],
+        "scale": 0.174046
+      }
+    ]
+  },
+  "action": {
+    "down": [
+      {
+        "file": "druid-action.png",
+        "rect": [97, 60, 218, 296],
+        "scale": 0.366559
+      },
+      {
+        "file": "druid-action.png",
+        "rect": [31, 432, 292, 292],
+        "scale": 0.366559
+      },
+      {
+        "file": "druid-action.png",
+        "rect": [31, 824, 307, 226],
+        "scale": 0.366559
+      }
+    ],
+    "up": [
+      {
+        "file": "druid-action.png",
+        "rect": [428, 60, 230, 297],
+        "scale": 0.366559
+      },
+      {
+        "file": "druid-action.png",
+        "rect": [398, 422, 291, 297],
+        "scale": 0.366559
+      },
+      {
+        "file": "druid-action.png",
+        "rect": [408, 824, 304, 209],
+        "scale": 0.366559
+      }
+    ],
+    "left": [
+      {
+        "file": "druid-action.png",
+        "rect": [839, 56, 173, 311],
+        "scale": 0.366559
+      },
+      {
+        "file": "druid-action.png",
+        "rect": [748, 430, 272, 301],
+        "scale": 0.366559
+      },
+      {
+        "file": "druid-action.png",
+        "rect": [747, 828, 286, 217],
+        "scale": 0.366559
+      }
+    ],
+    "right": [
+      {
+        "file": "druid-action.png",
+        "rect": [1150, 59, 201, 307],
+        "scale": 0.366559
+      },
+      {
+        "file": "druid-action.png",
+        "rect": [1136, 435, 281, 296],
+        "scale": 0.366559
+      },
+      {
+        "file": "druid-action.png",
+        "rect": [1107, 828, 300, 215],
+        "scale": 0.366559
+      }
+    ]
+  },
+  "portrait": {
+    "file": "standing.png",
+    "rect": [248, 63, 188, 188]
+  }
+}

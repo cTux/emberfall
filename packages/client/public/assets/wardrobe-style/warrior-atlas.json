@@ -1,753 +1,644 @@
 {
-  "scale": 0.27942246674235144,
   "frames": [
     {
-      "left": 40,
-      "top": 16,
-      "width": 137,
-      "height": 198,
-      "area": 17309,
+      "file": "standing.png",
+      "rect": {
+        "left": 142,
+        "top": 75,
+        "width": 332,
+        "height": 486
+      },
+      "scale": 0.218107,
       "row": 0,
       "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
+      "left": 28,
+      "top": 16,
+      "width": 72,
+      "height": 106
     },
     {
-      "left": 239,
+      "file": "warrior-walk-v2.png",
+      "rect": {
+        "left": 48,
+        "top": 37,
+        "width": 159,
+        "height": 221
+      },
+      "scale": 0.484305,
+      "row": 1,
+      "col": 0,
+      "left": 25,
+      "top": 15,
+      "width": 77,
+      "height": 107
+    },
+    {
+      "file": "warrior-walk-v2.png",
+      "rect": {
+        "left": 48,
+        "top": 291,
+        "width": 159,
+        "height": 223
+      },
+      "scale": 0.484305,
+      "row": 2,
+      "col": 0,
+      "left": 25,
+      "top": 14,
+      "width": 77,
+      "height": 108
+    },
+    {
+      "file": "warrior-walk-v2.png",
+      "rect": {
+        "left": 48,
+        "top": 544,
+        "width": 159,
+        "height": 221
+      },
+      "scale": 0.484305,
+      "row": 3,
+      "col": 0,
+      "left": 25,
+      "top": 15,
+      "width": 77,
+      "height": 107
+    },
+    {
+      "file": "warrior-walk-v2.png",
+      "rect": {
+        "left": 50,
+        "top": 798,
+        "width": 159,
+        "height": 222
+      },
+      "scale": 0.484305,
+      "row": 4,
+      "col": 0,
+      "left": 25,
+      "top": 14,
+      "width": 77,
+      "height": 108
+    },
+    {
+      "file": "warrior-walk-v2.png",
+      "rect": {
+        "left": 50,
+        "top": 1057,
+        "width": 157,
+        "height": 220
+      },
+      "scale": 0.484305,
+      "row": 8,
+      "col": 0,
+      "left": 26,
+      "top": 15,
+      "width": 76,
+      "height": 107
+    },
+    {
+      "file": "warrior-walk-v2.png",
+      "rect": {
+        "left": 52,
+        "top": 1313,
+        "width": 155,
+        "height": 218
+      },
+      "scale": 0.484305,
+      "row": 9,
+      "col": 0,
+      "left": 26,
       "top": 16,
-      "width": 133,
-      "height": 198,
-      "area": 16992,
+      "width": 75,
+      "height": 106
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 64,
+        "top": 64,
+        "width": 234,
+        "height": 275
+      },
+      "scale": 0.392982,
+      "row": 5,
+      "col": 0,
+      "left": 18,
+      "top": 14,
+      "width": 92,
+      "height": 108
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 20,
+        "top": 439,
+        "width": 290,
+        "height": 255
+      },
+      "scale": 0.392982,
+      "row": 6,
+      "col": 0,
+      "left": 7,
+      "top": 22,
+      "width": 114,
+      "height": 100
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 34,
+        "top": 834,
+        "width": 279,
+        "height": 217
+      },
+      "scale": 0.392982,
+      "row": 7,
+      "col": 0,
+      "left": 9,
+      "top": 37,
+      "width": 110,
+      "height": 85
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 779,
+        "top": 75,
+        "width": 340,
+        "height": 486
+      },
+      "scale": 0.218107,
       "row": 0,
       "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 416,
-      "top": 16,
-      "width": 125,
-      "height": 198,
-      "area": 14919,
-      "row": 0,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 637,
-      "top": 16,
-      "width": 102,
-      "height": 198,
-      "area": 14733,
-      "row": 0,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 42,
-      "top": 218,
-      "width": 135,
-      "height": 198,
-      "area": 17117,
-      "row": 1,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 239,
-      "top": 217,
-      "width": 132,
-      "height": 196,
-      "area": 16816,
-      "row": 1,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 417,
-      "top": 219,
-      "width": 123,
-      "height": 198,
-      "area": 14663,
-      "row": 1,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 640,
-      "top": 219,
-      "width": 99,
-      "height": 195,
-      "area": 14028,
-      "row": 1,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 41,
-      "top": 417,
-      "width": 136,
-      "height": 197,
-      "area": 17085,
-      "row": 2,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 239,
-      "top": 416,
-      "width": 132,
-      "height": 197,
-      "area": 16296,
-      "row": 2,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 417,
-      "top": 419,
-      "width": 123,
-      "height": 197,
-      "area": 14870,
-      "row": 2,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 640,
-      "top": 418,
-      "width": 99,
-      "height": 196,
-      "area": 14007,
-      "row": 2,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 41,
-      "top": 619,
-      "width": 136,
-      "height": 192,
-      "area": 16784,
-      "row": 3,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 239,
-      "top": 619,
-      "width": 132,
-      "height": 195,
-      "area": 16341,
-      "row": 3,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 418,
-      "top": 622,
-      "width": 123,
-      "height": 195,
-      "area": 14785,
-      "row": 3,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 640,
-      "top": 621,
-      "width": 99,
-      "height": 193,
-      "area": 13879,
-      "row": 3,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 40,
-      "top": 817,
-      "width": 137,
-      "height": 200,
-      "area": 17550,
-      "row": 4,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 239,
-      "top": 818,
-      "width": 132,
-      "height": 196,
-      "area": 16297,
-      "row": 4,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 419,
-      "top": 821,
-      "width": 122,
-      "height": 197,
-      "area": 14850,
-      "row": 4,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 638,
-      "top": 821,
-      "width": 102,
-      "height": 195,
-      "area": 14051,
-      "row": 4,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 40,
-      "top": 1019,
-      "width": 137,
-      "height": 200,
-      "area": 17209,
-      "row": 5,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 239,
-      "top": 1019,
-      "width": 132,
-      "height": 199,
-      "area": 16839,
-      "row": 5,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 417,
-      "top": 1021,
-      "width": 124,
-      "height": 199,
-      "area": 14824,
-      "row": 5,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 639,
-      "top": 1023,
-      "width": 101,
-      "height": 195,
-      "area": 13760,
-      "row": 5,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 13,
-      "top": 1734,
-      "width": 184,
-      "height": 153,
-      "area": 16838,
-      "row": 9,
-      "col": 0,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 213,
-      "top": 1748,
-      "width": 163,
-      "height": 138,
-      "area": 13565,
-      "row": 9,
-      "col": 1,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 388,
-      "top": 1751,
-      "width": 193,
-      "height": 120,
-      "area": 13566,
-      "row": 9,
-      "col": 2,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 606,
-      "top": 1753,
-      "width": 167,
-      "height": 119,
-      "area": 12634,
-      "row": 9,
-      "col": 3,
-      "sourceIndex": 0,
-      "isStride": false,
-      "unitScale": 1
-    },
-    {
-      "left": 57,
-      "top": 52,
-      "width": 280,
-      "height": 331,
-      "area": 51559,
-      "row": 6,
-      "col": 0,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    },
-    {
-      "left": 428,
-      "top": 51,
-      "width": 280,
-      "height": 330,
-      "area": 49990,
-      "row": 6,
-      "col": 1,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    },
-    {
-      "left": 844,
-      "top": 58,
-      "width": 248,
-      "height": 325,
-      "area": 46286,
-      "row": 6,
-      "col": 2,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    },
-    {
-      "left": 1204,
-      "top": 56,
-      "width": 229,
-      "height": 327,
-      "area": 43006,
-      "row": 6,
-      "col": 3,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    },
-    {
-      "left": 37,
-      "top": 409,
-      "width": 303,
-      "height": 290,
-      "area": 46897,
-      "row": 7,
-      "col": 0,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    },
-    {
-      "left": 438,
-      "top": 409,
-      "width": 321,
-      "height": 288,
-      "area": 50436,
-      "row": 7,
-      "col": 1,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    },
-    {
-      "left": 841,
-      "top": 412,
-      "width": 287,
-      "height": 289,
-      "area": 45423,
-      "row": 7,
-      "col": 2,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    },
-    {
-      "left": 1203,
-      "top": 411,
-      "width": 281,
-      "height": 287,
-      "area": 43415,
-      "row": 7,
-      "col": 3,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    },
-    {
       "left": 27,
-      "top": 722,
-      "width": 321,
-      "height": 275,
-      "area": 45290,
-      "row": 8,
-      "col": 0,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
+      "top": 16,
+      "width": 74,
+      "height": 106
     },
     {
-      "left": 429,
-      "top": 722,
-      "width": 347,
-      "height": 275,
-      "area": 46974,
+      "file": "warrior-walk-v3.png",
+      "rect": {
+        "left": 309,
+        "top": 25,
+        "width": 163,
+        "height": 230
+      },
+      "scale": 0.467532,
+      "row": 1,
+      "col": 1,
+      "left": 26,
+      "top": 14,
+      "width": 76,
+      "height": 108
+    },
+    {
+      "file": "warrior-walk-v3.png",
+      "rect": {
+        "left": 308,
+        "top": 279,
+        "width": 165,
+        "height": 228
+      },
+      "scale": 0.467532,
+      "row": 2,
+      "col": 1,
+      "left": 25,
+      "top": 15,
+      "width": 77,
+      "height": 107
+    },
+    {
+      "file": "warrior-walk-v3.png",
+      "rect": {
+        "left": 309,
+        "top": 534,
+        "width": 161,
+        "height": 226
+      },
+      "scale": 0.467532,
+      "row": 3,
+      "col": 1,
+      "left": 26,
+      "top": 16,
+      "width": 75,
+      "height": 106
+    },
+    {
+      "file": "warrior-walk-v3.png",
+      "rect": {
+        "left": 310,
+        "top": 787,
+        "width": 160,
+        "height": 230
+      },
+      "scale": 0.467532,
+      "row": 4,
+      "col": 1,
+      "left": 27,
+      "top": 14,
+      "width": 75,
+      "height": 108
+    },
+    {
+      "file": "warrior-walk-v3.png",
+      "rect": {
+        "left": 308,
+        "top": 1043,
+        "width": 159,
+        "height": 231
+      },
+      "scale": 0.467532,
       "row": 8,
       "col": 1,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
+      "left": 27,
+      "top": 14,
+      "width": 74,
+      "height": 108
     },
     {
-      "left": 784,
-      "top": 724,
-      "width": 313,
-      "height": 270,
-      "area": 42411,
+      "file": "warrior-walk-v3.png",
+      "rect": {
+        "left": 306,
+        "top": 1297,
+        "width": 167,
+        "height": 226
+      },
+      "scale": 0.467532,
+      "row": 9,
+      "col": 1,
+      "left": 25,
+      "top": 16,
+      "width": 78,
+      "height": 106
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 426,
+        "top": 66,
+        "width": 228,
+        "height": 273
+      },
+      "scale": 0.392982,
+      "row": 5,
+      "col": 1,
+      "left": 19,
+      "top": 15,
+      "width": 90,
+      "height": 107
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 408,
+        "top": 437,
+        "width": 287,
+        "height": 257
+      },
+      "scale": 0.392982,
+      "row": 6,
+      "col": 1,
+      "left": 8,
+      "top": 21,
+      "width": 113,
+      "height": 101
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 414,
+        "top": 835,
+        "width": 287,
+        "height": 216
+      },
+      "scale": 0.392982,
+      "row": 7,
+      "col": 1,
+      "left": 8,
+      "top": 37,
+      "width": 113,
+      "height": 85
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 149,
+        "top": 707,
+        "width": 323,
+        "height": 494
+      },
+      "scale": 0.214575,
+      "row": 0,
+      "col": 2,
+      "left": 29,
+      "top": 16,
+      "width": 69,
+      "height": 106
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 156,
+        "top": 19,
+        "width": 195,
+        "height": 233
+      },
+      "scale": 0.457627,
+      "row": 1,
+      "col": 2,
+      "left": 19,
+      "top": 15,
+      "width": 89,
+      "height": 107
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 167,
+        "top": 273,
+        "width": 183,
+        "height": 235
+      },
+      "scale": 0.457627,
+      "row": 2,
+      "col": 2,
+      "left": 22,
+      "top": 14,
+      "width": 84,
+      "height": 108
+    },
+    {
+      "file": "warrior-left-passing.png",
+      "rect": {
+        "left": 217,
+        "top": 103,
+        "width": 713,
+        "height": 962
+      },
+      "scale": 0.112266,
+      "row": 3,
+      "col": 2,
+      "left": 24,
+      "top": 14,
+      "width": 80,
+      "height": 108
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 163,
+        "top": 784,
+        "width": 190,
+        "height": 234
+      },
+      "scale": 0.457627,
+      "row": 4,
+      "col": 2,
+      "left": 21,
+      "top": 15,
+      "width": 87,
+      "height": 107
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 165,
+        "top": 1040,
+        "width": 183,
+        "height": 235
+      },
+      "scale": 0.457627,
       "row": 8,
       "col": 2,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
+      "left": 22,
+      "top": 14,
+      "width": 84,
+      "height": 108
     },
     {
-      "left": 1182,
-      "top": 725,
-      "width": 327,
-      "height": 269,
-      "area": 44160,
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 168,
+        "top": 1297,
+        "width": 180,
+        "height": 233
+      },
+      "scale": 0.457627,
+      "row": 9,
+      "col": 2,
+      "left": 23,
+      "top": 15,
+      "width": 82,
+      "height": 107
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 794,
+        "top": 54,
+        "width": 211,
+        "height": 285
+      },
+      "scale": 0.392982,
+      "row": 5,
+      "col": 2,
+      "left": 23,
+      "top": 10,
+      "width": 83,
+      "height": 112
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 735,
+        "top": 437,
+        "width": 293,
+        "height": 257
+      },
+      "scale": 0.392982,
+      "row": 6,
+      "col": 2,
+      "left": 6,
+      "top": 21,
+      "width": 115,
+      "height": 101
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 740,
+        "top": 835,
+        "width": 262,
+        "height": 213
+      },
+      "scale": 0.392982,
+      "row": 7,
+      "col": 2,
+      "left": 13,
+      "top": 38,
+      "width": 103,
+      "height": 84
+    },
+    {
+      "file": "standing.png",
+      "rect": {
+        "left": 788,
+        "top": 707,
+        "width": 264,
+        "height": 490
+      },
+      "scale": 0.216327,
+      "row": 0,
+      "col": 3,
+      "left": 35,
+      "top": 16,
+      "width": 57,
+      "height": 106
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 671,
+        "top": 19,
+        "width": 155,
+        "height": 233
+      },
+      "scale": 0.457627,
+      "row": 1,
+      "col": 3,
+      "left": 29,
+      "top": 15,
+      "width": 71,
+      "height": 107
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 671,
+        "top": 273,
+        "width": 148,
+        "height": 235
+      },
+      "scale": 0.457627,
+      "row": 2,
+      "col": 3,
+      "left": 30,
+      "top": 14,
+      "width": 68,
+      "height": 108
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 673,
+        "top": 529,
+        "width": 152,
+        "height": 236
+      },
+      "scale": 0.457627,
+      "row": 3,
+      "col": 3,
+      "left": 29,
+      "top": 14,
+      "width": 70,
+      "height": 108
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 667,
+        "top": 784,
+        "width": 161,
+        "height": 232
+      },
+      "scale": 0.457627,
+      "row": 4,
+      "col": 3,
+      "left": 27,
+      "top": 16,
+      "width": 74,
+      "height": 106
+    },
+    {
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 672,
+        "top": 1040,
+        "width": 145,
+        "height": 236
+      },
+      "scale": 0.457627,
       "row": 8,
       "col": 3,
-      "sourceIndex": 1,
-      "isStride": false,
-      "unitScale": 0.5981873111782477
-    }
-  ],
-  "strideScale": 0.24921463249993508,
-  "repairScale": 0.2426563526973052,
-  "strides": [
+      "left": 31,
+      "top": 14,
+      "width": 66,
+      "height": 108
+    },
     {
-      "left": 553,
+      "file": "warrior-sides.png",
+      "rect": {
+        "left": 673,
+        "top": 1297,
+        "width": 152,
+        "height": 234
+      },
+      "scale": 0.457627,
+      "row": 9,
+      "col": 3,
+      "left": 29,
+      "top": 15,
+      "width": 70,
+      "height": 107
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 1161,
+        "top": 57,
+        "width": 205,
+        "height": 284
+      },
+      "scale": 0.392982,
+      "row": 5,
+      "col": 3,
+      "left": 24,
+      "top": 10,
+      "width": 81,
+      "height": 112
+    },
+    {
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 1130,
+        "top": 435,
+        "width": 302,
+        "height": 260
+      },
+      "scale": 0.384106,
+      "row": 6,
+      "col": 3,
+      "left": 6,
       "top": 22,
-      "width": 160,
-      "height": 210,
-      "area": 19152,
-      "row": 0,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
+      "width": 116,
+      "height": 100
     },
     {
-      "left": 815,
-      "top": 22,
-      "width": 136,
-      "height": 211,
-      "area": 18371,
-      "row": 0,
+      "file": "warrior-action.png",
+      "rect": {
+        "left": 1155,
+        "top": 836,
+        "width": 225,
+        "height": 208
+      },
+      "scale": 0.392982,
+      "row": 7,
       "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 563,
-      "top": 267,
-      "width": 137,
-      "height": 219,
-      "area": 18110,
-      "row": 1,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 831,
-      "top": 272,
-      "width": 119,
-      "height": 215,
-      "area": 17582,
-      "row": 1,
-      "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 562,
-      "top": 523,
-      "width": 140,
-      "height": 217,
-      "area": 17513,
-      "row": 2,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 834,
-      "top": 525,
-      "width": 121,
-      "height": 218,
-      "area": 16869,
-      "row": 2,
-      "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 558,
-      "top": 775,
-      "width": 155,
-      "height": 213,
-      "area": 19892,
-      "row": 3,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 828,
-      "top": 781,
-      "width": 130,
-      "height": 209,
-      "area": 17881,
-      "row": 3,
-      "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 559,
-      "top": 1030,
-      "width": 147,
-      "height": 213,
-      "area": 19062,
-      "row": 4,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 827,
-      "top": 1030,
-      "width": 124,
-      "height": 218,
-      "area": 18342,
-      "row": 4,
-      "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 556,
-      "top": 1280,
-      "width": 148,
-      "height": 217,
-      "area": 18537,
-      "row": 5,
-      "col": 2,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 831,
-      "top": 1280,
-      "width": 119,
-      "height": 221,
-      "area": 17776,
-      "row": 5,
-      "col": 3,
-      "sourceIndex": 2,
-      "isStride": true
-    },
-    {
-      "left": 246,
-      "top": 29,
-      "width": 148,
-      "height": 224,
-      "area": 21453,
-      "row": 0,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 601,
-      "top": 29,
-      "width": 151,
-      "height": 224,
-      "area": 20940,
-      "row": 0,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 246,
-      "top": 286,
-      "width": 148,
-      "height": 223,
-      "area": 21259,
-      "row": 1,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 601,
-      "top": 286,
-      "width": 151,
-      "height": 223,
-      "area": 21150,
-      "row": 1,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 246,
-      "top": 541,
-      "width": 148,
-      "height": 220,
-      "area": 20582,
-      "row": 2,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 601,
-      "top": 542,
-      "width": 151,
-      "height": 222,
-      "area": 20673,
-      "row": 2,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 246,
-      "top": 798,
-      "width": 148,
-      "height": 221,
-      "area": 21028,
-      "row": 3,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 601,
-      "top": 798,
-      "width": 151,
-      "height": 222,
-      "area": 20924,
-      "row": 3,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 246,
-      "top": 1054,
-      "width": 148,
-      "height": 221,
-      "area": 20545,
-      "row": 4,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 601,
-      "top": 1054,
-      "width": 152,
-      "height": 222,
-      "area": 21009,
-      "row": 4,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 246,
-      "top": 1310,
-      "width": 148,
-      "height": 215,
-      "area": 20409,
-      "row": 5,
-      "col": 0,
-      "sourceIndex": 3,
-      "isStride": true
-    },
-    {
-      "left": 601,
-      "top": 1309,
-      "width": 151,
-      "height": 221,
-      "area": 20579,
-      "row": 5,
-      "col": 1,
-      "sourceIndex": 3,
-      "isStride": true
+      "left": 20,
+      "top": 40,
+      "width": 88,
+      "height": 82
     }
   ]
 }

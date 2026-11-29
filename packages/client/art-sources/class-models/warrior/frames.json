@@ -1,0 +1,236 @@
+{
+  "standing": {
+    "down": [
+      {
+        "file": "standing.png",
+        "rect": [142, 75, 332, 486],
+        "scale": 0.218107
+      }
+    ],
+    "up": [
+      {
+        "file": "standing.png",
+        "rect": [779, 75, 340, 486],
+        "scale": 0.218107
+      }
+    ],
+    "left": [
+      {
+        "file": "standing.png",
+        "rect": [149, 707, 323, 494],
+        "scale": 0.214575
+      }
+    ],
+    "right": [
+      {
+        "file": "standing.png",
+        "rect": [788, 707, 264, 490],
+        "scale": 0.216327
+      }
+    ]
+  },
+  "walk": {
+    "down": [
+      {
+        "file": "warrior-walk-v2.png",
+        "rect": [48, 37, 159, 221],
+        "scale": 0.484305
+      },
+      {
+        "file": "warrior-walk-v2.png",
+        "rect": [48, 291, 159, 223],
+        "scale": 0.484305
+      },
+      {
+        "file": "warrior-walk-v2.png",
+        "rect": [48, 544, 159, 221],
+        "scale": 0.484305
+      },
+      {
+        "file": "warrior-walk-v2.png",
+        "rect": [50, 798, 159, 222],
+        "scale": 0.484305
+      },
+      {
+        "file": "warrior-walk-v2.png",
+        "rect": [50, 1057, 157, 220],
+        "scale": 0.484305
+      },
+      {
+        "file": "warrior-walk-v2.png",
+        "rect": [52, 1313, 155, 218],
+        "scale": 0.484305
+      }
+    ],
+    "up": [
+      {
+        "file": "warrior-walk-v3.png",
+        "rect": [309, 25, 163, 230],
+        "scale": 0.467532
+      },
+      {
+        "file": "warrior-walk-v3.png",
+        "rect": [308, 279, 165, 228],
+        "scale": 0.467532
+      },
+      {
+        "file": "warrior-walk-v3.png",
+        "rect": [309, 534, 161, 226],
+        "scale": 0.467532
+      },
+      {
+        "file": "warrior-walk-v3.png",
+        "rect": [310, 787, 160, 230],
+        "scale": 0.467532
+      },
+      {
+        "file": "warrior-walk-v3.png",
+        "rect": [308, 1043, 159, 231],
+        "scale": 0.467532
+      },
+      {
+        "file": "warrior-walk-v3.png",
+        "rect": [306, 1297, 167, 226],
+        "scale": 0.467532
+      }
+    ],
+    "left": [
+      {
+        "file": "warrior-sides.png",
+        "rect": [156, 19, 195, 233],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [167, 273, 183, 235],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-left-passing.png",
+        "rect": [217, 103, 713, 962],
+        "scale": 0.112266
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [163, 784, 190, 234],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [165, 1040, 183, 235],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [168, 1297, 180, 233],
+        "scale": 0.457627
+      }
+    ],
+    "right": [
+      {
+        "file": "warrior-sides.png",
+        "rect": [671, 19, 155, 233],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [671, 273, 148, 235],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [673, 529, 152, 236],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [667, 784, 161, 232],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [672, 1040, 145, 236],
+        "scale": 0.457627
+      },
+      {
+        "file": "warrior-sides.png",
+        "rect": [673, 1297, 152, 234],
+        "scale": 0.457627
+      }
+    ]
+  },
+  "action": {
+    "down": [
+      {
+        "file": "warrior-action.png",
+        "rect": [64, 64, 234, 275],
+        "scale": 0.392982
+      },
+      {
+        "file": "warrior-action.png",
+        "rect": [20, 439, 290, 255],
+        "scale": 0.392982
+      },
+      {
+        "file": "warrior-action.png",
+        "rect": [34, 834, 279, 217],
+        "scale": 0.392982
+      }
+    ],
+    "up": [
+      {
+        "file": "warrior-action.png",
+        "rect": [426, 66, 228, 273],
+        "scale": 0.392982
+      },
+      {
+        "file": "warrior-action.png",
+        "rect": [408, 437, 287, 257],
+        "scale": 0.392982
+      },
+      {
+        "file": "warrior-action.png",
+        "rect": [414, 835, 287, 216],
+        "scale": 0.392982
+      }
+    ],
+    "left": [
+      {
+        "file": "warrior-action.png",
+        "rect": [794, 54, 211, 285],
+        "scale": 0.392982
+      },
+      {
+        "file": "warrior-action.png",
+        "rect": [735, 437, 293, 257],
+        "scale": 0.392982
+      },
+      {
+        "file": "warrior-action.png",
+        "rect": [740, 835, 262, 213],
+        "scale": 0.392982
+      }
+    ],
+    "right": [
+      {
+        "file": "warrior-action.png",
+        "rect": [1161, 57, 205, 284],
+        "scale": 0.392982
+      },
+      {
+        "file": "warrior-action.png",
+        "rect": [1130, 435, 302, 260],
+        "scale": 0.384106
+      },
+      {
+        "file": "warrior-action.png",
+        "rect": [1155, 836, 225, 208],
+        "scale": 0.392982
+      }
+    ]
+  },
+  "portrait": {
+    "file": "standing.png",
+    "rect": [204, 63, 218, 218]
+  }
+}
