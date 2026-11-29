@@ -86,6 +86,7 @@ test('Pixi preserves transparent vignette centers and SVG debuff pixels', async 
   expect(results['health empty track'].actual).toEqual([105, 90, 49, 255]);
   expect(results['health outside frame'].actual).toEqual([128, 144, 96, 255]);
   expect(results['buff rim'].actual).toEqual([130, 219, 118, 255]);
+  expect(results['buff right edge'].actual).toEqual([130, 219, 118, 255]);
   expect(results['status bottom'].actual).toEqual([130, 219, 118, 255]);
   expect(results['health bar below status'].actual).toEqual([40, 39, 27, 255]);
   expect(results['below buff rim'].actual).not.toEqual(results['buff rim'].actual);

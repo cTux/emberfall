@@ -109,8 +109,9 @@ export async function compare() {
   document.body.append(statusPreview);
   compare('above buff rim', statusRow, 86, 87);
   compare('below buff rim', statusRow, 86, 89);
-  compare('status gap', statusRow, 93, 88);
-  compare('following debuff rim', statusRow, 100, 88);
+  compare('buff right edge', statusRow, 91, 94);
+  compare('status gap', statusRow, 92, 94);
+  compare('following debuff rim', statusRow, 93, 94);
   compare('missing expired status', statusRow, 114, 88);
   compare('status bottom', statusRow, 80, 99);
   compare('space above health bar', statusRow, 80, 100);

@@ -6,9 +6,9 @@ import { artUrl } from '../art-url';
 import { CONSUMABLES } from '@emberfall/core';
 import { itemArtName } from '../item-art-name';
 
-// Twelve-unit icons and a two-unit gap keep the row legible at game scale.
+// A one-unit gap keeps adjacent 12-unit icons distinct at game scale.
 // The one-unit buff frame matches the rim painted into the debuff icons.
-const STATUS_STYLE = { size: 12, stride: 14, buffBorder: 1, textStroke: 2, stackRight: 11 };
+const STATUS_STYLE = { size: 12, gap: 1, buffBorder: 1, textStroke: 2, stackRight: 11 };
 const buffImages = new Map(
   Object.values(CONSUMABLES).flatMap((item) => {
     const art = item.buff ? itemArtName(item.id) : undefined;
@@ -25,6 +25,7 @@ export function drawDebuffs(
   now: number,
 ) {
   const top = y - STATUS_STYLE.size;
+  const stride = STATUS_STYLE.size + STATUS_STYLE.gap;
   let nextX = x;
   ctx.save();
   ctx.imageSmoothingEnabled = false;
@@ -42,7 +43,7 @@ export function drawDebuffs(
     ctx.strokeStyle = '#82db76';
     ctx.lineWidth = STATUS_STYLE.buffBorder;
     ctx.strokeRect(nextX + inset, top + inset, frameSize, frameSize);
-    nextX += STATUS_STYLE.stride;
+    nextX += stride;
   }
 
   ctx.font = 'bold 8px "Alegreya Sans", sans-serif';
@@ -56,7 +57,7 @@ export function drawDebuffs(
     }
 
     const px = nextX;
-    nextX += STATUS_STYLE.stride;
+    nextX += stride;
     const image = statusImages[debuff.kind];
 
     if (image.naturalWidth) {
