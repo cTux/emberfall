@@ -11,6 +11,7 @@ import {
 import { tickCompanion } from '../../core/src/simulation/companion.ts';
 import { tickTalentEffects } from '../../core/src/talents/tick-talent-effects.ts';
 import { partyTalentBuffs } from '../../core/src/talent-redesign/party-talent-buffs.ts';
+import { partyTalentBuffNames } from '../../core/src/talent-redesign/party-talent-buff-names.ts';
 import { hero, arena } from './talents.fixture.ts';
 
 const timestamp = 1000;
@@ -61,28 +62,32 @@ test('all 62 active slots learn and execute through the authoritative combat com
   }
 });
 
-test('the authority applies Power Shout to a party ally and prevents automatic recasts', () => {
-  const scene = arena();
-  const warrior = { ...hero('warrior'), partyId: 'together' };
-  const ranger = { ...hero('ranger'), id: 'ranger', partyId: warrior.partyId };
-  const shout = TALENT_TREE.find((node) => {
-    return node.name === 'Power Shout';
-  })!;
-  learnTalent(warrior, shout.id);
-  learnTalent(warrior, shout.id);
-  equipTalent(warrior, 0, shout.id);
-  const players = [warrior, ranger];
-  const command = { slot: 0, classId: 'warrior', epoch: scene.id, aimX: 1050, aimY: 1000 };
-  const before = game.rules.characterStats(ranger, timestamp).power;
-  assert.equal(
-    castTalentAbility(scene, warrior, { ...command, automatic: true }, timestamp, game, players),
-    false,
-  );
-  assert.equal(castTalentAbility(scene, warrior, command, timestamp, game, players), true);
-  assert.equal(game.rules.characterStats(ranger, timestamp).power, before + 2);
-  assert.equal(partyTalentBuffs.value(warrior, 'power', timestamp), 2);
-  assert.equal(game.rules.characterStats(ranger, timestamp + 15000).power, before);
-});
+for (const [name, kind] of partyTalentBuffNames) {
+  test(`${name} auto-casts without a weapon or enemy and shares its manual cooldown`, () => {
+    const scene = { ...arena(), enemies: [] };
+    const node = TALENT_TREE.find((candidate) => {
+      return candidate.name === name;
+    })!;
+    const caster = { ...hero(node.classId), partyId: 'together', equipment: {} };
+    const ally = { ...hero('ranger'), id: 'ranger', partyId: caster.partyId };
+    learnTalent(caster, node.id);
+    learnTalent(caster, node.id);
+    equipTalent(caster, 0, node.id);
+    const players = [caster, ally];
+    const command = { slot: 0, classId: node.classId, epoch: scene.id, aimX: 1050, aimY: 1000 };
+    const automatic = { ...command, automatic: true };
+
+    assert.equal(castTalentAbility(scene, caster, automatic, timestamp, game, players), true);
+    assert.ok(partyTalentBuffs.value(caster, kind, timestamp) > 0);
+    assert.equal(
+      partyTalentBuffs.value(ally, kind, timestamp),
+      partyTalentBuffs.value(caster, kind, timestamp),
+    );
+    const readyAt = caster.talentCooldowns![talentAbility(caster, node.slot!)!.id];
+    assert.equal(castTalentAbility(scene, caster, command, readyAt - 1, game, players), false);
+    assert.equal(castTalentAbility(scene, caster, automatic, readyAt, game, players), true);
+  });
+}
 
 test('the authority moves enemies through scheduled Black Hole pulses', () => {
   const scene = arena();

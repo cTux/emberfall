@@ -50,7 +50,6 @@ export function WeaponActionBar({
       picker ||
       !preferences.autoAttack ||
       player.hitpoints <= 0 ||
-      !stats.hasWeapon ||
       document.hidden ||
       (!player.scene && !inTrainingZone(player)) ||
       now - lastRequest.current < ACTION_BAR.autoCastIntervalMs
@@ -66,7 +65,7 @@ export function WeaponActionBar({
 
       if (
         node &&
-        !node.manualOnly &&
+        (stats.hasWeapon || node.partyBuff) &&
         ability &&
         isTalentLearned(player, node.id) &&
         preferences.autoCastAbilities?.includes(node.id) &&
@@ -108,23 +107,19 @@ export function WeaponActionBar({
                 cooldownMs: talentCooldownMs(player, node.slot!),
                 remainingMs: (player.talentCooldowns?.[ability.id] ?? 0) - now,
                 autoCast:
-                  !node.manualOnly &&
-                  preferences.autoAttack &&
-                  !!preferences.autoCastAbilities?.includes(node.id),
-                onToggleAutoCast: node.manualOnly
-                  ? undefined
-                  : () => {
-                      return setPreferences((value) => {
-                        return {
-                          ...value,
-                          autoCastAbilities: value.autoCastAbilities?.includes(node.id)
-                            ? value.autoCastAbilities.filter((id) => {
-                                return id !== node.id;
-                              })
-                            : [...(value.autoCastAbilities ?? []), node.id],
-                        };
-                      });
-                    },
+                  preferences.autoAttack && !!preferences.autoCastAbilities?.includes(node.id),
+                onToggleAutoCast: () => {
+                  return setPreferences((value) => {
+                    return {
+                      ...value,
+                      autoCastAbilities: value.autoCastAbilities?.includes(node.id)
+                        ? value.autoCastAbilities.filter((id) => {
+                            return id !== node.id;
+                          })
+                        : [...(value.autoCastAbilities ?? []), node.id],
+                    };
+                  });
+                },
               }
             : undefined;
         })}

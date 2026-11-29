@@ -13,7 +13,6 @@ import { FOREST, forestDistance } from './scene.ts';
 import { talentRank } from './talent-rank.ts';
 import { inTrainingZone } from './world.ts';
 import { healingTarget } from './healing-target.ts';
-import { partyTalentBuffNames } from './talent-redesign/party-talent-buff-names.ts';
 import { CombatCast } from './talent-redesign/combat-cast.ts';
 import { executeRedesignCast } from './talent-redesign/execute-redesign-cast.ts';
 
@@ -78,7 +77,7 @@ export function castTalentAbility(
   }
 
   const stats = context.rules.characterStats(player, now);
-  const partyBuff = partyTalentBuffNames.has(node.name);
+  const partyBuff = node.partyBuff;
   const cooldown = talentCooldownMs(player, node.slot!, context);
   const required = companionSpells.get(node.name);
   const body = player.bear;
@@ -86,7 +85,6 @@ export function castTalentAbility(
   if (
     (!partyBuff && !stats.hasWeapon) ||
     !Number.isFinite(cooldown) ||
-    (partyBuff && request.automatic) ||
     (required && (!body || body.hitpoints <= 0 || (body.species ?? 'bear') !== required))
   ) {
     return false;
