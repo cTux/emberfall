@@ -9,7 +9,6 @@ export interface TalentNode {
   level: number;
   name: string;
   ranks: readonly [rankOne: string, rankTwo: string];
-  requiresDebuffCap?: true;
   manualOnly?: true;
   slot?: number;
 }

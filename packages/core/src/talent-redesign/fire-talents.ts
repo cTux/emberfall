@@ -64,11 +64,7 @@ export const fireTalents = {
     {
       name: 'Stoked Flames',
       kind: 'extension',
-      ranks: [
-        'Власна межа Burn 10 за інтегрованої залежності',
-        'Межа 15 за інтегрованої залежності',
-      ],
-      requiresDebuffCap: true,
+      ranks: ['До 10 власних стеків Burn на цілі', 'До 15 власних стеків Burn на цілі'],
     },
     {
       name: 'Steady Flame',

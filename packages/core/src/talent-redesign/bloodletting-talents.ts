@@ -58,11 +58,7 @@ export const bloodlettingTalents = {
     {
       name: 'Bloodletting Mastery',
       kind: 'extension',
-      ranks: [
-        'Власна межа Bleed 10 за інтегрованої залежності',
-        'Межа 15 за інтегрованої залежності',
-      ],
-      requiresDebuffCap: true,
+      ranks: ['До 10 власних стеків Bleed на цілі', 'До 15 власних стеків Bleed на цілі'],
     },
     {
       name: 'Deep Cuts',

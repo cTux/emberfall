@@ -57,9 +57,14 @@ and party buff rules.
 
 ![Concept preview of the generated companion and talent ability artwork](../../packages/client/public/assets/talents/redesign/cast-effects.png)
 
-This atlas is an artwork preview. A game capture and playtest tuning have
-their own verification. The four 5/10/15 stack-cap talents are displayed as
-dependencies. See [art sources](../../packages/client/art-sources/talent-redesign/README.md).
+See [art sources](../../packages/client/art-sources/talent-redesign/README.md).
+
+The level 17 ailment-cap talents raise each owner's cap from 5 to 10 or 15
+stacks on each target. Weapon hits and talent effects share that cap. See
+[combat rules](../specs/combat.md#combat-01--attacks-and-ailments) and the
+[authoritative regression tests](../../packages/server/src/debuff-cap-talents.test.ts).
+
+![Verified desktop capture of Savage Wounds at rank 2, showing the two Bleed caps](../images/debuff-cap-talents.png)
 
 ## Explicit parties
 

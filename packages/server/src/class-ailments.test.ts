@@ -14,7 +14,7 @@ beforeEach((t) => {
   }
 });
 
-test('each ailment stacks, refreshes its timer, ticks once per second, and expires after five seconds', (t) => {
+test('each damage ailment caps at five base stacks, refreshes, ticks, and expires', (t) => {
   t.mock.method(randomSource, 'next', () => {
     return 0.09;
   });
@@ -45,7 +45,7 @@ test('each ailment stacks, refreshes its timer, ticks once per second, and expir
       hitEnemy(s, e, 1, p, 10000, kind);
     }
 
-    assert.equal(e.debuffs![0].stacks, 100);
+    assert.equal(e.debuffs![0].stacks, 5);
   }
 });
 

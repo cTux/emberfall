@@ -39,8 +39,10 @@ Each class has four specialization columns and ten rows, one node per column
 per row. The first row is available immediately. Rows then unlock at levels
 3, 5, 7, 9, 11, 13, 15, 17 and 19. Both ranks cost one point each. No node
 requires another allocation. An extension that names an ability takes effect
-when that ability is used. The four nodes that depend on the separate 5/10/15
-ailment-cap feature are visible and locked until that feature is integrated.
+when that ability is used. At level 17, Warrior can learn Bloodletting Mastery,
+Ranger can learn Concentrated Venom, Mage can learn Stoked Flames, and Druid can
+learn Savage Wounds. The corresponding damage ailment keeps up to 5 stacks
+per owner and target at rank 0, 10 at rank 1, and 15 at rank 2.
 
 The earned budget equals normal level, including one point at level 1 and
 20 at level 20. Paragon adds no points. Opening N and spending points are
