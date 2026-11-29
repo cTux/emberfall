@@ -2,7 +2,7 @@ Generated with built-in imagegen on 2026-10-04. References for each walk were th
 
 ### Complete player animation revision
 
-Generated with built-in imagegen on 2026-10-04. `*-complete.png` and `*-extra.png` are the retained source sheets; `*-atlas.png` is the shipped 256×640 atlas, with measured source rectangles in `*-atlas.json`. Rebuild with `node scripts/package-player-art.mjs`. The packer finds isolated alpha components, normalizes source scale, and adds cell gutters; it never mirrors player poses. Each class has six distinct walking frames. Left-profile staff casts retain a safe far-hand pose rather than transferring the staff to the near hand. The warrior supplement supplies the sixth gait pose and both sword actions; the mage supplement supplies its corrected idle turnaround; the druid supplement supplies separated side-on fallen poses.
+Generated with built-in imagegen on 2026-10-04 for the previous player designs. The `*-complete.png` and `*-extra.png` sheets are retained. The original packer normalized their scale and added cell gutters. The warrior supplement supplied the sixth gait pose and both sword actions, the mage supplement supplied the corrected idle turnaround, and the druid supplement supplied separated side-on fallen poses. The [current class models](../../../art-sources/class-models/README.md) use separate sources and manifests.
 
 #### warrior complete source prompt
 
