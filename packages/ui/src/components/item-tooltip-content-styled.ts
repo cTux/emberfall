@@ -14,6 +14,9 @@ export const ItemTooltipContentStyled = styled(Box)(({ theme }) => {
       marginBottom: theme.spacing(ITEM_TOOLTIP_STYLE.sectionMargin),
       borderBottom: `1px solid ${theme.palette.divider}`,
     },
+    '& > :not(.item-header) + [data-equipment-badge] .item-effect': {
+      borderTop: `1px solid ${theme.palette.divider}`,
+    },
     '& .item-icon': {
       width: 32,
       height: 32,

@@ -143,9 +143,7 @@ export function ItemTooltip({
                     <span>{stat.value}</span>
                   </>
                 ) : (
-                  <Box
-                    sx={{ width: '100%', py: 0.5, borderTop: '1px solid', borderColor: 'divider' }}
-                  >
+                  <Box className='item-effect' sx={{ width: '100%', py: 0.5 }}>
                     <Typography variant='body2' color='primary.main' sx={{ fontWeight: 700 }}>
                       {stat.label}
                     </Typography>
