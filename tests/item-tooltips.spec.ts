@@ -13,14 +13,15 @@ test('backpack item tooltips share weapon details and compact resource cards', a
     return world.players.size;
   })!;
   const player = [...world.players.values()][0];
+  player.classId = 'druid';
   player.backpack = [
-    { id: 'sword', itemId: 'warrior-sword', quantity: 1 },
+    { id: 'staff', itemId: 'druid-staff', quantity: 1 },
     { id: 'amulet', itemId: 'loot-amulet', quantity: 1, stats: { expIncrease: 20 } },
     { id: 'log', itemId: 'log', quantity: 12 },
     { id: 'herb', itemId: 'flowering-herb', quantity: 8 },
     { id: 'reed', itemId: 'marsh-reed', quantity: 2 },
   ];
-  player.equipment = { weapon: 'warrior-sword', amulet: 'loot-amulet' };
+  player.equipment = { weapon: 'druid-staff', amulet: 'loot-amulet' };
   player.equipmentItems = {
     amulet: { id: 'old-amulet', itemId: 'loot-amulet', quantity: 1, stats: { goldIncrease: 10 } },
   };
@@ -60,13 +61,26 @@ test('backpack item tooltips share weapon details and compact resource cards', a
     });
   }
 
-  const sword = backpack.getByRole('button', { name: "Use Warrior's sword", exact: true });
+  const staff = backpack.getByRole('button', { name: "Use Druid's nature staff", exact: true });
   await page.keyboard.press('Tab');
-  await sword.focus();
-  const tooltip = page.getByRole('tooltip').filter({ hasText: "Warrior's sword" });
-  await expect(tooltip).toContainText('Right-click: equip');
-  await expect(tooltip).toContainText('Same stats');
-  await expect(tooltip.getByRole('button', { name: 'Power: 5', exact: true })).toHaveCount(0);
+  await staff.focus();
+  const staffTooltip = page.getByRole('tooltip').filter({ hasText: "Druid's nature staff" });
+  const comparedStaff = staffTooltip.filter({ hasText: 'Same stats' });
+  await expect(comparedStaff).toContainText('Right-click: equip');
+  const power = page.getByRole('button', { name: 'Power: 3', exact: true });
+  await expect(comparedStaff.locator('.item-header')).toHaveCSS('border-bottom-width', '1px');
+  await expect(
+    comparedStaff.getByRole('button', { name: 'Roots' }).locator('.item-effect'),
+  ).toHaveCSS('border-top-width', '0px');
+  await expect(comparedStaff.getByRole('button', { name: 'Power: 3' })).toHaveCount(0);
+  await comparedStaff.locator('.MuiTooltip-tooltip').screenshot({
+    path: 'test-results/item-tooltip-druid-staff.png',
+  });
+  await page.getByRole('button', { name: "Weapon: Druid's nature staff", exact: true }).hover();
+  const equippedStaff = staffTooltip.filter({ has: power });
+  await expect(
+    equippedStaff.getByRole('button', { name: 'Roots' }).locator('.item-effect'),
+  ).toHaveCSS('border-top-width', '1px');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Inventory', exact: true })).toHaveCount(0);
 
