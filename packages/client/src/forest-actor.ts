@@ -15,7 +15,7 @@ export const FOREST_ACTOR = {
   drawMargin: 80,
   movingEpsilon: 0.05,
   bossHealthGap: 10,
-  bossDebuffGap: 12,
-  enemyDebuffHalfWidth: 17,
-  enemyDebuffGap: 14,
+  // Keep the regular enemy bar at its existing width and above the sprite.
+  enemyBarWidth: 34,
+  enemyBarGap: 3,
 } as const;

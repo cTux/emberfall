@@ -1,7 +1,6 @@
 import type { DrawingContext } from './rendering/drawing-context';
-// A seven-pixel bar preserves five fill pixels inside its one-pixel border at world scale.
+import { WORLD_BAR_HEIGHT } from './world-bar-height.ts';
 
-const WORLD_BAR_HEIGHT = 7;
 const BORDER = 1;
 
 export function drawWorldBar(

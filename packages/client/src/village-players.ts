@@ -9,7 +9,7 @@ import { ACTOR_CELL, playerFrame, idleBreath } from './animation';
 import { movementFacing } from './facing';
 import { spriteMask, type Caster } from './lighting';
 import { partyAction } from './interaction-targets';
-import { drawPartyOutline, drawPlayerHealth } from './effects';
+import { drawPartyOutline } from './effects';
 import { drawPlayerDetails } from './player-rendering';
 
 // Action rows come from the packaged actor sheet; three faint trailing samples retain the existing motion blur.
@@ -22,7 +22,7 @@ const PLAYER_PRESENTATION = {
 };
 
 // These anchors match the approved 48-unit actor placement, status row and detached cutout mask.
-const ACTOR_LAYOUT = { size: 48, halfWidth: 24, feetOffset: 18, trailTop: 30, healthTop: 46 };
+const ACTOR_LAYOUT = { size: 48, halfWidth: 24, feetOffset: 18, trailTop: 30 };
 
 const colors = [
   '#efd086',
@@ -237,17 +237,14 @@ export class VillagePlayers {
     ctx.spriteTint = '#ffffff';
     ctx.occlusion = false;
     ctx.globalAlpha = 1;
-    drawPlayerHealth(
+    drawPlayerDetails(
       ctx,
+      player,
       pos.x,
-      pos.y - ACTOR_LAYOUT.healthTop,
-      player.hitpoints,
-      player.maxHitpoints,
-      player.name,
-      colors[player.color],
-      false,
+      pos.y,
+      serverTime,
       !preferences.hideHealthBarsInTown,
+      colors[player.color],
     );
-    drawPlayerDetails(ctx, player, pos.x, pos.y, serverTime, false);
   }
 }

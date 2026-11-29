@@ -1,4 +1,4 @@
-// Match the training dummy's existing 128-pixel atlas cell, 48-unit sprite and status placement.
+// Match the training dummy's existing 128-pixel atlas cell, 48-unit sprite and bar placement.
 export const TRAINING_TARGET_ART = {
   column: 1,
   row: 2,
@@ -8,7 +8,6 @@ export const TRAINING_TARGET_ART = {
   left: 24,
   top: 30,
   barLeft: 20,
-  barTop: 41,
+  barBottom: 41,
   barWidth: 40,
-  debuffsTop: 52,
 };

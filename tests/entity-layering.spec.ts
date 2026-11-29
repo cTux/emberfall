@@ -112,6 +112,8 @@ test('dummies, remote players and forest enemies layer around the local player',
     },
   ];
   const enemy = scene.enemies[0];
+  player.scrollBuffs = { 'power-scroll': Date.now() + 600000 };
+  await capture('health-status-rows', enemy.x + 90, enemy.y + 22);
   await capture('enemy-behind', enemy.x, enemy.y - 12);
   await capture('enemy-front', enemy.x, enemy.y + 12);
   await captureAbilities(scene, 'forest', enemy.x, enemy.y);
