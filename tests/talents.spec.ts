@@ -12,10 +12,26 @@ import {
 
 import './talents-healing.cases.ts';
 import './talents-window.cases.ts';
-test('trained Boar follows in the village and Stout Frame changes its appearance', async ({
+test('trained Boar renders in the village and Stout Frame changes its appearance', async ({
   page,
   game,
 }) => {
+  // The HUD portrait can load even when the world renderer skips the atlas.
+  await page.addInitScript(() => {
+    const upload = Reflect.get(WebGL2RenderingContext.prototype, 'texImage2D');
+    WebGL2RenderingContext.prototype.texImage2D = function (...args: unknown[]) {
+      Reflect.apply(upload, this, args);
+      const source = args.at(-1);
+
+      if (
+        source instanceof HTMLImageElement &&
+        source.src.endsWith('/assets/talents/redesign/boar.png') &&
+        this.canvas instanceof HTMLCanvasElement
+      ) {
+        this.canvas.dataset.boarTexture = 'uploaded';
+      }
+    };
+  });
   await page.goto('/');
   await page.getByLabel('Your adventurer name').fill('Boar Handler');
   await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
@@ -48,6 +64,22 @@ test('trained Boar follows in the village and Stout Frame changes its appearance
     })
     .toBe(base * 1.1);
   expect(player.bear?.size).toBe(base);
+  await expect(page.locator('canvas[data-renderer]')).toHaveAttribute(
+    'data-boar-texture',
+    'uploaded',
+  );
+
+  // Stand far enough from the dummy to keep the Ranger and Boar apart in the capture.
+  const training = TRAINING_ZONES[0];
+  player.x = training.x + 110;
+  player.y = training.y;
+  body.x = training.x + 50;
+  body.y = training.y;
+  await expect
+    .poll(() => {
+      return player.bear?.attackAt ?? 0;
+    })
+    .toBeGreaterThan(0);
   await page.screenshot({ path: 'test-results/talent-redesign-boar.png' });
 });
 

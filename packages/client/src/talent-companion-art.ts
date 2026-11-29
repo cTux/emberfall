@@ -17,9 +17,14 @@ export function talentCompanionArt(companion: Bear) {
   let image = images.get(species);
 
   if (!image) {
-    image = new Image();
-    image.src = clientAsset(`/assets/talents/redesign/${species}.png`);
-    images.set(species, image);
+    const atlas = new Image();
+    atlas.onload = () => {
+      atlas.dataset.artReady = 'true';
+    };
+
+    atlas.src = clientAsset(`/assets/talents/redesign/${species}.png`);
+    images.set(species, atlas);
+    image = atlas;
   }
 
   const cell = image.naturalWidth ? image.naturalWidth / NEW_ART.columns : NEW_ART.cell;
