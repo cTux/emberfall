@@ -1,13 +1,4 @@
-export function matchPlayerPalette({
-  output,
-  frames,
-  scale,
-  strides,
-  strideScale,
-  repairScale,
-  walkRows,
-  name,
-}) {
+export function matchPlayerPalette({ output, frames, walkRows, name, portrait }) {
   // The shipped atlas uses four facings and 128 px physical cells (64 px at 2x).
   const atlasLayout = { facings: 4, cell: 128 };
   // Canvas pixels have four RGBA channels and 256 possible values per byte.
@@ -132,9 +123,6 @@ export function matchPlayerPalette({
   return {
     png: output.toDataURL().split(',')[1],
     frames,
-    scale,
-    strides,
-    strideScale,
-    repairScale,
+    portrait,
   };
 }

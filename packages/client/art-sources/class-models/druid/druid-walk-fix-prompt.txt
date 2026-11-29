@@ -1,0 +1,12 @@
+Create six-frame WALK animation for approved reference druid. Bare gray hair/beard, olive leaf shoulders, short tan tunic, long visible olive trouser legs and brown boots, tall right-hand wooden green stone staff. Same painterly pixel style and colors. TRUE transparent background.
+EXACT 3 COLUMNS ×6 ROWS: column 1 BACK FACING AWAY, column 2 LEFT PROFILE, column 3 RIGHT PROFILE.
+Critical: animate BOTH legs alternating. Give the two boots slightly distinct shading (near leg bright, far leg dark) so their separate movement is obvious. Left and right profiles need deliberately DIFFERENT silhouettes in all six frames.
+SIDE COLUMNS:
+Row1 BRIGHT NEAR LEG straight FORWARD; DARK FAR LEG straight BACK.
+Row2 BRIGHT NEAR LEG upright planted; DARK FAR LEG bent BACK with heel raised.
+Row3 BRIGHT NEAR LEG straight BACK; DARK FAR LEG bent UP FORWARD.
+Row4 BRIGHT NEAR LEG straight BACK; DARK FAR LEG straight FORWARD.
+Row5 BRIGHT NEAR LEG bent BACK with heel raised; DARK FAR LEG upright planted.
+Row6 BRIGHT NEAR LEG bent UP FORWARD; DARK FAR LEG straight BACK.
+BACK COLUMN: row1 screen-LEFT boot low/back, screen-RIGHT boot high/forward; row2 screen-LEFT planted/low, screen-RIGHT lifts; row3 screen-LEFT planted, screen-RIGHT crossing forward; row4 screen-RIGHT boot low/back, screen-LEFT boot high/forward; row5 screen-RIGHT planted, screen-LEFT lifts; row6 screen-RIGHT planted, screen-LEFT crosses forward.
+Ensure knees and both separate boots visible each frame. No copy-paste of upper half gait into bottom half. STAFF ALWAYS ANATOMICAL RIGHT HAND. Left profile staff/hand behind torso, right profile staff/hand in front of torso; back staff on image right. Stable head/body size and foot baseline, tiny body bob, no shadows or effects. 18 full-body sprites with equal cells and generous gutters. No labels, no grid lines. Same exact approved reference identity.

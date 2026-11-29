@@ -1,0 +1,9 @@
+Make a single RIGHT-FACING WALK CYCLE for the approved druid shown in reference. 6 sprites in ONE HORIZONTAL ROW, chronological order, all looking RIGHT. Transparent background, identical character scale and full body. Bare gray ponytail and beard, olive leaf cloak, tan tunic, green trousers, brown boots. Staff in anatomical RIGHT hand (visible near-side hand) throughout, same length. Preserve identity, painterly pixel style.
+Distinct near leg (lighter brown boot) and far leg (darker boot).
+Frame1 NEAR boot at RIGHT forward, FAR boot LEFT rear, both straight.
+Frame2 NEAR boot centered planted, FAR boot lifted BEHIND LEFT with knee bent.
+Frame3 NEAR boot at LEFT rear planted, FAR knee raised to RIGHT forward, dark boot lifted forward.
+Frame4 NEAR boot at LEFT rear, FAR boot RIGHT forward, both straight. Reverse the near/far occlusion from frame1.
+Frame5 NEAR knee bent behind toward LEFT and light boot raised behind, FAR boot planted centered.
+Frame6 NEAR knee raised forward to RIGHT and light boot lifted in front, FAR boot at LEFT rear planted.
+Near-leg movement must clearly alternate: forward, centered, backward, backward, raised backward, raised forward. Both knees and boots visible. No repeated same foot leading all six poses. Short cloak above knees. Keep arms/staff stable. Flat transparent field, no text, no shadows, no grid.

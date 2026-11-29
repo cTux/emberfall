@@ -4,14 +4,13 @@
 
 ## Artwork delivery
 
-`scripts/package-player-art.mjs` declares each class's source rows and approved
-walk directions. `scripts/art/isolate-player-frames.mjs` decodes sources and
-finds connected sprites; `pack-player-frames.mjs` selects and packs their frames.
-`match-player-palette.mjs` matches walking colors to the standing palette on the
-same browser canvas. The coordinator owns file writes, browser lifetime and
-handle disposal. When refactoring this pipeline, run old and new scripts against
-disposable source copies and compare all four atlas PNGs and JSON files before
-touching shipped assets. Keep the authored handedness and calibration exceptions.
+Run `node scripts/package-player-art.mjs` to rebuild the four class atlases and
+portraits from the [class art manifests](../../packages/client/art-sources/class-models/README.md).
+Each manifest records the selected source crop and draw scale for every pose.
+`scripts/art/pack-class-model.mjs` packs the existing renderer's row order and foot
+anchor. `match-player-palette.mjs` matches walking colors to the standing palette.
+Keep authored handedness and measure altered crops against the existing atlas
+layout before writing production copies.
 
 Apply the item/entity artwork rule in [AGENTS.md](../../AGENTS.md) when adding or
 changing game content. Use the existing art as a style reference and the

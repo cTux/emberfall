@@ -1,68 +1,56 @@
 import { chromium } from '@playwright/test';
 import { readFile, writeFile } from 'node:fs/promises';
-import { isolatePlayerFrames } from './art/isolate-player-frames.mjs';
-import { packPlayerFrames } from './art/pack-player-frames.mjs';
 import { matchPlayerPalette } from './art/match-player-palette.mjs';
+import { packClassModel } from './art/pack-class-model.mjs';
 
-// Art and handedness are authored in the sources; packaging locks walk colors
-// to the standing pose so separately generated sheets cannot change materials.
-const root = 'packages/client/public/assets/wardrobe-style';
-const revisedWalks = 'packages/client/art-sources/class-walks';
-// Row counts and approved direction IDs match the shipped source sheets; keep approved art unchanged.
-const classes = {
-  warrior: {
-    rows: 9,
-    extraRows: 3,
-    approved: [2, 3],
-    repair: `${revisedWalks}/warrior-packed.png`,
-  },
-  ranger: { rows: 10, extraRows: 0, approved: [0], repair: `${revisedWalks}/ranger-packed.png` },
-  mage: { rows: 10, extraRows: 1, approved: [] },
-  druid: { rows: 10, extraRows: 10, approved: [], repair: `${revisedWalks}/druid-packed.png` },
-};
-// Two-space JSON keeps generated atlas metadata consistent with the committed assets.
-const METADATA_INDENT = 2;
+const sourceRoot = 'packages/client/art-sources/class-models';
+const outputRoot = 'packages/client/public/assets/wardrobe-style';
+const classes = ['warrior', 'ranger', 'mage', 'druid'];
+// Match the established atlas metadata JSON indentation.
+const metadataIndent = 2;
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
+  const packedClasses = [];
 
-  for (const [name, config] of Object.entries(classes)) {
-    const source = await readFile(`${root}/${name}-complete.png`);
-    const stride = await readFile(`${root}/${name}-stride.png`);
-    const repair = await readFile(config.repair ?? `${root}/${name}-stride-revised.png`);
-    const extra = config.extraRows ? await readFile(`${root}/${name}-extra.png`) : null;
-    const isolated = await page.evaluateHandle(isolatePlayerFrames, {
-      source: source.toString('base64'),
-      name,
-      extra: extra?.toString('base64'),
-      stride: stride.toString('base64'),
-      repair: repair.toString('base64'),
-      config,
-    });
-    let frames;
-    try {
-      frames = await page.evaluateHandle(packPlayerFrames, { isolated, name, config });
-      const packed = await page.evaluate(matchPlayerPalette, frames);
-      await writeFile(`${root}/${name}-atlas.png`, Buffer.from(packed.png, 'base64'));
-      await writeFile(
-        `${root}/${name}-atlas.json`,
-        JSON.stringify(
-          {
-            scale: packed.scale,
-            frames: packed.frames,
-            strideScale: packed.strideScale,
-            repairScale: packed.repairScale,
-            strides: packed.strides,
-          },
-          null,
-          METADATA_INDENT,
-        ) + '\n',
-      );
-      console.log(`${name}: ${packed.frames.length} isolated frames, scale ${packed.scale}`);
-    } finally {
-      await frames?.dispose();
-      await isolated.dispose();
+  for (const name of classes) {
+    const folder = `${sourceRoot}/${name}`;
+    const model = JSON.parse(await readFile(`${folder}/frames.json`, 'utf8'));
+    const poses = [
+      model.portrait,
+      ...Object.values(model.standing).flat(),
+      ...Object.values(model.walk).flat(),
+      ...Object.values(model.action).flat(),
+    ];
+    const sources = {};
+    const filenames = new Set(
+      poses.map(({ file }) => {
+        return file;
+      }),
+    );
+
+    for (const filename of filenames) {
+      sources[filename] = (await readFile(`${folder}/${filename}`)).toString('base64');
     }
+
+    const rendered = await page.evaluateHandle(packClassModel, { name, model, sources });
+    try {
+      const packed = await page.evaluate(matchPlayerPalette, rendered);
+      packedClasses.push({ name, ...packed });
+    } finally {
+      await rendered.dispose();
+    }
+  }
+
+  // Validate and render every class before writing any shipped asset.
+  for (const { name, png, frames, portrait } of packedClasses) {
+    await writeFile(`${outputRoot}/${name}-atlas.png`, Buffer.from(png, 'base64'));
+    await writeFile(`${outputRoot}/${name}-portrait.png`, Buffer.from(portrait, 'base64'));
+    await writeFile(
+      `${outputRoot}/${name}-atlas.json`,
+      JSON.stringify({ frames }, null, metadataIndent) + '\n',
+    );
+    console.log(`${name}: packed ${frames.length} poses and portrait`);
   }
 } finally {
   await browser.close();

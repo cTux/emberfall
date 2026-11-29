@@ -1,0 +1,6 @@
+Draw THREE full-body sprites in one horizontal row of the exact approved druid from the reference. All face RIGHT, same full body scale, on transparent background. Leaf cloak short enough to show hips and knees, gray bare head/ponytail/beard, tan tunic, green pants, brown boots, staff held in visible near right hand. Pixel-painted fantasy RPG style, precise consistent palette.
+These 3 poses MUST show the near right leg leading in front of the far left leg. Anatomical right thigh emerges from the visible hip on the image LEFT side of the body and angles diagonally FORWARD toward image RIGHT.
+POSE 1: NEAR right leg stretched diagonally FORWARD to image RIGHT; the large visible right knee and right boot are IN FRONT of body on RIGHT. Far left leg stretches BACK to LEFT behind it. The NEAR thigh crosses IN FRONT OF and hides the top of far thigh.
+POSE 2: Near right leg is STRAIGHT DOWN and planted centrally, FAR left knee bends behind body to image LEFT with dark boot lifted left/up. Near right thigh in front of far.
+POSE 3: Near right leg now extends BACKWARD toward image LEFT, while far left knee lifts in FRONT toward image RIGHT. Dark far boot raised on RIGHT, near lighter boot planted LEFT.
+Keep staff and head consistent. Three separate sprites, no text/shadows/background. Make leg crossing visibly correct, near knee cannot point LEFT in pose1.
