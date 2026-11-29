@@ -72,7 +72,7 @@ test('repeated stat labels open only their own explanation', async ({ page }) =>
   await expect(page.getByText('Base weapon power.', { exact: true })).not.toBeVisible();
 });
 
-test('unequipped gear shows compact signed gains and losses with keyboard access', async ({
+test('unequipped gear shows item values and signed differences with keyboard access', async ({
   page,
 }) => {
   await page.goto(story('components-backpack--comparison'));
@@ -80,23 +80,29 @@ test('unequipped gear shows compact signed gains and losses with keyboard access
   const tooltip = page.getByRole('tooltip');
   await expect(tooltip).not.toContainText('Bonus');
   await expect(tooltip).not.toContainText('vs equipped');
-  await expect(tooltip).not.toContainText('Armor');
+  await expect(tooltip).toContainText('Armor1');
   await expect(tooltip.getByText('Exp increase', { exact: true })).toHaveCount(1);
-  await expect(tooltip.getByText('+20%', { exact: true })).toHaveCount(1);
-  await expect(tooltip).toContainText('Exp increase+20%');
-  await expect(tooltip).toContainText('Gold increase-10%');
-  await expect(tooltip.getByText('+20%', { exact: true }).last()).toHaveCSS(
+  await expect(tooltip).toContainText('Exp increase20% (+20%)');
+  await expect(tooltip).toContainText('Gold increase0% (-10%)');
+  await expect(tooltip.getByText('(+20%)', { exact: true })).toHaveCSS(
     'color',
     'rgb(131, 203, 163)',
+  );
+  await expect(tooltip.getByText('(-10%)', { exact: true })).toHaveCSS(
+    'color',
+    'rgb(239, 155, 133)',
   );
   expect((await tooltip.locator('.MuiTooltip-tooltip').boundingBox())!.width).toBeLessThanOrEqual(
     250,
   );
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await tooltip.screenshot({ path: 'test-results/item-stat-comparison.png' });
+  await tooltip
+    .locator('.MuiTooltip-tooltip')
+    .screenshot({ path: 'test-results/item-stat-comparison.png' });
   await page.goto(story('components-backpack--same-stats'));
   await page.getByRole('button', { name: 'Use Amulet', exact: true }).focus();
   await expect(page.getByRole('tooltip')).toContainText('Same stats');
+  await expect(page.getByRole('tooltip')).toContainText('Armor1');
   await expect(page.getByRole('tooltip')).not.toContainText('Exp increase');
   await expect(page.getByRole('tooltip')).not.toContainText('vs equipped');
 });

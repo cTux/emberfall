@@ -48,10 +48,12 @@ only as cooldown, without a duplicate attack-speed row.
 Verified gameplay captures from [equipment.spec.ts](../../../tests/equipment.spec.ts).
 
 Unequipped compatible gear includes a compact comparison against the item in the
-slot that equipping would replace. Signed green gains and red losses cover base
-stats and rolled bonuses, including bonuses absent from the candidate. Equal
-items show “Same stats”; empty slots compare against zero. This also applies in
-trading and storage. Comparison replaces the standalone primary and bonus stat
+slot that equipping would replace. Each row shows the hovered item's value, such
+as “Critical Chance 5% (-2.5%)”. Differences appear in parentheses, with green
+gains and red losses. Unchanged values have no difference marker, and a lost bonus
+shows zero as the item's value. Equal items also show “Same stats”. Empty slots
+compare against zero. Cooldown shows a difference when both weapons have an attack
+rate. Comparisons also appear in trading and storage and replace the standalone primary and bonus stat
 rows and has no heading; item identity, effect descriptions, price and action
 remain visible. Stat labels omit the “Bonus” prefix in item details and comparisons. Consumables and class-incompatible gear omit comparison.
 

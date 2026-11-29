@@ -37,7 +37,7 @@ export interface ItemTooltipView {
   equipRestriction?: string;
   price?: number;
   comparison?: {
-    rows: { label: string; value: string; improved: boolean }[];
+    rows: { label: string; value: string; delta?: { value: string; improved: boolean } }[];
   };
 }
 
@@ -156,31 +156,35 @@ export function ItemTooltip({
         })}
       {item.comparison && (
         <Box>
-          {item.comparison.rows.length ? (
-            item.comparison.rows.map((row, index) => {
-              return (
-                <Stack
-                  key={`${row.label}-${index}`}
-                  direction='row'
-                  spacing={1}
-                  sx={{ justifyContent: 'space-between' }}
-                >
-                  <Typography variant='body2' color='text.secondary'>
-                    {row.label}
-                  </Typography>
-                  <Typography
-                    variant='body2'
-                    sx={{
-                      color: row.improved ? 'success.main' : 'error.main',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {row.value}
-                  </Typography>
-                </Stack>
-              );
-            })
-          ) : (
+          {item.comparison.rows.map((row, index) => {
+            return (
+              <Stack
+                key={`${row.label}-${index}`}
+                direction='row'
+                spacing={1}
+                sx={{ justifyContent: 'space-between' }}
+              >
+                <Typography variant='body2' color='text.secondary'>
+                  {row.label}
+                </Typography>
+                <Typography variant='body2' sx={{ whiteSpace: 'nowrap' }}>
+                  {row.value}
+                  {row.delta && (
+                    <Box
+                      component='span'
+                      sx={{ color: row.delta.improved ? 'success.main' : 'error.main' }}
+                    >
+                      {' '}
+                      ({row.delta.value})
+                    </Box>
+                  )}
+                </Typography>
+              </Stack>
+            );
+          })}
+          {!item.comparison.rows.some((row) => {
+            return row.delta;
+          }) && (
             <Typography variant='body2' color='text.secondary'>
               Same stats
             </Typography>

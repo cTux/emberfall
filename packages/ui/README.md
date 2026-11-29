@@ -203,9 +203,10 @@ demonstrates the warning without importing gameplay rules.
 ![Verified desktop weapon item tooltip](../../docs/images/compact-item-tooltips.png)
 
 Unequipped gear can supply `comparison: { rows }`, with each row carrying
-`label`, signed `value` and `improved`. The host compares base stats and rolled
-bonuses against the replacement slot, including lost bonuses. The tooltip shows
-compact green gains, red losses, or “Same stats” for no differences. Equipped
+`label`, the item's `value` and an optional `delta` with a signed `value` and
+`improved`. The host compares base stats and rolled bonuses against the
+replacement slot, including lost bonuses. The tooltip shows green gains and red
+losses in parentheses, or adds “Same stats” when all values match. Equipped
 items and non-gear omit this optional input. Comparison replaces the standalone
 primary and numeric stat rows without a heading; effect descriptions, identity,
 price and action remain visible.

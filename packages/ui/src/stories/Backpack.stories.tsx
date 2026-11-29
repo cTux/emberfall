@@ -63,8 +63,9 @@ export const Comparison: StoryObj<typeof meta> = {
         ],
         comparison: {
           rows: [
-            { label: 'Exp increase', value: '+20%', improved: true },
-            { label: 'Gold increase', value: '-10%', improved: false },
+            { label: 'Armor', value: '1' },
+            { label: 'Exp increase', value: '20%', delta: { value: '+20%', improved: true } },
+            { label: 'Gold increase', value: '0%', delta: { value: '-10%', improved: false } },
           ],
         },
       },
@@ -73,7 +74,9 @@ export const Comparison: StoryObj<typeof meta> = {
 };
 export const SameStats: StoryObj<typeof meta> = {
   args: {
-    items: [{ ...Comparison.args!.items![0], comparison: { rows: [] } }],
+    items: [
+      { ...Comparison.args!.items![0], comparison: { rows: [{ label: 'Armor', value: '1' }] } },
+    ],
   },
 };
 export const RepeatedStats: StoryObj<typeof meta> = {

@@ -1,4 +1,5 @@
 import { PERCENT, type BackpackItem, type Player } from '@emberfall/core/contracts';
+import type { BackpackItemView } from '@emberfall/ui';
 import {
   game,
   GEAR_DEFINITIONS,
@@ -10,6 +11,13 @@ import {
   improvedItemStats,
   itemBonuses,
 } from '@emberfall/core';
+import { number } from './equipment/number.ts';
+
+function comparisonDelta(change: number, unit: string, improved: boolean) {
+  return change
+    ? { value: `${change > 0 ? '+' : ''}${number(change)}${unit}`, improved }
+    : undefined;
+}
 
 /** Compare item contributions, including bonuses lost when replacing the equipped instance. */
 export function itemComparison(
@@ -38,7 +46,7 @@ export function itemComparison(
     equipped?.stats ?? {},
     instance?.itemId === equippedId ? instance : undefined,
   );
-  const rows: { label: string; value: string; improved: boolean }[] = [];
+  const rows: NonNullable<BackpackItemView['comparison']>['rows'] = [];
 
   for (const [bonus, next, previous] of [
     [false, nextBase, previousBase],
@@ -53,21 +61,16 @@ export function itemComparison(
         continue;
       }
 
-      const delta = (next[stat] ?? 0) - (previous[stat] ?? 0);
-
-      if (!delta) {
-        continue;
-      }
-
       const metadata = game.registries.stats.get(stat);
       const percentage = bonus
         ? ![ItemStat.Power, ItemStat.Armor, ItemStat.MaximumHealth].includes(
             stat as typeof ItemStat.Power,
           ) && !(itemStatWeight[stat as ItemStat] < 1)
         : metadata?.format === 'percent';
-      const value = (delta * (!bonus && percentage ? PERCENT : 1)).toLocaleString('en', {
-        maximumFractionDigits: 2,
-      });
+      const scale = !bonus && percentage ? PERCENT : 1;
+      const unit = percentage ? '%' : '';
+      const value = next[stat] ?? 0;
+      const change = (value - (previous[stat] ?? 0)) * scale;
       rows.push({
         label: bonus
           ? stat === ItemStat.DotSpeed
@@ -79,8 +82,8 @@ export function itemComparison(
           : stat === 'manualRange'
             ? 'Range'
             : (metadata?.label ?? stat),
-        value: `${delta > 0 ? '+' : ''}${value}${percentage ? '%' : ''}`,
-        improved: delta > 0,
+        value: `${number(value * scale)}${unit}`,
+        delta: comparisonDelta(change, unit, change > 0),
       });
     }
   }
@@ -88,12 +91,13 @@ export function itemComparison(
   const nextRate = nextBase.attacksPerSecond ?? 0;
   const previousRate = previousBase.attacksPerSecond ?? 0;
 
-  if (nextRate > 0 && previousRate > 0 && nextRate !== previousRate) {
-    const delta = 1 / nextRate - 1 / previousRate;
+  if (nextRate > 0) {
+    const cooldown = 1 / nextRate;
+    const change = previousRate > 0 ? cooldown - 1 / previousRate : 0;
     rows.push({
       label: 'Cooldown',
-      value: `${delta > 0 ? '+' : ''}${delta.toLocaleString('en', { maximumFractionDigits: 2 })} sec`,
-      improved: delta < 0,
+      value: `${number(cooldown)} sec`,
+      delta: comparisonDelta(change, ' sec', change < 0),
     });
   }
 

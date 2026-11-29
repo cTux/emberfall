@@ -23,14 +23,16 @@ test('backpack item tooltips share weapon details and compact resource cards', a
   ];
   player.equipment = { weapon: 'druid-staff', amulet: 'loot-amulet' };
   player.equipmentItems = {
+    weapon: { id: 'old-staff', itemId: 'druid-staff', quantity: 1, stars: 5 },
     amulet: { id: 'old-amulet', itemId: 'loot-amulet', quantity: 1, stats: { goldIncrease: 10 } },
   };
   await page.keyboard.press('i');
   const backpack = page.getByRole('region', { name: 'Your backpack' });
   await backpack.getByRole('button', { name: 'Use Amulet', exact: true }).hover();
   const comparison = page.getByRole('tooltip').filter({ hasText: 'Amulet' });
-  await expect(comparison).toContainText('Exp increase+20%');
-  await expect(comparison).toContainText('Gold increase-10%');
+  await expect(comparison).toContainText('Armor1');
+  await expect(comparison).toContainText('Exp increase20% (+20%)');
+  await expect(comparison).toContainText('Gold increase0% (-10%)');
   await expect(comparison).not.toContainText('Bonus');
 
   for (const [name, quantity] of [
@@ -65,9 +67,9 @@ test('backpack item tooltips share weapon details and compact resource cards', a
   await page.keyboard.press('Tab');
   await staff.focus();
   const staffTooltip = page.getByRole('tooltip').filter({ hasText: "Druid's nature staff" });
-  const comparedStaff = staffTooltip.filter({ hasText: 'Same stats' });
-  await expect(comparedStaff).toContainText('Right-click: equip');
-  const power = page.getByRole('button', { name: 'Power: 3', exact: true });
+  const comparedStaff = staffTooltip.filter({ hasText: 'Right-click: equip' });
+  await expect(comparedStaff).toContainText('Critical Chance5% (-2.5%)');
+  const power = page.getByRole('button', { name: 'Power: 4.5', exact: true });
   await expect(comparedStaff.locator('.item-header')).toHaveCSS('border-bottom-width', '1px');
   await expect(
     comparedStaff.getByRole('button', { name: 'Roots' }).locator('.item-effect'),
