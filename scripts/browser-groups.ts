@@ -11,7 +11,13 @@ export const browserGroups = {
   combat: {
     files: ['tests/gameplay.spec.ts', 'tests/damage-flash.spec.ts', 'tests/damage-numbers.spec.ts'],
   },
-  controls: { files: ['tests/ability-effects.spec.ts', 'tests/tactics.spec.ts'] },
+  controls: {
+    files: [
+      'tests/ability-effects.spec.ts',
+      'tests/tactics.spec.ts',
+      'tests/wardrobe-stats.spec.ts',
+    ],
+  },
   rendering: {
     files: [
       'tests/rendering.spec.ts',

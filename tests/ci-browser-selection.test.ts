@@ -76,9 +76,10 @@ test('manual release runs always select the complete desktop baseline including 
     commands[0].filter((arg) => {
       return arg.endsWith('.spec.ts');
     }).length,
-    15,
+    16,
   );
   assert.ok(commands[0].includes('tests/server-version.spec.ts'));
+  assert.ok(commands[0].includes('tests/wardrobe-stats.spec.ts'));
 });
 
 test('PR selection uses the merge-base range and fails closed for absent history or payloads', () => {
