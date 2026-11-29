@@ -34,6 +34,8 @@ export interface Player extends CharacterProgress {
   castSeq?: number;
   talentCooldowns?: Record<string, number>;
   talentBuffIndicators?: Record<string, number>;
+  /** Server-projected Power when a temporary talent modifies it. */
+  effectivePower?: number;
   talentHealthBonus?: number;
   talentSpeed?: { fraction: number; until: number };
   attackId?: number;

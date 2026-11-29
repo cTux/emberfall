@@ -4,12 +4,8 @@ import { Box } from '@mui/material';
 import { CLASS_IDS, CLASS_LABELS, characterStats } from '@emberfall/core';
 import { classDetails } from './class-details';
 
-// Preserve the class-card placeholder while saved progress is unavailable; it is presentation-only.
 import { ClassCard } from '@emberfall/ui';
 import { classSprite, weaponSrc, spellSrc } from './class-art';
-
-// Preserve the class-card placeholder while saved progress is unavailable; it is presentation-only.
-const CLASS_PREVIEW_MAX_HEALTH = 100;
 
 export function WardrobePanel({
   me,
@@ -27,7 +23,9 @@ export function WardrobePanel({
     >
       {CLASS_IDS.map((id) => {
         const selected = (me?.classId ?? 'warrior') === id;
-        const stats = selected ? me : me?.classes?.[id];
+        const active = selected ? me : undefined;
+        const progress = active ?? me?.classes?.[id];
+        const stats = characterStats({ ...progress, classId: id });
         const details = classDetails[id];
 
         return (
@@ -51,10 +49,10 @@ export function WardrobePanel({
               icon: <img src={spellSrc(id)} alt='' />,
             }}
             stats={{
-              level: stats?.level ?? 1,
-              experience: stats?.experience ?? 0,
-              maxHitpoints: stats?.maxHitpoints ?? CLASS_PREVIEW_MAX_HEALTH,
-              power: characterStats({ classId: id, equipment: stats?.equipment }).power,
+              level: progress?.level ?? 1,
+              experience: progress?.experience ?? 0,
+              maxHitpoints: active?.maxHitpoints ?? stats.maxHitpoints,
+              power: active?.effectivePower ?? stats.power,
             }}
           />
         );
