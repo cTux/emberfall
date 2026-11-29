@@ -14,7 +14,7 @@ export const TALENT_TREE: readonly Readonly<TalentNode>[] = Object.freeze(
           column,
           row,
           level: redesignedTalents.levels[row],
-          ...(partyTalentBuffNames.has(talent.name) ? { manualOnly: true as const } : {}),
+          ...(partyTalentBuffNames.has(talent.name) ? { partyBuff: true as const } : {}),
           ...(talent.kind === 'ability'
             ? { slot: column * redesignedTalents.levels.length + row }
             : {}),

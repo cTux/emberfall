@@ -50,15 +50,19 @@ voluntary. A level-up keeps movement, targeting and attacking available.
 Active abilities are learned at rank 1 and improved at rank 2. The four action
 slots can independently equip learned abilities, and duplicate assignments
 share the ability's server cooldown. Left-click or F2 opens the picker and
-RMB toggles eligible automatic casts. The four party buffs require manual
-casting. Training uses the same combat rules and grants no rewards.
+RMB toggles auto-cast per ability. With Auto-attack enabled, toggled party
+buffs cast when ready without requiring a weapon or enemy target. Manual
+and automatic casts share the same cooldown. Training uses the same combat
+rules and grants no rewards.
 
-| Class   | Specializations                                             | Manual party buff, rank 1 / rank 2                          |
+| Class   | Specializations                                             | Party buff, rank 1 / rank 2                                 |
 | ------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
 | Warrior | Weapon Mastery, Bloodletting, Guardian, Battlefield Command | Power Shout, +1 / +2 Power                                  |
 | Ranger  | Marksmanship, Venom, Fieldcraft, Boar Handler               | Precision Call, +2.5 / +5 percentage points Critical Chance |
 | Mage    | Fire, Arcane, Frost, Summons                                | Scholar’s Insight, +25% / +50% personal XP                  |
 | Druid   | Elemental, Beastbond, Restoration, Trailwarden              | Vital Canopy, +10% / +20% Maximum Health                    |
+
+![Verified desktop capture of Vital Canopy with its auto-cast border and active cooldown](../images/party-buff-autocast.png)
 
 Party buffs select the caster and nearby living party members and eligible
 permanent companions when cast. Selection checks each combatant's own

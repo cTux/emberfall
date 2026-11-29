@@ -9,6 +9,6 @@ export interface TalentNode {
   level: number;
   name: string;
   ranks: readonly [rankOne: string, rankTwo: string];
-  manualOnly?: true;
+  partyBuff?: true;
   slot?: number;
 }

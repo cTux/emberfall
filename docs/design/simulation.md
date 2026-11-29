@@ -87,6 +87,7 @@ and companion assist; it is excluded from saves and reset on class changes.
 Companion decisions include their tactics reference so confirmed edits invalidate
 cached movement immediately. Automatic talent requests carry an `automatic` flag;
 the authoritative cast path checks healing eligibility before spending cooldown.
+Party buffs use the same caster-centered selection and cooldown for both cast modes.
 Forest and village training use the same selectors and companion tick.
 
 Village and forest share 4800×2560 wrapped geometry. Player movement passes through scenery. Enemies and Bear retain tree avoidance; enemy bodies use a wrapped spatial grid for separation. Enemy movement reads registered base speed and the scene difficulty’s `speedMultiplier` (Easy 1, Medium 1.05, Hard 1.15) before applying roots. The public `enemyKindAttribute` and `difficultySpeedMultiplier` configs derive from the same catalog. Bear movement keeps player speed independently of enemy difficulty scaling. Distances, target choice, hit overlap and camera projections must use the same wrapped geometry.

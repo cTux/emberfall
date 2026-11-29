@@ -113,3 +113,44 @@ test('training accepts a real action-bar cast of Arcane Black Hole and renders i
   await page.waitForTimeout(castArtSettleMs);
   await page.screenshot({ path: 'test-results/talent-redesign-black-hole.png' });
 });
+
+test('right-click auto-casts Vital Canopy in training without a weapon', async ({ page, game }) => {
+  await page.goto('/');
+  await page.getByLabel('Your adventurer name').fill('Canopy caster');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((entry) => {
+    return entry.players.size === 1;
+  })!;
+  const player = [...world.players.values()][0];
+  const canopy = TALENT_TREE.find((talent) => {
+    return talent.name === 'Vital Canopy';
+  })!;
+  Object.assign(player, {
+    classId: canopy.classId,
+    level: canopy.level,
+    equipment: {},
+    x: TRAINING_ZONES[0].x,
+    y: TRAINING_ZONES[0].y,
+  });
+  learnTalent(player, canopy.id);
+  equipTalent(player, 0, canopy.id);
+
+  const bar = page.getByRole('region', { name: 'Action bar', exact: true });
+  const slot = bar.getByRole('button', { name: 'Choose ability for slot 1: Vital Canopy' });
+  await slot.hover();
+  const tooltip = page.getByRole('tooltip');
+  await expect(tooltip).toContainText('Maximum Health');
+  await expect(tooltip).not.toContainText(/Тільки ручний каст|manual.cast only/i);
+  await expect(slot).toHaveAttribute('data-auto-cast', 'false');
+  expect(player.talentBuffIndicators?.maximumHealth).toBeUndefined();
+
+  await slot.click({ button: 'right' });
+  await expect(slot).toHaveAttribute('data-auto-cast', 'true');
+  await expect(slot.getByRole('progressbar')).toBeVisible();
+  expect(player.talentHealthBonus).toBeGreaterThan(0);
+  await page.mouse.move(0, 0);
+  await bar.screenshot({ path: 'test-results/party-buff-autocast.png' });
+  await slot.click({ button: 'right' });
+  await expect(slot).toHaveAttribute('data-auto-cast', 'false');
+});
