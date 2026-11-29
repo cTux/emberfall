@@ -1,6 +1,6 @@
 import { VILLAGE_CAPACITY } from './limits.ts';
 import type { Player, WorldState } from '@emberfall/core/contracts';
-import { MAX_PLAYERS } from '@emberfall/core';
+import { characterStats, MAX_PLAYERS } from '@emberfall/core';
 import { sceneState } from '../scenes.ts';
 import type { World } from './models.ts';
 import type { WorldMembership } from './world-membership.ts';
@@ -17,14 +17,22 @@ export function createWorldProjection(
       id: world.id,
       name: world.name,
       hostId: world.hostId,
-      players: [...world.players.values()].filter((p) => {
-        return (
-          !p.scene ||
-          !viewer?.scene ||
-          (p.partyId && p.partyId === viewer.partyId) ||
-          parties(world).key(p) === parties(world).key(viewer)
-        );
-      }),
+      players: [...world.players.values()]
+        .filter((p) => {
+          return (
+            !p.scene ||
+            !viewer?.scene ||
+            (p.partyId && p.partyId === viewer.partyId) ||
+            parties(world).key(p) === parties(world).key(viewer)
+          );
+        })
+        .map((p) => {
+          if (p === viewer && p.talentBuffIndicators?.power !== undefined) {
+            return { ...p, effectivePower: characterStats(p, now).power };
+          }
+
+          return p;
+        }),
       partyRequests: viewer
         ? parties(world)
             .incoming(viewer, now)
