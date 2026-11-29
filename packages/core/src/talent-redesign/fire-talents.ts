@@ -6,72 +6,81 @@ export const fireTalents = {
     {
       name: 'Kindling',
       kind: 'extension',
-      ranks: ['Базовий fireball +10 в. п. до Ignite', '+18 в. п.'],
+      ranks: [
+        'Basic fireballs gain 10 percentage points of Ignite chance',
+        'Gain 18 percentage points of Ignite chance',
+      ],
     },
     {
       name: 'Flame Burst',
       kind: 'ability',
-      ranks: ['75% Power, 2 стеки Burn по головній цілі', '90% Power, 3 стеки'],
+      ranks: [
+        'Hits for 75% Power and applies 2 stacks of Burn to the primary target',
+        '90% Power and 3 stacks of Burn',
+      ],
     },
     {
       name: 'Firestorm',
       kind: 'ability',
       ranks: [
-        'Зона 120 одиниць на 3 с, 1 стек Burn раз за секунду до 4 цілей',
-        'Зона 150, до 5 цілей',
+        'Creates a 120-unit zone for 3 seconds that applies 1 stack of Burn per second to up to 4 targets',
+        'Creates a 150-unit zone that affects up to 5 targets',
       ],
     },
     {
       name: 'Twin Embers',
       kind: 'extension',
       ranks: [
-        'Flame Burst дає 1 стек Burn одній вторинній цілі в межах 75 одиниць',
-        'Дає 2 стеки одній вторинній цілі; без додаткових снарядів',
+        'Flame Burst applies 1 stack of Burn to one secondary target within 75 units',
+        'Applies 2 stacks of Burn to one secondary target without adding projectiles',
       ],
     },
     {
       name: 'Molten Ground',
       kind: 'extension',
       ranks: [
-        'Останній імпульс Firestorm поновлює власний Burn у зоні до 3 с, якщо лишалося менше',
-        'Поновлює до 4 с',
+        'The final Firestorm pulse refreshes your Burn in the area to at least 3 seconds',
+        'Refreshes Burn to at least 4 seconds',
       ],
     },
     {
       name: 'Meteor',
       kind: 'ability',
       ranks: [
-        'Через 0,75 с до 3 цілей у радіусі 100 отримують 1 стек Burn',
-        'До 4 цілей отримують 2 стеки; удар не запускає Arcane-вибух',
+        'After 0.75 seconds, up to 3 targets within a radius of 100 units gain 1 stack of Burn',
+        'Applies 2 stacks to up to 4 targets. The hit cannot trigger an Arcane explosion',
       ],
     },
     {
       name: 'Combustion',
       kind: 'ability',
       ranks: [
-        'Наступні 2 тики власного Burn на одній цілі на 25% сильніші',
-        'Наступні 3 тики на 35% сильніші',
+        'Your next 2 Burn ticks on one target deal 25% more damage',
+        'Your next 3 Burn ticks deal 35% more damage',
       ],
     },
     {
       name: 'Ashes to Ashes',
       kind: 'extension',
       ranks: [
-        'Після смерті від власного Burn найближча ціль у 75 одиницях отримує 1 стек',
-        '2 стеки; Burn із цього поширення не запускає нове поширення',
+        'When your Burn kills an enemy, the nearest target within 75 units gains 1 stack of Burn',
+        'Applies 2 stacks of Burn. Burn applied this way cannot spread again',
       ],
     },
     {
       name: 'Stoked Flames',
       kind: 'extension',
-      ranks: ['До 10 власних стеків Burn на цілі', 'До 15 власних стеків Burn на цілі'],
+      ranks: [
+        'You can apply up to 10 Burn stacks to each target',
+        'You can apply up to 15 Burn stacks to each target',
+      ],
     },
     {
       name: 'Steady Flame',
       kind: 'extension',
       ranks: [
-        'Перший посилений тик Combustion отримує ще +8 в. п. шкоди',
-        'Ще +14 в. п.; число тиків без змін',
+        'The first boosted Combustion tick gains an extra 8 percentage points of damage',
+        'Gains an extra 14 percentage points with the same number of boosted ticks',
       ],
     },
   ],

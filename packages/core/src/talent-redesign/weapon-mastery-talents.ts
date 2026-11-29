@@ -7,68 +7,74 @@ export const weaponMasteryTalents = {
       name: 'Follow Through',
       kind: 'extension',
       ranks: [
-        'Перший вторинний ворог у базовому cleave отримує +10% шкоди',
-        '+20% для першого вторинного ворога',
+        'The first secondary target of a basic cleave takes 10% more damage',
+        'The first secondary target takes 20% more damage',
       ],
     },
     {
       name: 'Cleaving Strike',
       kind: 'ability',
-      ranks: ['Дуга перед героєм, 125% Power, до 3 цілей', '150% Power, до 4 цілей'],
+      ranks: [
+        'Sweeps up to 3 targets in an arc in front of you for 125% Power',
+        '150% Power to up to 4 targets',
+      ],
     },
     {
       name: 'Whirlwind',
       kind: 'ability',
-      ranks: ['Два удари по 65% Power навколо героя', 'Два удари по 80% Power'],
+      ranks: ['Hits twice around you for 65% Power each', 'Hits twice for 80% Power each'],
     },
     {
       name: 'Advancing Storm',
       kind: 'extension',
       ranks: [
-        'Whirlwind завдає на 10% більше шкоди одній цілі перед Warrior на останньому ударі',
-        '+18% одній передній цілі; сам Warrior не зміщується',
+        "Whirlwind's final hit deals 10% more damage to one target in front of you",
+        '18% more damage to one target in front of you. You stay in place',
       ],
     },
     {
       name: 'Second Impact',
       kind: 'extension',
       ranks: [
-        'Cleaving Strike додає один відкладений удар 25% Power по основній цілі',
-        'Відкладений удар 40% Power',
+        'Cleaving Strike adds one delayed hit for 25% Power against the primary target',
+        'The delayed hit deals 40% Power',
       ],
     },
     {
       name: 'Earthshatter',
       kind: 'ability',
-      ranks: ['Прямий удар по смузі, 110% Power до 3 ворогів', '135% Power до 4 ворогів'],
+      ranks: ['Hits up to 3 enemies in a line for 110% Power', '135% Power to up to 4 enemies'],
     },
     {
       name: 'Execution',
       kind: 'ability',
-      ranks: ['150% Power, +25% шкоди цілі нижче 25% HP', '175% Power, +40% шкоди нижче 25% HP'],
+      ranks: [
+        'Hits for 150% Power and deals 25% more damage to a target below 25% HP',
+        '175% Power and 40% more damage to targets below 25% HP',
+      ],
     },
     {
       name: 'Fault Lines',
       kind: 'extension',
       ranks: [
-        'Перший ворог після основної цілі в Earthshatter отримує +10% шкоди',
-        '+20% першій вторинній цілі',
+        'Earthshatter deals 10% more damage to the first enemy it hits after the primary target',
+        '20% more damage to the first secondary target',
       ],
     },
     {
       name: 'Battle Rhythm',
       kind: 'extension',
       ranks: [
-        'Після двох базових slash наступний Cleaving Strike або Whirlwind дає +10% шкоди',
-        'Після двох slash +20%; один заряд на каст',
+        'After two basic slashes, your next Cleaving Strike or Whirlwind deals 10% more damage',
+        '20% more damage after two basic slashes, with one charge per cast',
       ],
     },
     {
       name: 'Killing Momentum',
       kind: 'extension',
       ranks: [
-        'Вбивство Execution дає наступному базовому slash +10% шкоди протягом 4 с',
-        '+18%; один заряд',
+        'An Execution kill increases the damage of your next basic slash within 4 seconds by 10%',
+        '18% more damage, with one charge',
       ],
     },
   ],

@@ -2,11 +2,11 @@ import type { TalentNode } from './talent-node.ts';
 
 export function talentDescription(node: Readonly<TalentNode>) {
   const [first, second] = node.ranks;
-  const manual = node.manualOnly ? ' Тільки ручний каст.' : '';
+  const manual = node.manualOnly ? ' Manual cast only.' : '';
   const healing =
     node.name === 'Mending Seed'
-      ? ' Defensive Tactics вибирає травмованого союзника або придатного компаньйона в радіусі 700.'
+      ? ' Defensive Tactics selects an injured ally or an eligible companion within 700 units.'
       : '';
 
-  return `Ранг 1 — ${first}. Ранг 2 — ${second}.${manual}${healing}`;
+  return `Rank 1 — ${first}. Rank 2 — ${second}.${manual}${healing}`;
 }

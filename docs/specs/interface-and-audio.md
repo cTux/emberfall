@@ -4,6 +4,10 @@ Status: implemented baseline. Goal: Readable feedback and usable controls while 
 
 Read only the topic needed for the current task. Each linked page owns its detailed guidance.
 
+## In-game language
+
+All game-authored player-facing text must be in English, including UI labels, tooltips, dialogue, names and descriptions for bundled content, accessibility labels, and player-visible server messages. Display player-provided text such as chat and character names as entered.
+
 ## UI-01 — HUD and windows
 
 See [HUD, windows and tactics](interface/hud.md#ui-01--hud-and-windows).

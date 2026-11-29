@@ -6,69 +6,75 @@ export const guardianTalents = {
     {
       name: 'Reactive Guard',
       kind: 'extension',
-      ranks: ['Перший прямий удар після 8 с без спрацювання на 10% слабший', 'На 16% слабший'],
+      ranks: [
+        'After 8 seconds without triggering this effect, take 10% less damage from the next direct hit',
+        'Take 16% less damage',
+      ],
     },
     {
       name: 'Shield Bash',
       kind: 'ability',
-      ranks: ['Ближній удар одній цілі; 0,5 с stun для звичайної', '0,75 с stun'],
+      ranks: [
+        'Strikes one target in melee range and stuns ordinary targets for 0.5 seconds',
+        'Stuns for 0.75 seconds',
+      ],
     },
     {
       name: 'Challenge',
       kind: 'ability',
       ranks: [
-        'Taunt до 3 звичайних ворогів на 2 с; бар’єр 8% Maximum Health',
-        'До 4 ворогів на 3 с; бар’єр 12%',
+        'Taunts up to 3 ordinary enemies for 2 seconds and grants a barrier equal to 8% of your Maximum Health',
+        'Taunts up to 4 enemies for 3 seconds and grants a barrier equal to 12% of your Maximum Health',
       ],
     },
     {
       name: 'Shield Fragments',
       kind: 'extension',
       ranks: [
-        'Shield Bash дає собі бар’єр 3% Maximum Health на 2 с, коли влучає',
-        'Бар’єр 5% на 2 с',
+        'When Shield Bash hits, you gain a barrier equal to 3% of your Maximum Health for 2 seconds',
+        'Grants a barrier equal to 5% of your Maximum Health for 2 seconds',
       ],
     },
     {
       name: 'Reprisal',
       kind: 'extension',
       ranks: [
-        'Перший slash після повністю поглинутого удару лікує 3% Maximum Health',
-        'Лікує 5%; один раз на бар’єр',
+        'Your first slash after your barrier fully absorbs a hit heals you for 3% of your Maximum Health',
+        'Heals for 5% of your Maximum Health, once per barrier',
       ],
     },
     {
       name: 'Brace',
       kind: 'ability',
       ranks: [
-        'Наступний прямий удар за 2 с слабший на 18%; діє сильніший ефект із Shield Wall',
-        'На 25%; тривалість і правило перекриття ті самі',
+        'The next direct hit within 2 seconds deals 18% less damage. If Shield Wall is active, the stronger effect applies',
+        '25% less damage, with the same duration and overlap rule',
       ],
     },
     {
       name: 'Shield Wall',
       kind: 'ability',
-      ranks: ['Особисте зменшення шкоди на 20% протягом 3 с', '30% протягом 3 с'],
+      ranks: ['Take 20% less damage for 3 seconds', 'Take 30% less damage for 3 seconds'],
     },
     {
       name: 'Lasting Guard',
       kind: 'extension',
-      ranks: ['Особистий бар’єр від Challenge триває на 0,5 с довше', 'На 1 с довше'],
+      ranks: ['Your Challenge barrier lasts 0.5 seconds longer', 'Lasts 1 second longer'],
     },
     {
       name: 'Unbroken',
       kind: 'extension',
       ranks: [
-        'Якщо Shield Wall зменшив прямий удар, після спливання бар’єр 5% Maximum Health на 3 с',
-        'Бар’єр 8% на 3 с',
+        'If Shield Wall reduces damage from a direct hit, gain a barrier equal to 5% of your Maximum Health for 3 seconds when Shield Wall expires',
+        'Gain a barrier equal to 8% of your Maximum Health for 3 seconds',
       ],
     },
     {
       name: 'Iron Recovery',
       kind: 'extension',
       ranks: [
-        'Якщо Shield Wall зменшив пряму шкоду, перший отриманий ефект лікування за 3 с посилюється на 8%',
-        'На 14%; один ефект за каст',
+        'If Shield Wall reduces direct damage, the first heal you receive within 3 seconds is 8% stronger',
+        '14% stronger, once per cast',
       ],
     },
   ],

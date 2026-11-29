@@ -58,7 +58,9 @@ test('four columns, ten rows and both ranks render for each class', async ({ pag
     await button.hover();
   }
 
-  await expect(page.getByRole('tooltip')).toContainText('15 власних стеків Bleed від Bear');
+  await expect(page.getByRole('tooltip')).toContainText(
+    'Rank 2 — Bear can apply up to 15 of your Bleed stacks to each target.',
+  );
   await page.screenshot({ path: 'test-results/debuff-cap-talents.png' });
 });
 

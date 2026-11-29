@@ -6,69 +6,81 @@ export const arcaneTalents = {
     {
       name: 'Resonance',
       kind: 'extension',
-      ranks: ['Прямий Arcane AoE завдає +8% першій вторинній цілі', '+14%'],
+      ranks: [
+        'Direct Arcane area damage deals 8% more damage to the first secondary target',
+        '+14%',
+      ],
     },
     {
       name: 'Prismatic Orb',
       kind: 'ability',
-      ranks: ['Миттєвий AoE 100% Power у радіусі 100', '120% Power у радіусі 125'],
+      ranks: [
+        'Instant area hit for 100% Power in a radius of 100 units',
+        '120% Power in a radius of 125 units',
+      ],
     },
     {
       name: 'Arcane Black Hole',
       kind: 'ability',
       ranks: [
-        'Поле 2 с, радіус 160, 20 с базового відновлення, до 5 ворогів',
-        'Поле 3 с, радіус 200, 20 с, до 6 ворогів',
+        'Creates a field for 2 seconds with a radius of 160 units. Affects up to 5 enemies with a 20-second base cooldown',
+        'Creates a field for 3 seconds with a radius of 200 units. Affects up to 6 enemies with a 20-second base cooldown',
       ],
     },
     {
       name: 'Refraction',
       kind: 'extension',
       ranks: [
-        'Prismatic Orb завдає на 8% більше шкоди дальній цілі в зовнішній третині поля',
-        '+14%; одна найдальша ціль за каст',
+        'Prismatic Orb deals 8% more damage to a distant target in the outer third of the field',
+        '14% more damage to the farthest eligible target per cast',
       ],
     },
     {
       name: 'Unstable Magic',
       kind: 'extension',
       ranks: [
-        'Перший прямий Arcane AoE по ворогу з власним Burn за каст створює вибух на 5% від цього влучання',
-        '10% від цього влучання; один вибух за каст',
+        "The first direct Arcane area hit per cast against an enemy affected by your Burn creates an explosion for 5% of that hit's damage",
+        "10% of that hit's damage, with one explosion per cast",
       ],
     },
     {
       name: 'Arcane Lance',
       kind: 'ability',
       ranks: [
-        'Прямий удар смугою, 110% Power до 2 цілей',
-        '135% Power до 3 цілей; один вибух Unstable Magic за всі влучання',
+        'Hits up to 2 targets in a line for 110% Power',
+        '135% Power to up to 3 targets, with one Unstable Magic explosion across all hits',
       ],
     },
     {
       name: 'Arcane Collapse',
       kind: 'ability',
-      ranks: ['Після попередження 0,6 с удар 145% Power у радіусі 125', '175% Power у радіусі 150'],
+      ranks: [
+        'After a 0.6-second warning, hits for 145% Power in a radius of 125 units',
+        '175% Power in a radius of 150 units',
+      ],
     },
     {
       name: 'Residual Energy',
       kind: 'extension',
-      ranks: ['Arcane Collapse дає наступній Arcane Lance за 4 с +8% шкоди', '+14%; один заряд'],
+      ranks: [
+        'Arcane Collapse increases the damage of your next Arcane Lance within 4 seconds by 8%',
+        '14% more damage, with one charge',
+      ],
     },
     {
       name: 'Convergence',
       kind: 'extension',
       ranks: [
-        'Перший Orb або Collapse по цілях у власному Black Hole +10% шкоди',
-        '+18%; витрачається на один каст за поле',
+        'Your first Prismatic Orb or Arcane Collapse deals 10% more damage to targets inside your Black Hole',
+        '18% more damage, once per field',
       ],
     },
     {
       name: 'Singularity',
       kind: 'extension',
       ranks: [
-        'Після завершення власного Black Hole наступний Orb протягом 2 с має на 10 одиниць більший радіус',
-        'На 20 одиниць більший; сила стягування без змін',
+        'After your Black Hole expires, your next Prismatic Orb within 2 seconds has its radius increased by 10 units',
+        'Increases the radius by 20 units with the same pull strength',
       ],
     },
   ],
