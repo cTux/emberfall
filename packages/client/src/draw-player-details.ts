@@ -1,12 +1,10 @@
 import type { DrawingContext } from './rendering/drawing-context';
 import type { Player } from '@emberfall/core/contracts';
 import { drawPlayerHealth } from './effects';
-import { drawDebuffs } from './combat-effects';
+import { drawBarStatuses } from './draw-bar-statuses';
 
-// Preserve the world-scale status anchors above the 48-unit actor, with an outlined reconnect label.
-
-// Preserve the world-scale status anchors above the 48-unit actor, with an outlined reconnect label.
-const PLAYER_LABEL = { healthY: 46, reconnectY: 62, buffY: 57, buffLeft: 18, outline: 3 };
+// Keep the health bar above the 48-unit actor and the outlined reconnect label clear of it.
+const PLAYER_LABEL = { healthY: 46, reconnectY: 62, outline: 3 };
 
 export function drawPlayerDetails(
   ctx: DrawingContext,
@@ -14,11 +12,20 @@ export function drawPlayerDetails(
   x: number,
   y: number,
   serverTime: number,
-  showVitals = true,
+  showHealth = true,
+  nameColor?: string,
 ) {
-  if (showVitals) {
-    drawPlayerHealth(ctx, x, y - PLAYER_LABEL.healthY, p.hitpoints, p.maxHitpoints, p.name);
-  }
+  const bar = drawPlayerHealth(
+    ctx,
+    x,
+    y - PLAYER_LABEL.healthY,
+    p.hitpoints,
+    p.maxHitpoints,
+    p.name,
+    nameColor,
+    false,
+    showHealth,
+  );
 
   if (p.reconnecting) {
     ctx.save();
@@ -34,7 +41,7 @@ export function drawPlayerDetails(
     return;
   }
 
-  if (p.scrollBuffs && p.hitpoints > 0) {
-    drawDebuffs(ctx, p, x - PLAYER_LABEL.buffLeft, y - PLAYER_LABEL.buffY, serverTime);
+  if (p.hitpoints > 0 && p.scrollBuffs) {
+    drawBarStatuses(ctx, p, bar.left, bar.bottom, serverTime);
   }
 }

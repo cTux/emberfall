@@ -9,7 +9,7 @@ import { environmentArt, wardrobeArt, drawArt } from './art';
 import { spriteMask } from './lighting';
 import { drawTargetHit, drawVegetation, drawCharacterName, drawNameBadge } from './effects';
 import { drawWorldBar } from './world-bar';
-import { drawDebuffs } from './combat-effects';
+import { drawBarStatuses } from './draw-bar-statuses';
 import { drawPortal } from './portal';
 import { drawCritter } from './critters';
 import { drawCompanion } from './companion';
@@ -86,25 +86,21 @@ export function drawVillageLayer(ctx: WorldDrawingContext, layer: VillageLayer, 
 
     ctx.globalAlpha = 1;
     ctx.occlusion = false;
+    const left = dummy.x - TRAINING_TARGET_ART.barLeft;
+    const bottom = dummy.y - TRAINING_TARGET_ART.barBottom;
 
     if (!preferences.hideHealthBarsInTown) {
       drawWorldBar(
         ctx,
-        dummy.x - TRAINING_TARGET_ART.barLeft,
-        dummy.y - TRAINING_TARGET_ART.barTop,
+        left,
+        bottom,
         TRAINING_TARGET_ART.barWidth,
         dummy.hitpoints / dummy.maxHitpoints!,
         '#df7765',
       );
     }
 
-    drawDebuffs(
-      ctx,
-      dummy,
-      dummy.x - TRAINING_TARGET_ART.barLeft,
-      dummy.y - TRAINING_TARGET_ART.debuffsTop,
-      serverTime,
-    );
+    drawBarStatuses(ctx, dummy, left, bottom, serverTime);
 
     return;
   }

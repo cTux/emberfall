@@ -7,7 +7,7 @@ import { forestActorMask, type ForestActor } from './forest-actors';
 import { drawPlayerDetails } from './player-rendering';
 import { drawTargetHit, drawPartyOutline, drawPlayerHealth } from './effects';
 import { partyAction } from './interaction-targets';
-import { drawDebuffs } from './combat-effects';
+import { drawBarStatuses } from './draw-bar-statuses';
 import { drawWorldBar } from './world-bar';
 
 import { FOREST_ACTOR } from './forest-calibration.ts';
@@ -145,7 +145,7 @@ export function drawForestActor(
 
   if (a.enemy) {
     if (a.enemy.kind === 'boss') {
-      const width = drawPlayerHealth(
+      const bar = drawPlayerHealth(
         ctx,
         a.x,
         top - FOREST_ACTOR.bossHealthGap,
@@ -155,23 +155,19 @@ export function drawForestActor(
         '#ffffff',
         true,
       );
-      drawDebuffs(ctx, a.enemy, a.x - width / 2, top - FOREST_ACTOR.bossDebuffGap, serverTime);
+      drawBarStatuses(ctx, a.enemy, bar.left, bar.bottom, serverTime);
     } else {
+      const left = a.x - FOREST_ACTOR.enemyBarWidth / 2;
+      const bottom = top - FOREST_ACTOR.enemyBarGap;
       drawWorldBar(
         ctx,
-        a.x - FOREST_ACTOR.enemyDebuffHalfWidth,
-        top - 3,
-        34,
+        left,
+        bottom,
+        FOREST_ACTOR.enemyBarWidth,
         a.enemy.hitpoints / enemyMaxHealth(a.enemy, world?.scene?.difficulty),
         a.enemy.kind === 'elite' ? '#f4d447' : '#df7765',
       );
-      drawDebuffs(
-        ctx,
-        a.enemy,
-        a.x - FOREST_ACTOR.enemyDebuffHalfWidth,
-        top - FOREST_ACTOR.enemyDebuffGap,
-        serverTime,
-      );
+      drawBarStatuses(ctx, a.enemy, left, bottom, serverTime);
     }
   }
 

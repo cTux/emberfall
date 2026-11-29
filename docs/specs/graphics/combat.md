@@ -44,11 +44,11 @@ In the new client, all player projectiles (arrows, fireballs and Druid roots) ha
 a thin, one-world-unit light-green silhouette outline in training and forest,
 at every graphics preset. Their class art, size, animation and flight remain intact.
 
-Active status effects share a single row above the health/name area, with buffs on the left followed by debuffs. The 12-unit icons have a 2-unit gap, and buff frames match the width of the debuff frames. Debuffs with stacks show an outlined count in the lower-right corner. Silence uses a bronze-framed crossed speech icon without a stack count. Expired effects disappear and an empty row takes no space.
+Active status effects share a single row, with buffs on the left followed by debuffs. For players, enemies, bosses and training dummies, the row starts at the health bar's left edge and sits one world unit above its top edge. When town health bars are hidden, the row uses the same position. The 12-unit icons have a 2-unit gap, and buff frames match the width of the debuff frames. Debuffs with stacks show an outlined count in the lower-right corner. Silence uses a bronze-framed crossed speech icon without a stack count. Expired effects disappear and an empty row takes no space.
 
-Desktop renderer test capture, enlarged 4×, showing a Power scroll buff followed by Silence:
+Desktop renderer test capture, enlarged 4×, showing a Power scroll buff followed by Silence directly above a health bar:
 
-![One overhead status row with a buff followed by a debuff](../../images/overhead-status-row.png)
+![One overhead status row with a buff and a debuff one world unit above a health bar](../../images/overhead-status-row.png)
 
 Weapons appear on living characters and animate with their existing attacks; outside combat, upward-facing characters carry their class weapon across their back, including when they stop after walking up. Other non-combat directions keep weapons hidden. Wardrobe choices show weapon and ability icons. Combat rules and network state are unchanged. Existing browser coverage checks all class assets, icon placement, expiry and stacks, plus back-weapon visibility for all four classes and movement directions.
 

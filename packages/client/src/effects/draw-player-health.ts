@@ -23,22 +23,16 @@ export function drawPlayerHealth(
     boss ? STYLE.health.bossMinimumWidth : STYLE.health.minimumWidth,
     Math.ceil(metrics.width) + STYLE.health.padding,
   );
+  const left = x - width / 2;
   const bottom = y + (boss ? STYLE.health.bossBottom : STYLE.health.bottom);
 
   // Grow upward to preserve the existing name and sprite clearance.
   if (showHealth) {
-    drawWorldBar(
-      ctx,
-      x - width / 2,
-      bottom,
-      width,
-      hp / Math.max(1, max),
-      boss ? '#c084fc' : '#86d9a2',
-    );
+    drawWorldBar(ctx, left, bottom, width, hp / Math.max(1, max), boss ? '#c084fc' : '#86d9a2');
   }
 
   drawCharacterName(ctx, x, bottom, name, color);
   ctx.restore();
 
-  return width;
+  return { left, bottom };
 }

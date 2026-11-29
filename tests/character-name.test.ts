@@ -68,10 +68,10 @@ test('character names match player labels at the same offset above their sprites
 test('hiding overhead health preserves the name position and width', () => {
   const visible = recordingContext();
   const hidden = recordingContext();
-  const width = drawPlayerHealth(visible.ctx, 100, 154, 10, 10, 'Marta');
-  assert.equal(
+  const bar = drawPlayerHealth(visible.ctx, 100, 154, 10, 10, 'Marta');
+  assert.deepEqual(
     drawPlayerHealth(hidden.ctx, 100, 154, 10, 10, 'Marta', undefined, false, false),
-    width,
+    bar,
   );
   assert.equal(visible.backgrounds.length, 3);
   assert.deepEqual(hidden.backgrounds, []);
@@ -97,7 +97,7 @@ test('overhead player and boss health match gathering thickness and borders with
 
   for (const boss of [false, true]) {
     const health = recordingContext();
-    const width = drawPlayerHealth(
+    const bar = drawPlayerHealth(
       health.ctx,
       100,
       boss ? 98 : 100,
@@ -107,7 +107,8 @@ test('overhead player and boss health match gathering thickness and borders with
       '#ffffff',
       boss,
     );
-    assert.equal(width, boss ? 64 : 40);
+    const width = boss ? 64 : 40;
+    assert.deepEqual(bar, { left: 100 - width / 2, bottom: 107 });
     const rectangles = health.backgrounds as [string, number, number, number, number][];
     assert.deepEqual(rectangles, [
       ['#28271b', 100 - width / 2, 100, width, 7],
