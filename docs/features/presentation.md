@@ -36,10 +36,13 @@ Lobby portal navigation: [SCENE-03](../specs/scenes/forest.md#scene-03--voting-a
 ## Game cursors
 
 Game cursors: [UI-02](../specs/interface/controls.md#ui-02--combat-controls),
-[host cursor states](../../packages/client/src/cursors.ts),
-[saved enable/size preferences](../../packages/client/src/preferences.ts),
-[cursor art](../../packages/client/public/assets/cursors/README.md) and
-[browser verification](../../tests/cursors.spec.ts) and
+[combat cursor states](../../packages/client/src/cursors.ts),
+[host cursor appearance](../../packages/client/src/useCursorAppearance.ts),
+[outline controls](../../packages/client/src/CursorOutlineSettings.tsx),
+[saved cursor preferences](../../packages/client/src/preferences.ts),
+[cursor art](../../packages/client/public/assets/cursors/README.md),
+[desktop cursor checks](../../tests/cursors.spec.ts),
+[outline settings checks](../../tests/cursor-outline.spec.ts) and
 [state rule checks](../../tests/cursors.test.ts).
 
 ## Ability effect visibility

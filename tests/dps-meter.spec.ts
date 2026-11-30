@@ -12,13 +12,16 @@ test('DPS meter uses custom cursors and respects cursor preferences', async ({ p
   const header = meter.locator('header');
 
   for (const size of [32, 48, 64, null]) {
-    await page.locator('body').evaluate((body, size) => {
-      body.dataset.customCursor = String(size !== null);
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
 
-      if (size !== null) {
-        body.dataset.cursorSize = String(size);
-      }
-    }, size);
+    if (size === null) {
+      await page.getByRole('switch', { name: 'Custom cursor' }).uncheck();
+    } else {
+      await page.getByRole('combobox', { name: 'Cursor size' }).click();
+      await page.getByRole('option', { name: new RegExp(`${size} px`) }).click();
+    }
+
+    await page.getByRole('button', { name: 'Close Settings' }).click();
     const cursor = (name: string) => {
       return size === null ? name : new RegExp(`/${size}/${name}\\.png`);
     };

@@ -20,15 +20,16 @@ dimensions also size their alpha masks. Resource-state sprites keep their author
 variant and live/depleted state together with its shadow mask; restoration selects
 the cached live state in both village and forest. NPC sprite choices are unchanged.
 
-The host's `cursors.scss` supplies transparent PNG native cursors with explicit
-hotspots and system fallbacks, including portaled UI. Preferences supply a body-level
-size attribute selecting pre-sized 32/48/64 px PNGs and hotspots measured in each
-final image. Fingertips and blade tips stay at the pointer position. Open and closed
-drag hands use the same hotspot coordinates as the default cursor at each size,
-keeping the image position stable when hovering or pressing a drag handle. Disabling
-custom cursors overrides all cursor variables with their native keywords. The host
-applies preferences independently of storage writes, so unavailable storage does
-not prevent live changes. Shared drag handles expose
+The host publishes native cursor images, measured hotspots and fallback keywords
+on the body so the canvas, in-page controls and portals share the same cursors.
+The outline is drawn behind each shipped transparent PNG at the selected size.
+Padding and the matching hotspot offset prevent clipping or moving the click point.
+The settings previews reuse the resulting images. Legacy preferences start at
+0 px and malformed stored colors or widths fall back independently. The original
+PNGs are used at 0 px and while outlined images are unavailable. The host applies
+preferences independently of storage writes, so unavailable storage does not prevent
+live changes. Disabling custom cursors restores all fallback keywords.
+Shared drag handles expose
 `data-drag-handle` without depending on host assets. `cursors.ts` derives combat
 feedback from detached displayed poses, shared weapon/training rules and enemy
 model hitboxes. Arena projects the pointer through its input camera and uses

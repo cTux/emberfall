@@ -9,6 +9,10 @@ test('native game cursors follow UI hovers, dragging, combat and input blocking'
   const canvas = page.locator('canvas');
   await expect(page.locator('body')).toHaveCSS('cursor', /default\.png/);
   await expect(page.getByLabel('Your adventurer name')).toHaveCSS('cursor', /text\.png/);
+  await expect(page.locator('label').filter({ hasText: 'Your adventurer name' })).toHaveCSS(
+    'cursor',
+    /default\.png/,
+  );
   const join = page.getByRole('button', { name: /^Join Playtest Default/ });
   await expect(join).toHaveCSS('cursor', /pointer\.png/);
   await join.click();
@@ -209,9 +213,11 @@ test('pointing hotspots stay on the visible artwork at every size', async ({ pag
   await page.goto('/');
 
   for (const size of [32, 48, 64]) {
-    await page.locator('body').evaluate((body, size) => {
-      body.dataset.cursorSize = String(size);
+    await page.evaluate((cursorSize) => {
+      localStorage.setItem('emberfall-new.preferences', JSON.stringify({ cursorSize }));
     }, size);
+    await page.reload();
+    await expect(page.locator('body')).toHaveAttribute('data-cursor-size', String(size));
 
     for (const state of ['default', 'pointer', 'attack', 'pressed']) {
       const alpha = await page.evaluate(async (state) => {
@@ -239,8 +245,12 @@ test('drag cursor anchors match the default cursor at every size', async ({ page
   await page.goto('/');
 
   for (const size of [32, 48, 64]) {
-    const anchors = await page.locator('body').evaluate((body, size) => {
-      body.dataset.cursorSize = String(size);
+    await page.evaluate((cursorSize) => {
+      localStorage.setItem('emberfall-new.preferences', JSON.stringify({ cursorSize }));
+    }, size);
+    await page.reload();
+    await expect(page.locator('body')).toHaveAttribute('data-cursor-size', String(size));
+    const anchors = await page.locator('body').evaluate((body) => {
       const style = getComputedStyle(body);
 
       return ['default', 'grab', 'grabbing'].map((state) => {
@@ -248,7 +258,7 @@ test('drag cursor anchors match the default cursor at every size', async ({ page
 
         return /\)\s+(\d+)\s+(\d+)/.exec(cursor)!.slice(1).map(Number);
       });
-    }, size);
+    });
     expect(anchors[1], `${size}px grab anchor`).toEqual(anchors[0]);
     expect(anchors[2], `${size}px grabbing anchor`).toEqual(anchors[0]);
   }

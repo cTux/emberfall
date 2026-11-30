@@ -8,6 +8,7 @@ import { panelPositions } from './panel-positions';
 import { clientAsset } from './urls';
 import './style.scss';
 import { loadPreferences } from './preferences';
+import { useCursorAppearance } from './useCursorAppearance';
 
 const Game = lazy(() => {
   return import('./Game').then((module) => {
@@ -35,6 +36,7 @@ window.addEventListener(
 
 function App() {
   const [preferences, setPreferences] = useState(loadPreferences);
+  useCursorAppearance(preferences);
 
   return (
     <GameUiProvider fontBaseUrl={clientAsset('fonts/')} font={preferences.font}>

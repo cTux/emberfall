@@ -9,7 +9,7 @@ export const WindowTitleStyled = styled(Box)(({ theme }) => {
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingRight: theme.spacing(1),
-    cursor: 'move',
+    cursor: 'var(--cursor-grab, grab)',
     touchAction: 'none',
   };
 });
