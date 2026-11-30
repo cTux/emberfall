@@ -42,17 +42,26 @@ export function itemComparison(
   const equippedId = equippedItems(player)[slot];
   const equipped = GEAR_DEFINITIONS[equippedId ?? ''];
   const instance = player.equipmentItems?.[slot];
+  const previousItem = instance?.itemId === equippedId ? instance : undefined;
   const nextBase = improvedItemStats(gear.stats, item);
-  const previousBase = improvedItemStats(
-    equipped?.stats ?? {},
-    instance?.itemId === equippedId ? instance : undefined,
-  );
+  const previousBase = improvedItemStats(equipped?.stats ?? {}, previousItem);
   const rows: NonNullable<BackpackItemView['comparison']>['rows'] = [];
 
-  for (const [bonus, next, previous] of [
-    [false, nextBase, previousBase],
-    [true, itemBonuses(item), itemBonuses(instance?.itemId === equippedId ? instance : undefined)],
+  for (const [source, next, previous] of [
+    ['base', nextBase, previousBase],
+    [
+      'roll',
+      improvedItemStats(item.stats ?? {}, item),
+      improvedItemStats(previousItem?.stats ?? {}, previousItem),
+    ],
+    [
+      'enchant',
+      itemBonuses({ ...item, stats: undefined }),
+      previousItem ? itemBonuses({ ...previousItem, stats: undefined }) : {},
+    ],
   ] as const) {
+    const bonus = source !== 'base';
+
     for (const stat of new Set([...Object.keys(next), ...Object.keys(previous)])) {
       if (
         !bonus &&
@@ -80,6 +89,7 @@ export function itemComparison(
             : (metadata?.label ?? stat),
         value: `${number(value * scale)}${unit}`,
         delta: comparisonDelta(change, unit, change > 0),
+        ...(source === 'enchant' && next[stat] !== undefined ? { enchanted: true } : {}),
       });
     }
   }

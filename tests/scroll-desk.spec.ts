@@ -50,10 +50,13 @@ test('Iona’s scroll desk rerolls base stats for 50 gold and saves the existing
   await expect(reroll).toBeDisabled();
   await dialog.getByRole('button', { name: 'Choose item to reroll' }).click();
   await page.getByRole('menuitem', { name: /sword.*weapon.*2\/5 stars/i }).click();
-  await expect(dialog.getByRole('status')).toContainText('Enchant');
+  const selected = dialog.getByRole('region', { name: 'Selected item' });
+  await expect(selected.getByRole('button', { name: 'Power: +1 (enchanted)' })).toBeVisible();
+  await expect(reroll).toBeInViewport({ ratio: 1 });
 
   Object.assign(player, { x: station.x, y: station.y - COLLISION.feetOffset });
   await expect(reroll).toBeDisabled();
+  await expect(reroll).toBeInViewport({ ratio: 1 });
   expect(player.coins).toBe(70);
   Object.assign(player, { x: desk.x, y: desk.y - COLLISION.feetOffset });
   await expect(reroll).toBeEnabled();
@@ -64,7 +67,9 @@ test('Iona’s scroll desk rerolls base stats for 50 gold and saves the existing
   const roll = player.equipmentItems!.weapon;
   expect(roll).toEqual({ ...item, stats: expect.any(Object) });
   expect(Object.keys(roll.stats!)).toHaveLength(1);
-  await page.screenshot({ path: 'test-results/scroll-desk-reroll.png' });
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+  await page.screenshot({ path: 'test-results/scroll-desk-reroll.png', animations: 'disabled' });
 
   await page.reload();
   await expect(inventory).toBeVisible();

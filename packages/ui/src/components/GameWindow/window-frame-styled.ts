@@ -10,7 +10,7 @@ export const WindowFrameStyled = styled(Paper)(({ theme }) => {
       gridTemplateColumns: 'auto minmax(0, 1fr)',
       gridTemplateRows: 'minmax(0, 1fr)',
       width: 'min(100%, var(--window-width))',
-      maxHeight: 'min(480px, calc(100dvh - 32px))',
+      maxHeight: 'min(var(--window-max-height), calc(100dvh - 32px))',
       overflow: 'visible',
       border: 0,
       backgroundColor: 'transparent',

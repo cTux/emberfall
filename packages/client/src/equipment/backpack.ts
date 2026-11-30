@@ -22,6 +22,7 @@ const SECONDS_PER_MINUTE = 60;
 export function backpackViews(
   items: BackpackItem[],
   player: Pick<Player, 'autoTarget' | 'classId' | 'equipment' | 'equipmentItems'>,
+  compareWithEquipped = true,
 ) {
   return items.map((item) => {
     const definition = itemDefinition(item.itemId);
@@ -47,7 +48,7 @@ export function backpackViews(
       subtitle: gear
         ? `${GEAR_LABELS[gear.gearType]} · ${item.stars ?? 0}/5 stars`
         : capitalize(definition.kind),
-      comparison: itemComparison(item, player),
+      comparison: compareWithEquipped ? itemComparison(item, player) : undefined,
       primary: gear?.stats.armor
         ? { label: 'Armor', value: number(gear.stats.armor * itemStatMultiplier(item)) }
         : undefined,

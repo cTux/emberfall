@@ -8,6 +8,11 @@ The wardrobe opposite the village portal switches between warrior (default), ran
 
 ## CHAR-04 — Equipment (new runtime)
 
+The Enchanting station, Scroll desk and Smithing anvil use the inventory item
+tooltip layout for picker previews and keep it visible after selection. Current
+stats, rarity, stars and item location appear before the service action. Enchanted
+stats appear in cyan alongside the other stats, including in inventory tooltips.
+
 ### Mage scrolls and enchanting
 
 Iona the Mage sells Power scrolls for 20 gold each. A living character can
@@ -40,7 +45,7 @@ bonuses and enchantment. Stars apply to the new base rolls.
 ### Anvil improvements
 
 The Smithing anvil beside the Workshop opens with E or left click within the
-village interaction radius. Its item slot opens the same anchored square-icon
+village interaction radius. Choose item opens the anchored square-icon
 grid as action-bar ability selection. Choose any equipped or backpack gear,
 including another class's gear; consumables and resources are excluded. Stored
 gear must first be withdrawn. Selection shows the item, current stars, current

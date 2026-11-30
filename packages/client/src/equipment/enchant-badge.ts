@@ -10,5 +10,5 @@ export function enchantBadge(item?: BackpackItem) {
   const stat = item.enchant.stat as ItemStat;
   const [badge] = rolledBadges({ stats: { [stat]: statValue(stat, itemRarity(item)) } });
 
-  return { ...badge, label: `Enchant · ${badge.label}` };
+  return { ...badge, enchanted: true };
 }

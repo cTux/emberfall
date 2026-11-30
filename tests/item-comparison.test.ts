@@ -4,6 +4,30 @@ import { itemComparison } from '../packages/client/src/item-comparison.ts';
 
 const item = { id: 'new', itemId: 'loot-amulet', quantity: 1, stats: { expIncrease: 20 } };
 
+test('comparison keeps a rolled bonus and its matching enchanted bonus on distinct rows', () => {
+  const enchanted = {
+    ...item,
+    rarity: 'epic',
+    stars: 5,
+    stats: { power: 1.7 },
+    enchant: { stat: 'power', revision: 'enchant' },
+  };
+  const { rows } = itemComparison(enchanted, {
+    equipment: { amulet: item.itemId },
+    equipmentItems: { amulet: { ...enchanted, id: 'equipped', stars: 0, enchant: undefined } },
+  })!;
+
+  assert.deepEqual(
+    rows.filter((row) => {
+      return row.label === 'Power';
+    }),
+    [
+      { label: 'Power', value: '2.55', delta: { value: '+0.85', improved: true } },
+      { label: 'Power', value: '1.7', delta: { value: '+1.7', improved: true }, enchanted: true },
+    ],
+  );
+});
+
 test('weapon comparison uses only the active range and never exposes attack-speed rows', () => {
   const weapon = { id: 'staff', itemId: 'mage-staff', quantity: 1 };
 

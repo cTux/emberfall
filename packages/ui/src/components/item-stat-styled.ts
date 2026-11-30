@@ -22,6 +22,7 @@ export const ItemStatStyled = styled(ButtonBase)(({ theme }) => {
         lineHeight: 1.1,
       },
     },
+    '&[data-enchanted]': { color: theme.palette.enchant.main },
     '&:hover': { backgroundColor: theme.palette.action.hover },
     '&.Mui-focusVisible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 1 },
   };

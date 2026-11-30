@@ -127,7 +127,7 @@ priority. Other inventory hosts retain their existing actions.
 `EquipmentSlotView.drop` uses the same inventory drop contract for individual
 equipment slots. The host validates item compatibility and sends the equip action.
 
-Windows have a 400px content surface and a maximum height of 480px, clamped to the viewport with a 16px margin. Tabbed windows add an external vertical rail on the left (112px, or 80px on narrow screens, plus an 8px gap). The whole frame stays in the viewport when dragged or resized; content shrinks on narrow screens. Tabs scroll independently of content and use Up/Down, Home and End navigation. Settings uses a fixed 420px height across tabs. The compact, medium-weight title sits four pixels above content and stays visible while window content scrolls internally. Thin scrollbars, compact typography, switches and left-rounded brown framed tabs with a filled active state come from the shared theme. `Backpack.headerActions` accepts host-owned controls opposite the gold balance, such as the trader's Sell all button.
+Windows default to a 400px content surface and a maximum height of 480px, clamped to the viewport with a 16px margin. Equipment service windows use a 432px width and allow up to 600px of height for detailed items. Tabbed windows add an external vertical rail on the left (112px, or 80px on narrow screens, plus an 8px gap). The whole frame stays in the viewport when dragged or resized; content shrinks on narrow screens. Tabs scroll independently of content and use Up/Down, Home and End navigation. Settings uses a fixed 420px height across tabs. The compact, medium-weight title sits four pixels above content and stays visible while window content scrolls internally. Thin scrollbars, compact typography, switches and left-rounded brown framed tabs with a filled active state come from the shared theme. `Backpack.headerActions` accepts host-owned controls opposite the gold balance, such as the trader's Sell all button.
 
 | Component          | Responsibility and inputs                                                                                                                                                                                                                                                            |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -196,7 +196,9 @@ stackable items show Quantity and per-item pricing, including stacks of one.
 Unstackable gear omits Quantity in backpack, trade and storage tooltips.
 `GoldBalance` is shared with HUD/trader.
 The host supplies optional `equipRestriction` text for incompatible gear; the
-shared tooltip shows it in red. Omit `useAction` when equipping is unavailable,
+shared tooltip shows it in red. An enchanted bonus appears in cyan with its
+ordinary stat name. An inline `ItemTooltip` can hide its price and action footer
+and show the equipment location in its header. Omit `useAction` when equipping is unavailable,
 while explicit trade/storage action hints remain. `Backpack/RestrictedGear`
 demonstrates the warning without importing gameplay rules.
 
