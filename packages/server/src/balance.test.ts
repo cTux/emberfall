@@ -49,7 +49,6 @@ test('failed item chance skips count rolls; successful normal chance can still y
   for (const [type, boundary] of [
     [EnemyType.Normal, 0.04],
     [EnemyType.Elite, 0.15],
-    [EnemyType.Boss, 0.5],
   ] as const) {
     const rolls = [0.5, boundary];
     const random = t.mock.method(randomSource, 'next', () => {
@@ -81,11 +80,10 @@ test('failed item chance skips count rolls; successful normal chance can still y
   );
 });
 
-test('a successful 350 percent boss roll drops four independent items once and respects the shared cap', (t) => {
+test('a 350 percent boss count roll drops four independent items once and respects the shared cap', (t) => {
   for (const existing of [0, 512]) {
     const rolls = [
       0.5,
-      0.49,
       250.1 / 401,
       0.49,
       0.1,

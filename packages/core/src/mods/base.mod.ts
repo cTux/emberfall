@@ -251,7 +251,8 @@ export const baseMod: GameMod = {
     r.enemyTypes.register({
       id: 'boss',
       multiplier: 10,
-      dropChance: 50,
+      // Every boss kill rolls for at least one item.
+      dropChance: 100,
       dropCount: { min: 100, max: 500 },
     });
 

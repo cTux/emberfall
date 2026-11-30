@@ -105,11 +105,11 @@ Rarity factors multiply the probability intervals for Legendary, Epic, Rare and 
 
 Enemy type controls a separate equipment gate and count roll:
 
-| Enemy type | Equipment gate | Count after the gate succeeds                                       |
-| ---------- | -------------- | ------------------------------------------------------------------- |
-| Normal     | 4%             | 1% chance of one item, otherwise zero                               |
-| Elite      | 15%            | Roll an integer from 50% to 150%, then convert it to an item count  |
-| Boss       | 50%            | Roll an integer from 100% to 500%, then convert it to an item count |
+| Enemy type | Equipment gate | Count after the gate succeeds                                      |
+| ---------- | -------------- | ------------------------------------------------------------------ |
+| Normal     | 4%             | 1% chance of one item, otherwise zero                              |
+| Elite      | 15%            | Roll an integer from 50% to 150%, then convert it to an item count |
+| Boss       | 100%           | Roll an integer from 100% to 500%, yielding one to five items      |
 
 Each full 100% guarantees one item; the remainder rolls for another. For example, 350% means three guaranteed items plus a 50% chance of a fourth. The gate passing does not always guarantee an item. Dimension and difficulty rarity factors change quality, not these gate/count rules, gold or base XP.
 
