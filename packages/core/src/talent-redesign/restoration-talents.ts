@@ -15,7 +15,10 @@ export const restorationTalents = {
     {
       name: 'Mending Seed',
       kind: 'ability',
-      ranks: ['Heals one injured target for 12% of its Maximum Health', '18%'],
+      ranks: [
+        'Heals one injured target for 8% of its Maximum Health + 1.5× your current Power',
+        '12% of its Maximum Health + 2× your current Power',
+      ],
     },
     {
       name: 'Vital Canopy',

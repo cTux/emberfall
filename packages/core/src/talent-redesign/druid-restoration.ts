@@ -8,7 +8,9 @@ import type { Player } from '@emberfall/core/contracts';
 
 // Two rank values start at the reviewed playtest baseline for each named effect.
 const RANK = {
-  seedHealing: [0.12, 0.18],
+  // On 100 Max HP at 3 Power, the hybrid heals 12.5 and 18 HP, close to the original 12 and 18.
+  seedHealthFraction: [0.08, 0.12],
+  seedPowerMultiplier: [1.5, 2],
   renewalHealing: [0.03, 0.04],
   groveHealing: [0.04, 0.06],
   buddingLife: [0.1, 0.2],
@@ -56,7 +58,12 @@ export const druidRestoration: ReadonlyMap<string, (cast: CombatCast) => void> =
 
       const low = target.hitpoints / target.maxHitpoints < RESTORATION.lowHealth;
       const budding = low ? cast.learned('Budding Life', RANK.buddingLife, 0) : 0;
-      const wanted = target.maxHitpoints * cast.at(RANK.seedHealing) * (1 + budding);
+      const baseHealing = Math.max(
+        0,
+        target.maxHitpoints * cast.at(RANK.seedHealthFraction) +
+          cast.stats.power * cast.at(RANK.seedPowerMultiplier),
+      );
+      const wanted = baseHealing * (1 + budding);
       const applied = Math.min(wanted, target.maxHitpoints - target.hitpoints);
       applyHealing(target, wanted, cast.player, cast.now);
       const overflow = cast.learned('Overflow', RANK.overflowConversion, 0);
