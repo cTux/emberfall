@@ -1,5 +1,5 @@
 import type { Game } from './game.ts';
-import type { SceneState, Player, Enemy, PlayerShot } from '@emberfall/core/contracts';
+import type { SceneState, Player } from '@emberfall/core/contracts';
 import { game } from '../game.ts';
 import { effectiveAbility, nearestSpellTarget, projectileAngle } from './ability.ts';
 import { appendSceneEntities } from '@emberfall/core/contracts';
@@ -33,44 +33,48 @@ export function fireClassAttack(
   const aim = { x: player.aimX ?? player.x, y: player.aimY ?? player.y };
   const target = manual ? undefined : nearestSpellTarget(player, scene.enemies, range);
   scene.playerShots ??= [];
-  const shotTargets: (Enemy | undefined)[] = manual ? [undefined] : target ? [target] : [];
 
-  for (const target of shotTargets) {
-    const destination = target ?? aim;
-    const aimAngle = Math.atan2(
-      wrappedDelta(destination.y, player.y, FOREST.height),
-      wrappedDelta(destination.x, player.x, FOREST.width),
-    );
-    const attack = effectiveAbility(
-      player,
-      context.registries.abilities.require(
-        abilityId ?? context.registries.classes.require(player.classId ?? 'ranger').attack,
-      ),
-      context,
-    );
-    const ailment = context.registries.classes.require(player.classId ?? 'ranger').ailment;
-    const defaultAilment =
-      attack.kind === 'arrow' ? 'poison' : attack.kind === 'fireball' ? 'burn' : 'roots';
-    const count = attack.kind === 'slash' ? 0 : attack.count;
-
-    for (let index = 0; index < count; index++) {
-      appendSceneEntities(scene, 'playerShots', {
-        id: ++scene.sequence,
-        ownerId: player.id,
-        castAt: player.attackAt ?? now,
-        castId: player.attackId,
-        kind: attack.kind as PlayerShot['kind'],
-        ...(attack.id === attack.kind ? {} : { abilityId: attack.id }),
-        ...(ailment === defaultAilment ? {} : { ailment }),
-        x: player.x,
-        y: player.y,
-        angle: projectileAngle(aimAngle, index, count, attack.spreadRadians),
-        remaining: range,
-        hitIds: [],
-        targetId: target?.id,
-        targetX: destination.x,
-        targetY: destination.y,
-      });
-    }
+  if (!manual && !target) {
+    return;
   }
+
+  const destination = target ?? aim;
+  const aimAngle = Math.atan2(
+    wrappedDelta(destination.y, player.y, FOREST.height),
+    wrappedDelta(destination.x, player.x, FOREST.width),
+  );
+  const classDefinition = context.registries.classes.require(player.classId ?? 'ranger');
+  const attack =
+    selected ??
+    effectiveAbility(player, context.registries.abilities.require(classDefinition.attack), context);
+
+  if (attack.kind === 'slash') {
+    return;
+  }
+
+  const ailment = classDefinition.ailment;
+  const defaultAilment =
+    attack.kind === 'arrow' ? 'poison' : attack.kind === 'fireball' ? 'burn' : 'roots';
+
+  for (let index = 0; index < attack.count; index++) {
+    appendSceneEntities(scene, 'playerShots', {
+      id: ++scene.sequence,
+      ownerId: player.id,
+      castAt: player.attackAt ?? now,
+      castId: player.attackId,
+      kind: attack.kind,
+      ...(attack.id === attack.kind ? {} : { abilityId: attack.id }),
+      ...(ailment === defaultAilment ? {} : { ailment }),
+      x: player.x,
+      y: player.y,
+      angle: projectileAngle(aimAngle, index, attack.count, attack.spreadRadians),
+      remaining: range,
+      hitIds: [],
+      targetId: target?.id,
+      targetX: destination.x,
+      targetY: destination.y,
+    });
+  }
+
+  return aimAngle;
 }

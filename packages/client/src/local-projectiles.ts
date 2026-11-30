@@ -114,6 +114,18 @@ export class LocalProjectiles {
           }
 
           matched.add(serverShot.id);
+
+          // A first confirmation can change the aim point or put the caster across it.
+          if (
+            shot.confirmedId === undefined &&
+            (shot.targetId !== serverShot.targetId ||
+              shot.targetX !== serverShot.targetX ||
+              shot.targetY !== serverShot.targetY ||
+              Math.cos(shot.angle - serverShot.angle) <= 0)
+          ) {
+            Object.assign(shot, adopt(serverShot));
+          }
+
           shot.id = serverShot.id;
           shot.confirmedId = serverShot.id;
 
@@ -125,8 +137,7 @@ export class LocalProjectiles {
           shot.targetId = serverShot.targetId;
           shot.targetX = serverShot.targetX;
           shot.targetY = serverShot.targetY;
-          // A ballistic visual keeps its launch heading. Re-aiming it from a
-          // newer server origin creates a visible kink in the flight path.
+          // Small origin corrections keep the ballistic visual on its original flight path.
         }
 
         // Buffered enemies are behind the local shot's clock. They must not

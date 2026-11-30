@@ -10,7 +10,7 @@ const ENEMY_PRIORITY = { boss: 0, elite: 1, normal: 2 } as const;
 export function attackTarget(
   origin: { x: number; y: number },
   enemies: Enemy[],
-  range: number,
+  range: number | ((enemy: Enemy) => boolean),
   tactics: Tactics = DEFAULT_TACTICS,
   lockedId?: number,
 ) {
@@ -28,7 +28,10 @@ export function attackTarget(
   };
 
   for (const enemy of enemies) {
-    if (enemy.hitpoints <= 0 || forestDistance(origin, enemy) > range) {
+    if (
+      enemy.hitpoints <= 0 ||
+      (typeof range === 'number' ? forestDistance(origin, enemy) > range : !range(enemy))
+    ) {
       continue;
     }
 

@@ -10,6 +10,18 @@ import assert from 'node:assert/strict';
 
 import type { SceneState } from '@emberfall/core/contracts';
 import { hero } from './snapshots.fixture.ts';
+import { arena } from './tactics.fixture.ts';
+
+test('warrior immediately aims and hits upward when the only target is within blade reach', () => {
+  const player = { ...hero, scene: 'forest' as const, x: 2400, y: 1280, attackAngle: Math.PI };
+  const dummy = { id: 1, x: player.x, y: player.y - 80, hitpoints: 100, angle: 0 };
+  const scene = arena([dummy]);
+
+  stepCombat(scene, [player], 10000, 0);
+
+  assert.equal(player.attackAngle, -Math.PI / 2);
+  assert.equal(dummy.hitpoints, 95);
+});
 
 // These geometry assertions cover ordinary hits; critical outcomes have dedicated tests.
 beforeEach((t) => {
@@ -96,7 +108,7 @@ test('every enemy overlapping during a swing is hit once, including late entrant
   );
   scene.enemies[2].x = 2380;
   stepCombat(scene, [player], 10100, 0.1);
-  assert(player.attackAngle! > Math.PI / 2 && player.attackAngle! < Math.PI);
+  assert.equal(player.attackAngle, Math.PI);
   assert.deepEqual(
     scene.enemies.map((e) => {
       return e.hitpoints;

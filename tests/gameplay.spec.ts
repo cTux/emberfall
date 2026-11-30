@@ -3,6 +3,39 @@ import { Rarity, TRAINING_ZONES, starterEquipment } from '../packages/core/src/i
 
 import './gameplay-classes.cases.ts';
 import './gameplay-forest.cases.ts';
+
+test('warrior auto-target turns an active slash upward toward the training dummy', async ({
+  page,
+  game,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((world) => {
+    return world.players.size;
+  })!;
+  const player = [...world.players.values()][0];
+  const training = world.training!;
+  const dummy = training.enemies[0];
+  player.classId = 'warrior';
+  player.equipment = starterEquipment('warrior');
+  player.attackAngle = Math.PI;
+  player.attackAt = undefined;
+  player.x = dummy.x;
+  player.y = dummy.y + 80;
+
+  await expect
+    .poll(() => {
+      return training.damage.some((hit) => {
+        return hit.target === `enemy:${dummy.id}`;
+      });
+    })
+    .toBe(true);
+  expect(player.attackTargetId).toBe(dummy.id);
+  expect(player.attackAngle).toBe(-Math.PI / 2);
+  await page.screenshot({ path: 'test-results/warrior-upward-training-slash.png' });
+});
+
 test('mage Range gear extends auto-cast reach and grows the explosion in training', async ({
   page,
   game,

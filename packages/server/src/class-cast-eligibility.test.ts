@@ -6,10 +6,41 @@ import {
   FOREST,
   clientMessage,
   fireClassAttack,
+  requestPlayerCast,
+  tickPlayerCombat,
   tickPlayerShots,
 } from '@emberfall/core';
 import type { Player } from '@emberfall/core/contracts';
 import { hero, enemy, scene } from './classes.fixture.ts';
+
+test('a buffered ranged cast faces its launch direction even after the cursor moves', () => {
+  const player: Player = { ...hero(), classId: 'mage', attackAt: 10000, attackAngle: Math.PI };
+  const arena = scene();
+  assert(
+    requestPlayerCast(
+      arena,
+      player,
+      {
+        type: 'cast',
+        id: 1,
+        epoch: arena.id,
+        classId: 'mage',
+        autoTarget: false,
+        aimX: player.x,
+        aimY: player.y - 100,
+      },
+      10990,
+    ),
+  );
+  player.aimX = player.x - 100;
+  player.aimY = player.y;
+
+  tickPlayerCombat(arena, [player], 11000, 0);
+  assert.equal(arena.playerShots!.length, 2);
+  assert.equal(player.attackAngle, -Math.PI / 2);
+  tickPlayerCombat(arena, [player], 11050, 0.05);
+  assert.equal(player.attackAngle, -Math.PI / 2);
+});
 
 // Base-damage scenarios exclude random criticals; equipment-damage.test.ts covers their boundaries.
 beforeEach((t) => {

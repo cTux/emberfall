@@ -2,13 +2,14 @@ import type { DrawingContext } from './rendering/drawing-context';
 import type { Player } from '@emberfall/core/contracts';
 import { characterStats, defaultSpellRange, PLAYER_ATTACK_DURATION } from '@emberfall/core';
 
-// Retain the approved warrior slash arc and ten fading motes; values control presentation, never hit detection.
+// A 30-degree sweep keeps the aim within the trail from the first active frame.
 const SLASH_ART = {
   bloom: 10,
   alphaFalloff: 0.7,
   stroke: 9,
   radiusInset: 5,
-  startAngle: -0.65,
+  sweep: Math.PI / 6,
+  trailHalfAngle: 0.325,
   particles: 10,
   fadeDivisor: 14,
   startX: 30,
@@ -53,7 +54,7 @@ export function drawPlayerAttack(
     }
 
     const progress = age / PLAYER_ATTACK_DURATION,
-      angle = (p.attackAngle ?? 0) - Math.PI / 2 + progress * Math.PI;
+      angle = (p.attackAngle ?? 0) + progress * SLASH_ART.sweep - SLASH_ART.sweep / 2;
     ctx.save();
     ctx.globalAlpha = opacity;
     ctx.translate(x, y);
@@ -67,7 +68,13 @@ export function drawPlayerAttack(
     ctx.strokeStyle = `rgba(195,237,255,${1 - progress * SLASH_ART.alphaFalloff})`;
     ctx.lineWidth = SLASH_ART.stroke;
     ctx.beginPath();
-    ctx.arc(0, 0, Math.max(0, attackRange - SLASH_ART.radiusInset), SLASH_ART.startAngle, 0);
+    ctx.arc(
+      0,
+      0,
+      Math.max(0, attackRange - SLASH_ART.radiusInset),
+      -SLASH_ART.trailHalfAngle,
+      SLASH_ART.trailHalfAngle,
+    );
     ctx.stroke();
     ctx.fillStyle = '#a8ffce';
 
