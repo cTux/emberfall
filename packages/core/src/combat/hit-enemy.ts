@@ -30,6 +30,8 @@ import { redesignAilmentEffect } from '../talent-redesign/redesign-ailment-effec
 type Game = ReturnType<typeof createGame>;
 // Secondary spell damage needs fractional tuning to distinguish early Imp and explosion ranks.
 const fractionalSources = new Set(['Imp', 'Unstable Magic']);
+// Place the personal marker clear of the return portal and within pickup attraction range.
+const PERSONAL_BOSS_LOOT_OFFSET = 48;
 
 export function hitEnemy(
   scene: SceneState,
@@ -143,8 +145,10 @@ export function hitEnemy(
     owner.experience += 1 + partyTalentBuffs.value(owner, 'experience', now, scene);
   }
 
+  const rewards = rewardPlayers.get(scene);
+  const fallbackPlayers = owner ? [owner] : [];
   const members = new Map(
-    (rewardPlayers.get(scene) ?? (owner ? [owner] : []))
+    (rewards?.party ?? fallbackPlayers)
       .filter((player) => {
         return player.id === owner?.id || (owner?.partyId && player.partyId === owner.partyId);
       })
@@ -200,30 +204,53 @@ export function hitEnemy(
   const type = enemy.kind ?? EnemyType.Normal;
 
   if (shouldDropItem(type, context.random)) {
-    const count = itemDropCount(type, context.random);
-
-    for (let i = 0; i < count; i++) {
-      const item = context.rules.rollItem(
-        LOOT_ITEM_IDS[Math.floor(context.random() * LOOT_ITEM_IDS.length)],
-        context.random,
-        dimensionDefinition(scene.dimension, context).rarityMultiplier *
-          zoneRarityMultiplier[scene.type] *
-          difficultyRarityMultiplier[scene.difficulty],
-      );
-      appendSceneEntities(scene, 'drops', {
-        id: ++scene.sequence,
-        kind: 'item',
-        itemId: item.itemId,
-        rarity: item.rarity,
-        stats: item.stats,
-        x: wrap(enemy.x - COMBAT_TUNING.lootOffset, FOREST.width),
-        y: enemy.y,
-        at: now,
-      });
+    if (type === EnemyType.Boss) {
+      for (const player of rewards?.scene ?? fallbackPlayers) {
+        if (player.scene === 'forest') {
+          dropEquipment(scene, player, type, now, context, player.id);
+        }
+      }
+    } else {
+      dropEquipment(scene, enemy, type, now, context);
     }
   }
 
   if (scene.drops.length > PICKUP_RULES.capacity) {
     scene.drops = scene.drops.slice(-PICKUP_RULES.capacity);
+  }
+}
+
+function dropEquipment(
+  scene: SceneState,
+  origin: Pick<Enemy, 'x' | 'y'>,
+  type: EnemyType,
+  now: number,
+  context: Game,
+  recipientId?: string,
+) {
+  const count = itemDropCount(type, context.random);
+  const offset = recipientId === undefined ? -COMBAT_TUNING.lootOffset : PERSONAL_BOSS_LOOT_OFFSET;
+  const multiplier =
+    dimensionDefinition(scene.dimension, context).rarityMultiplier *
+    zoneRarityMultiplier[scene.type] *
+    difficultyRarityMultiplier[scene.difficulty];
+
+  for (let i = 0; i < count; i++) {
+    const item = context.rules.rollItem(
+      LOOT_ITEM_IDS[Math.floor(context.random() * LOOT_ITEM_IDS.length)],
+      context.random,
+      multiplier,
+    );
+    appendSceneEntities(scene, 'drops', {
+      id: ++scene.sequence,
+      kind: 'item',
+      recipientId,
+      itemId: item.itemId,
+      rarity: item.rarity,
+      stats: item.stats,
+      x: wrap(origin.x + offset, FOREST.width),
+      y: origin.y,
+      at: now,
+    });
   }
 }

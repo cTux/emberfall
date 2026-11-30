@@ -1,7 +1,7 @@
 import type { SceneState } from '@emberfall/core/contracts';
 import type { Scene } from './scenes.ts';
 
-export function sceneState(scene?: Scene): SceneState | undefined {
+export function sceneState(scene?: Scene, viewerId?: string): SceneState | undefined {
   if (!scene) {
     return undefined;
   }
@@ -48,7 +48,9 @@ export function sceneState(scene?: Scene): SceneState | undefined {
     spawnCount,
     spawns,
     projectiles,
-    drops,
+    drops: drops?.filter(({ recipientId }) => {
+      return recipientId === undefined || recipientId === viewerId;
+    }),
     playerShots,
     explosions,
     pausedAt,
