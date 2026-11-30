@@ -50,10 +50,9 @@ test('Additional Attack still applies to weapon hits without multiplying named c
   assert.equal(scene.damage.length, 3);
 });
 
-test('Range and Area of Effect gear still affect the Arcane Orb', () => {
+test('one Range roll increases both reach and blast radius of Prismatic Orb', () => {
   const attacker = hero('mage');
   equip(attacker, 'weapon', 'mage-staff', ItemStat.Range);
-  equip(attacker, 'amulet', 'loot-amulet', ItemStat.AreaOfEffect);
   const node = talentNodeId('mage', 1, 1);
   learnTalent(attacker, node);
   equipTalent(attacker, 0, node);

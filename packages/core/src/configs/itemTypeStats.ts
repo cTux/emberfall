@@ -9,21 +9,21 @@ const offensive = [
 ];
 const reward = [ItemStat.GoldIncrease, ItemStat.ExpIncrease];
 const regular: Record<string, ItemStat[]> = {
-  sword: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
+  sword: [...offensive, ItemStat.Range],
   bow: [...offensive, ItemStat.Range],
-  fireStaff: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
-  natureStaff: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
+  fireStaff: [...offensive, ItemStat.Range],
+  natureStaff: [...offensive, ItemStat.Range],
   shield: [
     ItemStat.Armor,
     ItemStat.MaximumHealth,
     ItemStat.Power,
     ItemStat.AttackSpeed,
     ItemStat.DotSpeed,
-    ItemStat.AreaOfEffect,
+    ItemStat.Range,
   ],
   quiver: [...offensive, ItemStat.Range],
-  orb: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
-  natureFocus: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
+  orb: [...offensive, ItemStat.Range],
+  natureFocus: [...offensive, ItemStat.Range],
   gloves: [
     ItemStat.Armor,
     ItemStat.MaximumHealth,
@@ -42,7 +42,7 @@ const regular: Record<string, ItemStat[]> = {
   bodyArmor: [ItemStat.Armor, ItemStat.MaximumHealth],
   leggings: [ItemStat.Armor, ItemStat.MaximumHealth, ItemStat.MovementSpeed],
   boots: [ItemStat.Armor, ItemStat.MaximumHealth, ItemStat.MovementSpeed, ItemStat.Range],
-  amulet: [ItemStat.Power, ItemStat.MaximumHealth, ItemStat.CriticalDamage, ItemStat.AreaOfEffect],
+  amulet: [ItemStat.Power, ItemStat.MaximumHealth, ItemStat.CriticalDamage, ItemStat.Range],
   ring: [...offensive, ItemStat.Armor],
 };
 export const itemTypeStats: Readonly<Record<string, readonly ItemStat[]>> = Object.freeze(

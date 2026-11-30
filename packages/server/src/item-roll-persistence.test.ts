@@ -17,10 +17,57 @@ import {
   sellAll,
   talentCooldownMs,
   improveItem,
+  freshStorages,
+  merchantSchema,
+  itemPrice,
 } from '@emberfall/core';
 
 import { CharacterStore, decodeProgress } from './characters.ts';
 import { hero, instance, equip } from './item-rolls.fixture.ts';
+
+test('legacy AoE gear consolidates into Range across character and merchant saves', () => {
+  const player = hero();
+  const sword = {
+    ...instance('warrior-sword', ItemStat.Range, Rarity.Rare),
+    stats: { range: 14, areaOfEffect: 14 },
+    enchant: { stat: 'areaOfEffect', revision: crypto.randomUUID() },
+  };
+  const shield = {
+    ...instance('loot-shield', ItemStat.Range, Rarity.Common),
+    stats: { areaOfEffect: 10 },
+  };
+  player.equipmentItems = { weapon: sword };
+  player.backpack = [shield];
+  player.storages = freshStorages();
+  const stored = { ...shield, id: crypto.randomUUID() };
+  player.storages[0].items = [stored];
+
+  const { progress } = decodeProgress(JSON.stringify(player));
+  const convertedSword = {
+    ...sword,
+    stats: { range: 28 },
+    enchant: { ...sword.enchant, stat: 'range' },
+  };
+  const convertedShield = { ...shield, stats: { range: 10 } };
+  assert.deepEqual(progress.equipmentItems!.weapon, convertedSword);
+  assert.deepEqual(progress.backpack, [convertedShield]);
+  assert.deepEqual(progress.storages[0].items, [{ ...convertedShield, id: stored.id }]);
+  assert.deepEqual(decodeProgress(JSON.stringify(progress)).progress, progress);
+  assert.equal(characterStats({ ...player, ...progress }).bonuses.range, 42);
+
+  const merchant = freshMerchant();
+  merchant.craftsman.backpack = [sword];
+  merchant.craftsman.buyback = [shield];
+  const convertedMerchant = merchantSchema.parse(merchant);
+  assert.deepEqual(convertedMerchant.craftsman.backpack, [convertedSword]);
+  assert.deepEqual(convertedMerchant.craftsman.buyback, [convertedShield]);
+  assert.equal(
+    itemPrice(convertedSword),
+    itemPrice({ ...sword, stats: { range: 14, power: 1.4 } }),
+  );
+  sword.stats.areaOfEffect = 15;
+  assert(!merchantSchema.safeParse(merchant).success);
+});
 
 test('exact rolls survive equip replacement, storage, sale, buyback, class switches and SQLite restart', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'emberfall-rolls-'));
