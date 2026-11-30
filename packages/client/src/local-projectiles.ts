@@ -114,6 +114,11 @@ export class LocalProjectiles {
           }
 
           matched.add(serverShot.id);
+
+          if (shot.confirmedId === undefined && shot.targetId !== serverShot.targetId) {
+            Object.assign(shot, adopt(serverShot));
+          }
+
           shot.id = serverShot.id;
           shot.confirmedId = serverShot.id;
 

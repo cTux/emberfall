@@ -52,11 +52,22 @@ test('server target corrections and rejected casts do not replay an old launch',
   const reply = structuredClone(source);
   reply.serverNow = 10100;
   reply.players[0].attackAt = 10100;
-  reply.scene!.enemies = [{ ...reply.scene!.enemies[0], id: 3 }];
-  fireClassAttack(reply.scene!, reply.players[0]);
-  const corrected = frame(movement, reply, 150).scene.playerShots!;
+  const player = reply.players[0];
+  reply.scene!.enemies = [{ ...reply.scene!.enemies[0], id: 3, x: player.x, y: player.y - 100 }];
+  reply.players[0].attackAngle = fireClassAttack(reply.scene!, reply.players[0]);
+  const result = frame(movement, reply, 150);
+  const corrected = result.scene.playerShots!;
   assert.equal(corrected.length, 2);
   assert.equal(corrected[0].targetId, 3);
+  assert.equal(result.player.attackAngle, -Math.PI / 2);
+  assert.deepEqual(
+    corrected.map((shot) => {
+      return shot.angle;
+    }),
+    reply.scene!.playerShots!.map((shot) => {
+      return shot.angle;
+    }),
+  );
   const rejected = structuredClone(reply);
   rejected.scene!.playerShots = [];
   rejected.serverNow = 10150;

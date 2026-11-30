@@ -1,10 +1,11 @@
 import type { Game } from './game.ts';
 import { playerAimAngle } from './player-aim-angle.ts';
+import { playerAttackTarget } from './player-attack-target.ts';
 import { castInputs } from './cast-inputs.ts';
 import type { SceneState, Player } from '@emberfall/core/contracts';
 import { game } from '../game.ts';
 import { tickTalentEffects } from '../talent-effects.ts';
-import { nearestSpellTarget, fireClassAttack, tickPlayerShots } from '../class-combat.ts';
+import { fireClassAttack, tickPlayerShots } from '../class-combat.ts';
 import { inTrainingZone } from '../world.ts';
 import { smoothAttackAngle } from './aim.ts';
 import { swordHits, slash } from './melee.ts';
@@ -22,10 +23,11 @@ export function tickPlayerCombat(
 
   for (const player of alive) {
     const stats = context.rules.characterStats(player, now);
-    player.attackTargetId =
+    const target =
       player.autoTarget === false
         ? undefined
-        : nearestSpellTarget(player, scene.enemies, stats.range)?.id;
+        : playerAttackTarget(player, scene.enemies, stats.range, context);
+    player.attackTargetId = target?.id;
     const ability = context.registries.abilities.require(
       context.registries.classes.require(player.classId ?? 'warrior').attack,
     );
@@ -39,19 +41,11 @@ export function tickPlayerCombat(
       continue;
     }
 
-    player.attackAngle = smoothAttackAngle(
-      player.attackAngle,
-      playerAimAngle(player, scene.enemies, context),
-      dt,
-      ability.aimSmoothingSeconds,
-    );
     const attacking = player.autoAttack !== false;
 
     if (
       attacking &&
-      (ability.kind === 'slash' ||
-        player.autoTarget === false ||
-        nearestSpellTarget(player, scene.enemies, stats.range)) &&
+      (ability.kind === 'slash' || player.autoTarget === false || target) &&
       (player.attackAt === undefined || now - player.attackAt >= stats.attackIntervalMs)
     ) {
       player.attackAt =
@@ -61,13 +55,15 @@ export function tickPlayerCombat(
       player.attackId = undefined;
     }
 
-    if (player.attackAt === undefined) {
-      continue;
-    }
+    const age = player.attackAt === undefined ? Infinity : now - player.attackAt;
 
-    const age = now - player.attackAt;
-
-    if (age < 0 || age >= ability.durationMs) {
+    if (player.attackAt === undefined || age < 0 || age >= ability.durationMs) {
+      player.attackAngle = smoothAttackAngle(
+        player.attackAngle,
+        playerAimAngle(player, scene.enemies, context),
+        dt,
+        ability.aimSmoothingSeconds,
+      );
       continue;
     }
 
@@ -82,7 +78,7 @@ export function tickPlayerCombat(
     if (ability.kind !== 'slash') {
       if (freshSwing) {
         const request = castInputs.get(player);
-        fireClassAttack(
+        const angle = fireClassAttack(
           scene,
           request && request.id === player.attackId
             ? {
@@ -95,12 +91,14 @@ export function tickPlayerCombat(
           now,
           context,
         );
+        player.attackAngle = angle ?? player.attackAngle;
         castInputs.delete(player);
       }
 
       continue;
     }
 
+    player.attackAngle = playerAimAngle(player, scene.enemies, context);
     slash(scene, player, player, now, context);
 
     if (!scene.training) {

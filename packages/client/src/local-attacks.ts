@@ -92,17 +92,9 @@ export class LocalAttacks {
       return false;
     }
 
-    // Aim follows the selected control mode independently of the cast cooldown.
     const ability = game.registries.abilities.require(
       game.registries.classes.require(player.classId ?? 'warrior').attack,
     );
-    this.attackAngle = smoothAttackAngle(
-      this.attackAngle,
-      playerAimAngle({ ...player, attackAngle: this.attackAngle }, scene.enemies),
-      this.aimAt === undefined ? 0 : (now - this.aimAt) / MILLISECONDS_PER_SECOND,
-      ability.aimSmoothingSeconds,
-    );
-    this.aimAt = now;
     const serverNow = (this.frame.world.serverNow ?? 0) + now - this.frame.receivedAt;
     let started = false;
 
@@ -168,6 +160,31 @@ export class LocalAttacks {
     }
 
     const cycle = this.attackAt;
+    const age = serverNow - cycle;
+    const active = age >= 0 && age < ability.durationMs;
+    const aim = playerAimAngle({ ...player, attackAngle: this.attackAngle }, scene.enemies);
+    const confirmed = this.frame.player;
+
+    if (!active) {
+      this.attackAngle = smoothAttackAngle(
+        this.attackAngle,
+        aim,
+        this.aimAt === undefined ? 0 : (now - this.aimAt) / MILLISECONDS_PER_SECOND,
+        ability.aimSmoothingSeconds,
+      );
+    } else if (ability.kind === 'slash') {
+      this.attackAngle = aim;
+    } else if (
+      confirmed.attackAt === cycle &&
+      (this.frame.world.serverNow ?? 0) >= cycle &&
+      confirmed.attackAngle !== undefined
+    ) {
+      this.attackAngle = confirmed.attackAngle;
+    } else if (started || this.attackAngle === undefined) {
+      this.attackAngle = aim;
+    }
+
+    this.aimAt = now;
     player.attackId = this.attackId;
     player.attackAt =
       this.attackId !== undefined && this.casts.has(this.attackId)

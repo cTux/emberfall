@@ -203,7 +203,7 @@ test('diagonal facing keeps its current axis despite floating-point noise and fo
   assert.equal(movementFacing(0, 0, 3), 3);
 });
 
-test('attack aim follows a new nearest target before the next swing and uses server swing phase', async () => {
+test('a swing retargets immediately and uses the server swing phase', async () => {
   const initial = world({ ...hero, scene: 'forest', x: 2400, y: 1280, attackAt: 9900 });
   initial.scene = {
     id: 'aim',
@@ -220,7 +220,7 @@ test('attack aim follows a new nearest target before the next swing and uses ser
   assert.equal(player.attackAt, -100, 'render the server swing age, not a fresh local swing');
   initial.scene.enemies[1].x = 2380;
   assert.equal(movement.animateAttack(player, initial, 16), false);
-  assert(player.attackAngle > 0 && player.attackAngle < Math.PI);
+  assert.equal(player.attackAngle, Math.PI);
   assert.equal(player.attackAt, -100);
 });
 
