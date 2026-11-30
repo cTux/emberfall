@@ -135,6 +135,7 @@ export class VillageScene {
           ...p,
           ...project(p.x, p.y),
           bear: p.bear ? { ...p.bear, ...project(p.bear.x, p.bear.y) } : undefined,
+          imp: p.imp ? { ...p.imp, ...project(p.imp.x, p.imp.y) } : undefined,
         };
       });
 

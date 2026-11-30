@@ -49,18 +49,20 @@ export function forestLayers(
       };
     }),
     ...players.flatMap((p) => {
-      return p.bear
-        ? [
-            {
-              y: near(p.bear.x, p.bear.y).y + LAYER_ANCHOR.companion,
-              tree: null,
-              actor: null,
-              bear: p.bear,
-              critter: null,
-              portal: null,
-            },
-          ]
-        : [];
+      return [p.bear, p.imp].flatMap((body) => {
+        return body
+          ? [
+              {
+                y: near(body.x, body.y).y + LAYER_ANCHOR.companion,
+                tree: null,
+                actor: null,
+                bear: body,
+                critter: null,
+                portal: null,
+              },
+            ]
+          : [];
+      });
     }),
     ...critters.map((critter) => {
       return {
