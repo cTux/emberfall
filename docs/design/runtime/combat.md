@@ -63,6 +63,8 @@ bounded five-second histories. Talent heal callers pass the caster and simulatio
 timestamp; consumables credit their user. Enemy combat records character HP lost
 after mitigation and lethal caps. `tickTraining` refreshes both rates for every
 connected player and discards mismatched class totals, including forest players.
+Server scene entry and return to the village call `resetCombatMeters` to clear
+the transitioning player's totals, breakdowns and rolling samples.
 The optional `healingMeter` and `receivedMeter` contracts use the same temporary
 player projection and stay outside saved progress. The client's Material UI menu
 selects party totals; only Damage done retains ability breakdowns. Its button

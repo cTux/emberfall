@@ -27,6 +27,7 @@ export { difficultyMultiplier } from './utils/difficultyMultiplier.ts';
 export { enemyAttributes } from './utils/enemyAttributes.ts';
 export * from './class-combat.ts';
 export { recordCombatTotal } from './combat/meters.ts';
+export { resetCombatMeters } from './combat/reset-combat-meters.ts';
 export * from './enemies.ts';
 export * from './simulation.ts';
 export * from './training.ts';
