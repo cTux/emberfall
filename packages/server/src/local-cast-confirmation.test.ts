@@ -114,6 +114,35 @@ test('a late server cast retains its in-flight position and remaining range with
   assert.equal(frame(movement, reply, 650).scene.playerShots!.length, 0);
 });
 
+test('confirmation corrects projectiles when the caster crossed an unchanged target', () => {
+  const source = fixture();
+  const player = source.players[0];
+  source.scene!.enemies = [{ id: 1, x: player.x + 15, y: player.y, hitpoints: 10, angle: 0 }];
+  const movement = new LocalMovement('p', () => {});
+  frame(movement, source, 0);
+  const predicted = frame(movement, source, 100).scene.playerShots!;
+  assert(
+    predicted.every((shot) => {
+      return Math.cos(shot.angle) > 0;
+    }),
+  );
+  const reply = structuredClone(source);
+  reply.serverNow = 10100;
+  const caster = reply.players[0];
+  caster.x += 30;
+  caster.attackAt = reply.serverNow;
+  caster.attackAngle = fireClassAttack(reply.scene!, caster);
+  const corrected = frame(movement, reply, 150);
+
+  assert.equal(corrected.player.attackAngle, Math.PI);
+  assert.equal(corrected.scene.playerShots!.length, 2);
+  assert(
+    corrected.scene.playerShots!.every((shot) => {
+      return Math.cos(shot.angle) < 0;
+    }),
+  );
+});
+
 test('newly confirmed moving casts attach once to the displayed pose in both areas and across seams', () => {
   for (const training of [false, true]) {
     for (const delay of [50, 200, 700]) {
