@@ -95,7 +95,7 @@ export function weaponBadges(
         label: 'Splash damage',
         icon: 'splash',
         value: number(splashDamage),
-        explanation: `Fireballs explode on impact, dealing ${splashDamage} damage to other enemies within ${splashRadius} units.`,
+        explanation: `Fireballs explode on impact, dealing ${splashDamage} damage to other enemies. Range scales the ${splashRadius}-unit base blast radius.`,
       });
     }
   }

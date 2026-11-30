@@ -76,8 +76,12 @@ export class CombatCast {
     return rank ? values[rank - 1] : fallback;
   }
 
+  reach(distance: number) {
+    return distance * (1 + this.stats.bonuses.range / PERCENT);
+  }
+
   targets(center: Point, radius: number) {
-    const reach = radius * (1 + this.stats.bonuses.range / PERCENT);
+    const reach = this.reach(radius);
 
     return this.scene.enemies
       .filter((enemy) => {
@@ -96,7 +100,7 @@ export class CombatCast {
     const forwardX = Math.cos(heading);
     const forwardY = Math.sin(heading);
 
-    const width = halfWidth * (1 + this.stats.bonuses.range / PERCENT);
+    const width = this.reach(halfWidth);
 
     return this.targets(origin, radius).filter((enemy) => {
       const x = wrappedDelta(enemy.x, origin.x, FOREST.width);

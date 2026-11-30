@@ -197,7 +197,13 @@ export const mageAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = new 
     'Prismatic Orb',
     (cast) => {
       const radius = cast.at(RANK.orbRadius) + cast.consumeMark(cast.player, 'singularity');
-      arcaneHit(cast, cast.targets(cast.aim, radius), cast.at(RANK.orbDamage), cast.now, radius);
+      arcaneHit(
+        cast,
+        cast.targets(cast.aim, radius),
+        cast.at(RANK.orbDamage),
+        cast.now,
+        cast.reach(radius),
+      );
     },
   ],
   [
