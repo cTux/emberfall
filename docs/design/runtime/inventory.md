@@ -20,6 +20,12 @@ of intrinsic stats, normal rolls and stars. The shared item validator checks the
 stat against the item definition and rarity. Iona has independent world stock,
 gold and buyback in the existing merchant record.
 
+The Scroll desk uses the same equipment picker and character transaction.
+The server checks living village proximity to the desk, owned gear identity
+and gold. Shared gear-roll rules replace the instance’s `stats` at its existing
+rarity, then the server saves the result and the charge together before
+publishing. The existing enchant record, stars and save schema are preserved.
+
 Anvil improvements use optional integer `stars` (0–5) on the existing item
 instance contract; absent fields retain zero-star behavior. Core's
 `createImprovementRules` resolves only the authenticated player's equipped and

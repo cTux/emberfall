@@ -14,9 +14,9 @@ const Anvil = lazy(() => {
     return { default: module.Anvil };
   });
 });
-const Enchanting = lazy(() => {
-  return import('./Enchanting').then((module) => {
-    return { default: module.Enchanting };
+const MageEquipmentService = lazy(() => {
+  return import('./MageEquipmentService').then((module) => {
+    return { default: module.MageEquipmentService };
   });
 });
 
@@ -130,7 +130,30 @@ export function GamePanels({
       return me ? <Anvil player={me} send={send} disabled={unavailable} /> : portal();
     },
     enchant: () => {
-      return me ? <Enchanting player={me} send={send} disabled={unavailable} /> : portal();
+      return me ? (
+        <MageEquipmentService
+          key='enchant'
+          player={me}
+          send={send}
+          disabled={unavailable}
+          mode='enchant'
+        />
+      ) : (
+        portal()
+      );
+    },
+    reroll: () => {
+      return me ? (
+        <MageEquipmentService
+          key='reroll'
+          player={me}
+          send={send}
+          disabled={unavailable}
+          mode='reroll'
+        />
+      ) : (
+        portal()
+      );
     },
     resetTalents: () => {
       return me ? (

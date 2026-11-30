@@ -34,6 +34,8 @@ export * from './inventory.ts';
 export * from './item-improvement.ts';
 export { enchantItem } from './enchant-item.ts';
 export { ITEM_ENCHANT_PRICE } from './item-enchant-price.ts';
+export { rerollItem } from './reroll-item.ts';
+export { ITEM_REROLL_PRICE } from './item-reroll-price.ts';
 export { eligibleItemStats } from './eligible-item-stats.ts';
 export { itemBonuses } from './item-bonuses.ts';
 export * from './world.ts';

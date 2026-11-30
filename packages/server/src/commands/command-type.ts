@@ -1,6 +1,7 @@
 export type CommandType =
   | 'improveItem'
   | 'enchantItem'
+  | 'rerollItem'
   | 'setTactics'
   | 'moveTacticsPriority'
   | 'learnTalent'

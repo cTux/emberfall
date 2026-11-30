@@ -4,11 +4,14 @@ import {
   baseMod,
   createGame,
   ENCHANTING_STATION,
+  SCROLL_DESK,
   GAME_MODS,
   itemPrice,
   ItemStat,
   Rarity,
   statValue,
+  nearbyInteraction,
+  scrollDeskInRange,
 } from '@emberfall/core';
 import type { BackpackItem, ClientMessage, ServerMessage } from '@emberfall/core/contracts';
 import { commitCharacterCommand } from './commands/character.ts';
@@ -111,6 +114,7 @@ test('failed saves preserve gold, gear and unconsumed scrolls', () => {
   for (const message of [
     { type: 'useItem', id: 'scroll' },
     { type: 'enchantItem', id: 'helmet', revision: null },
+    { type: 'rerollItem', id: 'helmet' },
   ] satisfies ClientMessage[]) {
     assert.throws(() => {
       commitCharacterCommand(message, player, world, player.id, {
@@ -124,7 +128,50 @@ test('failed saves preserve gold, gear and unconsumed scrolls', () => {
   }
 });
 
-test('only a living player at the village enchanting station can enchant owned equipment', async () => {
+test('the scroll desk replaces base rolls and preserves enchant, rarity, stars and identity', () => {
+  const { rules } = createGame(GAME_MODS, () => {
+    return 0;
+  });
+  const player = hero();
+  const item: BackpackItem = {
+    ...instance('warrior-sword', ItemStat.CriticalChance, Rarity.Rare),
+    enchant: { stat: ItemStat.Power, revision: crypto.randomUUID() },
+    stars: 2,
+  };
+  player.backpack = [item];
+  player.coins = 100;
+  const before = structuredClone(item);
+  const stats = {
+    power: statValue(ItemStat.Power, Rarity.Rare),
+    attackSpeed: statValue(ItemStat.AttackSpeed, Rarity.Rare),
+  };
+  rules.rerollItem(player, item.id);
+  assert.deepEqual(item, { ...before, stats });
+  assert.equal(player.coins, 50);
+
+  rules.useBackpackItem(player, item.id);
+  rules.rerollItem(player, item.id, 'weapon');
+  assert.deepEqual(player.equipmentItems?.weapon, { ...item, stats });
+  assert.equal(player.coins, 0);
+  assert(rules.progressSchema.safeParse(player).success);
+  assert.throws(() => {
+    rules.rerollItem(player, item.id, 'weapon');
+  }, /Not enough gold/);
+});
+
+test('the scroll desk is a living village interaction at its own location', () => {
+  const desk = SCROLL_DESK!;
+  const player = { ...hero(), scene: undefined, x: desk.x, y: desk.y - 15 };
+  assert.equal(nearbyInteraction(player)?.id, desk.id);
+  assert(scrollDeskInRange(player));
+  assert(!scrollDeskInRange({ ...player, scene: 'forest' }));
+  assert(!scrollDeskInRange({ ...player, hitpoints: 0 }));
+  assert(
+    !scrollDeskInRange({ ...player, x: ENCHANTING_STATION!.x, y: ENCHANTING_STATION!.y - 15 }),
+  );
+});
+
+test('mage service commands require owned gear and living village proximity to the correct station', async () => {
   const runtime = await createRuntime();
   const messages: ServerMessage[] = [];
   const peer = new Peer(
@@ -142,6 +189,7 @@ test('only a living player at the village enchanting station can enchant owned e
     player.coins = 50;
     player.backpack = [{ id: 'owned', itemId: 'loot-helmet', quantity: 1 }];
     const command = { type: 'enchantItem', id: 'owned', revision: null } as const;
+    const reroll = { type: 'rerollItem', id: 'owned' } as const;
     const reject = (message: ClientMessage, reason: RegExp) => {
       const before = structuredClone(player);
       peer.receive(message);
@@ -152,6 +200,7 @@ test('only a living player at the village enchanting station can enchant owned e
     };
 
     reject(command, /enchanting station/);
+    reject(reroll, /scroll desk/);
     Object.assign(player, {
       x: ENCHANTING_STATION!.x,
       y: ENCHANTING_STATION!.y - 15,
@@ -159,6 +208,7 @@ test('only a living player at the village enchanting station can enchant owned e
     });
     reject(command, /enchanting station/);
     delete player.scene;
+    reject(reroll, /scroll desk/);
     player.hitpoints = 0;
     reject(command, /living/);
     player.hitpoints = player.maxHitpoints;
@@ -167,6 +217,17 @@ test('only a living player at the village enchanting station can enchant owned e
     assert(player.backpack[0].enchant);
     assert.equal(player.coins, 0);
     reject(command, /changed/);
+
+    const desk = SCROLL_DESK!;
+    Object.assign(player, { x: desk.x, y: desk.y - 15, coins: 50, scene: 'forest' });
+    reject(reroll, /scroll desk/);
+    delete player.scene;
+    reject({ ...reroll, id: 'unowned' }, /changed/);
+    const enchant = player.backpack[0].enchant;
+    peer.receive(reroll);
+    assert(player.backpack[0].stats);
+    assert.deepEqual(player.backpack[0].enchant, enchant);
+    assert.equal(player.coins, 0);
   } finally {
     await runtime.close();
   }
