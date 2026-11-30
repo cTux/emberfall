@@ -45,6 +45,11 @@ Random gear rarity, stats and prices: [ITEM-01–04](../specs/item-rolls.md),
 [combat and reward checks](../../packages/server/src/item-roll-talents-rewards.test.ts) and
 [desktop verification](../../tests/item-rarities.spec.ts).
 
+Health Regen: [equipped effects](../specs/item-rolls.md#item-02--equipped-effects-and-drops),
+[server tick](../../packages/server/src/runtime/health-regen.ts),
+[rule checks](../../packages/server/src/health-regen.test.ts) and
+[desktop verification](../../tests/health-regen.spec.ts).
+
 ## Inventory drag-and-drop verification
 
 Inventory drag-and-drop verification: [native browser transfers](../../tests/inventory-drag.spec.ts),

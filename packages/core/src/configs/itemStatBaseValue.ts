@@ -9,6 +9,7 @@ export const itemStatBaseValue: Readonly<Record<ItemStat, number>> = {
   power: 1,
   armor: 1,
   maximumHealth: 5,
+  healthRegen: 0.5, // A Common roll adds half a percentage point per regeneration tick.
   goldIncrease: 10,
   expIncrease: 20,
   movementSpeed: 3,

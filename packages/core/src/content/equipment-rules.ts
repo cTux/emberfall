@@ -165,6 +165,7 @@ export function createEquipmentRules(content: Registries) {
     stats.power += bonuses.power;
     stats.armor += bonuses.armor;
     stats.maxHitpoints += bonuses.maximumHealth;
+    stats.healthRegen += bonuses.healthRegen / PERCENT;
     stats.criticalChance += bonuses.criticalChance / PERCENT;
     stats.criticalMultiplier += bonuses.criticalDamage / PERCENT;
 

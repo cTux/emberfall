@@ -6,6 +6,7 @@ export const ItemStat = {
   Power: 'power',
   Armor: 'armor',
   MaximumHealth: 'maximumHealth',
+  HealthRegen: 'healthRegen',
   GoldIncrease: 'goldIncrease',
   ExpIncrease: 'expIncrease',
   MovementSpeed: 'movementSpeed',

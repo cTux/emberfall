@@ -9,5 +9,6 @@ export const INNATE_STATS: GearStats = {
   criticalChance: 0,
   criticalMultiplier: 0,
   maxHitpoints: 100,
+  healthRegen: 0.01, // Characters recover 1% of maximum HP per tick before gear bonuses.
   armor: 0,
 };

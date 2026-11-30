@@ -15,6 +15,7 @@ export function validateWorlds(context: ValidationContext) {
     'criticalChance',
     'criticalMultiplier',
     'maxHitpoints',
+    'healthRegen',
     'armor',
   ]) {
     r.stats.require(id);
