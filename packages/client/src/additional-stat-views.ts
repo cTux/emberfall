@@ -16,6 +16,7 @@ export function additionalStatViews(
         'criticalChance',
         'criticalMultiplier',
         'maxHitpoints',
+        'healthRegen',
         'armor',
       ].includes(stat.id);
     })

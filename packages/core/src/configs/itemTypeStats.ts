@@ -8,18 +8,19 @@ const offensive = [
   ItemStat.CriticalDamage,
 ];
 const reward = [ItemStat.GoldIncrease, ItemStat.ExpIncrease];
-const defensive = [ItemStat.Armor, ItemStat.MaximumHealth, ItemStat.HealthRegen];
 const regular: Record<string, ItemStat[]> = {
   sword: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
   bow: [...offensive, ItemStat.Range],
   fireStaff: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
   natureStaff: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
   shield: [
-    ...defensive,
+    ItemStat.Armor,
+    ItemStat.MaximumHealth,
     ItemStat.Power,
     ItemStat.AttackSpeed,
     ItemStat.DotSpeed,
     ItemStat.AreaOfEffect,
+    ItemStat.HealthRegen,
   ],
   quiver: [...offensive, ItemStat.Range],
   orb: [...offensive, ItemStat.AreaOfEffect, ItemStat.Range],
@@ -32,10 +33,23 @@ const regular: Record<string, ItemStat[]> = {
     ItemStat.DotSpeed,
     ItemStat.CriticalChance,
   ],
-  helmet: [...defensive, ItemStat.CriticalChance, ItemStat.CriticalDamage, ItemStat.Range],
-  bodyArmor: [...defensive],
-  leggings: [...defensive, ItemStat.MovementSpeed],
-  boots: [...defensive, ItemStat.MovementSpeed, ItemStat.Range],
+  helmet: [
+    ItemStat.Armor,
+    ItemStat.MaximumHealth,
+    ItemStat.CriticalChance,
+    ItemStat.CriticalDamage,
+    ItemStat.Range,
+    ItemStat.HealthRegen,
+  ],
+  bodyArmor: [ItemStat.Armor, ItemStat.MaximumHealth, ItemStat.HealthRegen],
+  leggings: [ItemStat.Armor, ItemStat.MaximumHealth, ItemStat.MovementSpeed, ItemStat.HealthRegen],
+  boots: [
+    ItemStat.Armor,
+    ItemStat.MaximumHealth,
+    ItemStat.MovementSpeed,
+    ItemStat.Range,
+    ItemStat.HealthRegen,
+  ],
   amulet: [ItemStat.Power, ItemStat.MaximumHealth, ItemStat.CriticalDamage, ItemStat.AreaOfEffect],
   ring: [...offensive, ItemStat.Armor],
 };
