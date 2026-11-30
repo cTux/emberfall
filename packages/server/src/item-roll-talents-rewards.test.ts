@@ -15,8 +15,11 @@ import {
   equipTalent,
   talentNodeId,
   castTalentAbility,
+  TALENT_TREE,
 } from '@emberfall/core';
 
+import { frostControl } from '../../core/src/talent-redesign/frost-control.ts';
+import { tickTalentEffects } from '../../core/src/talents/tick-talent-effects.ts';
 import { hero, instance, equip, arena } from './item-rolls.fixture.ts';
 
 test('Additional Attack still applies to weapon hits without multiplying named cleaves', (t) => {
@@ -50,10 +53,9 @@ test('Additional Attack still applies to weapon hits without multiplying named c
   assert.equal(scene.damage.length, 3);
 });
 
-test('Range and Area of Effect gear still affect the Arcane Orb', () => {
+test('one Range roll increases both reach and blast radius of Prismatic Orb', () => {
   const attacker = hero('mage');
   equip(attacker, 'weapon', 'mage-staff', ItemStat.Range);
-  equip(attacker, 'amulet', 'loot-amulet', ItemStat.AreaOfEffect);
   const node = talentNodeId('mage', 1, 1);
   learnTalent(attacker, node);
   equipTalent(attacker, 0, node);
@@ -78,6 +80,28 @@ test('Range and Area of Effect gear still affect the Arcane Orb', () => {
   );
   assert.ok(primary.hitpoints < 1000);
   assert.ok(side.hitpoints < 1000);
+});
+
+test('Frozen Perimeter follows the Range-scaled Frost Nova radius', () => {
+  const mage = hero('mage');
+  equip(mage, 'amulet', 'loot-amulet', ItemStat.Range);
+  const nova = TALENT_TREE.find((node) => {
+    return node.name === 'Frost Nova';
+  })!;
+  const perimeter = TALENT_TREE.find((node) => {
+    return node.name === 'Frozen Perimeter';
+  })!;
+  learnTalent(mage, nova.id);
+  learnTalent(mage, perimeter.id);
+  equipTalent(mage, 0, nova.id);
+  const scene = arena(false);
+  const enemy = { id: 1, x: mage.x + 140, y: mage.y, hitpoints: 1000, angle: 0 };
+  scene.enemies = [enemy];
+  const cast = { slot: 0, classId: 'mage', epoch: scene.id, aimX: mage.x, aimY: mage.y };
+  assert(castTalentAbility(scene, mage, cast, 1000));
+  assert.equal(frostControl.stacks(enemy, mage, 1000), 3);
+  tickTalentEffects(scene, [mage], 2000);
+  assert.equal(frostControl.stacks(enemy, mage, 2000), 4);
 });
 
 test('whole party bonuses add once at drop generation, with guaranteed extras and fractional chance; training stays reward-free', (t) => {

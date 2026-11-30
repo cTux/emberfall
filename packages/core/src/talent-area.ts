@@ -9,7 +9,7 @@ export function talentArea(
   radius: number,
   player?: Player,
 ) {
-  radius *= 1 + (player ? characterStats(player).bonuses.areaOfEffect / PERCENT : 0);
+  radius *= 1 + (player ? characterStats(player).bonuses.range / PERCENT : 0);
 
   return scene.enemies.filter((enemy) => {
     return enemy.hitpoints > 0 && forestDistance(point, enemy) <= radius;

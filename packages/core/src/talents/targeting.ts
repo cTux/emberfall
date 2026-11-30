@@ -45,8 +45,9 @@ export function prepareTalentCast(
   healBelow = 1,
   context: Game = game,
 ) {
+  const rangeMultiplier = 1 + stats.bonuses.range / PERCENT;
   const effectArea = (scene: SceneState, point: { x: number; y: number }, radius: number) => {
-    return area(scene, point, radius * (1 + stats.bonuses.areaOfEffect / PERCENT));
+    return area(scene, point, radius * rangeMultiplier);
   };
 
   const column = Math.floor(slot / TALENT_ABILITIES_PER_COLUMN),
@@ -56,8 +57,7 @@ export function prepareTalentCast(
   state(player, scene).stats = stats;
   const origin = { x: player.x, y: player.y };
   const distance = forestDistance(player, aim);
-  const maxRange =
-    (talentCast.classRange[classId] ?? talentCast.range) * (1 + stats.bonuses.range / PERCENT);
+  const maxRange = (talentCast.classRange[classId] ?? talentCast.range) * rangeMultiplier;
 
   if (distance > maxRange) {
     const dx = wrappedDelta(aim.x, player.x, FOREST.width),
@@ -105,11 +105,10 @@ export function prepareTalentCast(
       return tier === 0
         ? forward >= 0 &&
             Math.hypot(dx, dy) <=
-              talentCast.areaRadius[learned === TALENT_MAX_RANK ? 1 : 0] *
-                (1 + stats.bonuses.areaOfEffect / PERCENT)
+              talentCast.areaRadius[learned === TALENT_MAX_RANK ? 1 : 0] * rangeMultiplier
         : forward >= 0 &&
             forward <= maxRange &&
-            Math.abs(sideways) <= WARRIOR_HALF_WIDTH * (1 + stats.bonuses.areaOfEffect / PERCENT);
+            Math.abs(sideways) <= WARRIOR_HALF_WIDTH * rangeMultiplier;
     });
   }
 
@@ -117,8 +116,7 @@ export function prepareTalentCast(
     .filter((enemy) => {
       return (
         enemy.hitpoints > 0 &&
-        forestDistance(enemy, aim) <
-          talentCast.primaryRadius * (1 + stats.bonuses.areaOfEffect / PERCENT)
+        forestDistance(enemy, aim) < talentCast.primaryRadius * rangeMultiplier
       );
     })
     .sort((a, b) => {

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="title">
+  <title id="title">Fireball travel and explosion radius with and without a Range bonus</title>
+  <rect width="760" height="250" rx="12" fill="#18221f"/>
+  <g font-family="sans-serif" fill="#f1e6c7">
+    <text x="24" y="35" font-size="22">How Range scales a fireball</text>
+    <text x="24" y="99" font-size="16">Base Range</text>
+    <text x="24" y="189" font-size="16">+20% Range</text>
+    <text x="274" y="78" font-size="14">250 units of travel</text>
+    <text x="274" y="168" font-size="14">300 units of travel</text>
+    <text x="550" y="99" font-size="14">100-unit blast radius</text>
+    <text x="570" y="189" font-size="14">120-unit blast radius</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M205 94H480m-8-5 8 5-8 5" stroke="#e6ba62"/>
+    <path d="M205 184H535m-8-5 8 5-8 5" stroke="#83d7a1"/>
+    <circle cx="480" cy="94" r="25" fill="#e6ba62" fill-opacity=".14" stroke="#e6ba62"/>
+    <circle cx="535" cy="184" r="30" fill="#83d7a1" fill-opacity=".14" stroke="#83d7a1"/>
+  </g>
+  <g fill="#f1e6c7">
+    <circle cx="205" cy="94" r="4"/><circle cx="205" cy="184" r="4"/>
+    <circle cx="480" cy="94" r="4"/><circle cx="535" cy="184" r="4"/>
+  </g>
+</svg>

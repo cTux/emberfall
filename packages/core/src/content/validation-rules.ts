@@ -20,63 +20,54 @@ export function createValidationRules(
   const classSchema = z.string().refine((id) => {
     return content.classes.has(id);
   }, 'Unknown class');
-  const progressSchema = progressShape.superRefine((progress, ctx) => {
-    for (const id of Object.keys(progress.scrollBuffs ?? {})) {
-      const item = content.items.get(id);
+  const progressSchema = progressShape
+    .safeExtend({
+      equipment: equipmentSchema.optional(),
+      equipmentItems: z.record(z.string(), itemSchema).optional(),
+      backpack: backpackSchema.optional(),
+      storages: storagesSchema.optional(),
+    })
+    .superRefine((progress, ctx) => {
+      for (const id of Object.keys(progress.scrollBuffs ?? {})) {
+        const item = content.items.get(id);
 
-      if (item?.kind !== 'consumable' || !item.buff) {
-        ctx.addIssue({ code: 'custom', path: ['scrollBuffs', id], message: 'Unknown scroll buff' });
+        if (item?.kind !== 'consumable' || !item.buff) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['scrollBuffs', id],
+            message: 'Unknown scroll buff',
+          });
+        }
       }
-    }
 
-    for (const [slot, item] of Object.entries(progress.equipmentItems ?? {})) {
-      if (
-        !content.slots.has(slot) ||
-        progress.equipment?.[slot] !== item.itemId ||
-        !itemSchema.safeParse(item).success
-      ) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['equipmentItems', slot],
-          message: 'Invalid equipped item instance',
-        });
+      for (const [slot, item] of Object.entries(progress.equipmentItems ?? {})) {
+        if (!content.slots.has(slot) || progress.equipment?.[slot] !== item.itemId) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['equipmentItems', slot],
+            message: 'Invalid equipped item instance',
+          });
+        }
       }
-    }
 
-    const instances = [
-      ...Object.values(progress.equipmentItems ?? {}),
-      ...(progress.backpack ?? []),
-      ...(progress.storages ?? []).flatMap((storage) => {
-        return storage.items;
-      }),
-    ];
-
-    if (
-      new Set(
-        instances.map((item) => {
-          return item.id;
+      const instances = [
+        ...Object.values(progress.equipmentItems ?? {}),
+        ...(progress.backpack ?? []),
+        ...(progress.storages ?? []).flatMap((storage) => {
+          return storage.items;
         }),
-      ).size !== instances.length
-    ) {
-      ctx.addIssue({ code: 'custom', message: 'Duplicate owned item identity' });
-    }
+      ];
 
-    for (const [key, schema] of [
-      ['equipment', equipmentSchema],
-      ['backpack', backpackSchema],
-      ['storages', storagesSchema],
-    ] as const) {
-      if (progress[key] === undefined) {
-        continue;
+      if (
+        new Set(
+          instances.map((item) => {
+            return item.id;
+          }),
+        ).size !== instances.length
+      ) {
+        ctx.addIssue({ code: 'custom', message: 'Duplicate owned item identity' });
       }
-
-      const parsed = schema.safeParse(progress[key]);
-
-      if (!parsed.success) {
-        ctx.addIssue({ code: 'custom', path: [key], message: parsed.error.message });
-      }
-    }
-  });
+    });
   const clientMessage = messageShape.superRefine((message, ctx) => {
     if ('classId' in message && !content.classes.has(message.classId)) {
       ctx.addIssue({ code: 'custom', path: ['classId'], message: 'Unknown class' });

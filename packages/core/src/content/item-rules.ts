@@ -2,7 +2,7 @@ import { randomSource } from '../random.ts';
 import { z } from 'zod';
 import { inventoryItemSchema } from '@emberfall/core/contracts';
 import {
-  type ItemStat,
+  ItemStat,
   Rarity,
   itemRarity,
   itemStatBaseValue,
@@ -20,6 +20,16 @@ import { eligibleItemStats } from '../eligible-item-stats.ts';
 
 // Five gold per normalized rolled-stat unit preserves the existing gear resale balance.
 const ROLLED_STAT_PRICE = 5;
+const LEGACY_AREA_STAT = 'areaOfEffect';
+// Only these old pools could roll both Range and Area of Effect on the same item.
+const LEGACY_DUAL_RANGE_TYPES = new Set([
+  'sword',
+  'fireStaff',
+  'natureStaff',
+  'orb',
+  'natureFocus',
+]);
+const LEGACY_AREA_ONLY_TYPES = new Set(['shield', 'amulet']);
 
 export function createItemRules(
   content: Registries,
@@ -44,46 +54,82 @@ export function createItemRules(
     return content.items.require(id);
   }
 
-  const itemSchema = inventoryItemSchema.refine((item) => {
-    const definition = content.items.get(item.itemId);
+  const itemSchema = inventoryItemSchema
+    .refine((item) => {
+      const definition = content.items.get(item.itemId);
 
-    if (
-      !definition ||
-      (item.rarity !== undefined && !Object.values(Rarity).includes(item.rarity as Rarity))
-    ) {
-      return false;
-    }
+      if (
+        !definition ||
+        (item.rarity !== undefined && !Object.values(Rarity).includes(item.rarity as Rarity))
+      ) {
+        return false;
+      }
 
-    const rarity = itemRarity(item);
-    const entries = Object.entries(item.stats ?? {});
+      const rarity = itemRarity(item);
+      const entries = Object.entries(item.stats ?? {});
 
-    if (definition.kind !== 'gear') {
+      if (definition.kind !== 'gear') {
+        return (
+          rarity === Rarity.Common &&
+          (item.stars ?? 0) === 0 &&
+          !item.enchant &&
+          entries.length === 0 &&
+          (definition.kind === 'consumable' || item.quantity <= RESOURCE_STACK_LIMIT)
+        );
+      }
+
+      const { gearType } = definition;
+      const pool = eligibleItemStats(gearType, rarity);
+      const dualRange = LEGACY_DUAL_RANGE_TYPES.has(gearType);
+      const areaOnly = LEGACY_AREA_ONLY_TYPES.has(gearType);
+      const validEnchant =
+        !item.enchant ||
+        (item.enchant.stat === LEGACY_AREA_STAT
+          ? dualRange || areaOnly
+          : pool.includes(item.enchant.stat as ItemStat));
+
+      if (item.quantity !== 1 || !validEnchant) {
+        return false;
+      }
+
+      if (item.stats === undefined) {
+        return rarity === Rarity.Common;
+      }
+
+      const rangeValue = statValue(ItemStat.Range, rarity);
+      const legacyArea = item.stats[LEGACY_AREA_STAT] !== undefined;
+      // A converted pair carries exactly two original rolls in one Range entry.
+      const mergedRange = dualRange && !legacyArea && item.stats.range === rangeValue + rangeValue;
+
       return (
-        rarity === Rarity.Common &&
-        (item.stars ?? 0) === 0 &&
-        !item.enchant &&
-        entries.length === 0 &&
-        (definition.kind === 'consumable' || item.quantity <= RESOURCE_STACK_LIMIT)
+        entries.length + Number(mergedRange) === rarityStatCount[rarity] &&
+        entries.every(([stat, value]) => {
+          if (stat === LEGACY_AREA_STAT) {
+            return (
+              (dualRange || (areaOnly && item.stats?.range === undefined)) && value === rangeValue
+            );
+          }
+
+          if (stat === ItemStat.Range && mergedRange) {
+            return true;
+          }
+
+          return pool.includes(stat as ItemStat) && value === statValue(stat as ItemStat, rarity);
+        })
       );
-    }
+    }, 'Invalid item definition, rarity or rolled stats')
+    .transform((item) => {
+      if (item.stats?.[LEGACY_AREA_STAT] !== undefined) {
+        const { [LEGACY_AREA_STAT]: area, ...stats } = item.stats;
+        item.stats = { ...stats, range: (stats.range ?? 0) + area };
+      }
 
-    const pool = eligibleItemStats(definition.gearType, rarity);
+      if (item.enchant?.stat === LEGACY_AREA_STAT) {
+        item.enchant = { ...item.enchant, stat: ItemStat.Range };
+      }
 
-    if (item.quantity !== 1 || (item.enchant && !pool.includes(item.enchant.stat as ItemStat))) {
-      return false;
-    }
-
-    if (item.stats === undefined) {
-      return rarity === Rarity.Common;
-    }
-
-    return (
-      entries.length === rarityStatCount[rarity] &&
-      entries.every(([stat, value]) => {
-        return pool.includes(stat as ItemStat) && value === statValue(stat as ItemStat, rarity);
-      })
-    );
-  }, 'Invalid item definition, rarity or rolled stats');
+      return item;
+    });
   const backpackSchema = z.array(itemSchema).refine((items) => {
     return (
       new Set(

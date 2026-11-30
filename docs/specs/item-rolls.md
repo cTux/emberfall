@@ -41,25 +41,24 @@ The rarity multipliers are 1/1.2/1.4/1.7/2. Special stats never scale.
 | Projectiles bounce |    1 | fixed additional bounce            |
 | Projectile pierce  |    1 | fixed additional penetration       |
 | Additional attack  |    1 | fixed additional attack            |
-| Area of effect     |   10 | percent radius/reach               |
-| Range              |   10 | percent targeting/travel range     |
+| Range              |   10 | percent reach and effect radius    |
 
 Gold Increase and Exp Increase are eligible on every gear type, alongside:
 
 | Type                       | Other regular stats                                                    | Legendary-only stat |
 | -------------------------- | ---------------------------------------------------------------------- | ------------------- |
-| Sword                      | Power, attack speed, DOT Speed, critical chance/damage, area, range    | Additional attack   |
+| Sword                      | Power, attack speed, DOT Speed, critical chance/damage, range          | Additional attack   |
 | Bow                        | Power, attack speed, DOT Speed, critical chance/damage, range          | Projectile pierce   |
-| Fire staff, mage orb       | Power, attack speed, DOT Speed, critical chance/damage, area, range    | More projectiles    |
-| Nature staff, nature focus | Power, attack speed, DOT Speed, critical chance/damage, area, range    | Projectiles bounce  |
-| Shield                     | Armor, maximum health, power, attack speed, DOT Speed, area            | Additional attack   |
+| Fire staff, mage orb       | Power, attack speed, DOT Speed, critical chance/damage, range          | More projectiles    |
+| Nature staff, nature focus | Power, attack speed, DOT Speed, critical chance/damage, range          | Projectiles bounce  |
+| Shield                     | Armor, maximum health, power, attack speed, DOT Speed, range           | Additional attack   |
 | Quiver                     | Power, attack speed, DOT Speed, critical chance/damage, range          | Projectile pierce   |
 | Gloves                     | Armor, maximum health, power, attack speed, DOT Speed, critical chance | —                   |
 | Helmet                     | Armor, maximum health, critical chance/damage, range                   | —                   |
 | Body armor                 | Armor, maximum health                                                  | —                   |
 | Leggings                   | Armor, maximum health, movement speed                                  | —                   |
 | Boots                      | Armor, maximum health, movement speed, range                           | —                   |
-| Amulet                     | Power, maximum health, critical damage, area                           | —                   |
+| Amulet                     | Power, maximum health, critical damage, range                          | —                   |
 | Ring                       | Power, armor, attack speed, DOT Speed, critical chance/damage          | —                   |
 
 ## ITEM-02 — Equipped effects and drops
@@ -84,9 +83,14 @@ class ID `ranger`; each base arrow penetrates three targets after its first hit
 (four hits total), plus equipped pierce. Mage projectile count and Druid bounce
 count add their respective bonuses. Warrior extra attacks deal full damage and
 roll critical and on-hit effects independently. Compatible offensive talents
-receive the same extra attacks/projectiles/target penetrations/bounces; area,
-range, power, critical and attack speed also affect compatible talent effects.
+receive the same extra attacks/projectiles/target penetrations/bounces. Range
+scales melee reach, cast reach, projectile travel, the distance between bounces,
+and compatible effect sizes, including explosion radii and directional attack widths.
+For example, +20% Range increases the Mage's auto-target fireball travel from
+250 to 300 units and its explosion radius from 100 to 120 units.
 Training uses the same rules and grants no rewards.
+
+![Rule illustration of +20% Range increasing fireball travel and explosion radius](../images/range-scaling.svg)
 
 For each kill, sum Gold/Exp Increase across the killer's whole party, counting
 each member once, without requiring damage credit. The server evaluates this
@@ -101,6 +105,8 @@ Rolls survive pickup, equip/replacement, unequip, all storage transfers, sale,
 buyback, class switching, reconnect and server restart. Invalid stat names,
 values, rarity/type combinations and incompatible equipped instances are rejected
 at save boundaries. Clients cannot choose rolls or reward bonuses.
+On load, existing Area of Effect rolls and enchants become Range. If an item
+rolled both stats, their values add together and retain the value of both rolls.
 
 Every item slot uses its rarity border, including equipment, backpack, Storehouse,
 merchant and buyback. Item drop beams and ground rings share the same color:
