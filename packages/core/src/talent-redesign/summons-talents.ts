@@ -1,4 +1,7 @@
 import type { TalentBranch } from './talent-branch.ts';
+import { MILLISECONDS_PER_SECOND } from '@emberfall/core/contracts';
+import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
+import { SUMMON_TUNING } from './summon-tuning.ts';
 
 export const summonsTalents = {
   name: 'Summons',
@@ -15,14 +18,17 @@ export const summonsTalents = {
       name: 'Summon Imp',
       kind: 'ability',
       ranks: [
-        'Summons a ranged Imp for 14 seconds. It fires a volley every 1.25 seconds, dealing 85% Power per bolt',
-        'The Imp lasts 20 seconds. Recasting replaces the previous Imp',
+        `Summons a ranged Imp for ${SUMMON_TUNING.impDurationMs[0] / MILLISECONDS_PER_SECOND} seconds. It fires a volley every 1.25 seconds, dealing 85% Power per bolt`,
+        `The Imp lasts ${SUMMON_TUNING.impDurationMs[1] / MILLISECONDS_PER_SECOND} seconds. Recasting replaces the previous Imp`,
       ],
     },
     {
       name: 'Scholar’s Insight',
       kind: 'ability',
-      ranks: ['Party members gain 25% XP', 'XP +50%'],
+      ranks: [
+        `Party members gain 25% XP for ${PARTY_TALENT_BUFF_SECONDS} seconds`,
+        `Party members gain 50% XP for ${PARTY_TALENT_BUFF_SECONDS} seconds`,
+      ],
     },
     {
       name: 'Stable Embers',
@@ -45,7 +51,7 @@ export const summonsTalents = {
       kind: 'ability',
       ranks: [
         'Your living Fire Elemental interrupts its attack and returns to you for 2 seconds with 20% increased movement speed',
-        '30% increased movement speed. The respawn timer stays the same',
+        '30% increased movement speed for 2 seconds. The respawn timer stays the same',
       ],
     },
     {

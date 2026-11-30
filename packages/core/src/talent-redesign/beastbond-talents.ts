@@ -20,8 +20,8 @@ export const beastbondTalents = {
       name: 'Pack Howl',
       kind: 'ability',
       ranks: [
-        'Bear taunts up to 3 ordinary targets for 2 seconds and gains a barrier equal to 8% of its Maximum Health',
-        'Taunts up to 4 targets for 3 seconds and gains a barrier equal to 12% of its Maximum Health',
+        'For 2 seconds, Bear taunts up to 3 ordinary targets and gains a barrier equal to 8% of its Maximum Health',
+        'For 3 seconds, Bear taunts up to 4 targets and gains a barrier equal to 12% of its Maximum Health',
       ],
     },
     {
@@ -41,16 +41,16 @@ export const beastbondTalents = {
       name: 'Maul Command',
       kind: 'ability',
       ranks: [
-        'Bear hits one target in reach for 320% of its base attack damage and applies 1 stack of Bleed',
-        'Bear deals 400% of its base attack damage and applies 2 stacks of Bleed while staying in place',
+        'Bear hits one target in reach for 320% of its base attack damage and applies 1 stack of Bleed for 5 seconds',
+        'Bear stays in place, deals 400% of its base attack damage, and applies 2 stacks of Bleed for 5 seconds',
       ],
     },
     {
       name: 'Savage Rush',
       kind: 'ability',
       ranks: [
-        'Bear sweeps up to 3 nearby targets for 280% of its base attack damage and applies 1 stack of Bleed to each',
-        '360% of base attack damage to up to 4 targets and 2 stacks of Bleed each',
+        'Bear sweeps up to 3 nearby targets for 280% of its base attack damage and applies 1 stack of Bleed for 5 seconds to each',
+        '360% of base attack damage to up to 4 targets and 2 stacks of Bleed for 5 seconds each',
       ],
     },
     {

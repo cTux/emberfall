@@ -1,4 +1,5 @@
 import type { TalentBranch } from './talent-branch.ts';
+import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
 export const battlefieldCommandTalents = {
   name: 'Battlefield Command',
@@ -22,7 +23,10 @@ export const battlefieldCommandTalents = {
     {
       name: 'Power Shout',
       kind: 'ability',
-      ranks: ['Party members gain 1 Power', 'Power +2'],
+      ranks: [
+        `Party members gain 1 Power for ${PARTY_TALENT_BUFF_SECONDS} seconds`,
+        `Party members gain 2 Power for ${PARTY_TALENT_BUFF_SECONDS} seconds`,
+      ],
     },
     {
       name: 'Clear the Line',
@@ -41,8 +45,8 @@ export const battlefieldCommandTalents = {
       name: 'Warning Call',
       kind: 'ability',
       ranks: [
-        'Marks one ordinary enemy preparing an attack for the party for 2 seconds',
-        'Marks for 3 seconds, ending when the enemy attacks or dies',
+        'Marks one ordinary enemy preparing an attack for up to 2 seconds, visible to the party',
+        'Marks for up to 3 seconds, ending when the enemy attacks or dies',
       ],
     },
     {
@@ -50,7 +54,7 @@ export const battlefieldCommandTalents = {
       kind: 'ability',
       ranks: [
         'Creates a 140-unit zone for 4 seconds. The first direct melee hit each ally takes inside it deals 12% less damage',
-        'Creates a 170-unit zone and reduces the first melee hit by 18%, once per player',
+        'Creates a 170-unit zone for 4 seconds and reduces the first melee hit by 18%, once per player',
       ],
     },
     {

@@ -24,7 +24,7 @@ export const marksmanshipTalents = {
       kind: 'ability',
       ranks: [
         'Creates an area for 2 seconds that hits twice for 180% Power each',
-        'Hits twice for 230% Power each',
+        'Creates an area for 2 seconds that hits twice for 230% Power each',
       ],
     },
     {

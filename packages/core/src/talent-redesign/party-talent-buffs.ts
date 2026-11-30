@@ -1,9 +1,15 @@
-import type { Bear, Player, SceneState } from '@emberfall/core/contracts';
+import {
+  MILLISECONDS_PER_SECOND,
+  type Bear,
+  type Player,
+  type SceneState,
+} from '@emberfall/core/contracts';
+import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
 // First playtest values keep a visible window and at least 7.5 s downtime per caster.
 const BUFF = {
   range: 1000,
-  durationMs: 15000,
+  durationMs: PARTY_TALENT_BUFF_SECONDS * MILLISECONDS_PER_SECOND,
   cooldownMs: 30000,
   minimumCooldownMs: 22500,
   power: [1, 2],

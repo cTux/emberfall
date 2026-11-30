@@ -22,7 +22,10 @@ export const weaponMasteryTalents = {
     {
       name: 'Whirlwind',
       kind: 'ability',
-      ranks: ['Hits twice around you for 150% Power each', 'Hits twice for 190% Power each'],
+      ranks: [
+        'Hits twice around you, 0.4 seconds apart, for 150% Power each',
+        'Hits twice around you, 0.4 seconds apart, for 190% Power each',
+      ],
     },
     {
       name: 'Advancing Storm',

@@ -1,4 +1,5 @@
 import type { TalentBranch } from './talent-branch.ts';
+import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
 export const restorationTalents = {
   name: 'Restoration',
@@ -19,7 +20,10 @@ export const restorationTalents = {
     {
       name: 'Vital Canopy',
       kind: 'ability',
-      ranks: ['Party members gain 10% Maximum Health', '+20%'],
+      ranks: [
+        `Party members gain 10% Maximum Health for ${PARTY_TALENT_BUFF_SECONDS} seconds`,
+        `Party members gain 20% Maximum Health for ${PARTY_TALENT_BUFF_SECONDS} seconds`,
+      ],
     },
     {
       name: 'Grasping Sanctuary',
@@ -42,7 +46,7 @@ export const restorationTalents = {
       kind: 'ability',
       ranks: [
         'Heals one injured target within 700 units for 3% of its Maximum Health per tick, for 3 ticks over 3 seconds',
-        'Heals for 4% per tick. Stays on the same target and ends if it dies or leaves the scene',
+        'Heals for 4% per tick for 3 ticks over 3 seconds. Ends if the target dies or leaves the scene',
       ],
     },
     {

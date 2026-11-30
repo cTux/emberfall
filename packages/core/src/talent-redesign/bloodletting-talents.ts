@@ -15,16 +15,16 @@ export const bloodlettingTalents = {
       name: 'Rending Slash',
       kind: 'ability',
       ranks: [
-        'Hits for 200% Power and applies 2 stacks of Bleed to the primary target',
-        '260% Power and 3 stacks of Bleed',
+        'Hits the primary target for 200% Power and applies 2 stacks of Bleed for 5 seconds',
+        '260% Power and 3 stacks of Bleed for 5 seconds',
       ],
     },
     {
       name: 'Crimson Cyclone',
       kind: 'ability',
       ranks: [
-        'A circular attack hits up to 4 targets for 210% Power and applies 1 stack of Bleed to each',
-        'Hits for 270% Power and applies 2 stacks of Bleed to each',
+        'A circular attack hits up to 4 targets for 210% Power and applies 1 stack of Bleed for 5 seconds to each',
+        'Hits for 270% Power and applies 2 stacks of Bleed for 5 seconds to each',
       ],
     },
     {

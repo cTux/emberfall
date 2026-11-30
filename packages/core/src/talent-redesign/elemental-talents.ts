@@ -51,7 +51,10 @@ export const elementalTalents = {
     {
       name: 'Wild Tempest',
       kind: 'ability',
-      ranks: ['Three area pulses deal 135% Power each', 'Three area pulses deal 170% Power each'],
+      ranks: [
+        'Three area pulses over 3 seconds deal 135% Power each',
+        'Three area pulses over 3 seconds deal 170% Power each',
+      ],
     },
     {
       name: 'Natural Cycle',

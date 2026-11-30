@@ -53,6 +53,7 @@ test('Pixi preserves transparent vignette centers and SVG debuff pixels', async 
     results,
     icons,
     stackLabels,
+    statusLabels,
     lights,
     edges,
     damagePixels,
@@ -91,6 +92,15 @@ test('Pixi preserves transparent vignette centers and SVG debuff pixels', async 
   expect(results['health bar below status'].actual).toEqual([40, 39, 27, 255]);
   expect(results['below buff rim'].actual).not.toEqual(results['buff rim'].actual);
   expect(results['following debuff rim'].actual).not.toEqual([128, 144, 96, 255]);
+  expect(statusLabels).toEqual([
+    { label: '1:24', x: 86, y: 86 },
+    { label: '5s', x: 99, y: 86 },
+    { label: '3', x: 104, y: 99 },
+    { label: '1:20', x: 86, y: 86 },
+    { label: '1s', x: 99, y: 86 },
+    { label: '3', x: 104, y: 99 },
+    { label: '1:20', x: 86, y: 86 },
+  ]);
 
   for (const sample of [
     'above buff rim',
@@ -166,7 +176,10 @@ test('Pixi preserves transparent vignette centers and SVG debuff pixels', async 
   expect(stackLabels.silence).toEqual([]);
 
   for (const kind of ['bleed', 'poison', 'burn', 'roots']) {
-    expect(stackLabels[kind], `${kind} retains its stack count`).toEqual(['1']);
+    expect(stackLabels[kind], `${kind} shows a timer and retains its stack count`).toEqual([
+      '1s',
+      '1',
+    ]);
   }
 
   for (const [kind, count] of Object.entries(icons)) {

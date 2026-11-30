@@ -1,5 +1,10 @@
 import type { DrawingContext } from '../rendering/drawing-context';
-import type { DebuffIndicator, Enemy, Player } from '@emberfall/core/contracts';
+import {
+  MILLISECONDS_PER_SECOND,
+  type DebuffIndicator,
+  type Enemy,
+  type Player,
+} from '@emberfall/core/contracts';
 import { statusImages } from '../combat-assets';
 import { load } from '../load';
 import { artUrl } from '../art-url';
@@ -10,6 +15,12 @@ import { clientAsset } from '../urls';
 // A one-unit gap keeps adjacent 12-unit icons distinct at game scale.
 // The one-unit buff frame matches the rim painted into the debuff icons.
 const STATUS_STYLE = { size: 12, gap: 1, buffBorder: 1, textStroke: 2, stackRight: 11 };
+// A 6-unit label fits m:ss across a 12-unit icon. Two units clear the outlined baseline.
+const TIMER_STYLE = { font: 'bold 6px "Alegreya Sans", sans-serif', gap: 2, stroke: 1 };
+// Sixty seconds roll the countdown into the minute and seconds display.
+const SECONDS_PER_MINUTE = 60;
+// Two-digit minute labels leave room for the next icon's timer.
+const MINUTES_WITHOUT_SECONDS = 10;
 const buffImages = new Map(
   Object.values(CONSUMABLES).flatMap((item) => {
     const art = item.buff ? itemArtName(item.id) : undefined;
@@ -22,6 +33,51 @@ const talentImages = new Map(
     return [id, load(clientAsset(`/assets/talents/redesign/status-${id}.png`))];
   }),
 );
+
+function drawStatusLabel(ctx: DrawingContext, label: string, x: number, y: number) {
+  const lineJoin = ctx.lineJoin;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#101817';
+  ctx.strokeText(label, x, y);
+  ctx.lineJoin = lineJoin;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(label, x, y);
+}
+
+function drawTimer(
+  ctx: DrawingContext,
+  expiresAt: number | undefined,
+  now: number,
+  x: number,
+  top: number,
+) {
+  if (expiresAt === undefined || !Number.isFinite(expiresAt)) {
+    return;
+  }
+
+  const seconds = Math.ceil((expiresAt - now) / MILLISECONDS_PER_SECOND);
+  const minutes = Math.floor(seconds / SECONDS_PER_MINUTE);
+  const remainder = seconds % SECONDS_PER_MINUTE;
+  let label = `${seconds}s`;
+
+  if (minutes >= MINUTES_WITHOUT_SECONDS) {
+    label = `${minutes}m`;
+  } else if (minutes > 0) {
+    label = `${minutes}:${remainder < MINUTES_WITHOUT_SECONDS ? '0' : ''}${remainder}`;
+  }
+
+  ctx.font = TIMER_STYLE.font;
+  ctx.textAlign = 'center';
+  ctx.lineWidth = TIMER_STYLE.stroke;
+  drawStatusLabel(ctx, label, x + STATUS_STYLE.size / 2, top - TIMER_STYLE.gap);
+}
+
+function drawStack(ctx: DrawingContext, stacks: number, x: number, bottom: number) {
+  ctx.font = 'bold 8px "Alegreya Sans", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.lineWidth = STATUS_STYLE.textStroke;
+  drawStatusLabel(ctx, String(stacks), x + STATUS_STYLE.stackRight, bottom - 1);
+}
 
 export function drawDebuffs(
   ctx: DrawingContext,
@@ -40,6 +96,7 @@ export function drawDebuffs(
   let nextX = x;
   ctx.save();
   ctx.imageSmoothingEnabled = false;
+  ctx.textBaseline = 'alphabetic';
 
   for (const [id, expiresAt] of Object.entries({
     ...target.scrollBuffs,
@@ -57,13 +114,9 @@ export function drawDebuffs(
     ctx.strokeStyle = '#82db76';
     ctx.lineWidth = STATUS_STYLE.buffBorder;
     ctx.strokeRect(nextX + inset, top + inset, frameSize, frameSize);
+    drawTimer(ctx, expiresAt, now, nextX, top);
     nextX += stride;
   }
-
-  ctx.font = 'bold 8px "Alegreya Sans", sans-serif';
-  ctx.textAlign = 'right';
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = STATUS_STYLE.textStroke;
 
   for (const [id, status] of Object.entries(target.talentStatusIndicators ?? {})) {
     const image = talentImages.get(id);
@@ -73,12 +126,10 @@ export function drawDebuffs(
     }
 
     ctx.drawImage(image, nextX, top, STATUS_STYLE.size, STATUS_STYLE.size);
+    drawTimer(ctx, status.expiresAt, now, nextX, top);
 
     if (status.stacks !== undefined) {
-      ctx.strokeStyle = '#101817';
-      ctx.strokeText(String(status.stacks), nextX + STATUS_STYLE.stackRight, y - 1);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(String(status.stacks), nextX + STATUS_STYLE.stackRight, y - 1);
+      drawStack(ctx, status.stacks, nextX, y);
     }
 
     nextX += stride;
@@ -97,14 +148,11 @@ export function drawDebuffs(
       ctx.drawImage(image, px, top, STATUS_STYLE.size, STATUS_STYLE.size);
     }
 
-    if (debuff.kind === 'silence' || debuff.stacks === undefined) {
-      continue;
-    }
+    drawTimer(ctx, debuff.expiresAt, now, px, top);
 
-    ctx.strokeStyle = '#101817';
-    ctx.strokeText(String(debuff.stacks), px + STATUS_STYLE.stackRight, y - 1);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(String(debuff.stacks), px + STATUS_STYLE.stackRight, y - 1);
+    if (debuff.kind !== 'silence' && debuff.stacks !== undefined) {
+      drawStack(ctx, debuff.stacks, px, y);
+    }
   }
 
   ctx.restore();
