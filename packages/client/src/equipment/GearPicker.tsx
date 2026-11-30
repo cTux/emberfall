@@ -90,7 +90,7 @@ export function GearPicker({
               <GearTooltipStyled
                 key={`${entry.slot ?? 'backpack'}:${entry.item.id}`}
                 describeChild
-                disableInteractive
+                interactive={false}
                 placement='left-start'
                 title={
                   <ItemTooltip

@@ -24,7 +24,8 @@ test('connection indicator compares server versions and gives outages priority',
   const online = page.getByRole('status', { name: 'World server online' });
   await expect(online).toBeVisible();
   await expect(online).toHaveCSS('background-color', 'rgb(131, 203, 163)');
-  await expect(online).toHaveAttribute('title', /^Game 1\.0\.\d+ · Server 1\.0\.\d+$/);
+  await online.hover();
+  await expect(page.getByRole('tooltip')).toHaveText(/^Game 1\.0\.\d+ · Server 1\.0\.\d+$/);
   await online.screenshot({ path: info.outputPath('version-matched.png') });
 
   // Change only server metadata while retaining the real SDK connection.
@@ -39,7 +40,8 @@ test('connection indicator compares server versions and gives outages priority',
   const mismatch = page.getByRole('status', { name: 'World server mismatch' });
   await expect(mismatch).toBeVisible();
   await expect(mismatch).toHaveCSS('background-color', 'rgb(230, 190, 128)');
-  await expect(mismatch).toHaveAttribute('title', /^Game 1\.0\.\d+ · Server 9\.0\.\d+$/);
+  await mismatch.hover();
+  await expect(page.getByRole('tooltip')).toHaveText(/^Game 1\.0\.\d+ · Server 9\.0\.\d+$/);
   await mismatch.screenshot({ path: info.outputPath('version-mismatch.png') });
 
   await page.route('**/matchmake/**', (route) => {
@@ -89,7 +91,8 @@ test('a newer app build warns without automatically reloading or blocking play',
   await page.goto('/');
   const indicator = page.getByRole('status', { name: 'World server mismatch' });
   await expect(indicator).toBeVisible();
-  await expect(indicator).toHaveAttribute('title', /App update available; refresh when ready/);
+  await indicator.hover();
+  await expect(page.getByRole('tooltip')).toContainText('App update available; refresh when ready');
   await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
   await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
   expect(navigations).toBe(1);

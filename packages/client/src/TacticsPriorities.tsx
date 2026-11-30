@@ -1,4 +1,5 @@
-import { Stack, Typography, Tooltip, IconButton } from '@mui/material';
+import { GameTooltip } from '@emberfall/ui';
+import { Stack, Typography, IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUp } from '@fortawesome/free-solid-svg-icons/faArrowUp';
 import { faArrowDown } from '@fortawesome/free-solid-svg-icons/faArrowDown';
@@ -32,7 +33,7 @@ export function TacticsPriorities({
               const name = `Move ${TACTICS_LABELS[rule]} ${direction < 0 ? 'up' : 'down'}`;
 
               return (
-                <Tooltip title={name} key={direction}>
+                <GameTooltip title={name} key={direction}>
                   <span>
                     <IconButton
                       aria-label={name}
@@ -50,7 +51,7 @@ export function TacticsPriorities({
                       />
                     </IconButton>
                   </span>
-                </Tooltip>
+                </GameTooltip>
               );
             })}
           </Stack>

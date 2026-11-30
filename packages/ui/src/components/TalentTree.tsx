@@ -1,4 +1,5 @@
-import { Box, ButtonBase, Stack, Tooltip, Typography } from '@mui/material';
+import { GameTooltip } from './GameTooltip';
+import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 
 // Locked nodes retain half-opacity so their tree position remains discoverable.
@@ -60,7 +61,7 @@ export function TalentTree({ nodes, points, columns = [], onLearn }: TalentTreeP
           })
           .map((node) => {
             return (
-              <Tooltip
+              <GameTooltip
                 key={node.id}
                 describeChild
                 placement='top'
@@ -131,7 +132,7 @@ export function TalentTree({ nodes, points, columns = [], onLearn }: TalentTreeP
                     </Typography>
                   </Stack>
                 </ButtonBase>
-              </Tooltip>
+              </GameTooltip>
             );
           })}
       </Box>

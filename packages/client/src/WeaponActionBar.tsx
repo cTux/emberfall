@@ -1,6 +1,6 @@
 import type { Player, ClientMessage } from '@emberfall/core/contracts';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, MenuItem, Tooltip } from '@mui/material';
+import { Menu, MenuItem } from '@mui/material';
 import { TalentIcon } from './talent-icons';
 import {
   TALENT_TREE,
@@ -12,7 +12,7 @@ import {
   equippedTalent,
   characterStats,
 } from '@emberfall/core';
-import { ActionBar } from '@emberfall/ui';
+import { ActionBar, GameTooltip } from '@emberfall/ui';
 import { clientAsset } from './urls';
 import { spellSrc } from './class-art';
 import { classDetails } from './class-details';
@@ -155,7 +155,7 @@ export function WeaponActionBar({
           list: { sx: { display: 'flex', flexWrap: 'wrap', gap: 1, p: 1, maxWidth: 300 } },
         }}
       >
-        <Tooltip title='Clear slot'>
+        <GameTooltip title='Clear slot'>
           <MenuItem
             aria-label='Clear slot'
             sx={tileStyle}
@@ -169,14 +169,14 @@ export function WeaponActionBar({
           >
             <img src={clientAsset('/assets/action-bar/clear.png')} alt='' draggable={false} />
           </MenuItem>
-        </Tooltip>
+        </GameTooltip>
         {TALENT_TREE.filter((node) => {
           return (
             node.classId === classId && node.kind === 'ability' && isTalentLearned(player, node.id)
           );
         }).map((node) => {
           return (
-            <Tooltip key={node.id} title={node.name}>
+            <GameTooltip key={node.id} title={node.name}>
               <MenuItem
                 aria-label={node.name}
                 sx={tileStyle}
@@ -193,7 +193,7 @@ export function WeaponActionBar({
                   index={node.column * ACTION_BAR.talentRowsPerColumn + node.row}
                 />
               </MenuItem>
-            </Tooltip>
+            </GameTooltip>
           );
         })}
       </Menu>

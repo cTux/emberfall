@@ -1,4 +1,4 @@
-import { useState, useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import { GearTooltipStyled } from './equipment.styles';
 import { ItemStatStyled, ItemTooltipContentStyled } from './item-tooltip.styles';
@@ -66,7 +66,6 @@ export function ItemTooltip({
   showFooter?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const [openStat, setOpenStat] = useState<number | null>(null);
 
   return (
     <ItemTooltipContentStyled ref={root}>
@@ -119,14 +118,8 @@ export function ItemTooltip({
           return (
             <GearTooltipStyled
               key={`${stat.label}-${index}`}
-              open={openStat === index}
-              onOpen={() => {
-                return setOpenStat(index);
-              }}
-              onClose={() => {
-                return setOpenStat(null);
-              }}
               describeChild
+              enterTouchDelay={0}
               placement='bottom'
               slotProps={{
                 popper: {
@@ -141,9 +134,6 @@ export function ItemTooltip({
                 aria-label={`${stat.label}${stat.value ? `: ${stat.value}` : ''}${stat.enchanted ? ' (enchanted)' : ''}`}
                 data-equipment-badge={stat.icon}
                 data-enchanted={stat.enchanted ? true : undefined}
-                onClick={() => {
-                  return setOpenStat(index);
-                }}
                 onKeyDown={(event) => {
                   if (index === 0 && event.key === 'Tab' && event.shiftKey && onBack) {
                     event.preventDefault();

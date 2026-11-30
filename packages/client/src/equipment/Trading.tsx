@@ -1,8 +1,8 @@
 import { memo, useState } from 'react';
-import { Box, IconButton, Tooltip } from '@mui/material';
+import { Box, IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSackDollar } from '@fortawesome/free-solid-svg-icons/faSackDollar';
-import { Backpack, ChapterTabs } from '@emberfall/ui';
+import { Backpack, ChapterTabs, GameTooltip } from '@emberfall/ui';
 import type { ClientMessage, Player, TRADER_IDS } from '@emberfall/core/contracts';
 import { backpackViews } from './backpack';
 import { sameInventoryPlayer } from './same-inventory-player';
@@ -103,7 +103,7 @@ function TradingView({
                   },
                 }}
                 headerActions={
-                  <Tooltip title='Sell all'>
+                  <GameTooltip title='Sell all'>
                     <span>
                       <IconButton
                         aria-label='Sell all'
@@ -119,7 +119,7 @@ function TradingView({
                         <FontAwesomeIcon icon={faSackDollar} aria-hidden='true' />
                       </IconButton>
                     </span>
-                  </Tooltip>
+                  </GameTooltip>
                 }
                 onUse={(id, modifiers) => {
                   return trade(id, false, modifiers);

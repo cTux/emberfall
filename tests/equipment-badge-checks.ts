@@ -46,18 +46,23 @@ export async function checkWeaponBadges(page: Page, dialog: Locator) {
   // Tab reaches the portalled badges without leaving the modal focus scope.
   await page.keyboard.press('Tab');
   await expect(itemTooltip.getByRole('button', { name: 'Power: 5', exact: true })).toBeFocused();
-  await expect(page.getByRole('tooltip').last()).toContainText('Deal 5 damage');
+  await expect(page.getByRole('tooltip').filter({ hasText: 'Deal 5 damage' })).toBeVisible();
   await page.keyboard.press('Shift+Tab');
   await expect(sword).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(itemTooltip.getByRole('button', { name: 'Power: 5', exact: true })).toBeFocused();
   await bleed.focus();
   await bleed.hover();
-  await expect(page.getByRole('tooltip').last()).toContainText('10% chance to apply Bleed');
-  await page.getByRole('tooltip').last().hover();
+  await expect(bleed).toHaveAttribute('aria-describedby', /.+/);
+  const explanation = page.locator(`[id="${await bleed.getAttribute('aria-describedby')}"]`);
+  await expect(explanation).toContainText('10% chance to apply Bleed');
+  await page.keyboard.down('Alt');
+  await explanation.hover();
   await expect(bleed).toBeVisible();
-  await expect(page.getByRole('tooltip').last()).toContainText('new stacks refresh the duration');
+  await expect(explanation).toContainText('new stacks refresh the duration');
   await page.screenshot({ path: 'test-results/equipment-badges-bleed.png' });
+  await page.keyboard.up('Alt');
+  await expect(explanation).toBeHidden();
   await bleed.focus();
   await expect(bleed).toBeFocused();
   await expect(itemTooltip).toBeVisible();

@@ -109,7 +109,10 @@ test('storage supports forty slots and optional tab rename by mouse or keyboard'
   await expect(page.getByRole('tab', { name: 'Renamed storage' })).toBeVisible();
   await page.reload();
   const tab = page.getByRole('tab', { name: 'Storage 1' });
-  await expect(tab).toHaveAttribute('title', 'Storage 1 · Rename (F2)');
+  await tab.hover();
+  await expect(page.getByRole('tooltip')).toHaveText('Storage 1 · Rename (F2)');
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole('tooltip')).toBeHidden();
   await tab.focus();
   await tab.press('F2');
   await expect(page.getByRole('tab', { name: 'Renamed storage' })).toBeFocused();

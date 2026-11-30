@@ -1,8 +1,9 @@
 import { useContext, useId, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Box, Stack, Tab, Tabs, Typography, type TabProps } from '@mui/material';
 import { WindowTabsContext } from './GameWindow/WindowTabsContext';
 import { inventoryDropProps, type InventoryDrop } from '../inventory-drag';
+import { GameTooltip } from './GameTooltip';
 
 export interface Chapter {
   id: string;
@@ -20,6 +21,15 @@ export interface ChapterTabsProps {
   keepMounted?: boolean;
   onChange: (id: string) => void;
 }
+
+function ChapterTab({ tooltip, ...props }: TabProps & { tooltip: string }) {
+  return (
+    <GameTooltip describeChild title={tooltip}>
+      <Tab {...props} />
+    </GameTooltip>
+  );
+}
+
 export function ChapterTabs({
   label,
   chapters,
@@ -43,8 +53,10 @@ export function ChapterTabs({
       }}
     >
       {chapters.map((chapter) => {
+        const rename = chapter.onRename ? 'Rename (F2)' : undefined;
+
         return (
-          <Tab
+          <ChapterTab
             key={chapter.id}
             id={`${id}-${chapter.id}`}
             aria-controls={`${id}-panel-${chapter.id}`}
@@ -54,7 +66,8 @@ export function ChapterTabs({
                 {chapter.title}
               </Typography>
             }
-            title={chapter.onRename ? `${chapter.title} · Rename (F2)` : chapter.title}
+            tooltip={rename ? `${chapter.title} · ${rename}` : chapter.title}
+            aria-description={rename}
             disabled={chapter.disabled}
             {...inventoryDropProps(chapter.disabled ? undefined : chapter.drop)}
             onContextMenu={

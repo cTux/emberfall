@@ -34,7 +34,8 @@ test('incompatible gear explains its restriction in red on hover and keyboard fo
     'rgb(239, 155, 133)',
   );
   await expect(tooltip).not.toContainText('Right-click: equip');
-  await page.mouse.move(0, 0);
+  const details = (await tooltip.locator('.MuiTooltip-tooltip').boundingBox())!;
+  await page.mouse.move(details.x + details.width / 2, details.y + details.height / 2);
   await expect(tooltip).toBeHidden();
   await item.focus();
   await expect(tooltip.getByText('Your class cannot equip this item.')).toBeVisible();

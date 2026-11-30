@@ -1,4 +1,5 @@
-import { Avatar, Box, Stack, Tooltip } from '@mui/material';
+import { GameTooltip } from './GameTooltip';
+import { Avatar, Box, Stack } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCrown } from '@fortawesome/free-solid-svg-icons/faCrown';
 import { faDoorOpen } from '@fortawesome/free-solid-svg-icons/faDoorOpen';
@@ -53,18 +54,18 @@ export function PartyCard({
             </Avatar>
           )}
           {away && (
-            <Tooltip title='In another dimension'>
+            <GameTooltip title='In another dimension'>
               <PartyMarkerStyled side='left' role='img' aria-label='In another dimension'>
                 <FontAwesomeIcon icon={faDoorOpen} aria-hidden='true' />
               </PartyMarkerStyled>
-            </Tooltip>
+            </GameTooltip>
           )}
           {host && (
-            <Tooltip title='Host'>
+            <GameTooltip title='Host'>
               <PartyMarkerStyled side='right' role='img' aria-label='Host'>
                 <FontAwesomeIcon icon={faCrown} aria-hidden='true' />
               </PartyMarkerStyled>
-            </Tooltip>
+            </GameTooltip>
           )}
         </PartyPortraitStyled>
         <Stack direction='row' spacing={1} sx={{ flex: 1, minWidth: 0, alignItems: 'flex-start' }}>

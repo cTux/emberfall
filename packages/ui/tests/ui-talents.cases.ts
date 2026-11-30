@@ -60,6 +60,37 @@ test('talent columns fit narrow screens without spending points', async ({ page 
   await expect(page.getByRole('status')).toHaveText('1 talent point available');
 });
 
+test('talent tooltips close on pointer exit and switch sources while Alt is held', async ({
+  page,
+}) => {
+  await page.goto(story('components-talenttree--interactive'));
+  const first = page.locator('[data-talent-node="node-0"]');
+  const second = page.locator('[data-talent-node="node-1"]');
+  const tooltip = page.getByRole('tooltip');
+
+  await first.hover();
+  await expect(tooltip).toContainText('Follow Through');
+  await page.mouse.move(1270, 890);
+  expect(await first.getAttribute('aria-describedby')).toBeNull();
+  await expect(tooltip).toBeHidden();
+
+  await first.hover();
+  await page.keyboard.down('Alt');
+  await page.mouse.move(1270, 890);
+  await expect(tooltip).toContainText('Follow Through');
+  await second.hover();
+  await expect(tooltip).toHaveCount(1);
+  await expect(tooltip).toContainText('Open Wounds');
+  await page.keyboard.up('Alt');
+  await expect(tooltip).toContainText('Open Wounds');
+
+  await page.keyboard.down('Alt');
+  await page.mouse.move(1270, 890);
+  await expect(tooltip).toContainText('Open Wounds');
+  await page.keyboard.up('Alt');
+  await expect(tooltip).toBeHidden();
+});
+
 test('talent tooltips explain ranks and dependencies on keyboard focus', async ({ page }) => {
   await page.goto(story('components-talenttree--interactive'));
   await page.locator('[data-talent-node="node-1"]').focus();

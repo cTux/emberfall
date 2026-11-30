@@ -74,9 +74,16 @@ test('four independent columns support rank learning, custom tooltips, LMB assig
   await expect(tree.getByRole('status')).toHaveText('1 talent point available');
   const wounds = tree.locator('[data-talent-node="v3:warrior:1:0"]');
   await wounds.hover();
-  await expect(page.getByRole('tooltip').filter({ hasText: 'Open Wounds' })).toContainText(
+  const woundsTooltip = page.getByRole('tooltip').filter({ hasText: 'Open Wounds' });
+  await expect(woundsTooltip).toContainText(
     'Rank 1 — Increases the Bleed chance of basic weapon attacks by 20 percentage points.',
   );
+  await page.keyboard.down('Alt');
+  await page.mouse.move(0, 0);
+  await expect(woundsTooltip).toBeVisible();
+  await page.screenshot({ path: 'test-results/talent-tooltip-held-with-alt.png' });
+  await page.keyboard.up('Alt');
+  await expect(woundsTooltip).toBeHidden();
   await wounds.click();
   await expect(wounds).toHaveAccessibleName(/rank 1 of 2/);
   player.level = 20;
@@ -101,7 +108,7 @@ test('four independent columns support rank learning, custom tooltips, LMB assig
   await cast.hover();
   const tooltip = page.getByRole('tooltip');
   await expect(tooltip).toContainText(
-    'Rank 1 — Sweeps up to 3 targets in an arc in front of you for 125% Power. Rank 2 — 150% Power to up to 4 targets.',
+    'Rank 1 — Sweeps up to 3 targets in an arc in front of you for 260% Power. Rank 2 — 320% Power to up to 4 targets.',
   );
   await expect(tooltip).not.toContainText(/LMB|RMB|auto-cast|to cast/);
   await cast.focus();

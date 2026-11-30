@@ -10,6 +10,7 @@ import {
 } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLock } from '@fortawesome/free-solid-svg-icons/faLock';
+import { GameTooltip } from './GameTooltip';
 
 // Fit the column headings and four-digit latency while leaving the rest for world names.
 const SERVER_COLUMN_WIDTH = '5em';
@@ -88,9 +89,11 @@ export function WorldList({ worlds, selectedId, disabled, latency, onJoin }: Wor
                       ) : undefined
                     }
                   >
-                    <Typography component='span' noWrap sx={{ font: 'inherit' }} title={world.name}>
-                      {world.name}
-                    </Typography>
+                    <GameTooltip title={world.name} describeChild>
+                      <Typography component='span' noWrap sx={{ font: 'inherit' }}>
+                        {world.name}
+                      </Typography>
+                    </GameTooltip>
                   </Button>
                 </TableCell>
                 <TableCell align='center'>

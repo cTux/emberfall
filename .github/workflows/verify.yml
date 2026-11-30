@@ -55,7 +55,7 @@ jobs:
         if: steps.browsers.outputs.ui == 'true'
         run: >-
           pnpm --filter @emberfall/ui test --max-failures=1 --grep
-          'HUD actions|inventory slots stay fixed|performance diagnostics|equipment slots accept inventory drops|backpack passes modifier keys|inventory dragging moves|storage supports forty slots|dialog closes with Escape|tabs, settings and voting|meters expose clamped|performance and volume labels|connection states use colored|compact consumable tooltip|incompatible gear explains|item tooltips show quantity|repeated stat labels|unequipped gear shows'
+          'HUD actions|inventory slots stay fixed|performance diagnostics|equipment slots accept inventory drops|backpack passes modifier keys|inventory dragging moves|storage supports forty slots|dialog closes with Escape|tabs, settings and voting|meters expose clamped|performance and volume labels|connection states use colored|compact consumable tooltip|incompatible gear explains|item tooltips show quantity|repeated stat labels|unequipped gear shows|talent tooltips close on pointer exit'
       - name: Retain browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
