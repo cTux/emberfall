@@ -15,6 +15,27 @@ import { pickupArt, drawArt, loadArt } from '../art';
 
 const lootSprites = new Map<LootDrop['kind'], HTMLCanvasElement>();
 
+function drawItemMarker(ctx: DrawingContext, x: number, y: number, color: string) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, STYLE.ringRadiusX, STYLE.ringRadiusY, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = STYLE.ringOutline;
+  ctx.lineWidth = STYLE.ringOutlineWidth;
+  ctx.stroke();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = STYLE.ringStrokeWidth;
+  ctx.stroke();
+
+  const beamTop = y - STYLE.beamHeight;
+  const beamLeft = x - STYLE.beamWidth / 2;
+  const beam = ctx.createLinearGradient(x, beamTop, x, y);
+  beam.addColorStop(0, `${color}00`);
+  beam.addColorStop(STYLE.beamUpperStop, `${color}9c`);
+  beam.addColorStop(STYLE.beamPeakStop, `${color}ee`);
+  beam.addColorStop(1, `${color}bd`);
+  ctx.fillStyle = beam;
+  ctx.fillRect(beamLeft, beamTop, STYLE.beamWidth, STYLE.beamHeight);
+}
+
 function lootSprite(kind: LootDrop['kind']) {
   let sprite = lootSprites.get(kind);
 
@@ -83,12 +104,7 @@ export function drawLootAndBlood(
     ctx.fill();
 
     if (drop.kind === 'item') {
-      const beam = ctx.createLinearGradient(p.x, p.y - STYLE.beamHeight, p.x, p.y);
-      const color = rarityColor[itemRarity(drop)];
-      beam.addColorStop(0, `${color}00`);
-      beam.addColorStop(1, `${color}aa`);
-      ctx.fillStyle = beam;
-      ctx.fillRect(p.x - STYLE.beamHalfWidth, p.y - STYLE.beamHeight, 6, 36);
+      drawItemMarker(ctx, p.x, p.y, rarityColor[itemRarity(drop)]);
       const gear = GEAR_DEFINITIONS[drop.itemId ?? ''];
       const slot = EQUIPMENT_SLOTS.find((slot) => {
         return SLOT_GEAR_TYPES[slot].includes(gear?.gearType);

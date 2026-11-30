@@ -103,9 +103,10 @@ values, rarity/type combinations and incompatible equipped instances are rejecte
 at save boundaries. Clients cannot choose rolls or reward bonuses.
 
 Every item slot uses its rarity border, including equipment, backpack, Storehouse,
-merchant and buyback. Item drop beams share the same color: Common white
-`#ffffff`, Uncommon green `#1eff00`, Rare blue `#0070dd`, Epic purple `#a335ee`,
-Legendary orange `#ff8000`. Tooltips identify rarity and every rolled stat.
+merchant and buyback. Item drop beams and ground rings share the same color:
+Common white `#ffffff`, Uncommon green `#1eff00`, Rare blue `#0070dd`, Epic
+purple `#a335ee`, Legendary orange `#ff8000`. Tooltips identify rarity and every
+rolled stat.
 
 ![Concept preview of rarity borders and beams, not a gameplay capture](../images/item-rarities.svg)
 

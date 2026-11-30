@@ -134,11 +134,12 @@ test('Pixi preserves transparent vignette centers and SVG debuff pixels', async 
   expect(battleTextPixels[1][1].height).toBeGreaterThan(battleTextPixels[0][1].height);
   expect(lootPixels).toHaveLength(LOOT_ITEM_IDS.length + 1);
 
-  for (const { itemId, colored, purple, beam, above, beside } of lootPixels) {
+  for (const { itemId, colored, purple, beam, upperBeam, above, beside } of lootPixels) {
     expect(colored, `${itemId} visible icon`).toBeGreaterThan(30);
     expect(purple, `${itemId} has no placeholder square`).toBe(0);
     expect(beam, `${itemId} visible beam above icon`).toBeGreaterThan(0);
-    expect(above, `${itemId} beam stays short`).toBe(0);
+    expect(upperBeam, `${itemId} taller beam clears the icon`).toBeGreaterThan(0);
+    expect(above, `${itemId} beam ends within its height`).toBe(0);
     expect(beside, `${itemId} beam stays narrow`).toBe(0);
   }
 
@@ -184,23 +185,30 @@ test('Pixi preserves transparent vignette centers and SVG debuff pixels', async 
   }
 });
 
-test('Pixi renders all five item rarity beam colors', async ({ page }) => {
+test('Pixi renders a dark-edged ground ring and beam for all five item rarities', async ({
+  page,
+}) => {
   const { rarityPixels } = await renderFixture(page);
 
-  for (const { rarity, color } of rarityPixels) {
+  for (const { rarity, beam, ring, outline } of rarityPixels) {
     const expected = [1, 3, 5].map((offset) => {
       return parseInt(rarityColor[rarity].slice(offset, offset + 2), 16);
     });
-    expect(color[3], `${rarity} beam alpha`).toBeGreaterThan(30);
-    const brightness = Math.max(...color.slice(0, 3));
-    expect(brightness, `${rarity} visible beam`).toBeGreaterThan(5);
-    const opacity = brightness / Math.max(...expected);
+    expect(outline[3], `${rarity} outline alpha`).toBeGreaterThan(30);
+    expect(Math.max(...outline.slice(0, 3)), `${rarity} dark outline`).toBeLessThan(35);
 
-    for (let channel = 0; channel < 3; channel++) {
-      expect(
-        Math.abs(color[channel] - expected[channel] * opacity),
-        `${rarity} beam color`,
-      ).toBeLessThanOrEqual(4);
+    for (const [part, color] of Object.entries({ beam, ring })) {
+      expect(color[3], `${rarity} ${part} alpha`).toBeGreaterThan(30);
+      const brightness = Math.max(...color.slice(0, 3));
+      expect(brightness, `${rarity} visible ${part}`).toBeGreaterThan(5);
+      const opacity = brightness / Math.max(...expected);
+
+      for (let channel = 0; channel < 3; channel++) {
+        expect(
+          Math.abs(color[channel] - expected[channel] * opacity),
+          `${rarity} ${part} color`,
+        ).toBeLessThanOrEqual(4);
+      }
     }
   }
 });
