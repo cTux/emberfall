@@ -51,8 +51,8 @@ test('authoritative Forest kills apply scene difficulty while ordinary gear roll
     ['Medium', 'uncommon'],
     ['Hard', 'uncommon'],
   ] as const) {
-    // Gold fails, boss gate succeeds, count is one, gear selection is first, rarity is 15%.
-    const draws = [0.9, 0, 0, 0, 0.15];
+    // Gold fails, count is one, gear selection is first, rarity is 15%.
+    const draws = [0.9, 0, 0, 0.15];
     const context = createGame(GAME_MODS, () => {
       return draws.shift() ?? 0.15;
     });

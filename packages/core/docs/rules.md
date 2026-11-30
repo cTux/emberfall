@@ -18,7 +18,7 @@ Each balance table has its own `.ts` file and is exported from core:
 
 | Config                           | Values                                                           |
 | -------------------------------- | ---------------------------------------------------------------- |
-| `itemDropChance`                 | Normal 4%, Elite 15%, Boss 50%                                   |
+| `itemDropChance`                 | Normal 4%, Elite 15%, Boss 100%                                  |
 | `itemCountDropPercent`           | Normal 1, Elite 50–150%, Boss 100–500%                           |
 | `enemyTypeSpawnChance`           | Check Elite 5% first, then Normal 100%; bosses use a timer       |
 | `enemyKindAttribute`             | Skeleton and Runner 10 HP / 3 damage, Brute 30 / 9, Caster 7 / 3 |

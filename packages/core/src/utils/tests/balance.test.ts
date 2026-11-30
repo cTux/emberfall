@@ -27,11 +27,10 @@ test('spawn type rolls elite before normal and never selects a timer-only boss',
   }
 });
 
-test('item drop chance checks each enemy type at its exact percentage boundary', (t) => {
+test('normal and elite item drop chances use their exact percentage boundaries', (t) => {
   for (const [type, boundary] of [
     [EnemyType.Normal, 0.04],
     [EnemyType.Elite, 0.15],
-    [EnemyType.Boss, 0.5],
   ] as const) {
     t.mock.method(randomSource, 'next', () => {
       return boundary - 0.000001;
@@ -43,6 +42,15 @@ test('item drop chance checks each enemy type at its exact percentage boundary',
     assert.equal(shouldDropItem(type), false);
     t.mock.restoreAll();
   }
+});
+
+test('bosses always pass the item drop chance', () => {
+  assert.equal(
+    shouldDropItem(EnemyType.Boss, () => {
+      return 0.99999;
+    }),
+    true,
+  );
 });
 
 test('item counts roll inclusive percentage ranges then guaranteed items plus a remainder', (t) => {
