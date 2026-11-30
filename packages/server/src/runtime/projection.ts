@@ -50,7 +50,10 @@ export function createWorldProjection(
         .slice(-VISIBLE_CHAT_MESSAGES),
       npcs: world.npcs,
       resources: resourceOwner(world, viewer).resources,
-      scene: sceneState(viewer ? parties(world).run(viewer).scene : undefined),
+      scene: sceneState(
+        viewer ? parties(world).run(viewer).scene : undefined,
+        viewer?.scene === 'forest' ? viewer.id : undefined,
+      ),
       training: world.training,
       serverNow: now,
       merchant: world.merchant,

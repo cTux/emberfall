@@ -22,6 +22,10 @@ export function tickPickups(scene: SceneState, players: Player[], now: number, d
     let distance = PICKUP_RULES.attractionRadius;
 
     for (const player of collectors) {
+      if (drop.recipientId !== undefined && drop.recipientId !== player.id) {
+        continue;
+      }
+
       if (
         drop.kind === 'item' &&
         (player.autoLoot === false || (player.backpack?.length ?? 0) >= INVENTORY_SLOTS)

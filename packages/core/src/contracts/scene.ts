@@ -74,6 +74,8 @@ export interface DamageEvent {
 export interface LootDrop {
   rarity?: string;
   stats?: Record<string, number>;
+  /** A personal drop is visible and collectible only to this player. */
+  recipientId?: string;
   /** Server-selected attraction target; presentation may attach to its reconciled pose. */
   collectorId?: string;
   amount?: number;

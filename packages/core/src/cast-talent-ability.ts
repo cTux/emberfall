@@ -45,6 +45,7 @@ export function castTalentAbility(
   now: number,
   context: Game = game,
   players: Player[] = [player],
+  scenePlayers: Player[] = players,
 ) {
   const node = equippedTalent(player, request.slot);
   const base = node?.slot === undefined ? undefined : talentAbility(player, node.slot, context);
@@ -114,7 +115,7 @@ export function castTalentAbility(
     x: wrap(player.x + wrappedDelta(point.x, player.x, FOREST.width) * ratio, FOREST.width),
     y: wrap(player.y + wrappedDelta(point.y, player.y, FOREST.height) * ratio, FOREST.height),
   };
-  setRewardPlayers(scene, players);
+  setRewardPlayers(scene, players, scenePlayers);
 
   if (
     !executeRedesignCast(

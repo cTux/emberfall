@@ -97,14 +97,16 @@ export function createRealtimeCommands({
     talentCast: (message, { session, world, now }) => {
       const player = world?.players.get(session.id);
 
-      if (player) {
+      if (world && player) {
+        const run = player.scene === 'forest' ? parties(world).run(player) : undefined;
         castTalentAbility(
-          player.scene === 'forest' ? parties(world!).run(player).scene : world!.training,
+          run ? run.scene : world.training,
           player,
           message,
           now,
           undefined,
-          [...world!.players.values()],
+          [...world.players.values()],
+          run ? [...run.players.values()] : [],
         );
       }
     },

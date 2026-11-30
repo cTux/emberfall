@@ -99,3 +99,8 @@ implemented by [equipment rules](../../packages/core/src/equipment.ts),
 [rule/save/protocol tests](../../packages/server/src/equipment.test.ts) and
 [browser scenarios](../../tests/equipment.spec.ts) and
 [class restriction tooltips](../../tests/inventory.spec.ts).
+
+Personal boss equipment follows [COMBAT-05](../specs/combat.md#combat-05--rewards-and-damage-accounting).
+Coverage includes [pickup authority](../../packages/server/src/inventory-loot.test.ts),
+[per-player replication](../../packages/server/src/runtime-projection.test.ts), and
+the [two-player desktop scenario](../../tests/personal-boss-loot.spec.ts).

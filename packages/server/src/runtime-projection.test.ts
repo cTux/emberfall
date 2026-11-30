@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { ChatMessage, Player } from '@emberfall/core/contracts';
-import { MAX_PLAYERS } from '@emberfall/core';
+import { createTrainingScene, MAX_PLAYERS } from '@emberfall/core';
+import { prepareState } from '@emberfall/core/protocol';
 import { freshProgress } from './characters.ts';
 import { Parties } from './parties.ts';
 import { createWorldProjection } from './runtime/projection.ts';
@@ -132,4 +133,35 @@ test('projection filters private chat, dimensions and run players/resources for 
     ['public', 'village'],
   );
   assert.equal(anonymous.resources, world.resources);
+});
+
+test('private boss items are absent from other players’ replication payloads', () => {
+  const { world, parties, projection, alice, bob } = fixture();
+  bob.runId = alice.runId;
+  bob.homeRunId = alice.homeRunId;
+  const now = 1000;
+  const shared = { id: 1, kind: 'item' as const, itemId: 'loot-helmet', x: 0, y: 0, at: now };
+  const drops = [
+    shared,
+    { ...shared, id: 2, recipientId: alice.id },
+    { ...shared, id: 3, recipientId: bob.id },
+  ];
+  const run = parties.run(alice);
+  run.scene = { ...createTrainingScene(now), electorate: '', training: false, drops };
+
+  const replicatedDrops = (viewer: Player) => {
+    return prepareState(projection.state(world, now, viewer))
+      .entities.filter(({ key }) => {
+        return key.startsWith('scene:drops:');
+      })
+      .map(({ payload }) => {
+        return JSON.parse(payload).id;
+      });
+  };
+
+  assert.deepEqual(replicatedDrops(alice), [1, 2]);
+  assert.deepEqual(replicatedDrops(bob), [1, 3]);
+  delete bob.scene;
+  assert.deepEqual(replicatedDrops(bob), [1]);
+  assert.equal(run.scene.drops!.length, 3);
 });

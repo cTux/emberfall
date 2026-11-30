@@ -58,6 +58,13 @@ Per-class progress includes the backpack; older saves default to an empty array.
 Forest kill drops join the existing wrapped pickup system; training exits before
 rewards. The saved client `autoLoot` preference travels in validated combat input; the server excludes players with it disabled from item attraction and collection, without changing XP/gold eligibility. Missing fields retain automatic pickup for older clients. The client renders confirmed inventory and never grants items or coins.
 
+Boss equipment uses the live run's participant list at the lethal hit. The server
+rolls a separate pool for each living player in the scene and stores that player's
+session ID as the recipient on each drop. Pickup checks the recipient before
+attraction or collection. Per-session scene projection filters out other players'
+personal drops before Colyseus replication. Expiry, scene capacity and reconnect
+recovery use the existing scene lifecycle.
+
 `runtime.ts` derives item ownership from the authenticated session. Trading also
 checks village proximity to Marta, Bram or Iona and validates the command's `npcId` against that NPC's live wrapped range, even when merchant ranges overlap. Older commands without `npcId` retain nearby-trader selection. The existing merchant record contains Bram's inventory, gold and buyback under `craftsman`, committed atomically with Marta's state. Decoding older records moves regular gear to Bram without rerolling and preserves Marta's buybacks and gold. Item commands mutate a detached copy, save first, then
 publish live state. `characters.ts` stores shared merchant state by world ID and

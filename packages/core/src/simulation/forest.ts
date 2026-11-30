@@ -18,7 +18,7 @@ export function stepCombat(
   context: Game = game,
   partyPlayers: Player[] = players,
 ) {
-  setRewardPlayers(scene, partyPlayers);
+  setRewardPlayers(scene, partyPlayers, players);
   const ENEMY_STATS = Object.fromEntries(context.registries.enemies.entries());
   const healthScale = prepareForestTick(scene, players, now, context);
 
