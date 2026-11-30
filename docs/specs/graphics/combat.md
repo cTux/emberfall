@@ -60,9 +60,13 @@ Diagonal facing retains its current valid axis near a 45-degree heading to preve
 
 Blood puddles have their own persistent gameplay toggle. Damage numbers and hit effects present server events; they cannot award damage or XP.
 
-Dropped equipment and consumables have a short, pale-gold vertical beam behind
-their icons, fading upward from the ground. The marker stays visible at every
-graphics preset until collection or expiry and follows wrapped pickup positions.
+Dropped items use a 50-unit, upward-fading beam behind their icons and a
+dark-edged ground ring centered on the pickup. The beam and ring share the
+[item's rarity color](../item-rolls.md). Both follow wrapped pickup positions in
+the forest and training and stay visible at every graphics preset until the item
+is collected or expires.
+
+![Gameplay capture of all five item rarity markers in the forest on Low graphics](../../images/loot-markers-forest.png)
 
 In the new runtime, floating damage numbers combine hits from the same player to
 the same target with the same damage type within 10 ms of the first hit (inclusive),

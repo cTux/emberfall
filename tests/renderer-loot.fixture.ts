@@ -156,7 +156,8 @@ export async function compareLoot(pixi: PixiContext, gpu: HTMLCanvasElement) {
       colored,
       purple,
       beam: red(0, -18),
-      above: red(0, -23),
+      upperBeam: red(0, -28),
+      above: red(0, -36),
       beside: red(5, -18),
     };
   });
@@ -188,9 +189,13 @@ export async function compareLoot(pixi: PixiContext, gpu: HTMLCanvasElement) {
   lootContext.clearRect(0, 0, 256, 256);
   lootContext.drawImage(gpu, 0, 0);
   const rarityPixels = rarities.map((rarity, index) => {
+    const x = 24 + index * 48;
+
     return {
       rarity,
-      color: [...lootContext.getImageData(24 + index * 48, 43, 1, 1).data],
+      beam: [...lootContext.getImageData(x, 43, 1, 1).data],
+      ring: [...lootContext.getImageData(x + 12, 75, 1, 1).data],
+      outline: [...lootContext.getImageData(x + 14, 75, 1, 1).data],
     };
   });
 
