@@ -162,26 +162,30 @@ export class LocalAttacks {
     const cycle = this.attackAt;
     const age = serverNow - cycle;
     const active = age >= 0 && age < ability.durationMs;
-    const aim = playerAimAngle({ ...player, attackAngle: this.attackAngle }, scene.enemies);
     const confirmed = this.frame.player;
+    const matchingCast =
+      this.attackId === undefined
+        ? confirmed.attackAt === cycle
+        : confirmed.attackId === this.attackId;
 
-    if (!active) {
-      this.attackAngle = smoothAttackAngle(
-        this.attackAngle,
-        aim,
-        this.aimAt === undefined ? 0 : (now - this.aimAt) / MILLISECONDS_PER_SECOND,
-        ability.aimSmoothingSeconds,
-      );
-    } else if (ability.kind === 'slash') {
-      this.attackAngle = aim;
-    } else if (
-      confirmed.attackAt === cycle &&
-      (this.frame.world.serverNow ?? 0) >= cycle &&
+    if (
+      active &&
+      matchingCast &&
+      confirmed.attackAt !== undefined &&
+      (this.frame.world.serverNow ?? 0) >= confirmed.attackAt &&
       confirmed.attackAngle !== undefined
     ) {
       this.attackAngle = confirmed.attackAngle;
-    } else if (started || this.attackAngle === undefined) {
-      this.attackAngle = aim;
+    } else if (!active || ability.kind === 'slash' || started || this.attackAngle === undefined) {
+      const aim = playerAimAngle({ ...player, attackAngle: this.attackAngle }, scene.enemies);
+      this.attackAngle = active
+        ? aim
+        : smoothAttackAngle(
+            this.attackAngle,
+            aim,
+            this.aimAt === undefined ? 0 : (now - this.aimAt) / MILLISECONDS_PER_SECOND,
+            ability.aimSmoothingSeconds,
+          );
     }
 
     this.aimAt = now;

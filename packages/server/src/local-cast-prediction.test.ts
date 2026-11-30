@@ -6,6 +6,50 @@ import { fireClassAttack, requestPlayerCast, PLAYER_ATTACK_INTERVAL } from '@emb
 import type { ClientMessage } from '@emberfall/core/contracts';
 import { fixture, frame } from '../../../tests/local-projectiles.fixture.ts';
 
+test('a confirmed warrior swing faces its server target while the displayed enemies are buffered', () => {
+  const initial = fixture('warrior');
+  initial.players[0].attackAt = undefined;
+  initial.scene!.enemies = [{ id: 1, x: 2360, y: 1280, hitpoints: 10, angle: 0 }];
+  const movement = new LocalMovement('p', () => {});
+  movement.render(initial, 0);
+  const reply = structuredClone(initial);
+  reply.serverNow = 10050;
+  reply.scene!.enemies = [{ id: 2, x: 2400, y: 1240, hitpoints: 10, angle: 0 }];
+  Object.assign(reply.players[0], {
+    attackAt: 10050,
+    attackAngle: -Math.PI / 2,
+    attackTargetId: 2,
+  });
+  const player = movement.render(reply, 50)!;
+
+  assert.equal(movement.animateAttack(player, initial, 50), true);
+  assert.equal(player.attackAngle, -Math.PI / 2);
+});
+
+test('a manual ranged cast corrects its pose by cast ID when the server starts it later', () => {
+  const source = fixture();
+  source.players[0].autoAttack = false;
+  source.players[0].attackAt = undefined;
+  const movement = new LocalMovement('p', () => {});
+  frame(movement, source, 0);
+  const cast = frame(movement, source, 10, { attacking: true });
+  assert.equal(cast.player.attackAngle, 0);
+
+  const reply = structuredClone(source);
+  reply.serverNow = 10100;
+  const player = reply.players[0];
+  player.attackAt = reply.serverNow;
+  player.attackId = cast.player.attackId;
+  player.castSeq = cast.player.attackId;
+  reply.scene!.enemies = [{ id: 3, x: player.x, y: player.y - 100, hitpoints: 10, angle: 0 }];
+  player.attackAngle = fireClassAttack(reply.scene!, player);
+  const confirmed = frame(movement, reply, 100);
+
+  assert.equal(confirmed.started, false);
+  assert.equal(confirmed.player.attackAt, cast.player.attackAt);
+  assert.equal(confirmed.player.attackAngle, -Math.PI / 2);
+});
+
 test('manual confirmations with latency preserve flight and swing, correct aim and never replay completed casts', async () => {
   for (const delay of [100, 150, 300]) {
     for (const classId of ['mage', 'ranger', 'druid'] as const) {

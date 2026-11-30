@@ -44,35 +44,39 @@ test('confirmation preserves launch trajectory, suppresses duplicates and retire
   assert.equal(frame(movement, completed, 200).scene.playerShots!.length, 0);
 });
 
-test('server target corrections and rejected casts do not replay an old launch', async () => {
-  const source = fixture(),
-    movement = new LocalMovement('p', () => {});
-  frame(movement, source, 0);
-  frame(movement, source, 100);
-  const reply = structuredClone(source);
-  reply.serverNow = 10100;
-  reply.players[0].attackAt = 10100;
-  const player = reply.players[0];
-  reply.scene!.enemies = [{ ...reply.scene!.enemies[0], id: 3, x: player.x, y: player.y - 100 }];
-  reply.players[0].attackAngle = fireClassAttack(reply.scene!, reply.players[0]);
-  const result = frame(movement, reply, 150);
-  const corrected = result.scene.playerShots!;
-  assert.equal(corrected.length, 2);
-  assert.equal(corrected[0].targetId, 3);
-  assert.equal(result.player.attackAngle, -Math.PI / 2);
-  assert.deepEqual(
-    corrected.map((shot) => {
-      return shot.angle;
-    }),
-    reply.scene!.playerShots!.map((shot) => {
-      return shot.angle;
-    }),
-  );
-  const rejected = structuredClone(reply);
-  rejected.scene!.playerShots = [];
-  rejected.serverNow = 10150;
-  assert.equal(frame(movement, rejected, 200).scene.playerShots!.length, 0);
-});
+for (const targetId of [1, 3]) {
+  test(`a server aim correction for target ${targetId} replaces the wrong heading without replaying`, async () => {
+    const source = fixture(),
+      movement = new LocalMovement('p', () => {});
+    frame(movement, source, 0);
+    frame(movement, source, 100);
+    const reply = structuredClone(source);
+    reply.serverNow = 10100;
+    reply.players[0].attackAt = 10100;
+    const player = reply.players[0];
+    reply.scene!.enemies = [
+      { ...reply.scene!.enemies[0], id: targetId, x: player.x, y: player.y - 100 },
+    ];
+    reply.players[0].attackAngle = fireClassAttack(reply.scene!, reply.players[0]);
+    const result = frame(movement, reply, 150);
+    const corrected = result.scene.playerShots!;
+    assert.equal(corrected.length, 2);
+    assert.equal(corrected[0].targetId, targetId);
+    assert.equal(result.player.attackAngle, -Math.PI / 2);
+    assert.deepEqual(
+      corrected.map((shot) => {
+        return shot.angle;
+      }),
+      reply.scene!.playerShots!.map((shot) => {
+        return shot.angle;
+      }),
+    );
+    const rejected = structuredClone(reply);
+    rejected.scene!.playerShots = [];
+    rejected.serverNow = 10150;
+    assert.equal(frame(movement, rejected, 200).scene.playerShots!.length, 0);
+  });
+}
 
 test('a late server cast retains its in-flight position and remaining range without relaunching', async () => {
   const source = fixture(),
