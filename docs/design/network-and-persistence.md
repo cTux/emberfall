@@ -36,6 +36,12 @@ red and take priority. Version metadata is optional for older servers.
 
 [CharacterStore](../../packages/server/src/characters.ts) stores versioned validated progress through the Colyseus SQLite schema, with revision checks and atomic character/merchant writes. Class and inventory changes save detached state before publishing. Autosave runs every five seconds; disconnect and shutdown also save. Failures surface errors and retain state for retry. Shutdown attempts every save and closes resources even after failures.
 
+The [temporary gold command](../specs/worlds/chat.md#chat-05--temporary-playtest-gold-command)
+runs in [the world chat handler](../../packages/server/src/runtime/world-commands.ts).
+It uses the sender's session to identify the saved account, checks the amount
+and resulting balance, then writes through `CharacterStore` before publishing
+the new balance. Confirmation is addressed only to the sender.
+
 Older progress documents preserve fractional XP and class progress, default missing equipment/backpacks/coins, and discard obsolete mana. Import an offline legacy backup only into a new destination with `pnpm import-save`; without arguments it reads the configured server database, writes a separate `<source>.imported.sqlite`, and prints the required `SAVE_PATH_NEW` setting. Stop the server and back up the source first; see the [server guide](../../packages/server/README.md). Renaming packages does not migrate a database. Deployments must keep `SAVE_PATH_NEW` pointing to their existing database, or move a stopped backup from `packages/server-new/data` to `packages/server/data`.
 
 ## Verification

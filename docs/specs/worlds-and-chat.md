@@ -32,6 +32,10 @@ See [Chat, speech and NPC dialogue](worlds/chat.md#chat-03--speech-bubbles-and-v
 
 See [Chat, speech and NPC dialogue](worlds/chat.md#chat-04--npc-speech-and-silence).
 
+## CHAT-05 — Temporary playtest gold command
+
+See [Temporary playtest gold command](worlds/chat.md#chat-05--temporary-playtest-gold-command).
+
 ## PARTY-01 — Explicit parties
 
 See [Explicit parties](worlds/parties.md#party-01--explicit-parties).

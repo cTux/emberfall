@@ -67,3 +67,16 @@ Evidence: [Ollama provider](../../../packages/server/src/npc-models.test.ts),
 [outage recovery](../../../packages/server/src/npc-outages.test.ts),
 [dimension filtering](../../../packages/server/src/npc-chat.test.ts),
 [browser presentation](../../../tests/npcs.spec.ts).
+
+## CHAT-05 — Temporary playtest gold command
+
+Any player in a world can enter `/showmethemoney N` in chat to add a positive
+whole amount of gold to their own balance. For example, `/showmethemoney 250`
+adds 250 gold. The server saves the grant before updating the balance and sends
+a private confirmation. The normal chat cooldown applies. Invalid amounts,
+balance overflow and save failures leave the balance unchanged.
+
+![Desktop gameplay capture showing the private gold confirmation and the updated backpack balance](../../images/show-me-the-money.png)
+
+Evidence: [server behavior](../../../packages/server/src/gold-command.test.ts)
+and [desktop browser](../../../tests/gold-command.spec.ts).
