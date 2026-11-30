@@ -13,18 +13,19 @@ import { partyTalentBuffs } from './party-talent-buffs.ts';
 import { redesignRank } from './redesign-rank.ts';
 import { launchImpVolley } from './launch-imp-volley.ts';
 import { combatMemory } from './combat-memory.ts';
+import { tickElementalAura } from './tick-elemental-aura.ts';
 
-// The Boar buffers one threat; the Elemental maintains a small, boss-immune slow aura.
+// Bond passives build on the starting companion damage, health and chase speed.
 const COMPANION = {
   extraBoarDamage: 0.12,
   extraElementalDamage: 0.15,
-  auraRange: 90,
-  auraLingerMs: 150,
-  auraSlow: [0.2, 0.3],
   boarGrowth: [0.1, 0.2],
   elementalGrowth: [0.08, 0.15],
   scentSpeed: [0.05, 0.1],
 } as const;
+
+// Floating-point movement can leave a companion a fraction outside its exact stopping range.
+const RANGE_EPSILON = 0.001;
 
 function nearest(owner: Player, body: Bear, scene: SceneState) {
   if (owner.tactics?.stance === 'passive') {
@@ -91,14 +92,17 @@ function tickBody(
   if (forestDistance(body, owner) > SUMMON_TUNING.teleportDistance) {
     body.x = owner.x;
     body.y = owner.y;
-    body.returning = false;
+    body.returning = true;
     body.attackAt = undefined;
 
     return;
   }
 
   const recalled = (state.recallUntil ?? 0) > now;
-  const target = scene?.phase === 'active' && !recalled ? nearest(owner, body, scene) : undefined;
+  const candidate =
+    scene?.phase === 'active' && !recalled ? nearest(owner, body, scene) : undefined;
+  const stats = candidate ? context.rules.characterStats(owner, now) : undefined;
+  const target = body.species === 'elemental' && !stats?.hasWeapon ? undefined : candidate;
   body.returning = recalled || !target;
   const destination = target ?? owner;
   const distance = forestDistance(body, destination);
@@ -116,7 +120,7 @@ function tickBody(
       ? COMPANION.scentSpeed[scentRank - 1]
       : 0;
   const speed = ARENA.speed * (1 + scent + (recalled ? (state.recallSpeed ?? 0) : 0));
-  const stride = Math.min(Math.max(0, distance - stop), speed * dt);
+  const stride = distance > stop + RANGE_EPSILON ? Math.min(distance - stop, speed * dt) : 0;
 
   if (stride > 0) {
     const next = (owner.scene === 'forest' ? moveForestActor : moveActor)(
@@ -138,27 +142,20 @@ function tickBody(
     body.attackAngle = angle;
   }
 
-  if (!scene) {
+  if (!scene || !target || !stats) {
     return;
   }
 
-  const aura = body.species === 'elemental' ? redesignRank(owner, 'Ember Aura') : 0;
-
-  if (aura) {
-    for (const enemy of scene.enemies) {
-      if (enemy.kind !== 'boss' && forestDistance(enemy, body) <= COMPANION.auraRange) {
-        combatMemory.slow(enemy, COMPANION.auraSlow[aura - 1], now + COMPANION.auraLingerMs);
-      }
-    }
-  }
-
-  const stats = context.rules.characterStats(owner, now);
   const interval = imp ? SUMMON_TUNING.impAttackMs : stats.attackIntervalMs;
 
+  if (body.species === 'elemental') {
+    tickElementalAura(owner, body, scene, now, stats, context);
+  }
+
   if (
-    !target ||
     !stats.hasWeapon ||
-    distance > stop ||
+    target.hitpoints <= 0 ||
+    forestDistance(body, target) > stop + RANGE_EPSILON ||
     now - (state.lastAttackAt ?? -Infinity) < interval
   ) {
     return;
@@ -168,7 +165,7 @@ function tickBody(
   body.attackAt = now;
 
   if (imp) {
-    launchImpVolley(scene, owner, body, target, now);
+    launchImpVolley(scene, owner, body, target, now, context);
 
     return;
   }

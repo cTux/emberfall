@@ -1,21 +1,22 @@
 import type { CombatCast } from './combat-cast.ts';
 
-// Two rank values start at the reviewed playtest baseline for each named effect.
+// Wide swings spread damage across a pack, while Execution and wound consumption reward focused targets.
 const RANK = {
-  cleaveDamage: [1.25, 1.5],
+  cleaveDamage: [2.6, 3.2],
   cleaveTargets: [3, 4],
-  whirlwindDamage: [0.65, 0.8],
-  earthshatterDamage: [1.1, 1.35],
+  whirlwindDamage: [1.5, 1.9],
+  earthshatterDamage: [3.4, 4.2],
   earthshatterTargets: [3, 4],
-  executeDamage: [1.5, 1.75],
+  executeDamage: [4.2, 5.2],
   executeBonus: [1.25, 1.4],
-  rendingDamage: [0.75, 0.95],
+  rendingDamage: [2, 2.6],
   rendingStacks: [2, 3],
+  cycloneDamage: [2.1, 2.7],
   cycloneStacks: [1, 2],
-  offeringBonus: [0.2, 0.3],
-  offeringTicks: [1, 2],
+  offeringBonus: [0.65, 0.9],
+  offeringTicks: [2, 3],
   ruptureStacks: [2, 3],
-  ruptureDamage: [0.3, 0.35],
+  ruptureDamage: [1.6, 1.8],
   serratedPrimary: [1, 1],
   serratedSecondary: [0, 1],
   secondImpact: [0.25, 0.4],
@@ -37,8 +38,8 @@ const WEAPON = {
   spinIntervalMs: 400,
   momentumMs: 4000,
 } as const;
-// Blood Offering amplifies up to two ticks; contagion stays local and never recursively reapplies.
-const BLOOD = { offeringMs: 3000, contagionRange: 90, hitRange: 125, cycloneTargets: 4 } as const;
+// The four-second mark gives up to three Bleed ticks time to land; contagion stays local.
+const BLOOD = { offeringMs: 4000, contagionRange: 90, hitRange: 125, cycloneTargets: 4 } as const;
 
 export const warriorAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = new Map([
   [
@@ -150,6 +151,7 @@ export const warriorAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = n
         .targets(cast.player, WEAPON.radius)
         .slice(0, BLOOD.cycloneTargets)
         .entries()) {
+        cast.hit(enemy, cast.at(RANK.cycloneDamage));
         const existing = cast.ailment(enemy, 'bleed');
         const expiration = existing?.expiresAt;
         cast.addAilment(enemy, 'bleed', cast.at(RANK.cycloneStacks));

@@ -15,16 +15,16 @@ export const arcaneTalents = {
       name: 'Prismatic Orb',
       kind: 'ability',
       ranks: [
-        'Instant area hit for 100% Power in a radius of 100 units',
-        '120% Power in a radius of 125 units',
+        'Instant area hit for 250% Power in a radius of 100 units',
+        '310% Power in a radius of 125 units',
       ],
     },
     {
       name: 'Arcane Black Hole',
       kind: 'ability',
       ranks: [
-        'Creates a field for 2 seconds with a radius of 160 units. Affects up to 5 enemies with a 20-second base cooldown',
-        'Creates a field for 3 seconds with a radius of 200 units. Affects up to 6 enemies with a 20-second base cooldown',
+        'Creates a field for 2 seconds with a radius of 160 units. Affects up to 5 enemies with a 16-second base cooldown',
+        'Creates a field for 3 seconds with a radius of 200 units. Affects up to 6 enemies with a 16-second base cooldown',
       ],
     },
     {
@@ -47,16 +47,16 @@ export const arcaneTalents = {
       name: 'Arcane Lance',
       kind: 'ability',
       ranks: [
-        'Hits up to 2 targets in a line for 110% Power',
-        '135% Power to up to 3 targets, with one Unstable Magic explosion across all hits',
+        'Hits up to 2 targets in a line for 340% Power',
+        '420% Power to up to 3 targets, with one Unstable Magic explosion across all hits',
       ],
     },
     {
       name: 'Arcane Collapse',
       kind: 'ability',
       ranks: [
-        'After a 0.6-second warning, hits for 145% Power in a radius of 125 units',
-        '175% Power in a radius of 150 units',
+        'After a 0.6-second warning, hits for 360% Power in a radius of 125 units',
+        '450% Power in a radius of 150 units',
       ],
     },
     {

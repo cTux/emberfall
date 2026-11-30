@@ -1,14 +1,14 @@
 import type { CombatCast } from './combat-cast.ts';
 
-// Two rank values start at the reviewed playtest baseline for each named effect.
+// Vine Chain reserves some damage for its bounce, and Wild Tempest spreads the cast budget across three pulses.
 const RANK = {
-  thornDamage: [1.3, 1.6],
+  thornDamage: [3, 3.8],
   moonfallRadius: [120, 150],
   moonfallTargets: [4, 5],
-  moonfallDamage: [1.2, 1.4],
-  vinePrimary: [1, 1.2],
-  vineBounce: [0.45, 0.6],
-  tempestDamage: [0.55, 0.7],
+  moonfallDamage: [2.8, 3.5],
+  vinePrimary: [3.2, 4],
+  vineBounce: [1.5, 1.9],
+  tempestDamage: [1.35, 1.7],
   livingThorns: [0.1, 0.16],
   forkedGrowth: [0.35, 0.5],
   lunarBloom: [0.15, 0.25],

@@ -14,14 +14,14 @@ export const elementalTalents = {
     {
       name: 'Thorn Spear',
       kind: 'ability',
-      ranks: ['130% Power to the primary target', '160% Power'],
+      ranks: ['300% Power to the primary target', '380% Power'],
     },
     {
       name: 'Moonfall',
       kind: 'ability',
       ranks: [
-        'Hits up to 4 targets for 120% Power in a 120-unit area',
-        'Hits up to 5 targets for 140% Power in a 150-unit area',
+        'Hits up to 4 targets for 280% Power in a 120-unit area',
+        'Hits up to 5 targets for 350% Power in a 150-unit area',
       ],
     },
     {
@@ -44,14 +44,14 @@ export const elementalTalents = {
       name: 'Vine Chain',
       kind: 'ability',
       ranks: [
-        'Hits for 100% Power and bounces once within 90 units for 45% Power',
-        '120% Power on the first hit and 60% Power on the single bounce',
+        'Hits for 320% Power and bounces once within 90 units for 150% Power',
+        '400% Power on the first hit and 190% Power on the single bounce',
       ],
     },
     {
       name: 'Wild Tempest',
       kind: 'ability',
-      ranks: ['Three area pulses deal 55% Power each', 'Three area pulses deal 70% Power each'],
+      ranks: ['Three area pulses deal 135% Power each', 'Three area pulses deal 170% Power each'],
     },
     {
       name: 'Natural Cycle',

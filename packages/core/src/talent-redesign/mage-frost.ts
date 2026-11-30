@@ -6,12 +6,13 @@ import { FOREST, forestDistance } from '../scene.ts';
 import { wrappedDelta } from '@emberfall/core/geometry';
 import { redesignRank } from './redesign-rank.ts';
 
-// Two rank values start at the reviewed playtest baseline for each named effect.
+// Ice Lance carries more single-target damage because Frost Nova also applies Chill and controls a group.
 const RANK = {
+  novaDamage: [1.8, 2.3],
   novaRadius: [125, 150],
   novaStacks: [3, 4],
   novaSlow: [0.15, 0.2],
-  lanceDamage: [1.45, 1.75],
+  lanceDamage: [3.8, 4.8],
   lanceStacks: [2, 3],
   wallTargets: [3, 4],
   wallSlow: [0.2, 0.25],
@@ -52,6 +53,7 @@ export const mageFrost: ReadonlyMap<string, (cast: CombatCast) => void> = new Ma
       const defense = cast.learned('Cold Reversal', RANK.coldReversal, 0);
 
       for (const enemy of targets) {
+        cast.hit(enemy, cast.at(RANK.novaDamage));
         chill(cast, enemy, cast.at(RANK.novaStacks));
 
         if (enemy.kind !== 'boss') {

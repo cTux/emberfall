@@ -55,6 +55,12 @@ buffs cast when ready without requiring a weapon or enemy target. Manual
 and automatic casts share the same cooldown. Training uses the same combat
 rules and grants no rewards.
 
+The standard active-talent base cooldowns are 6, 9, 11 and 14 seconds for
+talents that unlock at levels 3, 5, 11 and 13, respectively. Repulse uses
+10 seconds, Arcane Black Hole uses 16 seconds, and Summon Imp and party buffs
+use 30 seconds. Damage talents scale with Power. Delayed area attacks such
+as Meteor and Poison Flask also add their named ailment when they hit.
+
 | Class   | Specializations                                             | Party buff, rank 1 / rank 2                                 |
 | ------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
 | Warrior | Weapon Mastery, Bloodletting, Guardian, Battlefield Command | Power Shout, +1 / +2 Power                                  |

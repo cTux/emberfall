@@ -14,7 +14,10 @@ export const fieldcraftTalents = {
     {
       name: 'Repelling Shot',
       kind: 'ability',
-      ranks: ['Slows one target by 20% for 2 seconds', 'Slows by 30% for 2 seconds'],
+      ranks: [
+        'Hits one target for 160% Power and slows it by 20% for 2 seconds',
+        '210% Power and a 30% slow for 2 seconds. Bosses are immune to the slow',
+      ],
     },
     {
       name: 'Precision Call',
@@ -44,8 +47,8 @@ export const fieldcraftTalents = {
       name: 'Covering Fire',
       kind: 'ability',
       ranks: [
-        "Hits for 80% Power. The target's next direct shot within 3 seconds deals 12% less damage to players",
-        '95% Power and 18% less damage from one shot. Bosses are immune to the damage reduction',
+        "Hits for 240% Power. The target's next direct shot within 3 seconds deals 12% less damage to players",
+        '300% Power and 18% less damage from one shot. Bosses are immune to the damage reduction',
       ],
     },
     {

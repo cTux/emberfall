@@ -1,21 +1,24 @@
 import type { CombatCast } from './combat-cast.ts';
 import { combatMemory } from './combat-memory.ts';
 
-// Two rank values start at the reviewed playtest baseline for each named effect.
+// Heartseeker concentrates the damage of a long cooldown, while volleys and ground pulses spread their output.
 const RANK = {
   volleyTargets: [2, 3],
-  volleyPrimary: [1.2, 1.4],
-  volleyPierced: [0.8, 0.9],
-  rainDamage: [0.5, 0.65],
-  ricochetPrimary: [1.05, 1.25],
-  ricochetSecondary: [0.55, 0.7],
-  heartseekerDamage: [1.65, 2],
+  volleyPrimary: [3.2, 4],
+  volleyPierced: [1.8, 2.3],
+  rainDamage: [1.8, 2.3],
+  ricochetPrimary: [3.3, 4.1],
+  ricochetSecondary: [1.6, 2],
+  heartseekerDamage: [5.5, 6.8],
+  venomDamage: [2.4, 3],
+  flaskDamage: [0.85, 0.95],
+  nestDamage: [2.7, 3.5],
   venomStacks: [2, 3],
   flaskTicks: [2, 3],
   flaskRadius: [100, 130],
   nestStacks: [1, 2],
   catalystStacks: [2, 3],
-  catalystDamage: [0.35, 0.4],
+  catalystDamage: [1.9, 2.1],
   markedQuarry: [0.1, 0.2],
   crossfire: [0.08, 0.14],
   clearSkies: [0.1, 0.18],
@@ -139,6 +142,7 @@ export const rangerAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = ne
       const enemy = cast.primary(VENOM.aimRadius);
 
       if (enemy) {
+        cast.hit(enemy, cast.at(RANK.venomDamage));
         const previous = cast.ailment(enemy, 'poison')?.expiresAt;
         cast.addAilment(enemy, 'poison', cast.at(RANK.venomStacks));
         const quiver = cast.learned('Leaking Quiver', RANK.leakingQuiver, 0);
@@ -158,6 +162,7 @@ export const rangerAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = ne
       const refresh = cast.learned('Toxic Ground', RANK.toxicGround, 0);
       cast.repeat(VENOM.pulseMs, ticks, (at) => {
         for (const enemy of cast.targets(cast.aim, radius).slice(0, VENOM.flaskTargets)) {
+          cast.hit(enemy, cast.at(RANK.flaskDamage), at);
           const previous = cast.ailment(enemy, 'poison', at)?.expiresAt;
           cast.addAilment(enemy, 'poison', 1, at);
           const entry = cast.ailment(enemy, 'poison', at);
@@ -178,6 +183,7 @@ export const rangerAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = ne
         });
 
         for (const enemy of affected.slice(0, VENOM.nestTargets)) {
+          cast.hit(enemy, cast.at(RANK.nestDamage), at);
           cast.addAilment(enemy, 'poison', cast.at(RANK.nestStacks), at);
         }
       });

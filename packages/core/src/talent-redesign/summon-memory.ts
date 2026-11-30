@@ -3,6 +3,7 @@ import type { Bear, SceneState } from '@emberfall/core/contracts';
 type SummonState = {
   scene?: SceneState;
   lastAttackAt?: number;
+  lastAuraAt?: number;
   expiresAt?: number;
   recallUntil?: number;
   recallSpeed?: number;

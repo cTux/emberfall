@@ -15,8 +15,8 @@ export const battlefieldCommandTalents = {
       name: 'Repulse',
       kind: 'ability',
       ranks: [
-        'Pushes up to 3 ordinary enemies 45 units. Base cooldown: 12 seconds',
-        'Pushes up to 4 enemies 65 units. Base cooldown: 12 seconds',
+        'Pushes up to 3 ordinary enemies 45 units. Base cooldown: 10 seconds',
+        'Pushes up to 4 enemies 65 units. Base cooldown: 10 seconds',
       ],
     },
     {

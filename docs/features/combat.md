@@ -48,7 +48,7 @@ and party buff rules.
   with its own stun and recall.
 - Mage has separate Burn, Arcane, Frost and summon effects. Arcane Black Hole
   pulls enemies in pulses. Frost builds Chill for a bounded Freeze. Fire
-  Elemental stays in melee and Imp fires a short-lived ranged volley.
+  Elemental brings a damaging fire aura into melee and Imp fires ranged volleys.
 - Druid stays with Bear. Beastbond adds companion commands and taunt.
   Restoration heals allies and permanent companions. Trailwarden supplies
   movement routes, a slowing gate and a fallback team speed window for
@@ -58,6 +58,13 @@ and party buff rules.
 ![Concept preview of the generated companion and talent ability artwork](../../packages/client/public/assets/talents/redesign/cast-effects.png)
 
 See [art sources](../../packages/client/art-sources/talent-redesign/README.md).
+
+The [Fire Elemental aura](../specs/combat.md#combat-03--bear) uses the same
+90-unit radius in the forest and training. See
+[server damage and timing checks](../../packages/server/src/talent-damage-balance.test.ts)
+and the [desktop training scenario](../../tests/talents.spec.ts).
+
+![Verified desktop capture of the Fire Elemental aura reaching training dummies](../images/fire-elemental-aura.png)
 
 The level 17 ailment-cap talents raise each owner's cap from 5 to 10 or 15
 stacks on each target. Weapon hits and talent effects share that cap. See

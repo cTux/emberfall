@@ -9,7 +9,7 @@ import { drawArt } from './draw-art.ts';
 import { drawBarStatuses } from './draw-bar-statuses.ts';
 
 // Bear sheet rows/columns and display bounds preserve the packaged cub's existing foot anchor and scale.
-import { PLAYER_ATTACK_DURATION } from '@emberfall/core';
+import { PLAYER_ATTACK_DURATION, SUMMON_TUNING } from '@emberfall/core';
 import { BEAR_DEFINITION } from '@emberfall/core/definitions/entities/companions';
 
 export function drawCompanion(
@@ -24,6 +24,18 @@ export function drawCompanion(
 ) {
   const { image, cell, width, height } = talentCompanionArt(bear);
   ctx.save();
+
+  if (bear.species === 'elemental' && bear.hitpoints > 0 && !bear.returning) {
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = '#e95a162b';
+    ctx.strokeStyle = '#ff9044b3';
+    ctx.beginPath();
+    ctx.arc(x, y, SUMMON_TUNING.elemental.auraRadius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
   const scale = (bear.renderSize ?? bear.size ?? BEAR_ART.baseSize) / BEAR_ART.baseSize;
   ctx.translate(x, y + BEAR_ART.footOffset);
   ctx.scale(scale, scale);

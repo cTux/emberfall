@@ -4,22 +4,25 @@ import { hitEnemy } from '../combat/hit-enemy.ts';
 import { battlefieldControl } from './battlefield-control.ts';
 import { forestDistance } from '../scene.ts';
 
-// Two rank values start at the reviewed playtest baseline for each named effect.
+// Firestorm spreads its damage across three pulses, while Meteor and Arcane Collapse reward targets staying in the area.
 const RANK = {
-  flameDamage: [0.75, 0.9],
+  flameDamage: [3, 3.8],
   flameStacks: [2, 3],
+  stormDamage: [0.9, 1.15],
+  meteorDamage: [3.6, 4.6],
+  combustionDamage: [3.2, 4],
   stormRadius: [120, 150],
   stormTargets: [4, 5],
   meteorTargets: [3, 4],
   meteorStacks: [1, 2],
-  combustionBonus: [0.25, 0.35],
+  combustionBonus: [0.65, 0.9],
   combustionTicks: [2, 3],
   orbRadius: [100, 125],
-  orbDamage: [1, 1.2],
+  orbDamage: [2.5, 3.1],
   lanceTargets: [2, 3],
-  lanceDamage: [1.1, 1.35],
+  lanceDamage: [3.4, 4.2],
   collapseRadius: [125, 150],
-  collapseDamage: [1.45, 1.75],
+  collapseDamage: [3.6, 4.5],
   unstableMagic: [0.05, 0.1],
   resonance: [0.08, 0.14],
   refraction: [0.08, 0.14],
@@ -142,6 +145,7 @@ export const mageAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = new 
         for (const enemy of cast
           .targets(cast.aim, cast.at(RANK.stormRadius))
           .slice(0, cast.at(RANK.stormTargets))) {
+          cast.hit(enemy, cast.at(RANK.stormDamage), at);
           const existing = cast.ailment(enemy, 'burn', at)?.expiresAt;
           cast.addAilment(enemy, 'burn', 1, at);
           const entry = cast.ailment(enemy, 'burn', at);
@@ -160,6 +164,7 @@ export const mageAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = new 
         for (const enemy of cast
           .targets(cast.aim, FIRE.meteorRadius)
           .slice(0, cast.at(RANK.meteorTargets))) {
+          cast.hit(enemy, cast.at(RANK.meteorDamage), at);
           cast.addAilment(enemy, 'burn', cast.at(RANK.meteorStacks), at);
         }
       });
@@ -172,6 +177,7 @@ export const mageAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = new 
       const burn = enemy && cast.ailment(enemy, 'burn');
 
       if (enemy && burn) {
+        cast.hit(enemy, cast.at(RANK.combustionDamage));
         cast.mark(
           enemy,
           'burn-tick',

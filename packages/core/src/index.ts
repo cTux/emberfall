@@ -1,4 +1,5 @@
 export * from './talent-tree.ts';
+export { SUMMON_TUNING } from './talent-redesign/summon-tuning.ts';
 export * from './tactics.ts';
 export * from './talent-description.ts';
 export * from './talent-combat.ts';
