@@ -74,9 +74,16 @@ export function ItemTooltip({
           {item.icon}
         </Box>
         <Box sx={{ minWidth: 0, flex: 1 }}>
-          <Typography variant='subtitle2' sx={{ fontWeight: 700, color: item.rarityColor }}>
-            {item.name}
-          </Typography>
+          <Stack direction='row' spacing={1} sx={{ justifyContent: 'space-between' }}>
+            <Typography variant='subtitle2' sx={{ fontWeight: 700, color: item.rarityColor }}>
+              {item.name}
+            </Typography>
+            {location && (
+              <Typography variant='body2' color='text.secondary' sx={{ whiteSpace: 'nowrap' }}>
+                {location}
+              </Typography>
+            )}
+          </Stack>
           {(item.subtitle || item.rarity) && (
             <Typography variant='body2' color='text.secondary'>
               {item.rarity && (
@@ -88,11 +95,6 @@ export function ItemTooltip({
             </Typography>
           )}
         </Box>
-        {location && (
-          <Typography variant='body2' color='text.secondary'>
-            {location}
-          </Typography>
-        )}
       </Stack>
       {item.equipRestriction && (
         <Typography variant='body2' sx={{ color: 'error.main' }}>

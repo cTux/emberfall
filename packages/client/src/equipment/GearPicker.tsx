@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Box, Button, Menu, MenuItem, Stack } from '@mui/material';
-import { GearTooltipStyled, GoldBalance, ItemTooltip } from '@emberfall/ui';
+import { GearTooltipStyled, GoldBalance, ItemTooltip, ITEM_TOOLTIP_WIDTH } from '@emberfall/ui';
 import type { improvableItems } from '@emberfall/core';
 import type { Player } from '@emberfall/core/contracts';
 import { backpackViews } from './backpack';
@@ -54,7 +54,16 @@ export function GearPicker({
         <Box
           component='section'
           aria-label='Selected item'
-          sx={{ border: '1px solid', borderColor: 'divider', bgcolor: 'common.black', p: 1.25 }}
+          sx={{
+            alignSelf: 'center',
+            width: ITEM_TOOLTIP_WIDTH,
+            maxWidth: '100%',
+            boxSizing: 'border-box',
+            border: '1px solid',
+            borderColor: 'divider',
+            bgcolor: 'common.black',
+            p: 1.25,
+          }}
         >
           <ItemTooltip
             key={item.id}
