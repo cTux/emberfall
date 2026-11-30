@@ -1,5 +1,6 @@
+import { GameTooltip } from './GameTooltip';
 import type { ReactNode } from 'react';
-import { Box, Button, ButtonBase, Paper, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Button, ButtonBase, Paper, Stack, Typography } from '@mui/material';
 
 export interface ClassCardItem {
   name: string;
@@ -73,7 +74,7 @@ export function ClassCard({
           ).map(([label, item]) => {
             return (
               <Box key={label} sx={{ minWidth: 0, textAlign: 'center' }}>
-                <Tooltip
+                <GameTooltip
                   arrow
                   describeChild
                   enterTouchDelay={0}
@@ -104,7 +105,7 @@ export function ClassCard({
                   >
                     {item.icon}
                   </ButtonBase>
-                </Tooltip>
+                </GameTooltip>
                 <Typography
                   component='span'
                   sx={{ display: 'block', fontSize: 11, color: 'text.secondary', mt: 0.25 }}

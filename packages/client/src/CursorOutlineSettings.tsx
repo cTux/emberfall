@@ -2,6 +2,7 @@ import { Box, ButtonBase, Slider, Stack, Typography } from '@mui/material';
 import { useId } from 'react';
 import { clientAsset } from './client-asset';
 import { CURSOR_OUTLINE } from './cursor-outline';
+import { GameTooltip } from '@emberfall/ui';
 import type { Preferences } from './preferences';
 
 const PREVIEWS = [
@@ -37,57 +38,58 @@ export function CursorOutlineSettings({
           <Stack direction='row' useFlexGap sx={{ gap: 0.5, flexWrap: 'wrap' }}>
             {CURSOR_OUTLINE.colors.map(({ name, value }) => {
               return (
-                <ButtonBase
-                  key={value}
-                  aria-label={name}
-                  title={name}
-                  aria-pressed={color === value}
-                  disabled={!customCursor}
-                  onClick={() => {
-                    return onChange({ cursorOutlineColor: value });
-                  }}
-                  sx={{
-                    width: '1.5rem',
-                    height: '1.5rem',
-                    bgcolor: value,
-                    border: 1,
-                    borderColor: 'divider',
-                    borderRadius: 0.5,
-                    '&[aria-pressed=true]': {
-                      outline: '2px solid',
-                      outlineColor: 'primary.main',
-                    },
-                    '&.Mui-focusVisible': {
-                      outline: '2px dashed',
-                      outlineColor: 'text.primary',
-                      outlineOffset: 1,
-                      zIndex: 1,
-                    },
-                    '&.Mui-disabled': { opacity: 0.5 },
-                  }}
-                />
+                <GameTooltip key={value} title={name} describeChild>
+                  <ButtonBase
+                    aria-label={name}
+                    aria-pressed={color === value}
+                    disabled={!customCursor}
+                    onClick={() => {
+                      return onChange({ cursorOutlineColor: value });
+                    }}
+                    sx={{
+                      width: '1.5rem',
+                      height: '1.5rem',
+                      bgcolor: value,
+                      border: 1,
+                      borderColor: 'divider',
+                      borderRadius: 0.5,
+                      '&[aria-pressed=true]': {
+                        outline: '2px solid',
+                        outlineColor: 'primary.main',
+                      },
+                      '&.Mui-focusVisible': {
+                        outline: '2px dashed',
+                        outlineColor: 'text.primary',
+                        outlineOffset: 1,
+                        zIndex: 1,
+                      },
+                      '&.Mui-disabled': { opacity: 0.5 },
+                    }}
+                  />
+                </GameTooltip>
               );
             })}
-            <Box
-              component='input'
-              type='color'
-              aria-label='Custom outline color'
-              title='Custom outline color'
-              value={color}
-              disabled={!customCursor}
-              onChange={(event) => {
-                return onChange({ cursorOutlineColor: event.currentTarget.value });
-              }}
-              sx={{
-                width: '1.75rem',
-                height: '1.5rem',
-                p: 0,
-                bgcolor: 'background.paper',
-                border: 1,
-                borderColor: 'divider',
-                borderRadius: 0.5,
-              }}
-            />
+            <GameTooltip title='Custom outline color' describeChild>
+              <Box
+                component='input'
+                type='color'
+                aria-label='Custom outline color'
+                value={color}
+                disabled={!customCursor}
+                onChange={(event) => {
+                  return onChange({ cursorOutlineColor: event.currentTarget.value });
+                }}
+                sx={{
+                  width: '1.75rem',
+                  height: '1.5rem',
+                  p: 0,
+                  bgcolor: 'background.paper',
+                  border: 1,
+                  borderColor: 'divider',
+                  borderRadius: 0.5,
+                }}
+              />
+            </GameTooltip>
           </Stack>
         </Box>
         <Box sx={{ px: 0.5 }}>

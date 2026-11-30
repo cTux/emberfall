@@ -1,6 +1,7 @@
 export { GameUiProvider, gameTheme } from './theme';
 export { GAME_FONTS, type GameFont } from './fonts';
 export { GameWindow, type GameWindowProps } from './components/GameWindow/GameWindow';
+export { GameTooltip, type GameTooltipProps } from './components/GameTooltip';
 export { StatusMeter, type StatusMeterProps } from './components/StatusMeter';
 export { PartyCard, type PartyCardProps } from './components/PartyCard';
 export { WorldList, type WorldEntry, type WorldListProps } from './components/WorldList';

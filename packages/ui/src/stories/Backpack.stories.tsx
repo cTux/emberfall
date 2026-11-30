@@ -1,13 +1,13 @@
 import { BackpackTransferDemo } from './backpack-transfer-demo';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Box, Button, IconButton, Tooltip } from '@mui/material';
+import { Box, Button, IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSackDollar } from '@fortawesome/free-solid-svg-icons/faSackDollar';
 import healthPotion from '../assets/health-potion.png';
 import amulet from '../assets/item-icons/slot-amulet.png';
 import warriorWeapon from '../assets/item-icons/warrior-weapon.png';
-import { Backpack, EquipmentPanel, GameWindow } from '../index';
+import { Backpack, EquipmentPanel, GameTooltip, GameWindow } from '../index';
 
 const meta = {
   title: 'Components/Backpack',
@@ -191,7 +191,7 @@ export const Selling: StoryObj<typeof meta> = {
         {...args}
         items={items}
         headerActions={
-          <Tooltip title='Sell all'>
+          <GameTooltip title='Sell all'>
             <span>
               <IconButton
                 aria-label='Sell all'
@@ -204,7 +204,7 @@ export const Selling: StoryObj<typeof meta> = {
                 <FontAwesomeIcon icon={faSackDollar} aria-hidden='true' />
               </IconButton>
             </span>
-          </Tooltip>
+          </GameTooltip>
         }
       />
     );

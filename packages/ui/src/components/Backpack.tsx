@@ -80,7 +80,6 @@ export function Backpack({
           return (
             <GearTooltipStyled
               key={item.id}
-              disableInteractive={!item.stats?.length}
               arrow
               describeChild
               enterTouchDelay={0}

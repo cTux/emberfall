@@ -1,6 +1,7 @@
+import { GameTooltip } from './GameTooltip';
 import { COOLDOWN_ARC, COOLDOWN_TIME, TALENT_SLOTS, cooldownTenths } from './action-bar-values';
 import type { ReactNode } from 'react';
-import { Box, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCrosshairs } from '@fortawesome/free-solid-svg-icons/faCrosshairs';
 import { AbilityButtonStyled, ActionIndicatorStyled, ActionSlotStyled } from './action-bar.styles';
@@ -120,7 +121,7 @@ export function ActionBar({
   return (
     <Stack component='section' aria-label='Action bar' direction='row' spacing={1}>
       {baseAbility && (
-        <Tooltip
+        <GameTooltip
           describeChild
           placement='top'
           enterTouchDelay={0}
@@ -174,7 +175,7 @@ export function ActionBar({
               <FontAwesomeIcon icon={faCrosshairs} aria-hidden='true' />
             </ActionIndicatorStyled>
           </ActionSlotStyled>
-        </Tooltip>
+        </GameTooltip>
       )}
       {Object.values(TALENT_SLOTS).map((slot) => {
         const ability = abilities[slot - 1];
@@ -202,7 +203,7 @@ export function ActionBar({
         }
 
         return (
-          <Tooltip
+          <GameTooltip
             describeChild
             key={slot}
             placement='top'
@@ -249,7 +250,7 @@ export function ActionBar({
               <AbilityCooldown ability={ability} />
               <ActionIndicatorStyled aria-hidden='true'>{slot}</ActionIndicatorStyled>
             </AbilityButtonStyled>
-          </Tooltip>
+          </GameTooltip>
         );
       })}
     </Stack>

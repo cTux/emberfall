@@ -33,6 +33,14 @@ and the Wardrobe description for the base attack. Casting and automation instruc
 are omitted from tooltips; slot indicators still show their state. Tooltips share game windows' translucent
 black surface, brown border, square corners and theme typography.
 
+Throughout the game, hovering a tooltip source opens its details. Leaving the
+source closes it immediately, including when the pointer moves onto the tooltip
+itself. Hold Alt to keep the current tooltip visible outside its source. Hovering
+another source switches to its details. Release Alt outside the source to close
+the tooltip, or over the source to resume normal hover.
+
+![Verified desktop gameplay with the Open Wounds tooltip held open by Alt](../../images/talent-tooltip-held-with-alt.png)
+
 ![Verified in-game talent action-bar tooltip with description](../../images/action-bar-description.png)
 
 All game windows use compact, lighter title bars, wardrobe-brown borders and thin scrollbars. Every tabbed window places its tabs vertically outside its left border, with left-rounded brown frames and a filled gold-accented selected state. The rail moves with the window, stays within the viewport and scrolls independently of the content. Up/Down, Home and End navigate tabs. Backpack slots use matching brown borders and dark wood backgrounds, with 20 slots shown by default.

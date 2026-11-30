@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import { GearTooltipStyled, EQUIPMENT_SLOT_SIZE } from './equipment.styles';
 import { ItemTooltip, type ItemTooltipView, type EquipmentBadgeView } from './ItemTooltip';
@@ -6,8 +6,6 @@ import { inventoryDropProps, type InventoryDrop } from '../inventory-drag';
 
 // Empty gear is quarter-opacity to distinguish placeholders from equipped artwork.
 const EMPTY_GEAR_OPACITY = 0.25;
-// Preserve the quarter-second grace period for moving from a gear slot into its interactive stat tooltip.
-const GEAR_TOOLTIP_LEAVE_DELAY_MS = 250;
 
 // Keep the original three-column, four-row silhouette when hosts supply only a partial loadout.
 const MIN_EQUIPMENT_GRID = { columns: 3, rows: 4 };
@@ -62,7 +60,6 @@ function StatRows({ stats }: { stats: EquipmentStatView[] }) {
 /** Presentation only: the host supplies slot layout, compatibility and calculated stats. */
 export function EquipmentPanel({ slots, stats }: EquipmentPanelProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const [openSlot, setOpenSlot] = useState<string | null>(null);
 
   return (
     <Box
@@ -101,20 +98,9 @@ export function EquipmentPanel({ slots, stats }: EquipmentPanelProps) {
             return (
               <GearTooltipStyled
                 key={slot.id}
-                disableInteractive={!slot.item?.badges.length}
-                open={openSlot === slot.id}
-                onOpen={() => {
-                  return setOpenSlot(slot.id);
-                }}
-                onClose={() => {
-                  setOpenSlot((current) => {
-                    return current === slot.id ? null : current;
-                  });
-                }}
                 arrow
                 describeChild
                 enterTouchDelay={0}
-                leaveDelay={GEAR_TOOLTIP_LEAVE_DELAY_MS}
                 slotProps={{
                   popper: {
                     container: () => {
@@ -150,24 +136,19 @@ export function EquipmentPanel({ slots, stats }: EquipmentPanelProps) {
                   data-equipped={!!slot.item}
                   data-rarity={slot.item?.rarity?.toLowerCase()}
                   {...inventoryDropProps(slot.drop)}
-                  onClick={() => {
-                    return setOpenSlot(slot.id);
-                  }}
                   onContextMenu={(event) => {
                     event.preventDefault();
                     slot.onUnequip?.();
-                    setOpenSlot(null);
                   }}
                   onKeyDown={(event) => {
                     if ((event.key === 'Enter' || event.key === ' ') && slot.onUnequip) {
                       event.preventDefault();
                       slot.onUnequip();
-                      setOpenSlot(null);
 
                       return;
                     }
 
-                    if (event.key !== 'Tab' || event.shiftKey || openSlot !== slot.id) {
+                    if (event.key !== 'Tab' || event.shiftKey) {
                       return;
                     }
 

@@ -1,5 +1,6 @@
+import { GameTooltip } from './GameTooltip';
 import type { HudAction } from './hud-action.tsx';
-import { Stack, Tooltip } from '@mui/material';
+import { Stack } from '@mui/material';
 import { HudActionButtonStyled, HudShortcutStyled } from './styles';
 
 // A minute contains sixty seconds; pad seconds to two digits for the mm:ss timer.
@@ -10,7 +11,7 @@ export function HudActions({ actions }: { actions: HudAction[] }) {
     <Stack component='nav' aria-label='Game controls' direction='row' spacing={1}>
       {actions.map((action) => {
         return (
-          <Tooltip
+          <GameTooltip
             title={action.shortcut ? `${action.label} (${action.shortcut})` : action.label}
             key={action.id}
           >
@@ -27,7 +28,7 @@ export function HudActions({ actions }: { actions: HudAction[] }) {
                 )}
               </HudActionButtonStyled>
             </span>
-          </Tooltip>
+          </GameTooltip>
         );
       })}
     </Stack>

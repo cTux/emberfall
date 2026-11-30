@@ -30,8 +30,7 @@ test('ability tooltips share window surfaces and support hover, keyboard and tou
     const tooltip = page.getByRole('tooltip');
     await expect(tooltip).toContainText('Slash');
     await expect(tooltip).toContainText('Cooldown: 1 second');
-    await expect(tooltip).toContainText('Auto-fire: On (F)');
-    await expect(tooltip).toContainText('Auto-target: On (G)');
+    await expect(tooltip).not.toContainText(/Auto-fire|Auto-target/);
     await expect(tooltip.locator('.MuiTooltip-tooltip')).toHaveCSS(
       'background-color',
       surface.background,
@@ -57,7 +56,7 @@ test('ability tooltips share window surfaces and support hover, keyboard and tou
   await page.goto(story('components-actionbar--manual'));
   const ability = page.getByRole('group', { name: 'Slash', exact: true });
   await ability.dispatchEvent('touchstart', { touches: [{ identifier: 1 }] });
-  await expect(page.getByRole('tooltip')).toContainText('Auto-fire: Off (F)');
+  await expect(page.getByRole('tooltip')).toContainText('Swing your weapon at nearby enemies.');
   await ability.dispatchEvent('touchend', { touches: [] });
   await page.goto(story('components-actionbar--unequipped'));
   await page.getByRole('group', { name: 'Empty ability slot 1', exact: true }).hover();

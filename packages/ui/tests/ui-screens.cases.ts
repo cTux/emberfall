@@ -122,7 +122,9 @@ test('world names stay on one line inside compact lobby columns', async ({ page 
     await page.setViewportSize({ width, height: 800 });
     await page.goto(story('screens-compositions--lobby'));
     await page.getByLabel('Your adventurer name').fill('Astrid');
-    const name = page.locator('span[title="Playtest Default"]');
+    const name = page
+      .getByRole('button', { name: /^Join Playtest Default/ })
+      .getByText('Playtest Default');
     await expect(name).toHaveCSS('white-space', 'nowrap');
     await expect(name).toHaveCSS('text-overflow', 'ellipsis');
     expect(
@@ -153,7 +155,9 @@ test('compact world list fits names and single-line centered server columns', as
   await page.evaluate(async () => {
     await document.fonts.ready;
   });
-  const name = page.locator('span[title="Playtest Default"]');
+  const name = page
+    .getByRole('button', { name: /^Join Playtest Default/ })
+    .getByText('Playtest Default');
   await expect(name).toBeVisible();
   expect(
     await name.evaluate((element) => {

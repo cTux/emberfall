@@ -164,6 +164,11 @@ All consumer-facing prop/data types are exported from `src/index.ts`. Screen sto
 
 ### Equipment and item tooltips
 
+Use `GameTooltip` for tooltip sources. Moving the pointer off the source closes
+its tooltip immediately. Holding Alt keeps it open until the pointer enters
+another source or Alt is released outside the source. Keyboard focus and touch
+can still open details. Item tooltips allow pointer interaction while held with Alt.
+
 EquipmentPanel derives its grid dimensions from supplied slot positions, with a
 minimum of three columns and four rows. Additional rows/columns preserve the
 fixed 50px square cells and the existing base arrangement. Both track axes

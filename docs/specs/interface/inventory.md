@@ -32,7 +32,9 @@ Power, readable label/value rows and an amber effect heading with its explanatio
 Armor highlights its Armor value. Tooltips render outside the window's scrollable
 content without being clipped by its edges; unusually long details scroll inside
 the tooltip. Keyboard access to detailed stat explanations stays within the modal.
-Each stat row retains its weapon-specific explanation on hover or focus.
+Hold Alt to move the pointer into an item tooltip to scroll it or inspect a stat
+row's weapon-specific explanation. Keyboard focus can move directly from the
+item slot to the stat rows.
 Range follows the active auto-target/cursor-aim mode. Empty slots explain accepted
 gear types. Character stats derived from all equipment
 appear in a separate Stats tab; Equipment is the default tab. Both tabs use the
