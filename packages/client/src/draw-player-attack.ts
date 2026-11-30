@@ -2,13 +2,13 @@ import type { DrawingContext } from './rendering/drawing-context';
 import type { Player } from '@emberfall/core/contracts';
 import { characterStats, defaultSpellRange, PLAYER_ATTACK_DURATION } from '@emberfall/core';
 
-// The quarter-turn sweep leaves room for the trail at both ends of the forward hit area.
+// A 30-degree sweep keeps the aim within the trail from the first active frame.
 const SLASH_ART = {
   bloom: 10,
   alphaFalloff: 0.7,
   stroke: 9,
   radiusInset: 5,
-  sweep: Math.PI / 2,
+  sweep: Math.PI / 6,
   trailHalfAngle: 0.325,
   particles: 10,
   fadeDivisor: 14,
