@@ -1,6 +1,12 @@
 import { sharp } from './interaction-outlines.fixture';
 import { test, expect } from './fixtures';
-import { LOBBY_PORTAL, dimensionDefinition, resourceNodes } from '../packages/core/src/index.ts';
+import {
+  LOBBY_PORTAL,
+  createTrainingScene,
+  dimensionDefinition,
+  hitEnemy,
+  resourceNodes,
+} from '../packages/core/src/index.ts';
 
 test('portal remembers both selections after canceling and reloading', async ({ page, game }) => {
   await page.goto('/');
@@ -64,6 +70,14 @@ for (const dimension of ['swamp', 'desert'] as const) {
     const player = [...world.players.values()][0];
     player.x = LOBBY_PORTAL.x;
     player.y = LOBBY_PORTAL.y + 45;
+    player.autoAttack = false;
+    const training = createTrainingScene(Date.now());
+    hitEnemy(training, training.enemies[0], 10, player, Date.now());
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.getByRole('switch', { name: 'DPS meter', exact: true }).check();
+    await page.getByRole('button', { name: 'Close Settings' }).click();
+    const meter = page.getByLabel('Damage per second', { exact: true });
+    await expect(meter).toContainText('10 /');
     const canvas = page.locator('canvas');
     await expect(canvas).toHaveAttribute('data-interaction-prompt', 'Portal');
     await page.keyboard.press('e');
@@ -80,6 +94,7 @@ for (const dimension of ['swamp', 'desert'] as const) {
     await portal.getByRole('button', { name: "I'm ready" }).click();
     await expect(canvas).toHaveAttribute('data-dimension', dimension, { timeout: 15000 });
     expect(player.dimension).toBe(dimension);
+    await expect(meter).toContainText('0 / 0 / 0.0%');
     await expect(canvas).toHaveAttribute('data-dimension-art-ready', 'true');
 
     if (dimension === 'desert') {
@@ -96,7 +111,6 @@ for (const dimension of ['swamp', 'desert'] as const) {
       expect(patch.channels[0].mean).toBeGreaterThan(patch.channels[1].mean * 1.1);
     }
 
-    player.autoAttack = false;
     // Arrange visibility through the test-owned server; gathering still uses the real client command.
     const node = resourceNodes(player, 800).find((node) => {
       return node.kind === 'plant';

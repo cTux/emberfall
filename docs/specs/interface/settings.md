@@ -26,7 +26,7 @@ Healing done credits the caster for actual HP restored by talents (including com
 
 In Damage done, left-clicking a character opens their damage-dealing abilities, ordered by total damage, with damage, rolling DPS and percentage of that character's damage. Weapon attacks, named talent damage, ailments and Bear damage are attributed by the server through the shared hit path; overkill and hits on dead enemies are excluded. An accessible Back button returns to the party; character rows support keyboard activation. Drag the header to reposition it without interfering with row clicks or the menu button.
 
-All three modes' totals cover the current connected character session, including training and forest, and reset on class change or a fresh character session. They are temporary, not saved progression. Rates retain the rolling five-second window divided by five and return to zero after five seconds without an event. Leaving a party removes former members from the list; an unavailable selected character returns the display to the current party.
+All three modes reset totals, ability breakdowns and rates for a character when they enter Forest, Swamp or Desert, including late entry or reentry, and when they return to the village. Class changes and fresh character sessions also reset the meter. Meter data is temporary and stays outside saved progression. Rates retain the rolling five-second window divided by five and return to zero after five seconds without an event. Leaving a party removes former members from the list; an unavailable selected character returns the display to the current party.
 
 ![Verified desktop damage meter with character portraits](../../images/damage-meter.png)
 
