@@ -22,8 +22,6 @@ export function useGamePreferences(
   });
   const name = steam ? nickname! : legacyName;
   useEffect(() => {
-    document.body.dataset.customCursor = String(preferences.customCursor);
-    document.body.dataset.cursorSize = String(preferences.cursorSize);
     try {
       localStorage.setItem('emberfall-new.preferences', JSON.stringify(preferences));
     } catch {

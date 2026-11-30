@@ -37,4 +37,5 @@ the image position. Reticles, disabled rings and text use their center.
 | `text.png`     | `16 16`       | `24 24`       | `32 32`       | Ivory insertion beam, bronze caps |
 
 Each size lives in its own `32/`, `48/` or `64/` directory. Settings → Gameplay can disable custom
-cursors or change their size; these preferences apply to the canvas and portaled UI.
+cursors or change their size, outline color and outline width. These preferences apply to the
+canvas and portaled UI. The client draws the optional outline around the shipped PNGs.

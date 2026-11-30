@@ -1,4 +1,5 @@
 import { SettingsGraphics } from './SettingsGraphics';
+import { CursorOutlineSettings } from './CursorOutlineSettings';
 import { GAMEPLAY_CONTROLS, SOUND_CONTROLS, type BooleanPreference } from './settings-controls';
 import { clientAsset } from './urls.ts';
 import { memo, Fragment, type Dispatch, type SetStateAction } from 'react';
@@ -91,6 +92,14 @@ function SettingsView({
                 <MenuItem value={48}>Medium · 48 px</MenuItem>
                 <MenuItem value={64}>Large · 64 px</MenuItem>
               </TextField>
+              <CursorOutlineSettings
+                preferences={preferences}
+                onChange={(outline) => {
+                  return setPreferences((previous) => {
+                    return { ...previous, ...outline };
+                  });
+                }}
+              />
               {GAMEPLAY_CONTROLS.map(({ key, label, description }) => {
                 return (
                   <Fragment key={key}>

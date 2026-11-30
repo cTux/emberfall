@@ -45,10 +45,15 @@ enemy shows a sword; disabling auto-target shows a crosshair instead. Holding LM
 shows the active attack cursor. Death shows the barred cursor. Preview, inactive
 combat, open dialogs and focus loss restore the default cursor. These indicators
 do not select enemies, change targeting or make world objects clickable.
-Settings → Gameplay includes **Custom cursor** (enabled by default) and **Cursor size**:
-Small (32 px), Medium (48 px, default) and Large (64 px). Both apply immediately and
-persist locally. Disabling custom cursors restores native system cursors for all
-states, including combat and portaled controls; the size choice is retained while disabled.
+Settings → Gameplay includes **Custom cursor** (enabled by default), **Cursor size**
+(32, 48 or 64 px, with 48 px as the default), **Outline color** and **Outline width**.
+Pick Ivory, Charcoal, Gold, Cyan, Pink or a custom color. Width runs from 0 to 4 px
+in one-pixel steps. The default of 0 px keeps the original artwork. The glove, sword
+and reticle previews update at the selected cursor size. Changes apply immediately
+and persist locally. Custom cursors cover the game canvas and in-page UI, including
+portaled controls. Disabling them restores native cursors and retains the choices.
+
+![Verified desktop gameplay settings with a 2 px Ivory cursor outline](../../images/cursor-outline-settings.png)
 
 Settings → Gameplay includes saved Auto-attack (F) and Auto-target (G) toggles, both enabled by default. Hotkeys ignore repeated presses, text entry, and open dialogs. With auto-attack disabled, holding LMB casts the class default spell once per one-second base cooldown. Releasing, opening a dialog, hiding the tab, or losing focus stops requesting casts; an already-started swing finishes without resetting its cooldown. Training-area restrictions still apply.
 

@@ -148,7 +148,7 @@ test('combat input validates auto-loot and accepts older clients without it', ()
   assert(!clientMessage.safeParse({ ...input, autoLoot: 'false' }).success);
 });
 
-test('custom cursor preferences accept only supported sizes and booleans', () => {
+test('custom cursor preferences validate size, toggle, outline color and outline width', () => {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   try {
     for (const [saved, enabled, size] of [
@@ -172,6 +172,27 @@ test('custom cursor preferences accept only supported sizes and booleans', () =>
       const preferences = loadPreferences();
       assert.equal(preferences.customCursor, enabled);
       assert.equal(preferences.cursorSize, size);
+    }
+
+    for (const [saved, color, width] of [
+      [{}, '#f5ead3', 0],
+      [{ cursorOutlineColor: '#62E6FF', cursorOutlineWidth: 4 }, '#62e6ff', 4],
+      [{ cursorOutlineColor: '#fff', cursorOutlineWidth: 2 }, '#f5ead3', 2],
+      [{ cursorOutlineColor: '#abcdef', cursorOutlineWidth: 5 }, '#abcdef', 0],
+      [{ cursorOutlineColor: 'red', cursorOutlineWidth: 1.5 }, '#f5ead3', 0],
+      [{ cursorOutlineColor: '', cursorOutlineWidth: '3' }, '#f5ead3', 0],
+    ] as const) {
+      Object.defineProperty(globalThis, 'localStorage', {
+        configurable: true,
+        value: {
+          getItem: () => {
+            return JSON.stringify(saved);
+          },
+        },
+      });
+      const preferences = loadPreferences();
+      assert.equal(preferences.cursorOutlineColor, color);
+      assert.equal(preferences.cursorOutlineWidth, width);
     }
 
     Object.defineProperty(globalThis, 'localStorage', {

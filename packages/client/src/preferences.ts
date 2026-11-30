@@ -1,4 +1,5 @@
 import { GAME_FONTS, type GameFont } from '@emberfall/ui/fonts';
+import { CURSOR_OUTLINE } from './cursor-outline.ts';
 
 // Bound untrusted saved auto-cast preferences to 128 IDs of 128 characters, retaining the existing storage budget.
 const SAVED_AUTO_CAST_LIMITS = { count: 128, idLength: 128 };
@@ -10,6 +11,8 @@ export interface Preferences {
   font: GameFont;
   customCursor: boolean;
   cursorSize: 32 | 48 | 64;
+  cursorOutlineColor: string;
+  cursorOutlineWidth: number;
   autoAttack: boolean;
   autoCastAbilities?: string[];
   autoTarget: boolean;
@@ -36,6 +39,8 @@ export function loadPreferences(): Preferences {
     font: 'Alegreya Sans',
     customCursor: true,
     cursorSize: 48,
+    cursorOutlineColor: CURSOR_OUTLINE.colors[0].value,
+    cursorOutlineWidth: CURSOR_OUTLINE.min,
     autoAttack: true,
     autoTarget: true,
     autoLoot: true,
@@ -97,6 +102,21 @@ export function loadPreferences(): Preferences {
 
     if (CURSOR_SIZES.includes(saved?.cursorSize)) {
       result.cursorSize = saved.cursorSize;
+    }
+
+    if (
+      typeof saved?.cursorOutlineColor === 'string' &&
+      /^#[\da-f]{6}$/i.test(saved.cursorOutlineColor)
+    ) {
+      result.cursorOutlineColor = saved.cursorOutlineColor.toLowerCase();
+    }
+
+    if (
+      Number.isInteger(saved?.cursorOutlineWidth) &&
+      saved.cursorOutlineWidth >= CURSOR_OUTLINE.min &&
+      saved.cursorOutlineWidth <= CURSOR_OUTLINE.max
+    ) {
+      result.cursorOutlineWidth = saved.cursorOutlineWidth;
     }
 
     if (typeof saved?.musicVolume === 'number' && Number.isFinite(saved.musicVolume)) {

@@ -1,97 +1,76 @@
-// Pointing hotspots follow fingertips and sword tips; drag hands share the default anchor.
-// Each size was fitted independently; do not scale coordinates from another size.
-body[data-cursor-size='32'] {
-  --cursor-default: url('/assets/cursors/32/default.png') 5 3, default;
-  --cursor-pointer: url('/assets/cursors/32/pointer.png') 5 3, pointer;
-  --cursor-attack: url('/assets/cursors/32/attack.png') 3 3, crosshair;
-  --cursor-aim: url('/assets/cursors/32/aim.png') 16 16, crosshair;
-  --cursor-pressed: url('/assets/cursors/32/pressed.png') 4 4, crosshair;
-  --cursor-disabled: url('/assets/cursors/32/disabled.png') 16 16, not-allowed;
-  --cursor-grab: url('/assets/cursors/32/grab.png') 5 3, grab;
-  --cursor-grabbing: url('/assets/cursors/32/grabbing.png') 5 3, grabbing;
-  --cursor-text: url('/assets/cursors/32/text.png') 16 16, text;
+body {
+  cursor: var(--cursor-default, default);
 }
 
-body,
-body[data-cursor-size='48'] {
-  --cursor-default: url('/assets/cursors/48/default.png') 7 3, default;
-  --cursor-pointer: url('/assets/cursors/48/pointer.png') 7 3, pointer;
-  --cursor-attack: url('/assets/cursors/48/attack.png') 4 3, crosshair;
-  --cursor-aim: url('/assets/cursors/48/aim.png') 24 24, crosshair;
-  --cursor-pressed: url('/assets/cursors/48/pressed.png') 5 5, crosshair;
-  --cursor-disabled: url('/assets/cursors/48/disabled.png') 24 24, not-allowed;
-  --cursor-grab: url('/assets/cursors/48/grab.png') 7 3, grab;
-  --cursor-grabbing: url('/assets/cursors/48/grabbing.png') 7 3, grabbing;
-  --cursor-text: url('/assets/cursors/48/text.png') 24 24, text;
-
-  cursor: var(--cursor-default);
-}
-
-body[data-cursor-size='64'] {
-  --cursor-default: url('/assets/cursors/64/default.png') 10 3, default;
-  --cursor-pointer: url('/assets/cursors/64/pointer.png') 9 3, pointer;
-  --cursor-attack: url('/assets/cursors/64/attack.png') 5 3, crosshair;
-  --cursor-aim: url('/assets/cursors/64/aim.png') 32 32, crosshair;
-  --cursor-pressed: url('/assets/cursors/64/pressed.png') 6 5, crosshair;
-  --cursor-disabled: url('/assets/cursors/64/disabled.png') 32 32, not-allowed;
-  --cursor-grab: url('/assets/cursors/64/grab.png') 10 3, grab;
-  --cursor-grabbing: url('/assets/cursors/64/grabbing.png') 10 3, grabbing;
-  --cursor-text: url('/assets/cursors/64/text.png') 32 32, text;
-}
-
-body[data-custom-cursor='false'] {
-  --cursor-default: default;
-  --cursor-pointer: pointer;
-  --cursor-attack: crosshair;
-  --cursor-aim: crosshair;
-  --cursor-pressed: crosshair;
-  --cursor-disabled: not-allowed;
-  --cursor-grab: grab;
-  --cursor-grabbing: grabbing;
-  --cursor-text: text;
+// Shrunk MUI field labels have their own default cursor, including the required marker.
+body [class~='MuiInputLabel-root'] {
+  cursor: var(--cursor-default, default);
 }
 
 body
   :is(
     button,
     a[href],
+    summary,
     [role='button'],
     [role='tab'],
     [role='combobox'],
+    [role='listbox'],
     [role='option'],
-    [role='menuitem']
+    [role='menuitem'],
+    [role='menuitemcheckbox'],
+    [role='menuitemradio'],
+    [class~='MuiButtonBase-root'],
+    [class~='MuiSlider-root'],
+    [class~='MuiFormControlLabel-root'],
+    label:where(:has(input:is([type='checkbox'], [type='radio'])))
   ) {
-  cursor: var(--cursor-pointer);
+  cursor: var(--cursor-pointer, pointer);
 }
 
-body :is(input, textarea, [contenteditable='true']) {
-  cursor: var(--cursor-text);
+body :is(input, textarea, [contenteditable='true'], [class~='MuiInputBase-root']) {
+  cursor: var(--cursor-text, text);
 }
 
-body :is(input[type='checkbox'], input[type='radio'], input[type='range'], select) {
-  cursor: var(--cursor-pointer);
+body
+  :is(
+    input:where([type='checkbox'], [type='radio'], [type='range'], [type='color']),
+    select,
+    [class~='MuiInputBase-root']:where(:has(> [role='combobox']))
+  ) {
+  cursor: var(--cursor-pointer, pointer);
 }
 
 body :is([data-drag-handle], [draggable='true']) {
-  cursor: var(--cursor-grab);
+  cursor: var(--cursor-grab, grab);
 }
 
 body :is([data-drag-handle], [draggable='true']):active {
-  cursor: var(--cursor-grabbing);
+  cursor: var(--cursor-grabbing, grabbing);
 }
 
-body :is(:disabled, [aria-disabled='true']),
-body [role='combobox'][aria-disabled='true'] {
-  cursor: var(--cursor-disabled);
+body :is(:disabled, [aria-disabled='true'], [class~='Mui-disabled']),
+body [role='combobox'][aria-disabled='true'],
+body
+  :is(
+    [class~='MuiButtonBase-root'],
+    [class~='MuiSlider-root'],
+    [class~='MuiFormControlLabel-root'],
+    [class~='MuiInputBase-root']
+  )[class~='Mui-disabled'] {
+  cursor: var(--cursor-disabled, not-allowed);
 }
 
-// Native disabled buttons still suppress clicks; allow their cursor to be seen.
-body button:disabled {
+// Disabled controls still suppress input; let their hit areas display the disabled cursor.
+body button:disabled,
+body [class~='MuiSlider-root'][class~='Mui-disabled'] {
   pointer-events: auto;
 }
 
-@each $state in default, attack, aim, pressed, disabled {
+@each $state, $fallback in (default, default), (attack, crosshair), (aim, crosshair),
+  (pressed, crosshair), (disabled, not-allowed)
+{
   canvas[data-cursor='#{$state}'] {
-    cursor: var(--cursor-#{$state});
+    cursor: var(--cursor-#{$state}, #{$fallback});
   }
 }
