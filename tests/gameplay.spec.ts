@@ -1,9 +1,9 @@
 import { test, expect } from './fixtures';
-import { TRAINING_ZONES, starterEquipment } from '../packages/core/src/index.ts';
+import { Rarity, TRAINING_ZONES, starterEquipment } from '../packages/core/src/index.ts';
 
 import './gameplay-classes.cases.ts';
 import './gameplay-forest.cases.ts';
-test('mage auto-cast waits outside spell range and damages the dummy after approaching', async ({
+test('mage Range gear extends auto-cast reach and grows the explosion in training', async ({
   page,
   game,
 }) => {
@@ -30,7 +30,15 @@ test('mage auto-cast waits outside spell range and damages the dummy after appro
   expect(world.training!.playerShots?.length ?? 0).toBe(0);
   expect(player.dps ?? 0).toBe(0);
   await page.screenshot({ path: 'test-results/mage-waiting-outside-range.png' });
-  player.x = zone.x + 220;
+  player.equipmentItems = {
+    weapon: {
+      id: crypto.randomUUID(),
+      itemId: 'mage-staff',
+      quantity: 1,
+      rarity: Rarity.Legendary,
+      stats: { range: 20, power: 2, attackSpeed: 4 },
+    },
+  };
   await expect
     .poll(
       () => {
@@ -44,6 +52,14 @@ test('mage auto-cast waits outside spell range and damages the dummy after appro
     )
     .toBe(true);
   await page.screenshot({ path: 'test-results/mage-projectiles-in-range.png' });
+  await expect
+    .poll(
+      () => {
+        return world.training!.explosions?.[0]?.radius;
+      },
+      { intervals: [20] },
+    )
+    .toBe(120);
   await expect
     .poll(
       () => {

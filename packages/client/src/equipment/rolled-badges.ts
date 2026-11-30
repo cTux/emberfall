@@ -25,7 +25,9 @@ export function rolledBadges(item?: Pick<BackpackItem, 'stats' | 'stars'>): Equi
             ? `Restores an additional ${number(value)}% of maximum HP every 5 seconds.`
             : stat === ItemStat.GoldIncrease || stat === ItemStat.ExpIncrease
               ? "Adds to the whole party's chance for additional drops. Each full 100% guarantees an extra copy."
-              : `${label}: +${number(value)}${flat ? '' : '%'}. Equipped bonuses add together.`,
+              : stat === ItemStat.Range
+                ? 'Increases attack reach, projectile travel, bounce distance and area sizes such as explosion radius.'
+                : `${label}: +${number(value)}${flat ? '' : '%'}. Equipped bonuses add together.`,
     };
   });
 }

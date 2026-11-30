@@ -12,12 +12,13 @@ import {
   tickPlayerShots,
   fireClassAttack,
   effectiveAbility,
+  defaultSpellRange,
   FOREST,
 } from '@emberfall/core';
 
 import { hero, equip, arena } from './item-rolls.fixture.ts';
 
-test('movement, range and melee area bonuses affect actual shared movement and targeting', (t) => {
+test('movement speed scales movement and Range scales melee reach exactly once', (t) => {
   t.mock.method(randomSource, 'next', () => {
     return 0.5;
   });
@@ -27,16 +28,20 @@ test('movement, range and melee area bonuses affect actual shared movement and t
   movePlayer(plain, 1, 0, 0.1);
   movePlayer(player, 1, 0, 0.1);
   assert(Math.abs((player.x - 2400) / (plain.x - 2400) - 1.06) < 1e-10);
+  equip(player, 'amulet', 'loot-amulet', ItemStat.Range);
+  assert.equal(defaultSpellRange(player), 90);
+});
+
+test('one Range roll scales projectile travel and explosion radius', () => {
   const mage = hero('mage');
   equip(mage, 'weapon', 'mage-staff', ItemStat.Range);
   const scene = arena();
   fireClassAttack(scene, mage);
   assert.equal(scene.playerShots![0].remaining, 1200);
   assert.equal(characterStats(mage).range, 300);
-  assert.equal(
-    effectiveAbility(mage, game.registries.abilities.require('fireball')).manualRange,
-    1200,
-  );
+  const fireball = effectiveAbility(mage, game.registries.abilities.require('fireball'));
+  assert.equal(fireball.manualRange, 1200);
+  assert.equal(fireball.splashRadius, 120);
 });
 
 test('legendary weapon and off-hand effects stack; extra warrior attacks independently crit and trigger on-hit effects', (t) => {
@@ -110,7 +115,7 @@ test('mage projectile counts, splash radii and druid bounce limits consume their
   const mage = hero('mage');
   equip(mage, 'weapon', 'mage-staff', ItemStat.MoreProjectiles);
   equip(mage, 'offHand', 'loot-orb', ItemStat.MoreProjectiles);
-  equip(mage, 'amulet', 'loot-amulet', ItemStat.AreaOfEffect);
+  equip(mage, 'amulet', 'loot-amulet', ItemStat.Range);
   const scene = arena();
   fireClassAttack(scene, mage);
   assert.equal(scene.playerShots!.length, 4);
@@ -121,5 +126,8 @@ test('mage projectile counts, splash radii and druid bounce limits consume their
   const druid = hero('druid');
   equip(druid, 'weapon', 'druid-staff', ItemStat.ProjectilesBounce);
   equip(druid, 'offHand', 'loot-natureFocus', ItemStat.ProjectilesBounce);
-  assert.equal(effectiveAbility(druid, game.registries.abilities.require('roots')).bounces, 5);
+  equip(druid, 'amulet', 'loot-amulet', ItemStat.Range);
+  const roots = effectiveAbility(druid, game.registries.abilities.require('roots'));
+  assert.equal(roots.bounces, 5);
+  assert.equal(roots.bounceRadius, 300);
 });

@@ -108,7 +108,7 @@ export function worldHitboxes(
     circle(
       explosion.x,
       explosion.y,
-      ATTACK_DEFINITIONS.fireball.splashRadius,
+      explosion.radius ?? ATTACK_DEFINITIONS.fireball.splashRadius,
       HITBOX_COLORS.range,
       'splash',
     );

@@ -95,7 +95,9 @@ In the new runtime, players, enemies, training dummies and Bear have one circula
 ## New-runtime equipment
 
 In the `*-new` runtime, [CHAR-04](characters/equipment.md#char-04--equipment-new-runtime)
-defines gear-derived power, attack speed, range, armor and typed critical damage.
+defines gear-derived power, attack speed, Range, armor and typed critical damage.
+Range scales melee and cast reach, projectile travel, bounce distance, and
+compatible effect sizes such as fireball explosions.
 The values above describe starter weapons before critical hits. The same shared
 hit path applies in training and forest; existing ailment and companion rules
 remain separate from weapon critical rolls.

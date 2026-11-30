@@ -11,17 +11,18 @@ export function effectiveAbility(
   context: Game = game,
 ) {
   const { bonuses } = context.rules.characterStats(player);
+  const rangeMultiplier = 1 + bonuses.range / PERCENT;
 
   return {
     ...ability,
-    range: ability.range * (1 + bonuses.range / PERCENT),
-    manualRange: ability.manualRange * (1 + bonuses.range / PERCENT),
+    range: ability.range * rangeMultiplier,
+    manualRange: ability.manualRange * rangeMultiplier,
     count: ability.count + (ability.kind === 'fireball' ? bonuses.moreProjectiles : 0),
     bounces: ability.bounces + (ability.kind === 'roots' ? bonuses.projectilesBounce : 0),
     pierce:
       (ability.pierce ?? COMBAT_TUNING.defaultArrowPierce) +
       (ability.kind === 'arrow' ? bonuses.projectilePierce : 0),
-    splashRadius: ability.splashRadius * (1 + bonuses.areaOfEffect / PERCENT),
-    bounceRadius: ability.bounceRadius * (1 + bonuses.range / PERCENT),
+    splashRadius: ability.splashRadius * rangeMultiplier,
+    bounceRadius: ability.bounceRadius * rangeMultiplier,
   };
 }

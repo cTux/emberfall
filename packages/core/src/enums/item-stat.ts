@@ -14,7 +14,6 @@ export const ItemStat = {
   ProjectilesBounce: 'projectilesBounce',
   ProjectilePierce: 'projectilePierce',
   AdditionalAttack: 'additionalAttack',
-  AreaOfEffect: 'areaOfEffect',
   Range: 'range',
 } as const;
 export type ItemStat = (typeof ItemStat)[keyof typeof ItemStat];

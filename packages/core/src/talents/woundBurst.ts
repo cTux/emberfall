@@ -117,7 +117,7 @@ export function woundBurst(cast: TalentCast) {
           players,
           player,
           primary,
-          WOUND_BURST.offeringRadius * (1 + stats.bonuses.areaOfEffect / PERCENT),
+          WOUND_BURST.offeringRadius * (1 + stats.bonuses.range / PERCENT),
         );
 
         if (ally) {

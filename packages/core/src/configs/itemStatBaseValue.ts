@@ -17,6 +17,5 @@ export const itemStatBaseValue: Readonly<Record<ItemStat, number>> = {
   projectilesBounce: 1,
   projectilePierce: 1,
   additionalAttack: 1,
-  areaOfEffect: 10,
   range: 10,
 };

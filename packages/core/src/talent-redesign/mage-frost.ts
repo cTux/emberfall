@@ -49,6 +49,7 @@ export const mageFrost: ReadonlyMap<string, (cast: CombatCast) => void> = new Ma
     'Frost Nova',
     (cast) => {
       const radius = cast.at(RANK.novaRadius);
+      const reach = cast.reach(radius);
       const targets = cast.targets(cast.aim, radius).slice(0, FROST.maxNovaTargets);
       const defense = cast.learned('Cold Reversal', RANK.coldReversal, 0);
 
@@ -70,14 +71,14 @@ export const mageFrost: ReadonlyMap<string, (cast: CombatCast) => void> = new Ma
       if (perimeter) {
         cast.after(FROST.perimeterMs, (at) => {
           for (const target of targets) {
-            if (forestDistance(target, cast.aim) <= radius) {
+            if (forestDistance(target, cast.aim) <= reach) {
               chill(cast, target, perimeter, at);
             }
           }
         });
       }
 
-      cast.mark(cast.player, 'nova', radius, cast.now + FROST.slowMs);
+      cast.mark(cast.player, 'nova', reach, cast.now + FROST.slowMs);
       combatMemory.set(cast.scene, cast.player, 'nova-x', {
         until: cast.now + FROST.slowMs,
         value: cast.aim.x,
@@ -136,6 +137,7 @@ export const mageFrost: ReadonlyMap<string, (cast: CombatCast) => void> = new Ma
     (cast) => {
       const crossed = new Set<Enemy>();
       const cap = cast.at(RANK.wallTargets);
+      const width = cast.reach(FROST.wallHalfWidth);
       const heading = Math.atan2(
         wrappedDelta(cast.aim.y, cast.player.y, FOREST.height),
         wrappedDelta(cast.aim.x, cast.player.x, FOREST.width),
@@ -147,7 +149,7 @@ export const mageFrost: ReadonlyMap<string, (cast: CombatCast) => void> = new Ma
           const x = wrappedDelta(enemy.x, cast.aim.x, FOREST.width);
           const y = wrappedDelta(enemy.y, cast.aim.y, FOREST.height);
 
-          return Math.abs(x * dx + y * dy) <= FROST.wallHalfWidth;
+          return Math.abs(x * dx + y * dy) <= width;
         });
 
         for (const enemy of candidates) {

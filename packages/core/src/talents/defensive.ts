@@ -77,7 +77,7 @@ function shelter(cast: TalentCast) {
           players,
           player,
           origin,
-          DEFENSE.shelterRadius * (1 + stats.bonuses.areaOfEffect / PERCENT),
+          DEFENSE.shelterRadius * (1 + stats.bonuses.range / PERCENT),
         );
 
         if (ally) {
@@ -88,7 +88,7 @@ function shelter(cast: TalentCast) {
           return (
             ally.hitpoints > 0 &&
             forestDistance(ally, origin) <=
-              DEFENSE.shelterRadius * (1 + stats.bonuses.areaOfEffect / PERCENT)
+              DEFENSE.shelterRadius * (1 + stats.bonuses.range / PERCENT)
           );
         })) {
           shield(
@@ -171,7 +171,7 @@ function wall(cast: TalentCast) {
             ally !== player &&
             ally.hitpoints > 0 &&
             forestDistance(ally, player) <=
-              DEFENSE.sharedRadius * (1 + stats.bonuses.areaOfEffect / PERCENT)
+              DEFENSE.sharedRadius * (1 + stats.bonuses.range / PERCENT)
           );
         })) {
           shield(
