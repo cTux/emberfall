@@ -1,15 +1,13 @@
 import type { BackpackItem } from '@emberfall/core/contracts';
 import type { EquipmentBadgeView } from '@emberfall/ui';
 import { itemStatMultiplier, ItemStat, itemStatWeight } from '@emberfall/core';
-import { capitalize, number } from './metadata';
+import { number } from './metadata';
+import { rolledStatLabel } from './rolled-stat-label';
 
 export function rolledBadges(item?: Pick<BackpackItem, 'stats' | 'stars'>): EquipmentBadgeView[] {
   return Object.entries(item?.stats ?? {}).map(([stat, original]) => {
     const value = original * itemStatMultiplier(item);
-    const label =
-      stat === ItemStat.DotSpeed
-        ? 'DOT Speed'
-        : capitalize(stat.replace(/([A-Z])/g, ' $1').toLowerCase());
+    const label = rolledStatLabel(stat);
     const flat =
       stat === ItemStat.Power ||
       stat === ItemStat.Armor ||
@@ -23,11 +21,13 @@ export function rolledBadges(item?: Pick<BackpackItem, 'stats' | 'stars'>): Equi
       explanation:
         stat === ItemStat.DotSpeed
           ? 'Bleed, poison and burn tick faster: interval = base interval / (1 + DOT Speed / 100). Includes companion ailments; duration and damage per tick stay the same.'
-          : stat === ItemStat.GoldIncrease || stat === ItemStat.ExpIncrease
-            ? "Adds to the whole party's chance for additional drops. Each full 100% guarantees an extra copy."
-            : stat === ItemStat.Range
-              ? 'Increases attack reach, projectile travel, bounce distance and area sizes such as explosion radius.'
-              : `${label}: +${number(value)}${flat ? '' : '%'}. Equipped bonuses add together.`,
+          : stat === ItemStat.HealthRegen
+            ? `Restores an additional ${number(value)}% of maximum HP every 5 seconds.`
+            : stat === ItemStat.GoldIncrease || stat === ItemStat.ExpIncrease
+              ? "Adds to the whole party's chance for additional drops. Each full 100% guarantees an extra copy."
+              : stat === ItemStat.Range
+                ? 'Increases attack reach, projectile travel, bounce distance and area sizes such as explosion radius.'
+                : `${label}: +${number(value)}${flat ? '' : '%'}. Equipped bonuses add together.`,
     };
   });
 }

@@ -25,43 +25,52 @@ addition to its intrinsic stats. Sample without replacement: regular weight 1,
 eligible legendary-only stat weight 0.2. No extra value variance or rounding.
 The rarity multipliers are 1/1.2/1.4/1.7/2. Special stats never scale.
 
-| Stat               | Base | Units                              |
-| ------------------ | ---: | ---------------------------------- |
-| Attack speed       |    2 | percent                            |
-| DOT Speed          |    2 | percent tick frequency             |
-| Critical chance    |    2 | percentage points                  |
-| Critical damage    |   10 | percentage points of normal damage |
-| Power              |    1 | flat                               |
-| Armor              |    1 | flat                               |
-| Maximum health     |    5 | flat                               |
-| Gold increase      |   10 | additional-drop chance percent     |
-| Exp increase       |   20 | additional-drop chance percent     |
-| Movement speed     |    3 | percent                            |
-| More projectiles   |    1 | fixed additional projectile        |
-| Projectiles bounce |    1 | fixed additional bounce            |
-| Projectile pierce  |    1 | fixed additional penetration       |
-| Additional attack  |    1 | fixed additional attack            |
-| Range              |   10 | percent reach and effect radius    |
+| Stat               | Base | Units                                     |
+| ------------------ | ---: | ----------------------------------------- |
+| Attack speed       |    2 | percent                                   |
+| DOT Speed          |    2 | percent tick frequency                    |
+| Critical chance    |    2 | percentage points                         |
+| Critical damage    |   10 | percentage points of normal damage        |
+| Power              |    1 | flat                                      |
+| Armor              |    1 | flat                                      |
+| Maximum health     |    5 | flat                                      |
+| Health Regen       |  0.5 | percentage points of max HP per 5 seconds |
+| Gold increase      |   10 | additional-drop chance percent            |
+| Exp increase       |   20 | additional-drop chance percent            |
+| Movement speed     |    3 | percent                                   |
+| More projectiles   |    1 | fixed additional projectile               |
+| Projectiles bounce |    1 | fixed additional bounce                   |
+| Projectile pierce  |    1 | fixed additional penetration              |
+| Additional attack  |    1 | fixed additional attack                   |
+| Range              |   10 | percent reach and effect radius           |
 
 Gold Increase and Exp Increase are eligible on every gear type, alongside:
 
-| Type                       | Other regular stats                                                    | Legendary-only stat |
-| -------------------------- | ---------------------------------------------------------------------- | ------------------- |
-| Sword                      | Power, attack speed, DOT Speed, critical chance/damage, range          | Additional attack   |
-| Bow                        | Power, attack speed, DOT Speed, critical chance/damage, range          | Projectile pierce   |
-| Fire staff, mage orb       | Power, attack speed, DOT Speed, critical chance/damage, range          | More projectiles    |
-| Nature staff, nature focus | Power, attack speed, DOT Speed, critical chance/damage, range          | Projectiles bounce  |
-| Shield                     | Armor, maximum health, power, attack speed, DOT Speed, range           | Additional attack   |
-| Quiver                     | Power, attack speed, DOT Speed, critical chance/damage, range          | Projectile pierce   |
-| Gloves                     | Armor, maximum health, power, attack speed, DOT Speed, critical chance | —                   |
-| Helmet                     | Armor, maximum health, critical chance/damage, range                   | —                   |
-| Body armor                 | Armor, maximum health                                                  | —                   |
-| Leggings                   | Armor, maximum health, movement speed                                  | —                   |
-| Boots                      | Armor, maximum health, movement speed, range                           | —                   |
-| Amulet                     | Power, maximum health, critical damage, range                          | —                   |
-| Ring                       | Power, armor, attack speed, DOT Speed, critical chance/damage          | —                   |
+| Type                       | Other regular stats                                                        | Legendary-only stat |
+| -------------------------- | -------------------------------------------------------------------------- | ------------------- |
+| Sword                      | Power, attack speed, DOT Speed, critical chance/damage, range              | Additional attack   |
+| Bow                        | Power, attack speed, DOT Speed, critical chance/damage, range              | Projectile pierce   |
+| Fire staff, mage orb       | Power, attack speed, DOT Speed, critical chance/damage, range              | More projectiles    |
+| Nature staff, nature focus | Power, attack speed, DOT Speed, critical chance/damage, range              | Projectiles bounce  |
+| Shield                     | Armor, maximum health, Health Regen, power, attack speed, DOT Speed, range | Additional attack   |
+| Quiver                     | Power, attack speed, DOT Speed, critical chance/damage, range              | Projectile pierce   |
+| Gloves                     | Armor, maximum health, power, attack speed, DOT Speed, critical chance     | —                   |
+| Helmet                     | Armor, maximum health, Health Regen, critical chance/damage, range         | —                   |
+| Body armor                 | Armor, maximum health, Health Regen                                        | —                   |
+| Leggings                   | Armor, maximum health, Health Regen, movement speed                        | —                   |
+| Boots                      | Armor, maximum health, Health Regen, movement speed, range                 | —                   |
+| Amulet                     | Power, maximum health, critical damage, range                              | —                   |
+| Ring                       | Power, armor, attack speed, DOT Speed, critical chance/damage              | —                   |
 
 ## ITEM-02 — Equipped effects and drops
+
+Living characters recover 1% of their current maximum HP every five seconds,
+including during combat. Health Regen rolls add percentage points to that rate.
+A Common helmet with +0.5% brings the total to 1.5% every five seconds. The usual
+rarity multipliers apply. Healing stops at maximum HP. The Inventory Stats tab
+shows the total percentage, and item tooltips show the item's bonus.
+
+![Desktop gameplay capture of the Inventory Stats tab showing 1.5% Health Regen with a Common helmet equipped](../images/health-regen.png)
 
 DOT Speed is a regular affix on gear that can roll attack speed. It sums across
 equipped slots and uses the usual rarity multipliers and weight 1. Bleed, poison

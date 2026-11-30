@@ -12,6 +12,7 @@ import {
   itemBonuses,
 } from '@emberfall/core';
 import { number } from './equipment/number.ts';
+import { rolledStatLabel } from './equipment/rolled-stat-label.ts';
 
 function comparisonDelta(change: number, unit: string, improved: boolean) {
   return change
@@ -73,12 +74,7 @@ export function itemComparison(
       const change = (value - (previous[stat] ?? 0)) * scale;
       rows.push({
         label: bonus
-          ? stat === ItemStat.DotSpeed
-            ? 'DOT Speed'
-            : `${stat[0].toUpperCase()}${stat
-                .slice(1)
-                .replace(/([A-Z])/g, ' $1')
-                .toLowerCase()}`
+          ? rolledStatLabel(stat)
           : stat === 'manualRange'
             ? 'Range'
             : (metadata?.label ?? stat),

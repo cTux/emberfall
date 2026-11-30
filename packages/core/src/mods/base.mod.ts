@@ -103,7 +103,9 @@ export const baseMod: GameMod = {
         }),
         default: value,
         aggregation: 'sum',
-        format: id === 'criticalChance' || id === 'criticalMultiplier' ? 'percent' : 'number',
+        format: ['criticalChance', 'criticalMultiplier', 'healthRegen'].includes(id)
+          ? 'percent'
+          : 'number',
       });
     }
 

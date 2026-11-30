@@ -2,6 +2,7 @@ import { MAX_SIMULATION_BACKLOG_MS, SIMULATION_POLL_MS } from './limits.ts';
 import { MILLISECONDS_PER_SECOND } from '@emberfall/core/contracts';
 import { restoreResources, syncEquipmentVitals, tickGathering, TICK_MS } from '@emberfall/core';
 import { stepMovement } from '../systems/movement.ts';
+import { tickHealthRegen } from './health-regen.ts';
 import { tickScene } from '../scenes.ts';
 import { refreshMerchant } from '../merchant.ts';
 import { serverLog } from '../log.ts';
@@ -76,6 +77,8 @@ export function startSimulation({
         parties(world).tick(now, TICK_MS / MILLISECONDS_PER_SECOND);
 
         for (const player of world.players.values()) {
+          tickHealthRegen(player, now);
+
           try {
             tickGathering(
               player,

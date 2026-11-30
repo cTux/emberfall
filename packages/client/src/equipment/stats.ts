@@ -20,6 +20,7 @@ export function equipmentStatRows(player: Player): EquipmentStatView[] {
     { label: 'Critical chance', value: percent(stats.criticalChance) },
     { label: 'Critical damage', value: percent(stats.criticalMultiplier) },
     { label: 'Maximum health', value: number(stats.maxHitpoints) },
+    { label: 'Health Regen', value: percent(stats.healthRegen) },
     { label: 'Armor', value: number(stats.armor) },
     { label: 'Damage reduction', value: percent(stats.damageReduction) },
     ...additionalStatViews(stats),

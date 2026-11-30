@@ -1,5 +1,10 @@
 # Authoritative simulation
 
+The server applies Health Regen once per player every five seconds after scene
+combat. The tick uses current maximum HP and the total rate from character stats.
+Timing belongs to the live player and restarts on resurrection. Passive
+regeneration updates HP directly and does not enter combat healing totals.
+
 DOT Speed (`dotSpeed`) is an equipped percent affix. Damage-over-time application
 stores `Debuff.tickIntervalMs` using the owner's summed bonus and the ailment's
 base interval. `tickDebuffs` advances by that stored interval, including catch-up

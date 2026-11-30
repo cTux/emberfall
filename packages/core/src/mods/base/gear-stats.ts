@@ -6,5 +6,6 @@ export interface GearStats {
   criticalChance: number;
   criticalMultiplier: number;
   maxHitpoints: number;
+  healthRegen: number;
   armor: number;
 }
