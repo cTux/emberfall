@@ -31,7 +31,7 @@ export function createWorldCommands({
   broadcastList,
   broadcastState,
 }: Pick<WorldMembership, 'parties' | 'villageLife'> & {
-  characters: Pick<CharacterStore, 'forgetWorld' | 'selectClass'>;
+  characters: Pick<CharacterStore, 'forgetWorld' | 'save' | 'selectClass'>;
   state: Snapshot;
   leave: (session: Session) => void;
   broadcastList: () => void;
@@ -100,8 +100,43 @@ export function createWorldCommands({
       session.chatAt = now;
 
       if (message.text.startsWith('/')) {
+        const [command, raw, ...extra] = message.text.split(/\s+/);
+
         try {
-          parties(world).command(player, message.text, now);
+          // Temporary playtest command. Remove this branch when the playtest ends.
+          if (command === '/showmethemoney') {
+            const amount = Number(raw);
+
+            if (
+              !/^[0-9]+$/.test(raw ?? '') ||
+              extra.length ||
+              !Number.isSafeInteger(amount) ||
+              amount <= 0
+            ) {
+              throw new Error('Use /showmethemoney N with a positive whole amount.');
+            }
+
+            const coins = (player.coins ?? 0) + amount;
+
+            if (!Number.isSafeInteger(coins)) {
+              throw new Error('That amount would exceed the gold balance limit.');
+            }
+
+            if (!session.characterId) {
+              throw new Error('Join with a saved character first.');
+            }
+
+            try {
+              characters.save(session.characterId, player.name, { ...player, coins });
+            } catch {
+              throw new Error('Unable to save the gold grant. Please retry.');
+            }
+
+            player.coins = coins;
+            parties(world).announce(`Added ${amount} gold.`, [player.id]);
+          } else {
+            parties(world).command(player, message.text, now);
+          }
         } catch (cause) {
           parties(world).announce((cause as Error).message, [player.id]);
         }

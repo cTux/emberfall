@@ -21,6 +21,8 @@
 | Performance                                      | [GRAPHICS](specs/graphics.md)                                   | [Development](development.md), [runtime load](benchmarks/runtime.md) | Opt-in `frame-budget.spec.ts`, `pnpm benchmark` and `pnpm benchmark:runtime`                                                                                                                                                                              |
 | Progression, paragon, talents and bullseye reset | [PROG-01–03](specs/progression.md)                              | [Runtime](design/new-runtime.md#simulation-and-replication)          | `packages/server/src/progression.test.ts`, `packages/server/src/talent*.test.ts`, `tests/progression.spec.ts`, `tests/talents.spec.ts`                                                                                                                    |
 
+- [Temporary gold command](specs/worlds/chat.md#chat-05--temporary-playtest-gold-command) · [world chat handler](../packages/server/src/runtime/world-commands.ts) · [server test](../packages/server/src/gold-command.test.ts) · [desktop test](../tests/gold-command.spec.ts)
+
 ## Test ownership
 
 Server tests live in [packages/server/src](../packages/server/src), game browser tests in [tests](../tests), and shared UI tests in [packages/ui/tests](../packages/ui/tests). See [development](development.md) for commands and evidence expectations.
