@@ -24,6 +24,7 @@ export interface EquipmentBadgeView {
     | 'magic';
   value?: string;
   explanation: string;
+  enchanted?: boolean;
 }
 
 export interface ItemTooltipView {
@@ -37,7 +38,12 @@ export interface ItemTooltipView {
   equipRestriction?: string;
   price?: number;
   comparison?: {
-    rows: { label: string; value: string; delta?: { value: string; improved: boolean } }[];
+    rows: {
+      label: string;
+      value: string;
+      enchanted?: boolean;
+      delta?: { value: string; improved: boolean };
+    }[];
   };
 }
 
@@ -48,12 +54,16 @@ export function ItemTooltip({
   action,
   stats = [],
   onBack,
+  location,
+  showFooter = true,
 }: {
   item: ItemTooltipView;
   quantity?: number;
   action?: string;
   stats?: EquipmentBadgeView[];
   onBack?: () => void;
+  location?: string;
+  showFooter?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [openStat, setOpenStat] = useState<number | null>(null);
@@ -64,7 +74,7 @@ export function ItemTooltip({
         <Box aria-hidden='true' className='item-icon'>
           {item.icon}
         </Box>
-        <Box sx={{ minWidth: 0 }}>
+        <Box sx={{ minWidth: 0, flex: 1 }}>
           <Typography variant='subtitle2' sx={{ fontWeight: 700, color: item.rarityColor }}>
             {item.name}
           </Typography>
@@ -79,6 +89,11 @@ export function ItemTooltip({
             </Typography>
           )}
         </Box>
+        {location && (
+          <Typography variant='body2' color='text.secondary'>
+            {location}
+          </Typography>
+        )}
       </Stack>
       {item.equipRestriction && (
         <Typography variant='body2' sx={{ color: 'error.main' }}>
@@ -123,8 +138,9 @@ export function ItemTooltip({
               title={<Typography variant='body2'>{stat.explanation}</Typography>}
             >
               <ItemStatStyled
-                aria-label={`${stat.label}${stat.value ? `: ${stat.value}` : ''}`}
+                aria-label={`${stat.label}${stat.value ? `: ${stat.value}` : ''}${stat.enchanted ? ' (enchanted)' : ''}`}
                 data-equipment-badge={stat.icon}
+                data-enchanted={stat.enchanted ? true : undefined}
                 onClick={() => {
                   return setOpenStat(index);
                 }}
@@ -137,7 +153,10 @@ export function ItemTooltip({
               >
                 {stat.value ? (
                   <>
-                    <Box component='span' sx={{ color: 'text.secondary' }}>
+                    <Box
+                      component='span'
+                      sx={{ color: stat.enchanted ? 'inherit' : 'text.secondary' }}
+                    >
                       {stat.label}
                     </Box>
                     <span>{stat.value}</span>
@@ -162,10 +181,19 @@ export function ItemTooltip({
                 key={`${row.label}-${index}`}
                 direction='row'
                 spacing={1}
-                sx={{ justifyContent: 'space-between' }}
+                data-enchanted={row.enchanted ? true : undefined}
+                sx={{
+                  justifyContent: 'space-between',
+                  color: row.enchanted ? 'enchant.main' : undefined,
+                }}
               >
-                <Typography variant='body2' color='text.secondary'>
+                <Typography variant='body2' color={row.enchanted ? 'inherit' : 'text.secondary'}>
                   {row.label}
+                  {row.enchanted && (
+                    <Box component='span' sx={{ position: 'absolute', clipPath: 'inset(50%)' }}>
+                      {' (enchanted)'}
+                    </Box>
+                  )}
                 </Typography>
                 <Typography variant='body2' sx={{ whiteSpace: 'nowrap' }}>
                   {row.value}
@@ -199,20 +227,22 @@ export function ItemTooltip({
           <Typography variant='body2'>{quantity}</Typography>
         </Stack>
       )}
-      <Stack
-        direction='row'
-        sx={{ justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap' }}
-        className='item-footer'
-      >
-        <Typography variant='body2' color='primary.main'>
-          {item.price ?? 1} gold{quantity !== undefined ? ' each' : ''}
-        </Typography>
-        {action && (
-          <Typography variant='caption' color='text.secondary'>
-            Right-click: {action.toLowerCase()}
+      {showFooter && (
+        <Stack
+          direction='row'
+          sx={{ justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap' }}
+          className='item-footer'
+        >
+          <Typography variant='body2' color='primary.main'>
+            {item.price ?? 1} gold{quantity !== undefined ? ' each' : ''}
           </Typography>
-        )}
-      </Stack>
+          {action && (
+            <Typography variant='caption' color='text.secondary'>
+              Right-click: {action.toLowerCase()}
+            </Typography>
+          )}
+        </Stack>
+      )}
     </ItemTooltipContentStyled>
   );
 }

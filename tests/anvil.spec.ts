@@ -44,8 +44,9 @@ test('anvil icon picker improves equipped and backpack gear, enforces prices and
   await expect(dialog.getByRole('button', { name: 'Fully improved' })).toBeDisabled();
   expect(characterStats(player).power).toBe(baselinePower * 1.5);
   expect(player.coins).toBe(10);
-  await dialog.getByRole('button', { name: 'Choose item to improve' }).click();
+  await dialog.getByRole('button', { name: 'Change item to improve' }).click();
   await page.getByRole('menuitem', { name: /helmet.*Backpack.*0\/5 stars/i }).click();
+  await expect(dialog.getByRole('region', { name: 'Selected item' })).toContainText('0/5 stars');
   await expect(dialog.getByLabel('Improvement stats')).toContainText('Armor: 1 → 1.1');
   await page.screenshot({ path: 'test-results/anvil-improvement.png' });
   await dialog.getByRole('button', { name: 'Improve · 10 gold' }).click();

@@ -8,6 +8,8 @@ import { WindowTabsContext } from './WindowTabsContext';
 
 // Four hundred pixels is the existing default panel width; wider screens such as wardrobe override it.
 const DEFAULT_WINDOW_WIDTH_PX = 400;
+// Keep the established window height limit unless the host needs room for taller details.
+const DEFAULT_WINDOW_MAX_HEIGHT_PX = 480;
 
 export interface GameWindowProps {
   title: string;
@@ -16,6 +18,7 @@ export interface GameWindowProps {
   open?: boolean;
   modal?: boolean;
   height?: number;
+  maxHeight?: number;
   width?: number;
   positionKey?: string;
 }
@@ -28,6 +31,7 @@ export function GameWindow({
   open = true,
   modal = true,
   height,
+  maxHeight = DEFAULT_WINDOW_MAX_HEIGHT_PX,
   width = DEFAULT_WINDOW_WIDTH_PX,
   positionKey = `window.${title}`,
 }: GameWindowProps) {
@@ -96,8 +100,8 @@ export function GameWindow({
             display: 'grid',
             gridTemplateColumns: 'auto minmax(0, 1fr)',
             '--window-width': `${width}px`,
+            '--window-max-height': `${maxHeight}px`,
             maxWidth: 'calc(100vw - 32px)',
-            maxHeight: 'min(480px, calc(100dvh - 32px))',
             height,
             m: 2,
           },
@@ -114,6 +118,7 @@ export function GameWindow({
       style={dragStyle}
       sx={{
         '--window-width': `${width}px`,
+        '--window-max-height': `${maxHeight}px`,
         mx: 'auto',
         height,
       }}

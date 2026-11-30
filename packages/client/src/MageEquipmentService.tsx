@@ -1,12 +1,6 @@
 import { useState } from 'react';
-import { Box, Button, Stack, Typography } from '@mui/material';
-import { GoldBalance } from '@emberfall/ui';
-import {
-  MAX_ITEM_STARS,
-  type BackpackItem,
-  type ClientMessage,
-  type Player,
-} from '@emberfall/core/contracts';
+import { Button, Stack, Typography } from '@mui/material';
+import type { ClientMessage, Player } from '@emberfall/core/contracts';
 import {
   eligibleItemStats,
   enchantingStationInRange,
@@ -18,19 +12,6 @@ import {
   scrollDeskInRange,
 } from '@emberfall/core';
 import { GearPicker } from './equipment/GearPicker';
-import { enchantBadge } from './equipment/enchant-badge';
-import { capitalize, SLOT_LABELS } from './equipment/metadata';
-import { rolledBadges } from './equipment/rolled-badges';
-
-function describeItem(item: BackpackItem) {
-  return [
-    capitalize(itemRarity(item)),
-    `${item.stars ?? 0}/${MAX_ITEM_STARS} stars`,
-    ...rolledBadges(item).map(({ label, value }) => {
-      return `${label} ${value}`;
-    }),
-  ].join(' · ');
-}
 
 const services = {
   enchant: {
@@ -70,46 +51,24 @@ export function MageEquipmentService({
       : entry.slot === undefined && entry.item.id === selection?.id;
   });
   const item = selected?.item;
-  const badge = enchantBadge(item);
   const coins = player.coins ?? 0;
   const service = services[mode];
   const inRange = service.inRange(player);
-  const action = mode === 'reroll' ? 'Reroll base stats' : badge ? 'Re-enchant' : 'Enchant';
+  const action = mode === 'reroll' ? 'Reroll base stats' : item?.enchant ? 'Re-enchant' : 'Enchant';
 
   return (
     <Stack spacing={2}>
       <Typography>{service.description}</Typography>
-      <GoldBalance name={service.name} coins={coins} />
-      <Stack direction='row' spacing={2} sx={{ alignItems: 'center' }}>
-        <GearPicker
-          entries={entries}
-          item={item}
-          action={mode}
-          describe={(entry) => {
-            const enchant = enchantBadge(entry);
-
-            return enchant
-              ? `${describeItem(entry)} · ${enchant.label} ${enchant.value}`
-              : describeItem(entry);
-          }}
-          onPick={(entry) => {
-            setSelection({ id: entry.item.id, slot: entry.slot });
-          }}
-        />
-        <Box>
-          <Typography>{item ? GEAR_DEFINITIONS[item.itemId].name : 'Choose an item'}</Typography>
-          {item && (
-            <Typography variant='body2' color='text.secondary' aria-live='polite'>
-              {selected?.slot ? SLOT_LABELS[selected.slot] : 'Backpack'} · {describeItem(item)}
-            </Typography>
-          )}
-        </Box>
-      </Stack>
-      {item && (
-        <Typography role='status'>
-          {badge ? `${badge.label} ${badge.value}` : 'No enchant yet'}
-        </Typography>
-      )}
+      <GearPicker
+        entries={entries}
+        selected={selected}
+        player={player}
+        service={service.name}
+        action={mode}
+        onPick={(entry) => {
+          setSelection({ id: entry.item.id, slot: entry.slot });
+        }}
+      />
       {!inRange && <Typography color='error'>{service.approach}</Typography>}
       {item && coins < service.price && <Typography color='error'>Not enough gold.</Typography>}
       <Button

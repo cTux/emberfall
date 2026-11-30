@@ -30,6 +30,8 @@ export {
 
 export { useDraggable, PanelPositionContext, type PanelPosition } from './useDraggable';
 export { EquipmentPanel } from './components/EquipmentPanel';
+export { GearTooltipStyled } from './components/gear-tooltip-styled';
+export { ItemTooltip, type ItemTooltipView } from './components/ItemTooltip';
 export type {
   EquipmentPanelProps,
   EquipmentSlotView,

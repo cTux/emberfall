@@ -2,6 +2,8 @@ import type { GameWindowProps } from '@emberfall/ui';
 
 // Inventory/trade/storage share the existing 520-pixel content width so switching services does not change slot layout.
 const INVENTORY_WINDOW_WIDTH = 520;
+// Keep 70% of the preview width, with vertical room for full weapon details and the action.
+const ITEM_SERVICE_SIZE = { width: 432, maxHeight: 600 };
 
 export type GameMenu =
   | 'anvil'
@@ -17,11 +19,11 @@ export type GameMenu =
   | 'wardrobe'
   | 'equipment'
   | 'exit';
-type Panel = Pick<GameWindowProps, 'title' | 'width' | 'height' | 'modal'>;
+type Panel = Pick<GameWindowProps, 'title' | 'width' | 'height' | 'maxHeight' | 'modal'>;
 const panels: Record<GameMenu, Panel> = {
-  anvil: { title: 'Smithing anvil', width: INVENTORY_WINDOW_WIDTH },
-  enchant: { title: 'Enchanting station', width: INVENTORY_WINDOW_WIDTH },
-  reroll: { title: 'Scroll desk', width: INVENTORY_WINDOW_WIDTH },
+  anvil: { title: 'Smithing anvil', ...ITEM_SERVICE_SIZE },
+  enchant: { title: 'Enchanting station', ...ITEM_SERVICE_SIZE },
+  reroll: { title: 'Scroll desk', ...ITEM_SERVICE_SIZE },
   resetTalents: { title: 'Reset talent points?' },
   talents: { title: 'Talents', width: 700, modal: false },
   tactics: { title: 'Tactics', width: 460, height: 480 },

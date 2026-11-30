@@ -88,6 +88,13 @@ export const RepeatedStats: StoryObj<typeof meta> = {
         stats: [
           { label: 'Power', icon: 'power', value: '5', explanation: 'Base weapon power.' },
           { label: 'Power', icon: 'magic', value: '+2', explanation: 'Additional rolled power.' },
+          {
+            label: 'Power',
+            icon: 'magic',
+            value: '+1.7',
+            explanation: 'Additional power from enchanting.',
+            enchanted: true,
+          },
         ],
       },
     ],

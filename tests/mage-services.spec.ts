@@ -3,6 +3,7 @@ import {
   buildingDoorway,
   characterStats,
   ENCHANTING_STATION,
+  ItemStat,
   MAGE_TOWER,
 } from '../packages/core/src/index.ts';
 import { COLLISION } from '../packages/core/src/definitions/collision.ts';
@@ -55,6 +56,15 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   player.backpack = [
     { id: 'plain-helmet', itemId: 'loot-helmet', quantity: 1 },
     { id: 'starred-helmet', itemId: 'loot-helmet', quantity: 1, stars: 1 },
+    {
+      id: 'nature-focus',
+      itemId: 'loot-natureFocus',
+      quantity: 1,
+      rarity: 'epic',
+      stars: 5,
+      stats: { power: 1.7, expIncrease: 34 },
+      enchant: { stat: ItemStat.Power, revision: crypto.randomUUID() },
+    },
   ];
   await page.keyboard.press('e');
   const trade = page.getByRole('dialog', { name: mage.name });
@@ -113,11 +123,27 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   await enchanting.getByRole('button', { name: 'Choose item to enchant' }).click();
   await expect(page.getByRole('menuitem', { name: /helmet.*backpack.*0\/5 stars/i })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: /helmet.*backpack.*1\/5 stars/i })).toBeVisible();
+  const natureFocus = page.getByRole('menuitem', { name: /nature focus.*backpack.*5\/5 stars/i });
+  await natureFocus.hover();
+  const candidate = page.getByRole('tooltip').filter({ hasText: 'Nature focus' });
+  await expect(candidate).toContainText('Exp increase');
+  await expect(candidate.locator('[data-enchanted]')).toHaveText('Power+1.7');
+  await natureFocus.click();
+  const selected = enchanting.getByRole('region', { name: 'Selected item' });
+  const enchantedStat = selected.getByRole('button', { name: 'Power: +1.7 (enchanted)' });
+  await expect(selected.getByRole('button', { name: 'Power: +2.55', exact: true })).toBeVisible();
+  await expect(enchantedStat).toHaveText('Power+1.7');
+  await expect(enchantedStat).toHaveCSS('color', 'rgb(115, 220, 229)');
+  await expect(enchantedStat).toHaveCSS('border-top-style', 'none');
+  await expect(enchanting).toHaveCSS('width', '432px');
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+  await page.screenshot({ path: 'test-results/mage-enchanting.png', animations: 'disabled' });
+  await enchanting.getByRole('button', { name: 'Change item to enchant' }).click();
   await page.getByRole('menuitem', { name: /sword.*weapon/i }).click();
   await enchanting.getByRole('button', { name: 'Enchant · 50 gold', exact: true }).click();
-  await expect(enchanting.getByRole('status')).toContainText('Enchant');
+  await expect(selected.locator('[data-enchanted]')).toBeVisible();
   const firstEnchant = player.equipmentItems!.weapon.enchant!;
-  await page.screenshot({ path: 'test-results/mage-enchanting.png' });
   const reroll = enchanting.getByRole('button', { name: 'Re-enchant · 50 gold', exact: true });
   await reroll.click();
   await expect(reroll).toBeDisabled();
