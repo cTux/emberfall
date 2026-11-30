@@ -6,8 +6,11 @@ import type { Player, SceneState } from '@emberfall/core/contracts';
 import { partyTalentBuffs } from '../talent-redesign/party-talent-buffs.ts';
 
 export function tickPickups(scene: SceneState, players: Player[], now: number, dt: number) {
-  const collectors = players.filter((p) => {
-    return p.scene === 'forest' && p.hitpoints > 0 && !p.reconnecting;
+  const participants = players.filter((p) => {
+    return p.scene === 'forest' && !p.reconnecting;
+  });
+  const collectors = participants.filter((p) => {
+    return p.hitpoints > 0;
   });
   scene.drops = (scene.drops ?? []).filter((drop) => {
     if (now - drop.at >= PICKUP_RULES.lifetimeMs) {
@@ -21,7 +24,7 @@ export function tickPickups(scene: SceneState, players: Player[], now: number, d
     let target: Player | undefined;
     let distance = PICKUP_RULES.attractionRadius;
 
-    for (const player of collectors) {
+    for (const player of drop.recipientId === undefined ? collectors : participants) {
       if (drop.recipientId !== undefined && drop.recipientId !== player.id) {
         continue;
       }

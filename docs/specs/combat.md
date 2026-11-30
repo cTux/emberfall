@@ -73,7 +73,7 @@ Combat presentation includes sword sparks, enemy attack sparks and short red blo
 
 Normal and Elite kills in combat scenes have a 4% and 15% chance, respectively, to roll an equipment count. Their equipment drops are shared. Normal uses a 1% item-count roll. Elite rolls an integer percentage from 50 to 150 inclusive.
 
-When a boss dies, every living player in that scene gets an independent roll of one to five equipment drops near the boss. Distance and damage contribution do not affect eligibility. Living players whose session is still in reconnect recovery also qualify. Each pool is visible and collectible only to its owner. If the owner's backpack is full or Auto-loot items is off, their items stay reserved until collected or expired.
+When a boss dies, every player still in that scene gets an independent roll of one to five equipment drops beside their character. Fallen players and players in reconnect recovery also qualify, regardless of damage contribution or distance from the boss. Each pool is visible and collectible only to its owner, including while the owner is down. If the owner's backpack is full or Auto-loot items is off, their items stay reserved until collected or expired.
 
 Verified desktop gameplay showing Bravo's personal drops beside the return portals after Alpha collected their own pool.
 

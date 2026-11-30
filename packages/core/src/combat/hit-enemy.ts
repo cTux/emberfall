@@ -30,6 +30,8 @@ import { redesignAilmentEffect } from '../talent-redesign/redesign-ailment-effec
 type Game = ReturnType<typeof createGame>;
 // Secondary spell damage needs fractional tuning to distinguish early Imp and explosion ranks.
 const fractionalSources = new Set(['Imp', 'Unstable Magic']);
+// Place the personal marker clear of the return portal and within pickup attraction range.
+const PERSONAL_BOSS_LOOT_OFFSET = 48;
 
 export function hitEnemy(
   scene: SceneState,
@@ -204,8 +206,8 @@ export function hitEnemy(
   if (shouldDropItem(type, context.random)) {
     if (type === EnemyType.Boss) {
       for (const player of rewards?.scene ?? fallbackPlayers) {
-        if (player.scene === 'forest' && player.hitpoints > 0) {
-          dropEquipment(scene, enemy, type, now, context, player.id);
+        if (player.scene === 'forest') {
+          dropEquipment(scene, player, type, now, context, player.id);
         }
       }
     } else {
@@ -220,13 +222,14 @@ export function hitEnemy(
 
 function dropEquipment(
   scene: SceneState,
-  enemy: Enemy,
+  origin: Pick<Enemy, 'x' | 'y'>,
   type: EnemyType,
   now: number,
   context: Game,
   recipientId?: string,
 ) {
   const count = itemDropCount(type, context.random);
+  const offset = recipientId === undefined ? -COMBAT_TUNING.lootOffset : PERSONAL_BOSS_LOOT_OFFSET;
   const multiplier =
     dimensionDefinition(scene.dimension, context).rarityMultiplier *
     zoneRarityMultiplier[scene.type] *
@@ -245,8 +248,8 @@ function dropEquipment(
       itemId: item.itemId,
       rarity: item.rarity,
       stats: item.stats,
-      x: wrap(enemy.x - COMBAT_TUNING.lootOffset, FOREST.width),
-      y: enemy.y,
+      x: wrap(origin.x + offset, FOREST.width),
+      y: origin.y,
       at: now,
     });
   }

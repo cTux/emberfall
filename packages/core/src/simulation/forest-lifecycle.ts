@@ -29,7 +29,7 @@ export function prepareForestTick(
 
   scene.playerCount = playerCount;
 
-  if (!hasLivingScenePlayers(players)) {
+  if (scene.phase !== 'ended' && !hasLivingScenePlayers(players)) {
     scene.pausedAt ??= now;
 
     return;
