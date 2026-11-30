@@ -4,8 +4,9 @@ import { shield } from '../talents/shield.ts';
 import { battlefieldControl } from './battlefield-control.ts';
 import { combatMemory } from './combat-memory.ts';
 
-// Two rank values start at the reviewed playtest baseline for each named effect.
+// Shield Bash trades some burst for a stun, and percentage-based defenses scale with incoming threats.
 const RANK = {
+  bashDamage: [1.8, 2.4],
   bashStunMs: [500, 750],
   challengeMs: [2000, 3000],
   challengeBarrier: [0.08, 0.12],
@@ -45,7 +46,7 @@ export const warriorDefense: ReadonlyMap<string, (cast: CombatCast) => void> = n
       const enemy = cast.forward(DEFENSE.reach)[0];
 
       if (enemy) {
-        cast.hit(enemy, 1);
+        cast.hit(enemy, cast.at(RANK.bashDamage));
 
         if (enemy.kind !== 'elite') {
           control(enemy, cast.now, cast.at(RANK.bashStunMs));

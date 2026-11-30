@@ -15,8 +15,8 @@ export const guardianTalents = {
       name: 'Shield Bash',
       kind: 'ability',
       ranks: [
-        'Strikes one target in melee range and stuns ordinary targets for 0.5 seconds',
-        'Stuns for 0.75 seconds',
+        'Strikes one target in melee range for 180% Power and stuns ordinary targets for 0.5 seconds',
+        '240% Power and a 0.75-second stun',
       ],
     },
     {

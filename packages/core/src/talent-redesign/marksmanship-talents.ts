@@ -15,16 +15,16 @@ export const marksmanshipTalents = {
       name: 'Piercing Volley',
       kind: 'ability',
       ranks: [
-        'Fires one arrow that hits the first target for 120% Power and the next for 80% Power',
-        '140% Power to the first target and 90% Power to the next two',
+        'Fires one arrow that hits the first target for 320% Power and the next for 180% Power',
+        '400% Power to the first target and 230% Power to the next two',
       ],
     },
     {
       name: 'Rain of Arrows',
       kind: 'ability',
       ranks: [
-        'Creates an area for 2 seconds that hits twice for 50% Power each',
-        'Hits twice for 65% Power each',
+        'Creates an area for 2 seconds that hits twice for 180% Power each',
+        'Hits twice for 230% Power each',
       ],
     },
     {
@@ -47,14 +47,14 @@ export const marksmanshipTalents = {
       name: 'Ricochet Shot',
       kind: 'ability',
       ranks: [
-        'Fires one arrow for 105% Power that bounces once within 110 units for 55% Power',
-        '125% Power on the first hit and 70% Power on the single bounce. The arrow hits each target once',
+        'Fires one arrow for 330% Power that bounces once within 110 units for 160% Power',
+        '410% Power on the first hit and 200% Power on the single bounce. The arrow hits each target once',
       ],
     },
     {
       name: 'Heartseeker',
       kind: 'ability',
-      ranks: ['Hits one target for 165% Power', '200% Power'],
+      ranks: ['Hits one target for 550% Power', '680% Power'],
     },
     {
       name: 'Clear Skies',

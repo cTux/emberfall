@@ -2,18 +2,18 @@ import type { AbilityDefinition } from '../../../content/contracts.ts';
 import { TALENT_TREE } from '../../../talent-tree-nodes.ts';
 import { BASE_ATTACK_TIMING } from './attacks.ts';
 
-// The approved progression has four normal cooldown tiers. These starting values leave tactical gaps.
+// Four cooldown tiers distinguish repeatable attacks from stronger finishers and long defensive windows.
 const TUNING = {
   cooldownByRow: new Map([
-    [1, 8000],
-    [2, 12000],
-    [5, 14000],
-    [6, 18000],
+    [1, 6000],
+    [2, 9000],
+    [5, 11000],
+    [6, 14000],
   ]),
   cooldownByName: new Map([
-    ['Arcane Black Hole', 20000],
-    ['Summon Imp', 40000],
-    ['Repulse', 12000],
+    ['Arcane Black Hole', 16000],
+    ['Summon Imp', 30000],
+    ['Repulse', 10000],
     ['Power Shout', 30000],
     ['Precision Call', 30000],
     ['Scholar’s Insight', 30000],

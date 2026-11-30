@@ -1,10 +1,11 @@
 import type { CombatCast } from './combat-cast.ts';
 import { combatMemory } from './combat-memory.ts';
 
-// Two rank values start at the reviewed playtest baseline for each named effect.
+// Support shots deal less damage than focused shots because they also slow enemies or reduce incoming damage.
 const RANK = {
+  repellingDamage: [1.6, 2.1],
   repellingSlow: [0.2, 0.3],
-  coveringDamage: [0.8, 0.95],
+  coveringDamage: [2.4, 3],
   coveringReduction: [0.12, 0.18],
   screenRadius: [160, 180],
   screenReduction: [0.15, 0.22],
@@ -20,6 +21,10 @@ export const rangerSupport: ReadonlyMap<string, (cast: CombatCast) => void> = ne
     'Repelling Shot',
     (cast) => {
       const target = cast.primary(SUPPORT.range);
+
+      if (target) {
+        cast.hit(target, cast.at(RANK.repellingDamage));
+      }
 
       if (target && target.kind !== 'boss') {
         const extension = target.attack?.ranged

@@ -83,6 +83,63 @@ test('trained Boar renders in the village and Stout Frame changes its appearance
   await page.screenshot({ path: 'test-results/talent-redesign-boar.png' });
 });
 
+test('the Fire Elemental aura follows the summon and repeatedly damages clustered training targets', async ({
+  page,
+  game,
+}) => {
+  await page.goto('/');
+  await page.getByLabel('Your adventurer name').fill('Fire Mage');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((entry) => {
+    return entry.players.size === 1;
+  })!;
+  const player = [...world.players.values()][0];
+  const training = TRAINING_ZONES[1];
+  Object.assign(player, {
+    classId: 'mage',
+    level: 20,
+    equipment: starterEquipment('mage'),
+    talents: {},
+    talentSlots: [null, null, null, null],
+    autoAttack: false,
+    x: training.x + 210,
+    y: training.y,
+  });
+  learnTalent(player, talentNodeId('mage', 3, 0));
+  await expect(page.getByLabel('Fire Elemental portrait')).toBeVisible();
+  const body = player.bear!;
+  body.x = training.x + 15;
+  body.y = training.y;
+  await expect
+    .poll(() => {
+      const affected = world.training?.damage.filter((hit) => {
+        return hit.ownerId === player.id && hit.damageType === 'fire';
+      });
+
+      return new Set(
+        affected?.map((hit) => {
+          return hit.target;
+        }),
+      ).size;
+    })
+    .toBeGreaterThan(1);
+  await page.screenshot({ path: 'test-results/fire-elemental-aura.png' });
+  await expect
+    .poll(() => {
+      return player.damageMeter?.abilities['Fire Elemental']?.damage ?? 0;
+    })
+    .toBeGreaterThan(0);
+
+  const before = player.damageMeter!.abilities['Fire Elemental'].damage;
+  await expect
+    .poll(() => {
+      return player.damageMeter?.abilities['Fire Elemental']?.damage ?? 0;
+    })
+    .toBeGreaterThan(before);
+  expect(player.experience).toBe(0);
+});
+
 test('all class columns, generated icons and confirmed cast effects render in the game', async ({
   page,
   game,

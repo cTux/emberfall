@@ -15,16 +15,16 @@ export const bloodlettingTalents = {
       name: 'Rending Slash',
       kind: 'ability',
       ranks: [
-        'Hits for 75% Power and applies 2 stacks of Bleed to the primary target',
-        '95% Power and 3 stacks of Bleed',
+        'Hits for 200% Power and applies 2 stacks of Bleed to the primary target',
+        '260% Power and 3 stacks of Bleed',
       ],
     },
     {
       name: 'Crimson Cyclone',
       kind: 'ability',
       ranks: [
-        'One circular attack applies 1 stack of Bleed each to up to 4 targets',
-        'Applies 2 stacks of Bleed each to up to 4 targets',
+        'A circular attack hits up to 4 targets for 210% Power and applies 1 stack of Bleed to each',
+        'Hits for 270% Power and applies 2 stacks of Bleed to each',
       ],
     },
     {
@@ -47,16 +47,16 @@ export const bloodlettingTalents = {
       name: 'Blood Offering',
       kind: 'ability',
       ranks: [
-        'Marks one target affected by your Bleed for 3 seconds. Its next Bleed tick deals 20% more damage',
-        '30% more damage on the next two Bleed ticks within 3 seconds. Recasting replaces the effect',
+        'Marks one target affected by your Bleed for 4 seconds. Its next two Bleed ticks deal 65% more damage',
+        '90% more damage on the next three Bleed ticks within 4 seconds. Recasting replaces the effect',
       ],
     },
     {
       name: 'Rupture',
       kind: 'ability',
       ranks: [
-        'Consumes up to 2 of your Bleed stacks for 30% Power per stack',
-        'Consumes up to 3 stacks for 35% Power per stack',
+        'Consumes up to 2 of your Bleed stacks for 160% Power per stack',
+        'Consumes up to 3 stacks for 180% Power per stack',
       ],
     },
     {

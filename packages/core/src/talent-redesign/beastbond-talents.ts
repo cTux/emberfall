@@ -12,8 +12,8 @@ export const beastbondTalents = {
       name: 'Pounce',
       kind: 'ability',
       ranks: [
-        'Bear charges a reachable target for 150% of its basic attack damage',
-        '210% of basic attack damage. Obstacles limit the charge',
+        'Bear charges a reachable target for 330% of its base attack damage',
+        '430% of base attack damage. Obstacles limit the charge',
       ],
     },
     {
@@ -41,16 +41,16 @@ export const beastbondTalents = {
       name: 'Maul Command',
       kind: 'ability',
       ranks: [
-        'Bear hits one target in reach for 130% of its basic attack damage and applies 1 stack of Bleed',
-        'Bear deals 160% of its basic attack damage and applies 2 stacks of Bleed while staying in place',
+        'Bear hits one target in reach for 320% of its base attack damage and applies 1 stack of Bleed',
+        'Bear deals 400% of its base attack damage and applies 2 stacks of Bleed while staying in place',
       ],
     },
     {
       name: 'Savage Rush',
       kind: 'ability',
       ranks: [
-        'Bear sweeps up to 3 nearby targets for 120% of its basic attack damage and applies 1 stack of Bleed to each',
-        '160% of basic attack damage to up to 4 targets and 2 stacks of Bleed each',
+        'Bear sweeps up to 3 nearby targets for 280% of its base attack damage and applies 1 stack of Bleed to each',
+        '360% of base attack damage to up to 4 targets and 2 stacks of Bleed each',
       ],
     },
     {

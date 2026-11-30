@@ -7,7 +7,7 @@ export const summonsTalents = {
       name: 'Elemental Bond',
       kind: 'extension',
       ranks: [
-        'Summons a permanent melee Fire Elemental with its own health and a fiery attack',
+        'Summons a permanent Fire Elemental. Its melee attack deals 90% Power and its 90-unit fire aura deals 40% Power per second while in combat',
         "The Fire Elemental's basic attack deals 15% more damage",
       ],
     },
@@ -15,8 +15,8 @@ export const summonsTalents = {
       name: 'Summon Imp',
       kind: 'ability',
       ranks: [
-        'Summons one ranged Imp for 10 seconds',
-        'Summons one Imp for 20 seconds. Recasting replaces the previous Imp',
+        'Summons a ranged Imp for 14 seconds. It fires a volley every 1.25 seconds, dealing 85% Power per bolt',
+        'The Imp lasts 20 seconds. Recasting replaces the previous Imp',
       ],
     },
     {
@@ -36,8 +36,8 @@ export const summonsTalents = {
       name: 'Ember Aura',
       kind: 'extension',
       ranks: [
-        'Slows an enemy within 90 units of the Fire Elemental by 20%',
-        'Slows by 30%. Bosses are immune',
+        "The Fire Elemental's aura deals 55% Power per second and slows nearby enemies by 20%",
+        'The aura deals 70% Power per second and slows by 30%. Bosses are immune to the slow',
       ],
     },
     {
@@ -52,8 +52,8 @@ export const summonsTalents = {
       name: 'Elemental Flare',
       kind: 'ability',
       ranks: [
-        'Commands your living Fire Elemental to hit up to 4 targets for 100% of its basic attack damage',
-        '130% of basic attack damage to up to 5 targets, with no Burn',
+        'Commands your living Fire Elemental to hit up to 4 targets for 280% of its base attack damage',
+        '360% of base attack damage to up to 5 targets, with no Burn',
       ],
     },
     {

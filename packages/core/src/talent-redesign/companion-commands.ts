@@ -11,22 +11,23 @@ import { combatMemory } from './combat-memory.ts';
 import { TALENT_MAX_RANK } from '../talent-max-rank.ts';
 import { AILMENT_DEFINITIONS } from '../definitions/effects/ailments.ts';
 
-// Two rank values start at the reviewed playtest baseline for each named effect.
+// Damage commands earn their cooldown through bigger hits, while taunts and recall protect the companion.
 const RANK = {
   recallSpeed: [0.2, 0.3],
+  bashDamage: [2.1, 2.7],
   bashStunMs: [600, 900],
   sweepTargets: [2, 3],
-  sweepDamage: [1, 1.15],
+  sweepDamage: [2.6, 3.3],
   flareTargets: [4, 5],
-  flareDamage: [1, 1.3],
-  pounceDamage: [1.5, 2.1],
+  flareDamage: [2.8, 3.6],
+  pounceDamage: [3.3, 4.3],
   tauntMs: [2000, 3000],
   howlTargets: [3, 4],
   howlBarrier: [0.08, 0.12],
-  maulDamage: [1.3, 1.6],
+  maulDamage: [3.2, 4],
   maulBleed: [1, 2],
   savageTargets: [3, 4],
-  savageDamage: [1.2, 1.6],
+  savageDamage: [2.8, 3.6],
   savageBleed: [1, 2],
   closingTusk: [0.15, 0.25],
   tuskDiscipline: [0.12, 0.2],
@@ -91,7 +92,7 @@ export const companionCommands: ReadonlyMap<string, (cast: CombatCast) => void> 
       }
 
       body.attackAt = cast.now;
-      companionStrike(cast, body, enemy, 1);
+      companionStrike(cast, body, enemy, cast.at(RANK.bashDamage));
 
       if (enemy.kind === 'boss') {
         return;

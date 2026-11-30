@@ -48,8 +48,17 @@ a temporary barrier. It keeps Bear's base size, health and claw range.
 
 A Ranger can learn Boar Bond for a persistent melee Boar. A Mage can learn
 Elemental Bond for a persistent Fire Elemental and separately summon a
-temporary ranged Imp. Boar's stun, the Elemental's optional slow aura
-and the Imp's separately credited fireball damage use distinct effects.
+temporary ranged Imp. The Fire Elemental deals fire damage to every enemy within
+90 units once per second while hunting with an armed owner. The aura travels
+with the Elemental and stops while it is dead, recalled or passive. The Ember
+Aura talent increases the pulse damage and adds an ongoing slow. Bosses take
+the aura damage and are immune to the slow. Aura damage credits the Mage's
+Fire Elemental meter entry in the forest and in training.
+
+The Imp fires once every 1.25 seconds when in range and its hits count under
+Imp on the damage meter. Its summon lasts 14 seconds at rank one and 20 seconds
+at rank two, with a 30-second base cooldown.
+
 Persistent companions can be healed and can receive compatible party
 buffs at their own positions. Imp is temporary, and the owner's party
 buffs are excluded from its launch-time damage snapshot.

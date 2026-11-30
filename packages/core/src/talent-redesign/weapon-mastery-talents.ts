@@ -15,14 +15,14 @@ export const weaponMasteryTalents = {
       name: 'Cleaving Strike',
       kind: 'ability',
       ranks: [
-        'Sweeps up to 3 targets in an arc in front of you for 125% Power',
-        '150% Power to up to 4 targets',
+        'Sweeps up to 3 targets in an arc in front of you for 260% Power',
+        '320% Power to up to 4 targets',
       ],
     },
     {
       name: 'Whirlwind',
       kind: 'ability',
-      ranks: ['Hits twice around you for 65% Power each', 'Hits twice for 80% Power each'],
+      ranks: ['Hits twice around you for 150% Power each', 'Hits twice for 190% Power each'],
     },
     {
       name: 'Advancing Storm',
@@ -43,14 +43,14 @@ export const weaponMasteryTalents = {
     {
       name: 'Earthshatter',
       kind: 'ability',
-      ranks: ['Hits up to 3 enemies in a line for 110% Power', '135% Power to up to 4 enemies'],
+      ranks: ['Hits up to 3 enemies in a line for 340% Power', '420% Power to up to 4 enemies'],
     },
     {
       name: 'Execution',
       kind: 'ability',
       ranks: [
-        'Hits for 150% Power and deals 25% more damage to a target below 25% HP',
-        '175% Power and 40% more damage to targets below 25% HP',
+        'Hits for 420% Power and deals 25% more damage to a target below 25% HP',
+        '520% Power and 40% more damage to targets below 25% HP',
       ],
     },
     {

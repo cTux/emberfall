@@ -22,7 +22,7 @@ test('Rupture consumes only its owner wounds and leaves nearby enemies untouched
   ];
   scene.enemies.push({ id: 2, x: 1100, y: 1000, hitpoints: 1000, angle: 0 });
   assert(cast(player, scene));
-  assert.equal(target.hitpoints, 994.75);
+  assert.equal(target.hitpoints, 973);
   assert.equal(scene.enemies[1].hitpoints, 1000);
   assert.equal(target.debuffs.length, 1);
   assert.equal(target.debuffs[0].ownerId, 'teammate');
@@ -47,7 +47,7 @@ test('Rupture pays out from stacks independently of remaining DOT time', (t) => 
     },
   ];
   assert(cast(player, scene));
-  assert.equal(target.hitpoints, 994.75);
+  assert.equal(target.hitpoints, 973);
   assert.equal(target.debuffs.length, 0);
 });
 

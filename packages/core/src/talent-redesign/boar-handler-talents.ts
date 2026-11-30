@@ -7,7 +7,7 @@ export const boarHandlerTalents = {
       name: 'Boar Bond',
       kind: 'extension',
       ranks: [
-        "Unlocks a permanent Boar. In testing, each hit deals about 70% of Bear's basic attack damage with equal gear",
+        'Unlocks a permanent Boar. Its base attack deals 85% Power',
         "Boar's basic attacks deal 12% more damage than at rank 1",
       ],
     },
@@ -15,8 +15,8 @@ export const boarHandlerTalents = {
       name: 'Tusk Bash',
       kind: 'ability',
       ranks: [
-        'Boar hits one target in melee range and stuns ordinary targets for 0.6 seconds',
-        'Stuns one target for 0.9 seconds',
+        'Boar hits one target in melee range for 210% of its base attack damage and stuns ordinary targets for 0.6 seconds',
+        '270% of base attack damage and a 0.9-second stun',
       ],
     },
     {
@@ -52,8 +52,8 @@ export const boarHandlerTalents = {
       name: 'Tusk Sweep',
       kind: 'ability',
       ranks: [
-        'Boar sweeps up to 2 enemies for 100% of its basic attack damage',
-        '115% of basic attack damage to up to 3 enemies, without a stun',
+        'Boar sweeps up to 2 enemies for 260% of its base attack damage',
+        '330% of base attack damage to up to 3 enemies, without a stun',
       ],
     },
     {

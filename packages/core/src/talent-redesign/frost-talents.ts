@@ -15,16 +15,16 @@ export const frostTalents = {
       name: 'Frost Nova',
       kind: 'ability',
       ranks: [
-        'Applies 3 stacks of Chill and a 15% slow for 2 seconds to up to 5 targets within a radius of 125 units',
-        'Applies 4 stacks of Chill and a 20% slow for 2 seconds within a radius of 150 units',
+        'Hits up to 5 targets within 125 units for 180% Power, applies 3 stacks of Chill, and slows by 15% for 2 seconds',
+        '230% Power, 4 stacks of Chill, and a 20% slow for 2 seconds within 150 units',
       ],
     },
     {
       name: 'Ice Lance',
       kind: 'ability',
       ranks: [
-        'Hits one target for 145% Power and applies 2 stacks of Chill',
-        '175% Power and 3 stacks of Chill',
+        'Hits one target for 380% Power and applies 2 stacks of Chill',
+        '480% Power and 3 stacks of Chill',
       ],
     },
     {

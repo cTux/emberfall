@@ -15,16 +15,16 @@ export const fireTalents = {
       name: 'Flame Burst',
       kind: 'ability',
       ranks: [
-        'Hits for 75% Power and applies 2 stacks of Burn to the primary target',
-        '90% Power and 3 stacks of Burn',
+        'Hits for 300% Power and applies 2 stacks of Burn to the primary target',
+        '380% Power and 3 stacks of Burn',
       ],
     },
     {
       name: 'Firestorm',
       kind: 'ability',
       ranks: [
-        'Creates a 120-unit zone for 3 seconds that applies 1 stack of Burn per second to up to 4 targets',
-        'Creates a 150-unit zone that affects up to 5 targets',
+        'Creates a 120-unit zone for 3 seconds. Each second, up to 4 targets take 90% Power and gain 1 stack of Burn',
+        'Creates a 150-unit zone. Each pulse deals 115% Power and applies 1 stack of Burn to up to 5 targets',
       ],
     },
     {
@@ -47,16 +47,16 @@ export const fireTalents = {
       name: 'Meteor',
       kind: 'ability',
       ranks: [
-        'After 0.75 seconds, up to 3 targets within a radius of 100 units gain 1 stack of Burn',
-        'Applies 2 stacks to up to 4 targets. The hit cannot trigger an Arcane explosion',
+        'After 0.75 seconds, hits up to 3 targets within 100 units for 360% Power and applies 1 stack of Burn',
+        'Hits up to 4 targets for 460% Power and applies 2 stacks of Burn',
       ],
     },
     {
       name: 'Combustion',
       kind: 'ability',
       ranks: [
-        'Your next 2 Burn ticks on one target deal 25% more damage',
-        'Your next 3 Burn ticks deal 35% more damage',
+        'Hits one target affected by your Burn for 320% Power and increases its next 2 Burn ticks by 65%',
+        'Hits for 400% Power and increases its next 3 Burn ticks by 90%',
       ],
     },
     {
