@@ -210,6 +210,7 @@ test('equipment shows all class starters and stats; physical I, tooltips, draggi
     await expect(dialog.getByText('Damage reduction', { exact: true })).toBeVisible();
     await dialog.getByRole('tab', { name: 'Equipment', exact: true }).click();
     await dialog.locator('[data-equipment-slot="weapon"]').hover();
+    await page.keyboard.down('Alt');
     await page.getByRole('button', { name: 'Roots', exact: true }).hover();
     await expect(page.getByRole('tooltip').last()).toContainText('Bosses are immune to roots.');
 
@@ -218,9 +219,11 @@ test('equipment shows all class starters and stats; physical I, tooltips, draggi
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width);
     }
+
+    await page.screenshot({ path: 'test-results/equipment-narrow.png' });
+    await page.keyboard.up('Alt');
   }
 
-  await page.screenshot({ path: 'test-results/equipment-narrow.png' });
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   // Fixture-arranged forest still uses real replicated gear and the same window.
