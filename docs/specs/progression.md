@@ -64,6 +64,11 @@ talents that unlock at levels 3, 5, 11 and 13, respectively. Repulse uses
 use 30 seconds. Damage talents scale with Power. Delayed area attacks such
 as Meteor and Poison Flask also add their named ailment when they hit.
 
+Mending Seed heals an injured target for 8% of its Maximum Health plus 1.5×
+the caster's current Power at rank 1, or 12% plus 2× Power at rank 2. Power
+includes equipment and active Power buffs at cast time. The heal has a minimum
+of zero. Budding Life applies its low-health bonus to the combined amount.
+
 | Class   | Specializations                                             | Party buff, rank 1 / rank 2                                 |
 | ------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
 | Warrior | Weapon Mastery, Bloodletting, Guardian, Battlefield Command | Power Shout, +1 / +2 Power                                  |

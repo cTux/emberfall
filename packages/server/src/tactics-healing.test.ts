@@ -111,5 +111,5 @@ test('automatic heal thresholds filter recipients before self-first preferences'
     ),
   );
   assert.equal(p.hitpoints, p.maxHitpoints * 0.8);
-  assert.equal(ally.hitpoints, 52);
+  assert.equal(ally.hitpoints, 52.5);
 });

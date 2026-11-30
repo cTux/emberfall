@@ -7,7 +7,7 @@ import {
   talentNodeId,
 } from '../packages/core/src/index.ts';
 
-test('Mending Seed heals a party teammate through the server and shows its targeting tooltip', async ({
+test('Mending Seed scales party and companion healing with Power and explains both ranks', async ({
   page,
   browser,
   game,
@@ -59,13 +59,13 @@ test('Mending Seed heals a party teammate through the server and shows its targe
     ).toBeVisible();
     healer.hitpoints = healer.maxHitpoints * 0.8;
     patient.hitpoints = patient.maxHitpoints * 0.2;
-    const before = patient.hitpoints;
+    const patientAfter = patient.hitpoints + (patient.maxHitpoints * 0.08 + 4.5);
     await page.keyboard.press('1');
     await expect
       .poll(() => {
         return patient.hitpoints;
       })
-      .toBe(before + patient.maxHitpoints * 0.12);
+      .toBe(patientAfter);
     expect(healer.hitpoints).toBe(healer.maxHitpoints * 0.8);
     await expect
       .poll(() => {
@@ -73,22 +73,25 @@ test('Mending Seed heals a party teammate through the server and shows its targe
       })
       .toBeTruthy();
     healer.bear!.hitpoints = healer.bear!.maxHitpoints * 0.1;
-    const bearBefore = healer.bear!.hitpoints;
+    const bearAfter = healer.bear!.hitpoints + (healer.bear!.maxHitpoints * 0.08 + 4.5);
     healer.talentCooldowns = {};
     await page.keyboard.press('1');
     await expect
       .poll(() => {
         return healer.bear!.hitpoints;
       })
-      .toBe(bearBefore + healer.bear!.maxHitpoints * 0.12);
-    expect(patient.hitpoints).toBe(before + patient.maxHitpoints * 0.12);
+      .toBe(bearAfter);
+    expect(patient.hitpoints).toBe(patientAfter);
     await expect(other.locator('.party')).toContainText('Healer');
     await page.getByRole('button', { name: 'Talents' }).click();
     await page.locator(`[data-talent-node='${nodeId}']`).hover();
-    await expect(page.getByRole('tooltip').filter({ hasText: 'Mending Seed' })).toContainText(
+    const tooltip = page.getByRole('tooltip').filter({ hasText: 'Mending Seed' });
+    await expect(tooltip).toContainText('8% of its Maximum Health + 1.5× your current Power');
+    await expect(tooltip).toContainText('12% of its Maximum Health + 2× your current Power');
+    await expect(tooltip).toContainText(
       'Defensive Tactics selects an injured ally or an eligible companion within 700 units.',
     );
-    await page.screenshot({ path: 'test-results/party-healing-tooltip.png' });
+    await tooltip.screenshot({ path: 'test-results/party-healing-tooltip.png' });
   } finally {
     await context.close();
   }

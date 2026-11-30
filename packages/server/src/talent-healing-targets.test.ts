@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Player } from '@emberfall/core/contracts';
-import { TRAINING_ZONES, FOREST } from '@emberfall/core';
+import {
+  TRAINING_ZONES,
+  FOREST,
+  forestDistance,
+  castTalentAbility,
+  createGame,
+  baseMod,
+} from '@emberfall/core';
 
 import { tickTalentEffects } from '../../core/src/talent-effects.ts';
+import { partyTalentBuffs } from '../../core/src/talent-redesign/party-talent-buffs.ts';
 
 import { hero, arena, ability, cast } from './talents.fixture.ts';
 
@@ -64,8 +72,8 @@ test('Mending Seed and Renewal heal the lowest HP percentage in range, including
           tickTalentEffects(scene, players, 4000);
         }
 
-        const fraction = row === 1 ? (learned === 2 ? 0.18 : 0.12) : learned === 2 ? 0.12 : 0.09;
-        assert.equal(ally.hitpoints, 200 + 1000 * fraction);
+        const healingByRank = row === 1 ? [84.5, 126] : [90, 120];
+        assert.equal(ally.hitpoints, 200 + healingByRank[learned - 1]);
         assert.equal(player.hitpoints, 80);
         assert.equal(lessInjured.hitpoints, 30);
 
@@ -80,6 +88,51 @@ test('Mending Seed and Renewal heal the lowest HP percentage in range, including
       }
     }
   }
+});
+
+test('Mending Seed uses the caster’s current Power and stops benefiting when Power Shout expires', () => {
+  const player = hero('druid');
+  const warrior = { ...hero('warrior'), id: 'warrior', partyId: 'party' };
+  const scene = arena();
+  player.partyId = 'party';
+  player.hitpoints = 50;
+  ability(player, 2, 1);
+
+  partyTalentBuffs.cast(warrior, [player], scene, 'power', 2, 1000, forestDistance);
+  assert(cast(player, scene, 1000, [player, warrior]));
+  assert.equal(player.hitpoints, 65.5);
+
+  player.hitpoints = 50;
+  assert(cast(player, scene, 16000, [player, warrior]));
+  assert.equal(player.hitpoints, 62.5);
+});
+
+test('Mending Seed cannot damage its target when modded gear gives negative Power', () => {
+  const game = createGame([
+    baseMod,
+    {
+      id: 'negative-power-test',
+      register(registry) {
+        registry.items.register({
+          id: 'negative-power-ring',
+          name: 'Negative Power Ring',
+          kind: 'gear',
+          gearType: 'ring',
+          stats: { power: -13 },
+        });
+      },
+    },
+  ]);
+  const player = hero('druid');
+  const scene = arena();
+  player.hitpoints = 5;
+  player.equipment!.ring = 'negative-power-ring';
+  ability(player, 2, 1);
+
+  const request = { slot: 0, classId: 'druid', epoch: scene.id, aimX: player.x, aimY: player.y };
+  assert.equal(game.rules.characterStats(player, 1000).power, -10);
+  assert(castTalentAbility(scene, player, request, 1000, game));
+  assert.equal(player.hitpoints, 5);
 });
 
 test('targeted healing handles solo, full health, ties and overhealing', () => {
@@ -135,7 +188,7 @@ test('direct heals select own and party Bears by health percentage in forest and
           tickTalentEffects(scene, [player, ally], 4000);
         }
 
-        assert.equal(owner.bear.hitpoints, 30 + 150 * (row === 1 ? 0.18 : 0.12));
+        assert.equal(owner.bear.hitpoints, 30 + (row === 1 ? 24 : 18));
         assert.equal(player.hitpoints, 50);
         assert.equal(scene.explosions?.[0].x, owner.bear.x);
       }
