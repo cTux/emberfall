@@ -1,12 +1,13 @@
-import type { Player, SceneState } from '@emberfall/core/contracts';
+import { MILLISECONDS_PER_SECOND, type Player, type SceneState } from '@emberfall/core/contracts';
 import { partyTalentBuffs, type PartyTalentBuffRank } from './party-talent-buffs.ts';
 import { talentVisual } from '../talents/talent-visual.ts';
 import { combatMemory } from './combat-memory.ts';
 import { partyTalentBuffNames } from './party-talent-buff-names.ts';
 import { forestDistance } from '../forest-distance.ts';
+import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
 // Quick Signals can spend one critical hit during the standard 15-second Precision Call.
-const PRECISION_WINDOW_MS = 15000;
+const PRECISION_WINDOW_MS = PARTY_TALENT_BUFF_SECONDS * MILLISECONDS_PER_SECOND;
 
 export function activePartyBuff(
   scene: SceneState,

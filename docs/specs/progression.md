@@ -55,6 +55,9 @@ buffs cast when ready without requiring a weapon or enemy target. Manual
 and automatic casts share the same cooldown. Training uses the same combat
 rules and grants no rewards.
 
+The talent tree and action-bar tooltips show effect durations for both ranks of
+temporary abilities, including summons, buffs, debuffs, barriers and fields.
+
 The standard active-talent base cooldowns are 6, 9, 11 and 14 seconds for
 talents that unlock at levels 3, 5, 11 and 13, respectively. Repulse uses
 10 seconds, Arcane Black Hole uses 16 seconds, and Summon Imp and party buffs
@@ -69,6 +72,8 @@ as Meteor and Poison Flask also add their named ailment when they hit.
 | Druid   | Elemental, Beastbond, Restoration, Trailwarden              | Vital Canopy, +10% / +20% Maximum Health                    |
 
 ![Verified desktop capture of Vital Canopy with its auto-cast border and active cooldown](../images/party-buff-autocast.png)
+
+![Verified desktop tooltip showing the 15-second Vital Canopy duration for both ranks](../images/party-buff-duration-tooltip.png)
 
 Party buffs select the caster and nearby living party members and eligible
 permanent companions when cast. Selection checks each combatant's own

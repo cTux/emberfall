@@ -15,16 +15,16 @@ export const frostTalents = {
       name: 'Frost Nova',
       kind: 'ability',
       ranks: [
-        'Hits up to 5 targets within 125 units for 180% Power, applies 3 stacks of Chill, and slows by 15% for 2 seconds',
-        '230% Power, 4 stacks of Chill, and a 20% slow for 2 seconds within 150 units',
+        'Hits up to 5 targets within 125 units for 180% Power. Applies 3 stacks of Chill for 5 seconds and slows by 15% for 2 seconds',
+        'Within 150 units, deals 230% Power, applies 4 stacks of Chill for 5 seconds, and slows by 20% for 2 seconds',
       ],
     },
     {
       name: 'Ice Lance',
       kind: 'ability',
       ranks: [
-        'Hits one target for 380% Power and applies 2 stacks of Chill',
-        '480% Power and 3 stacks of Chill',
+        'Hits one target for 380% Power and applies 2 stacks of Chill for 5 seconds',
+        '480% Power and 3 stacks of Chill for 5 seconds',
       ],
     },
     {
@@ -48,7 +48,7 @@ export const frostTalents = {
       kind: 'ability',
       ranks: [
         'Creates a line of frost for 3 seconds. The first 3 ordinary enemies to cross it are slowed by 20% for 1.5 seconds',
-        'Slows up to 4 enemies by 25%. The wall allows movement through it and applies no Chill',
+        'The wall lasts 3 seconds and slows up to 4 enemies by 25% for 1.5 seconds. Enemies can cross it without gaining Chill',
       ],
     },
     {

@@ -15,16 +15,16 @@ export const venomTalents = {
       name: 'Venom Volley',
       kind: 'ability',
       ranks: [
-        'Hits the primary target for 240% Power and applies 2 stacks of Poison',
-        '300% Power and 3 stacks of Poison',
+        'Hits the primary target for 240% Power and applies 2 stacks of Poison for 5 seconds',
+        '300% Power and 3 stacks of Poison for 5 seconds',
       ],
     },
     {
       name: 'Poison Flask',
       kind: 'ability',
       ranks: [
-        'Creates a 100-unit zone for 2 seconds. Each second, up to 4 targets take 85% Power and gain 1 stack of Poison',
-        'Creates a 130-unit zone for 3 seconds. Each pulse deals 95% Power and applies 1 stack of Poison',
+        'Creates a 100-unit zone for 2 seconds. Each second, up to 4 targets take 85% Power and gain 1 stack of Poison for 5 seconds',
+        'Creates a 130-unit zone for 3 seconds. Each pulse deals 95% Power and applies 1 stack of Poison for 5 seconds',
       ],
     },
     {
@@ -47,8 +47,8 @@ export const venomTalents = {
       name: 'Serpent Nest',
       kind: 'ability',
       ranks: [
-        'After 2 seconds, hits up to 3 already poisoned enemies within 75 units for 270% Power and applies 1 stack of Poison',
-        'Hits for 350% Power and applies 2 stacks of Poison in a single pulse',
+        'After 2 seconds, hits up to 3 already poisoned enemies within 75 units for 270% Power and applies 1 stack of Poison for 5 seconds',
+        'After 2 seconds, hits for 350% Power and applies 2 stacks of Poison for 5 seconds in one pulse',
       ],
     },
     {

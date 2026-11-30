@@ -78,9 +78,11 @@ for (const scene of ['forest', 'training'] as const) {
 
     const canvas = page.locator('canvas[data-renderer]');
     await expect(canvas).toHaveAttribute('data-companion-elemental', 'uploaded');
-    await expect(
-      page.getByRole('button', { name: 'Choose ability for slot 1: Summon Imp' }),
-    ).toBeVisible();
+    const slot = page.getByRole('button', { name: 'Choose ability for slot 1: Summon Imp' });
+    await slot.hover();
+    const tooltip = page.getByRole('tooltip');
+    await expect(tooltip).toContainText('Summons a ranged Imp for 14 seconds');
+    await expect(tooltip).toContainText('The Imp lasts 20 seconds');
     await page.mouse.move(780, 480);
     await page.keyboard.press('Digit1');
     await expect

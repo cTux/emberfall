@@ -23,8 +23,8 @@ export const trailwardenTalents = {
       name: 'Bramble Gate',
       kind: 'ability',
       ranks: [
-        'Slows up to 3 ordinary enemies by 15% for 1.5 seconds when they first cross the trail',
-        'Slows up to 4 enemies by 20% for 1.5 seconds',
+        'Creates a gate for 3 seconds. Slows up to 3 ordinary enemies by 15% for 1.5 seconds when they first cross it',
+        'Creates a gate for 3 seconds that slows up to 4 enemies by 20% for 1.5 seconds',
       ],
     },
     {
@@ -56,7 +56,7 @@ export const trailwardenTalents = {
       kind: 'ability',
       ranks: [
         'Grants 10% Movement Speed for 1.5 seconds to you and up to 2 players within 250 units',
-        'Grants 15% Movement Speed to you and up to 3 players within 320 units',
+        'Grants 15% Movement Speed for 1.5 seconds to you and up to 3 players within 320 units',
       ],
     },
     {

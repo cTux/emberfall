@@ -1,4 +1,5 @@
 import type { TalentBranch } from './talent-branch.ts';
+import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
 export const fieldcraftTalents = {
   name: 'Fieldcraft',
@@ -23,8 +24,8 @@ export const fieldcraftTalents = {
       name: 'Precision Call',
       kind: 'ability',
       ranks: [
-        'Party members gain 2.5 percentage points of Critical Chance',
-        'Grants 5 percentage points of Critical Chance',
+        `Party members gain 2.5 percentage points of Critical Chance for ${PARTY_TALENT_BUFF_SECONDS} seconds`,
+        `Party members gain 5 percentage points of Critical Chance for ${PARTY_TALENT_BUFF_SECONDS} seconds`,
       ],
     },
     {
@@ -48,7 +49,7 @@ export const fieldcraftTalents = {
       kind: 'ability',
       ranks: [
         "Hits for 240% Power. The target's next direct shot within 3 seconds deals 12% less damage to players",
-        '300% Power and 18% less damage from one shot. Bosses are immune to the damage reduction',
+        '300% Power and 18% less damage from the next direct shot within 3 seconds. Bosses are immune to the damage reduction',
       ],
     },
     {
@@ -56,7 +57,7 @@ export const fieldcraftTalents = {
       kind: 'ability',
       ranks: [
         'Creates a 160-unit zone for 4 seconds where players take 15% less projectile damage',
-        'Creates a 180-unit zone that reduces projectile damage by 22%',
+        'Creates a 180-unit zone for 4 seconds that reduces projectile damage by 22%',
       ],
     },
     {

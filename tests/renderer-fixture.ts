@@ -82,37 +82,46 @@ export async function compare() {
   };
 
   compareSurfaces(compare, canvas, stackLabels);
-  const statusRow = (ctx: CanvasRenderingContext2D) => {
-    const left = 80;
-    const bottom = 108;
-    drawWorldBar(ctx, left, bottom, 34, 0.5, '#df7765');
-    drawBarStatuses(
-      ctx,
-      {
-        scrollBuffs: { 'armor-scroll': 1, 'power-scroll': 3 },
-        debuffs: [{ kind: 'burn', stacks: 1, expiresAt: 2 }, { kind: 'silence' }],
-      },
-      left,
-      bottom,
-      2,
-    );
+  const statusTarget = {
+    scrollBuffs: { 'armor-scroll': 1, 'power-scroll': 84_000 },
+    debuffs: [
+      { kind: 'poison', stacks: 1, expiresAt: 0 },
+      { kind: 'bleed', stacks: 3, expiresAt: 4_500 },
+      { kind: 'silence' },
+    ],
+  } as const;
+  const statusRow = (ctx: CanvasRenderingContext2D, now = 0) => {
+    drawWorldBar(ctx, 80, 108, 34, 0.5, '#df7765');
+    drawBarStatuses(ctx, statusTarget, 80, 108, now);
   };
+
+  const statusLabels: { label: string; x: number; y: number }[] = [];
+  const fillText = canvas.fillText.bind(canvas);
+  canvas.fillText = (label, x, y) => {
+    statusLabels.push({ label, x, y });
+    fillText(label, x, y);
+  };
+
+  statusRow(canvas);
+  statusRow(canvas, 4_499);
+  statusRow(canvas, 4_500);
+  canvas.fillText = fillText;
 
   const statusCapture = compare('buff rim', statusRow, 86, 88);
   const statusPreview = document.createElement('canvas');
   statusPreview.dataset.preview = 'status-row';
-  statusPreview.width = 176;
-  statusPreview.height = 124;
+  statusPreview.width = 192;
+  statusPreview.height = 148;
   const previewContext = statusPreview.getContext('2d')!;
   previewContext.imageSmoothingEnabled = false;
-  previewContext.drawImage(statusCapture, 75, 83, 44, 31, 0, 0, 176, 124);
+  previewContext.drawImage(statusCapture, 75, 77, 48, 37, 0, 0, 192, 148);
   document.body.append(statusPreview);
   compare('above buff rim', statusRow, 86, 87);
   compare('below buff rim', statusRow, 86, 89);
   compare('buff right edge', statusRow, 91, 94);
   compare('status gap', statusRow, 92, 94);
   compare('following debuff rim', statusRow, 93, 94);
-  compare('missing expired status', statusRow, 114, 88);
+  compare('missing expired status', statusRow, 119, 88);
   compare('status bottom', statusRow, 80, 99);
   compare('space above health bar', statusRow, 80, 100);
   compare('health bar below status', statusRow, 80, 101);
@@ -139,6 +148,7 @@ export async function compare() {
     results,
     icons,
     stackLabels,
+    statusLabels,
     lights,
     edges,
     damagePixels,

@@ -142,7 +142,13 @@ test('right-click auto-casts Vital Canopy in training without a weapon', async (
   const slot = bar.getByRole('button', { name: 'Choose ability for slot 1: Vital Canopy' });
   await slot.hover();
   const tooltip = page.getByRole('tooltip');
-  await expect(tooltip).toContainText('Maximum Health');
+  await expect(tooltip).toContainText(
+    'Rank 1 — Party members gain 10% Maximum Health for 15 seconds',
+  );
+  await expect(tooltip).toContainText(
+    'Rank 2 — Party members gain 20% Maximum Health for 15 seconds',
+  );
+  await tooltip.screenshot({ path: 'test-results/party-buff-duration-tooltip.png' });
   await expect(tooltip).not.toContainText('Manual cast only');
   await expect(slot).toHaveAttribute('data-auto-cast', 'false');
   expect(player.talentBuffIndicators?.maximumHealth).toBeUndefined();

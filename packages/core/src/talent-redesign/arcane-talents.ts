@@ -56,7 +56,7 @@ export const arcaneTalents = {
       kind: 'ability',
       ranks: [
         'After a 0.6-second warning, hits for 360% Power in a radius of 125 units',
-        '450% Power in a radius of 150 units',
+        'After a 0.6-second warning, hits for 450% Power in a radius of 150 units',
       ],
     },
     {

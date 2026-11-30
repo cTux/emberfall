@@ -23,8 +23,8 @@ export const guardianTalents = {
       name: 'Challenge',
       kind: 'ability',
       ranks: [
-        'Taunts up to 3 ordinary enemies for 2 seconds and grants a barrier equal to 8% of your Maximum Health',
-        'Taunts up to 4 enemies for 3 seconds and grants a barrier equal to 12% of your Maximum Health',
+        'For 2 seconds, taunts up to 3 ordinary enemies and grants a barrier equal to 8% of your Maximum Health',
+        'For 3 seconds, taunts up to 4 enemies and grants a barrier equal to 12% of your Maximum Health',
       ],
     },
     {
@@ -48,7 +48,7 @@ export const guardianTalents = {
       kind: 'ability',
       ranks: [
         'The next direct hit within 2 seconds deals 18% less damage. If Shield Wall is active, the stronger effect applies',
-        '25% less damage, with the same duration and overlap rule',
+        'The next direct hit within 2 seconds deals 25% less damage. If Shield Wall is active, the stronger effect applies',
       ],
     },
     {
