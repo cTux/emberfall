@@ -27,6 +27,16 @@ the item through storage, trade, equipment changes and reloads.
 
 ![Verified desktop enchanting window showing a rolled stat and the reroll price](../../images/mage-enchanting.png)
 
+### Scroll desk base-stat rerolls
+
+Use Iona’s outdoor Scroll desk with E or left click while in range. Choose
+equipped or backpack gear and pay 50 gold to replace its base stat rolls.
+The desk rolls from the gear type’s normal pool at its current rarity, so it
+can roll the same stats. The item keeps its identity, rarity, stars, intrinsic
+bonuses and enchantment. Stars apply to the new base rolls.
+
+![Verified desktop Scroll desk showing the new base stat and the retained enchantment](../../images/scroll-desk-reroll.png)
+
 ### Anvil improvements
 
 The Smithing anvil beside the Workshop opens with E or left click within the

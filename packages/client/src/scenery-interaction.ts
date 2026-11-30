@@ -10,6 +10,7 @@ import {
   BULLSEYE,
   ANVIL,
   ENCHANTING_STATION,
+  SCROLL_DESK,
   INNKEEPER,
   INTERACTION_RADIUS,
 } from '@emberfall/core';
@@ -44,13 +45,15 @@ export function sceneryInteraction(object: Scenery): InteractionTarget | null {
   });
   const bullseye = !!BULLSEYE && object.id === `workstation:${BULLSEYE.id}`;
   const anvil = !!ANVIL && object.id === `workstation:${ANVIL.id}`;
-  const enchant = !!ENCHANTING_STATION && object.id === `workstation:${ENCHANTING_STATION.id}`;
+  const mageStation = [ENCHANTING_STATION, SCROLL_DESK].find((station) => {
+    return station && object.id === `workstation:${station.id}`;
+  });
 
   if (
     !building &&
     !bullseye &&
     !anvil &&
-    !enchant &&
+    !mageStation &&
     object.id !== 'building:wardrobe' &&
     !TRADER_IDS.some((id) => {
       return object.id === `npc:${id}`;
@@ -66,8 +69,8 @@ export function sceneryInteraction(object: Scenery): InteractionTarget | null {
         ? building.name
         : anvil
           ? ANVIL!.name
-          : enchant
-            ? ENCHANTING_STATION!.name
+          : mageStation
+            ? mageStation.name
             : bullseye
               ? 'Bullseye'
               : id === 'wardrobe'

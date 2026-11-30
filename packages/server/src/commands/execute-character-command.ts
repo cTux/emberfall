@@ -7,6 +7,7 @@ import type { WorldMembership } from '../runtime/world-membership.ts';
 import {
   anvilInRange,
   enchantingStationInRange,
+  scrollDeskInRange,
   nearbyInteraction,
   nearbyTrader,
   traderInRange,
@@ -54,6 +55,12 @@ export function executeCharacterCommand(
 
   if (message.type === 'enchantItem' && !enchantingStationInRange(player)) {
     error("Use the Mage's Tower or the enchanting station in the village.");
+
+    return;
+  }
+
+  if (message.type === 'rerollItem' && !scrollDeskInRange(player)) {
+    error('Use the scroll desk beside the Mage’s Tower.');
 
     return;
   }

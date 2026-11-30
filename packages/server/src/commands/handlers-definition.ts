@@ -4,6 +4,7 @@ import type { Player, Merchant } from '@emberfall/core/contracts';
 import {
   improveItem,
   enchantItem,
+  rerollItem,
   learnTalent,
   equipTalent,
   resetTalents,
@@ -21,6 +22,9 @@ type Handlers = {
 export const handlers: Handlers = {
   enchantItem: (message, next) => {
     return enchantItem(next, message.id, message.revision, message.slot);
+  },
+  rerollItem: (message, next) => {
+    return rerollItem(next, message.id, message.slot);
   },
   improveItem: (message, next) => {
     return improveItem(next, message.id, message.stars, message.slot);

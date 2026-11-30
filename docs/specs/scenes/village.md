@@ -25,7 +25,7 @@ Iona the Mage lives at the Mage's Tower and trades in scrolls.
 The tower's doorway and outdoor enchanting station both open enchanting. Follow
 the long path northeast from the Workshop to the tower, about 656 world units
 from the village portal. Iona's starting spot and both outdoor tables are beside
-the tower. The scroll desk is scenery.
+the tower. The outdoor Scroll desk rerolls equipment base stats.
 
 ![Desktop gameplay capture of the Mage's Tower, Iona, and both worktables northeast of town](../../images/mage-tower-entrance.png)
 Each resident has a name, personality and a home building. The server owns their
@@ -70,6 +70,7 @@ station with its remaining duration when conversation ends. Empty-village time d
 not consume work time. Workstations grant no items or combat damage. The smithing
 anvil opens [equipment improvements](../characters/equipment.md#anvil-improvements)
 for nearby players. The enchanting station opens [equipment enchanting](../characters/equipment.md#mage-scrolls-and-enchanting).
+The Scroll desk opens [base-stat rerolls](../characters/equipment.md#scroll-desk-base-stat-rerolls).
 
 Work feedback uses distinct particles at each functional item: cooking steam,
 amber brewing bubbles, green/lilac alchemy motes, ink flecks at the desks,

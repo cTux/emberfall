@@ -21,14 +21,14 @@ test('building interactions retain service names when scenery labels are absent 
   }
 });
 
-test('the mage trades, both enchanting entrances interact, and the scroll desk is scenery', () => {
+test('the mage trades and the tower and both outdoor workstations have interactions', () => {
   const mage = { ...scenery('npc:mage'), npc: { name: 'Iona the Mage' } } as Scenery;
   assert.equal(sceneryInteraction(mage)?.source.name, 'Iona the Mage');
   assert.equal(
     sceneryInteraction(scenery('workstation:enchanting-station'))?.source.name,
     'Enchanting station',
   );
-  assert.equal(sceneryInteraction(scenery('workstation:scroll-desk')), null);
+  assert.equal(sceneryInteraction(scenery('workstation:scroll-desk'))?.source.name, 'Scroll desk');
   assert.equal(sceneryInteraction(scenery('building:mage-tower'))?.source.name, "Mage's Tower");
 });
 

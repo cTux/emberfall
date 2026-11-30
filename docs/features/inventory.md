@@ -27,6 +27,13 @@ Village merchants: [CHAR-04](../specs/characters/equipment.md#char-04--equipment
 [server checks](../../packages/server/src/mage-services.test.ts), and
 [desktop purchase, buff, and reroll](../../tests/mage-services.spec.ts).
 
+## Scroll desk base-stat rerolls
+
+[Player rules](../specs/characters/equipment.md#scroll-desk-base-stat-rerolls),
+[authoritative reroll rules](../../packages/core/src/content/reroll-rules.ts),
+[server tests](../../packages/server/src/mage-services.test.ts) and
+[desktop purchase and persistence](../../tests/scroll-desk.spec.ts).
+
 ## Random gear rarity, stats and prices
 
 Random gear rarity, stats and prices: [ITEM-01–04](../specs/item-rolls.md),

@@ -5,6 +5,7 @@ import { FOREST_PORTAL, INTERACTION_RADIUS, LOBBY_PORTAL } from './definitions/w
 import { COLLISION } from './definitions/collision.ts';
 import { WARDROBE, BUILDINGS } from './world.ts';
 import { ENCHANTING_STATION } from './enchanting-station.ts';
+import { SCROLL_DESK } from './scroll-desk.ts';
 import { MAGE_TOWER } from './mage-tower.ts';
 import { buildingDoorway } from './building-doorway.ts';
 import { nearbyTrader } from './nearby-trader.ts';
@@ -52,8 +53,14 @@ export function nearbyInteraction(
   const towerDistance = distance(mageTowerDoorway);
   const stationDistance = ENCHANTING_STATION ? distance(ENCHANTING_STATION) : Infinity;
   const serviceDistance = Math.min(towerDistance, stationDistance);
+  const traderDistance = trader ? distance(trader) : Infinity;
+  const deskDistance = SCROLL_DESK ? distance(SCROLL_DESK) : Infinity;
 
-  if (serviceDistance < INTERACTION_RADIUS && (!trader || serviceDistance < distance(trader))) {
+  if (deskDistance < Math.min(INTERACTION_RADIUS, serviceDistance, traderDistance)) {
+    return SCROLL_DESK!;
+  }
+
+  if (serviceDistance < Math.min(INTERACTION_RADIUS, traderDistance)) {
     return towerDistance < stationDistance
       ? { id: MAGE_TOWER.id, name: MAGE_TOWER.name, x: MAGE_TOWER.doorX, y: MAGE_TOWER.y }
       : ENCHANTING_STATION!;

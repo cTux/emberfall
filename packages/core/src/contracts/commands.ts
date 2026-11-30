@@ -15,6 +15,11 @@ const characterToken = z
   .optional();
 export const clientMessage = z.discriminatedUnion('type', [
   z.object({
+    type: z.literal('rerollItem'),
+    id: z.string().min(1).max(CONTRACT_LIMITS.instanceIdCharacters),
+    slot: z.string().min(1).max(CONTRACT_LIMITS.contentIdCharacters).optional(),
+  }),
+  z.object({
     type: z.literal('enchantItem'),
     id: z.string().min(1).max(CONTRACT_LIMITS.instanceIdCharacters),
     slot: z.string().min(1).max(CONTRACT_LIMITS.contentIdCharacters).optional(),
