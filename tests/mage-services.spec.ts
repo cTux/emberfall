@@ -126,6 +126,7 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   const natureFocus = page.getByRole('menuitem', { name: /nature focus.*backpack.*5\/5 stars/i });
   await natureFocus.hover();
   const candidate = page.getByRole('tooltip').filter({ hasText: 'Nature focus' });
+  await expect(candidate.locator('.MuiTooltip-tooltip')).toHaveCSS('width', '250px');
   await expect(candidate).toContainText('Exp increase');
   await expect(candidate.locator('[data-enchanted]')).toHaveText('Power+1.7');
   await natureFocus.click();
@@ -135,7 +136,8 @@ test('the mage sells Power scrolls and the tower station enchants and rerolls eq
   await expect(enchantedStat).toHaveText('Power+1.7');
   await expect(enchantedStat).toHaveCSS('color', 'rgb(115, 220, 229)');
   await expect(enchantedStat).toHaveCSS('border-top-style', 'none');
-  await expect(enchanting).toHaveCSS('width', '432px');
+  await expect(selected).toHaveCSS('width', '250px');
+  await expect(enchanting).toHaveCSS('width', '300px');
   await page.mouse.move(0, 0);
   await expect(page.getByRole('tooltip')).toHaveCount(0);
   await page.screenshot({ path: 'test-results/mage-enchanting.png', animations: 'disabled' });

@@ -1,4 +1,5 @@
 import { EQUIPMENT_STYLE } from './equipment-style.ts';
+import { ITEM_TOOLTIP_WIDTH } from './item-tooltip-width.ts';
 import { styled, alpha } from '@mui/material/styles';
 
 // Retain the readable near-opaque tooltip, badge backing and recessed slot treatment.
@@ -12,7 +13,7 @@ export const GearTooltipStyled = styled(({ className, ...props }: TooltipProps) 
   return {
     [`& .${tooltipClasses.tooltip}`]: {
       backgroundColor: alpha(theme.palette.common.black, EQUIPMENT_STYLE.tooltipOpacity),
-      width: 250,
+      width: ITEM_TOOLTIP_WIDTH,
       maxHeight: 'calc(100vh - 32px)',
       overflowY: 'auto',
       maxWidth: 'calc(100vw - 32px)',

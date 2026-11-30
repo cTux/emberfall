@@ -2,8 +2,8 @@ import type { GameWindowProps } from '@emberfall/ui';
 
 // Inventory/trade/storage share the existing 520-pixel content width so switching services does not change slot layout.
 const INVENTORY_WINDOW_WIDTH = 520;
-// Keep 70% of the preview width, with vertical room for full weapon details and the action.
-const ITEM_SERVICE_SIZE = { width: 432, maxHeight: 600 };
+// Fit a 250px tooltip with window padding and leave vertical room for wrapped weapon details.
+const ITEM_SERVICE_SIZE = { width: 300, maxHeight: 680 };
 
 export type GameMenu =
   | 'anvil'
