@@ -6,6 +6,7 @@ import { VillageScene } from './village-scene';
 
 import { FrameBudget } from './frame-budget';
 import { createPresentationInput } from './arena-presentation-input';
+import { bindArenaZoom } from './arena-zoom';
 
 import { useArenaState } from './useArenaState';
 import { drawLootHints } from './loot-hint-rendering';
@@ -15,9 +16,6 @@ import { useChat } from './ChatProvider';
 import { sceneryInteraction } from './interaction-targets';
 
 import { PixiContext } from './rendering/pixi-context';
-
-import { villageImages } from './village-background';
-import { characterImages } from './characters';
 
 import { actorArt } from './art';
 
@@ -71,15 +69,15 @@ export function useArenaRenderer(props: ArenaProps) {
       onHitpoints,
     );
     const ctx = renderer;
-    const knight = characterImages.warrior.walk;
-    const { nature } = villageImages;
-    const skeleton = actorArt('skeleton');
-    const drawForest = forestRenderer(nature, knight, skeleton);
+    const drawForest = forestRenderer(actorArt('skeleton'));
     const input = createPresentationInput(element, playerId, presentation, {
       latest,
       prefs,
       sender,
       activate,
+    });
+    const zoom = bindArenaZoom(element, () => {
+      return !!latest.current && !input.blocked();
     });
     onCursorAim(input.currentAim);
     const village = new VillageScene(playerId, (text) => {
@@ -144,9 +142,9 @@ export function useArenaRenderer(props: ArenaProps) {
         element.style.imageRendering = imageRendering;
       }
 
-      const el = element;
       // Keep the original view scale independent of the walkable map size.
-      const scale = Math.max(el.width / VIEWPORT.width, el.height / VIEWPORT.height);
+      const scale =
+        Math.max(element.width / VIEWPORT.width, element.height / VIEWPORT.height) * zoom.scale;
 
       if (document.querySelector('[role="dialog"][aria-modal="true"]')) {
         input.clearKeys();
@@ -156,7 +154,7 @@ export function useArenaRenderer(props: ArenaProps) {
         latest.current,
         now,
         input,
-        { width: el.width / scale, height: el.height / scale },
+        { width: element.width / scale, height: element.height / scale },
         prefs.current,
       );
       const { view, local, cycle } = presented;
@@ -201,7 +199,7 @@ export function useArenaRenderer(props: ArenaProps) {
           quality.current,
           prefs.current,
           now,
-          delta,
+          scale,
           interactionFrame.outlines(),
           highlightInteractions,
         );
@@ -218,8 +216,8 @@ export function useArenaRenderer(props: ArenaProps) {
       }
 
       const villageFrame = village.prepare(view, local, now, quality.current, {
-        width: el.width,
-        height: el.height,
+        width: element.width,
+        height: element.height,
         scale,
       });
       const { visibleScenery, portalTarget, cats } = villageFrame;
@@ -259,6 +257,7 @@ export function useArenaRenderer(props: ArenaProps) {
       disposed = true;
       cancelAnimationFrame(frame);
       input.dispose();
+      zoom.dispose();
       window.removeEventListener('resize', resize);
       onCursorAim(null);
 

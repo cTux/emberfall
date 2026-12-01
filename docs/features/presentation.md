@@ -33,6 +33,13 @@ Lobby portal navigation: [SCENE-03](../specs/scenes/forest.md#scene-03--voting-a
 [shared navigation renderer](../../packages/client/src/navigation.ts) and
 [off-screen and wrapped direction checks](../../tests/navigation.test.ts).
 
+## Canvas zoom
+
+[UI-05](../specs/interface/controls.md#ui-05--input-and-display-details),
+[wheel input](../../packages/client/src/arena-zoom.ts),
+[shared camera scale](../../packages/client/src/useArenaRenderer.ts) and
+[desktop zoom and aim checks](../../tests/arena-zoom.spec.ts).
+
 ## Game cursors
 
 Game cursors: [UI-02](../specs/interface/controls.md#ui-02--combat-controls),
