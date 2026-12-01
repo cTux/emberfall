@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { GameUiProvider, GAME_FONTS, type GameFont } from '../index';
+import { GameUiProvider, GameWindow, VolumeControl, GAME_FONTS, type GameFont } from '../index';
 import {
   Alert,
   Box,
@@ -20,6 +20,27 @@ import {
 const meta = { title: 'Foundations/Theme', tags: ['autodocs'] } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const WindowTransparency: Story = {
+  render: function WindowTransparency() {
+    // Match the game's starting transparency so the preview opens at 80% opacity.
+    const [transparency, setTransparency] = useState(0.2);
+
+    return (
+      <GameUiProvider windowTransparency={transparency}>
+        <GameWindow title='Window appearance' modal={false} onClose={() => {}}>
+          <VolumeControl
+            label='Window transparency'
+            value={transparency}
+            showValue
+            onChange={setTransparency}
+          />
+        </GameWindow>
+      </GameUiProvider>
+    );
+  },
+};
+
 export const Fonts: Story = {
   render: function Fonts() {
     const [font, setFont] = useState<GameFont>('Alegreya Sans');

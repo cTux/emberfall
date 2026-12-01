@@ -12,7 +12,7 @@ test('lobby window drags across the viewport without outer scrollbars', async ({
   await expect(panel).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(panel.locator('.game-window-surface')).toHaveCSS(
     'background-color',
-    'rgba(0, 0, 0, 0.76)',
+    'rgba(0, 0, 0, 0.8)',
   );
   const before = (await panel.boundingBox())!;
   const title = (await panel.getByRole('heading', { name: 'Emberfall' }).boundingBox())!;

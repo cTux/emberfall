@@ -72,6 +72,10 @@ before changing the theme; failed loads retain the working family. All text uses
 the selected family, including headings. `@emberfall/ui/fonts` exposes the pure
 catalog for hosts and Node tests without importing React components.
 
+`GameUiProvider.windowTransparency` accepts a host-controlled fraction from 0
+(fully opaque) to 1 (fully transparent) for window and tooltip backgrounds.
+The shared default background is 20% transparent. The host owns persistence.
+
 The host can theme native cursors with `--cursor-default` and `--cursor-pointer`;
 WorldList falls back to system cursors when they are absent. `useDraggable`
 marks title and panel handles with `data-drag-handle` for host hover/active styling.
@@ -185,7 +189,7 @@ game-package dependency.
 `EquipmentPanel` accepts controlled slot views (ID, label, grid coordinates,
 fallback image, allowed gear text and optional item name/icon/badges) and calculated
 stat rows. Slots are borderless and empty images are translucent. Focus/hover/touch
-opens a narrow translucent-black tooltip outside the window's scrollable content,
+opens a narrow tooltip with the shared black window background outside the window's scrollable content,
 without adding scrollbars or clipping details. Modal tooltips remain inside the
 dialog's focus scope, and Tab/Shift+Tab connect the slot and its first stat.
 `EquipmentPanel` and `Backpack` share an internal 250px item tooltip with 32px

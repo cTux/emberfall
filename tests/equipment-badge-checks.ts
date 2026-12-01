@@ -27,7 +27,7 @@ export async function checkWeaponBadges(page: Page, dialog: Locator) {
   ).toBe(true);
   await expect(itemTooltip.locator('.MuiTooltip-tooltip').first()).toHaveCSS(
     'background-color',
-    'rgba(0, 0, 0, 0.94)',
+    'rgba(0, 0, 0, 0.8)',
   );
   expect(
     (await itemTooltip.locator('.MuiTooltip-tooltip').first().boundingBox())!.width,
