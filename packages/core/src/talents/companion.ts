@@ -46,7 +46,7 @@ export function companion(cast: TalentCast) {
     bear.y = primary.y;
     strike(scene, player, primary, BEAR.pouncePower[learnedIndex], now, ability, context);
   } else if (tier === 1) {
-    heal(bear, BEAR.howlHeal[learnedIndex], player, now);
+    heal(bear, BEAR.howlHeal[learnedIndex], player, now, stats, context.random);
 
     for (const enemy of effectArea(scene, bear, BEAR.howlRadius)) {
       applyTalentAilment(enemy, player, 'roots', 1, now, BEAR.howlRootsMs);

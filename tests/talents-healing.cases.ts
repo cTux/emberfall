@@ -5,13 +5,30 @@ import {
   learnTalent,
   equipTalent,
   talentNodeId,
+  randomSource,
 } from '../packages/core/src/index.ts';
+import { state } from '../packages/core/src/talents/fighter-state-access.ts';
 
-test('Mending Seed scales party and companion healing with Power and explains both ranks', async ({
-  page,
-  browser,
-  game,
-}) => {
+const testCrit = test.extend<{ criticalRolls: void }>({
+  criticalRolls: [
+    async ({ game: _game }, provide) => {
+      const original = randomSource.next;
+      // The in-process game server rolls inside the same isolated Playwright worker.
+      randomSource.next = () => {
+        return 0;
+      };
+
+      try {
+        await provide();
+      } finally {
+        randomSource.next = original;
+      }
+    },
+    { auto: true },
+  ],
+});
+
+testCrit('Mending Seed can crit on allies and companions', async ({ page, browser, game }) => {
   const context = await browser.newContext({ ignoreHTTPSErrors: true });
   const other = await context.newPage();
   try {
@@ -59,7 +76,7 @@ test('Mending Seed scales party and companion healing with Power and explains bo
     ).toBeVisible();
     healer.hitpoints = healer.maxHitpoints * 0.8;
     patient.hitpoints = patient.maxHitpoints * 0.2;
-    const patientAfter = patient.hitpoints + (patient.maxHitpoints * 0.08 + 4.5);
+    const patientAfter = patient.hitpoints + (patient.maxHitpoints * 0.08 + 4.5) * 1.5;
     await page.keyboard.press('1');
     await expect
       .poll(() => {
@@ -73,7 +90,7 @@ test('Mending Seed scales party and companion healing with Power and explains bo
       })
       .toBeTruthy();
     healer.bear!.hitpoints = healer.bear!.maxHitpoints * 0.1;
-    const bearAfter = healer.bear!.hitpoints + (healer.bear!.maxHitpoints * 0.08 + 4.5);
+    const bearAfter = healer.bear!.hitpoints + (healer.bear!.maxHitpoints * 0.08 + 4.5) * 1.5;
     healer.talentCooldowns = {};
     await page.keyboard.press('1');
     await expect
@@ -95,4 +112,42 @@ test('Mending Seed scales party and companion healing with Power and explains bo
   } finally {
     await context.close();
   }
+});
+
+testCrit('Challenge crits and shows both Power formulas', async ({ page, game }) => {
+  await page.goto('/');
+  await page.getByLabel('Your adventurer name').fill('Guardian');
+  await page.getByRole('button', { name: /^Join Playtest Default/ }).click();
+  await expect(page.getByRole('button', { name: 'Leave world' })).toBeVisible();
+  const world = [...game.runtime.worlds.values()].find((entry) => {
+    return entry.players.size === 1;
+  })!;
+  const player = [...world.players.values()][0];
+  Object.assign(player, {
+    level: 20,
+    x: TRAINING_ZONES[0].x,
+    y: TRAINING_ZONES[0].y,
+    autoAttack: false,
+    equipment: starterEquipment('warrior'),
+  });
+  const nodeId = talentNodeId('warrior', 2, 2);
+  learnTalent(player, nodeId);
+  equipTalent(player, 0, nodeId);
+  await expect(
+    page.getByRole('button', { name: 'Choose ability for slot 1: Challenge' }),
+  ).toBeVisible();
+
+  await page.keyboard.press('1');
+  await expect
+    .poll(() => {
+      return state(player, world.training!).barrier;
+    })
+    .toBe(24);
+
+  await page.getByRole('button', { name: 'Talents' }).click();
+  await page.locator(`[data-talent-node='${nodeId}']`).hover();
+  const tooltip = page.getByRole('tooltip').filter({ hasText: 'Challenge' });
+  await expect(tooltip).toContainText('8% of your Maximum Health + 1.6× your Power');
+  await expect(tooltip).toContainText('12% of your Maximum Health + 2.4× your Power');
+  await tooltip.screenshot({ path: 'test-results/challenge-power-tooltip.png' });
 });

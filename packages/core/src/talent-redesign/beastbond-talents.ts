@@ -20,8 +20,8 @@ export const beastbondTalents = {
       name: 'Pack Howl',
       kind: 'ability',
       ranks: [
-        'For 2 seconds, Bear taunts up to 3 ordinary targets and gains a barrier equal to 8% of its Maximum Health',
-        'For 3 seconds, Bear taunts up to 4 targets and gains a barrier equal to 12% of its Maximum Health',
+        'For 2 seconds, Bear taunts up to 3 ordinary targets and gains a barrier equal to 8% of its Maximum Health + 1.6× your Power',
+        'For 3 seconds, Bear taunts up to 4 targets and gains a barrier equal to 12% of its Maximum Health + 2.4× your Power',
       ],
     },
     {

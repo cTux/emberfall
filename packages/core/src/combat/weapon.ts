@@ -11,6 +11,7 @@ import { talentWeaponHit } from '../talent-effects.ts';
 import { redesignWeaponEffect } from '../talent-redesign/redesign-weapon-effect.ts';
 import { combatMemory } from '../talent-redesign/combat-memory.ts';
 import { applyHealing } from './apply-healing.ts';
+import { rollSupportCritical } from './roll-support-critical.ts';
 
 /** Called only by authoritative hit resolution, never by cast prediction. */
 export function hitWithWeapon(
@@ -53,7 +54,8 @@ export function hitWithWeapon(
       const reprisal = combatMemory.consume(scene, owner, 'reprisal-heal', now);
 
       if (reprisal) {
-        applyHealing(owner, owner.maxHitpoints * reprisal, owner, now);
+        const amount = rollSupportCritical(owner.maxHitpoints * reprisal, stats, context.random);
+        applyHealing(owner, amount, owner, now);
       }
     }
 

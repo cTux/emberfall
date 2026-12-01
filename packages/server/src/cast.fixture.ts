@@ -1,7 +1,13 @@
 import type { Player, SceneState } from '@emberfall/core/contracts';
 import { castTalentAbility, game } from '@emberfall/core';
 
-export function cast(player: Player, scene: SceneState, now = 1000, players = [player]) {
+export function cast(
+  player: Player,
+  scene: SceneState,
+  now = 1000,
+  players = [player],
+  context = game,
+) {
   return castTalentAbility(
     scene,
     player,
@@ -13,7 +19,7 @@ export function cast(player: Player, scene: SceneState, now = 1000, players = [p
       aimY: 1000,
     },
     now,
-    game,
+    context,
     players,
   );
 }

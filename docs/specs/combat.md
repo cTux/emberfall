@@ -102,6 +102,20 @@ The values above describe starter weapons before critical hits. The same shared
 hit path applies in training and forest; existing ailment and companion rules
 remain separate from weapon critical rolls.
 
+## Healing and barriers
+
+Ability heals and damage-absorbing barriers use the caster's Critical Chance
+and Critical Damage multiplier. Each healing pulse rolls separately. Shared
+Roots transfers a portion of the effective Mending Seed heal. Potions and
+passive Health Regen use their normal amounts.
+
+Barriers with a Maximum Health term also gain `0.2 × caster Power` per
+percentage point of that term, before a possible critical multiplier. For
+example, rank-one Challenge grants `8% of your Maximum Health + 1.6 × your Power`.
+Overflow converts actual overhealing into a barrier up to a Power-scaled cap,
+then rolls for a critical barrier. Both player and companion barriers use these
+rules in training and the forest.
+
 ## Acceptance
 
 - A Warrior swing hits each overlapping enemy at most once during its active window, including late entrants and bodies across a seam.

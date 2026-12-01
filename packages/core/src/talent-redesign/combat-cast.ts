@@ -17,6 +17,9 @@ import { redesignRank } from './redesign-rank.ts';
 import type { PartyTalentBuffRank } from './party-talent-buffs.ts';
 import { applyTalentAilment } from '../apply-talent-ailment.ts';
 import { combatMemory } from './combat-memory.ts';
+import { applyHealing } from '../combat/apply-healing.ts';
+import { powerScaledBarrier } from '../combat/power-scaled-barrier.ts';
+import { rollSupportCritical } from '../combat/roll-support-critical.ts';
 
 type Point = Pick<Player, 'x' | 'y'>;
 // These abilities have dedicated feedback on the new four-row cast sheet.
@@ -139,6 +142,18 @@ export class CombatCast {
 
   consumeMark(target: Enemy | Player, name: string, now = this.now) {
     return combatMemory.consume(this.scene, target, `${this.player.id}:${name}`, now);
+  }
+
+  heal(target: Pick<Player, 'hitpoints' | 'maxHitpoints'>, amount: number, now = this.now) {
+    return applyHealing(target, this.supportAmount(amount), this.player, now);
+  }
+
+  supportAmount(amount: number) {
+    return rollSupportCritical(amount, this.stats, this.context.random);
+  }
+
+  barrierAmount(maximumHealth: number, fraction: number) {
+    return this.supportAmount(powerScaledBarrier(maximumHealth, fraction, this.stats.power));
   }
 
   hit(enemy: Enemy, scale: number, now = this.now, source = this.node.name) {

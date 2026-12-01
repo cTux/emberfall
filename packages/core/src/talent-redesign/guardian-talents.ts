@@ -23,16 +23,16 @@ export const guardianTalents = {
       name: 'Challenge',
       kind: 'ability',
       ranks: [
-        'For 2 seconds, taunts up to 3 ordinary enemies and grants a barrier equal to 8% of your Maximum Health',
-        'For 3 seconds, taunts up to 4 enemies and grants a barrier equal to 12% of your Maximum Health',
+        'For 2 seconds, taunts up to 3 ordinary enemies and grants a barrier equal to 8% of your Maximum Health + 1.6× your Power',
+        'For 3 seconds, taunts up to 4 enemies and grants a barrier equal to 12% of your Maximum Health + 2.4× your Power',
       ],
     },
     {
       name: 'Shield Fragments',
       kind: 'extension',
       ranks: [
-        'When Shield Bash hits, you gain a barrier equal to 3% of your Maximum Health for 2 seconds',
-        'Grants a barrier equal to 5% of your Maximum Health for 2 seconds',
+        'When Shield Bash hits, you gain a barrier equal to 3% of your Maximum Health + 0.6× your Power for 2 seconds',
+        'Grants a barrier equal to 5% of your Maximum Health + your Power for 2 seconds',
       ],
     },
     {
@@ -65,8 +65,8 @@ export const guardianTalents = {
       name: 'Unbroken',
       kind: 'extension',
       ranks: [
-        'If Shield Wall reduces damage from a direct hit, gain a barrier equal to 5% of your Maximum Health for 3 seconds when Shield Wall expires',
-        'Gain a barrier equal to 8% of your Maximum Health for 3 seconds',
+        'If Shield Wall reduces damage from a direct hit, gain a barrier equal to 5% of your Maximum Health + your Power for 3 seconds when Shield Wall expires',
+        'Gain a barrier equal to 8% of your Maximum Health + 1.6× your Power for 3 seconds',
       ],
     },
     {
