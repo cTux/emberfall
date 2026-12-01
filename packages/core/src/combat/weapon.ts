@@ -73,6 +73,7 @@ export function hitWithWeapon(
         : (context.registries.classes.get(owner.classId ?? 'warrior')?.details?.spell ?? 'Attack'),
       stats,
       context,
+      { lifestealChance: companion ? 0 : stats.bonuses.lifesteal },
     );
 
     if (owner.talentVersion !== TALENT_VERSION) {

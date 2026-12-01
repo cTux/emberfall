@@ -16,8 +16,12 @@ export function strike(
   now: number,
   source: string,
   context: Game = game,
+  options?: { companion: boolean },
 ) {
   const stats = state(player, scene).stats ?? characterStats(player);
+  const lifestealChance = options?.companion
+    ? 0
+    : context.rules.characterStats(player, now).bonuses.lifesteal;
   const critical = isChanced(stats.criticalChance * PERCENT, context.random);
   hitEnemy(
     scene,
@@ -31,5 +35,6 @@ export function strike(
     source,
     stats,
     context,
+    { lifestealChance },
   );
 }

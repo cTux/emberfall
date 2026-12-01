@@ -26,6 +26,7 @@ import { zoneRarityMultiplier } from '../configs/zoneRarityMultiplier.ts';
 import { difficultyRarityMultiplier } from '../configs/difficultyRarityMultiplier.ts';
 import { partyTalentBuffs } from '../talent-redesign/party-talent-buffs.ts';
 import { redesignAilmentEffect } from '../talent-redesign/redesign-ailment-effect.ts';
+import { rollLifesteal } from './roll-lifesteal.ts';
 
 type Game = ReturnType<typeof createGame>;
 // Secondary spell damage needs fractional tuning to distinguish early Imp and explosion ranks.
@@ -45,6 +46,7 @@ export function hitEnemy(
   ability = 'Attack',
   stats?: CharacterStats,
   context: Game = game,
+  options?: { lifestealChance: number },
 ) {
   if (enemy.hitpoints <= 0 || amount <= 0) {
     return;
@@ -88,6 +90,10 @@ export function hitEnemy(
         ? { archetype: enemy.archetype, kind: enemy.kind, angle: enemy.angle }
         : undefined,
   });
+
+  if (owner && options?.lifestealChance) {
+    rollLifesteal(owner, options.lifestealChance, now, context.random);
+  }
 
   if (
     enemy.hitpoints > 0 &&

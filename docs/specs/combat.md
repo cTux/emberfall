@@ -107,6 +107,13 @@ remain separate from weapon critical rolls.
 
 ## Healing and barriers
 
+Each hit that deals damage from a player's weapon or damaging talent can trigger
+Lifesteal, including a killing blow. Companion damage and timed ailment ticks
+cannot trigger it. A successful roll heals the living attacker and counts
+toward their healing total. The chance uses gear equipped when the hit lands.
+This item heal always uses 1% of current maximum HP
+before the missing-HP cap, independent of critical hits and healing bonuses.
+
 Ability heals and damage-absorbing barriers use the caster's Critical Chance
 and Critical Damage multiplier. Each healing pulse rolls separately. Shared
 Roots transfers a portion of the effective Mending Seed heal. Potions and

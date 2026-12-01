@@ -25,24 +25,25 @@ addition to its intrinsic stats. Sample without replacement: regular weight 1,
 eligible legendary-only stat weight 0.2. No extra value variance or rounding.
 The rarity multipliers are 1/1.2/1.4/1.7/2. Special stats never scale.
 
-| Stat               | Base | Units                                     |
-| ------------------ | ---: | ----------------------------------------- |
-| Attack speed       |    2 | percent                                   |
-| DOT Speed          |    2 | percent tick frequency                    |
-| Critical chance    |    2 | percentage points                         |
-| Critical damage    |   10 | percentage points of normal damage        |
-| Power              |    1 | flat                                      |
-| Armor              |    1 | flat                                      |
-| Maximum health     |    5 | flat                                      |
-| Health Regen       |  0.5 | percentage points of max HP per 5 seconds |
-| Gold increase      |   10 | additional-drop chance percent            |
-| Exp increase       |   20 | additional-drop chance percent            |
-| Movement speed     |    3 | percent                                   |
-| More projectiles   |    1 | fixed additional projectile               |
-| Projectiles bounce |    1 | fixed additional bounce                   |
-| Projectile pierce  |    1 | fixed additional penetration              |
-| Additional attack  |    1 | fixed additional attack                   |
-| Range              |   10 | percent reach and effect radius           |
+| Stat               | Base | Units                                       |
+| ------------------ | ---: | ------------------------------------------- |
+| Attack speed       |    2 | percent                                     |
+| DOT Speed          |    2 | percent tick frequency                      |
+| Critical chance    |    2 | percentage points                           |
+| Critical damage    |   10 | percentage points of normal damage          |
+| Power              |    1 | flat                                        |
+| Armor              |    1 | flat                                        |
+| Maximum health     |    5 | flat                                        |
+| Health Regen       |  0.5 | percentage points of max HP per 5 seconds   |
+| Lifesteal          |  0.5 | percentage points of healing chance per hit |
+| Gold increase      |   10 | additional-drop chance percent              |
+| Exp increase       |   20 | additional-drop chance percent              |
+| Movement speed     |    3 | percent                                     |
+| More projectiles   |    1 | fixed additional projectile                 |
+| Projectiles bounce |    1 | fixed additional bounce                     |
+| Projectile pierce  |    1 | fixed additional penetration                |
+| Additional attack  |    1 | fixed additional attack                     |
+| Range              |   10 | percent reach and effect radius             |
 
 Gold Increase and Exp Increase are eligible on every gear type, alongside:
 
@@ -62,6 +63,9 @@ Gold Increase and Exp Increase are eligible on every gear type, alongside:
 | Amulet                     | Power, maximum health, critical damage, range                              | —                   |
 | Ring                       | Power, armor, attack speed, DOT Speed, critical chance/damage              | —                   |
 
+Lifesteal can roll on every weapon and off-hand, as well as gloves, rings and
+amulets.
+
 ## ITEM-02 — Equipped effects and drops
 
 Living characters recover 1% of their current maximum HP every five seconds,
@@ -71,6 +75,15 @@ rarity multipliers apply. Healing stops at maximum HP. The Inventory Stats tab
 shows the total percentage, and item tooltips show the item's bonus.
 
 ![Desktop gameplay capture of the Inventory Stats tab showing 1.5% Health Regen with a Common helmet equipped](../images/health-regen.png)
+
+Lifesteal starts at 0% and comes from equipped items. A Common roll adds 0.5
+percentage points. Rolls and enchants add together across equipped items.
+Rarity and item improvement scale the chance. A successful proc always heals
+1% of current maximum HP, capped by missing HP. Item tooltips show the item
+bonus, and the Inventory Stats tab shows the total chance. See
+[combat triggers](combat.md#healing-and-barriers).
+
+![Desktop gameplay capture showing 0.5% Lifesteal in Inventory Stats with a Common ring equipped](../images/lifesteal-stats.png)
 
 DOT Speed is a regular affix on gear that can roll attack speed. It sums across
 equipped slots and uses the usual rarity multipliers and weight 1. Bleed, poison

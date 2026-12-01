@@ -74,6 +74,7 @@ function arcaneHit(
         'Unstable Magic',
         cast.stats,
         cast.context,
+        { lifestealChance: cast.lifestealChance(at) },
       );
     }
   }

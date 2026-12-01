@@ -6,6 +6,7 @@ const offensive = [
   ItemStat.DotSpeed,
   ItemStat.CriticalChance,
   ItemStat.CriticalDamage,
+  ItemStat.Lifesteal,
 ];
 const reward = [ItemStat.GoldIncrease, ItemStat.ExpIncrease];
 const regular: Record<string, ItemStat[]> = {
@@ -21,6 +22,7 @@ const regular: Record<string, ItemStat[]> = {
     ItemStat.DotSpeed,
     ItemStat.Range,
     ItemStat.HealthRegen,
+    ItemStat.Lifesteal,
   ],
   quiver: [...offensive, ItemStat.Range],
   orb: [...offensive, ItemStat.Range],
@@ -32,6 +34,7 @@ const regular: Record<string, ItemStat[]> = {
     ItemStat.AttackSpeed,
     ItemStat.DotSpeed,
     ItemStat.CriticalChance,
+    ItemStat.Lifesteal,
   ],
   helmet: [
     ItemStat.Armor,
@@ -50,7 +53,13 @@ const regular: Record<string, ItemStat[]> = {
     ItemStat.Range,
     ItemStat.HealthRegen,
   ],
-  amulet: [ItemStat.Power, ItemStat.MaximumHealth, ItemStat.CriticalDamage, ItemStat.Range],
+  amulet: [
+    ItemStat.Power,
+    ItemStat.MaximumHealth,
+    ItemStat.CriticalDamage,
+    ItemStat.Range,
+    ItemStat.Lifesteal,
+  ],
   ring: [...offensive, ItemStat.Armor],
 };
 export const itemTypeStats: Readonly<Record<string, readonly ItemStat[]>> = Object.freeze(
