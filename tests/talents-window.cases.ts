@@ -108,8 +108,9 @@ test('four independent columns support rank learning, custom tooltips, LMB assig
   await cast.hover();
   const tooltip = page.getByRole('tooltip');
   await expect(tooltip).toContainText(
-    'Rank 1 — Sweeps up to 3 targets in an arc in front of you for 260% Power. Rank 2 — 320% Power to up to 4 targets.',
+    'Rank 1 — Sweeps up to 3 targets in an arc in front of you for 13 damage. Rank 2 — 16 damage to up to 4 targets.',
   );
+  await expect(tooltip.locator('[data-stat-value]')).toHaveText(['6', '13', '16']);
   await expect(tooltip).not.toContainText(/LMB|RMB|auto-cast|to cast/);
   await cast.focus();
   await expect(tooltip).toBeVisible();
