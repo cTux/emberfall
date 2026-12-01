@@ -35,11 +35,7 @@ import type { Caster } from './lighting';
 import { dayNight } from './day-night';
 import { drawChatBubble, drawDamageFlash } from './effects';
 
-export function forestRenderer(
-  _nature: HTMLImageElement,
-  _knight: HTMLImageElement,
-  skeleton: HTMLImageElement,
-) {
+export function forestRenderer(skeleton: HTMLImageElement) {
   const prepareActors = createForestActors(skeleton);
   const forestGround = createForestGround();
   const drawBloodPuddles = bloodPuddleRenderer();
@@ -51,7 +47,7 @@ export function forestRenderer(
     quality: GraphicsSettings,
     prefs: Preferences,
     now: number,
-    _dt: number,
+    scale: number,
     outlines: readonly InteractionTarget[],
     highlightInteractions: boolean,
   ) => {
@@ -71,11 +67,7 @@ export function forestRenderer(
     ctx.ambientTint = cycle.tint;
     ctx.directionalShadow = cycle.shadow;
     const terrain = forestGround(dimension);
-    const scale = Math.max(
-        ctx.canvas.width / FOREST_VIEW.width,
-        ctx.canvas.height / FOREST_VIEW.height,
-      ),
-      width = ctx.canvas.width / scale,
+    const width = ctx.canvas.width / scale,
       height = ctx.canvas.height / scale;
     const me = world?.players.find((p) => {
       return p.id === playerId;
