@@ -8,12 +8,20 @@ import {
   castTalentAbility,
   createGame,
   baseMod,
+  randomSource,
 } from '@emberfall/core';
 
 import { tickTalentEffects } from '../../core/src/talent-effects.ts';
 import { partyTalentBuffs } from '../../core/src/talent-redesign/party-talent-buffs.ts';
 
 import { hero, arena, ability, cast } from './talents.fixture.ts';
+
+test.beforeEach((t) => {
+  assert('mock' in t);
+  t.mock.method(randomSource, 'next', () => {
+    return 0.99;
+  });
+});
 
 test('Mending Seed and Renewal heal the lowest HP percentage in range, including wrapped party members', () => {
   for (const training of [false, true]) {

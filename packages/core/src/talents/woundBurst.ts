@@ -121,7 +121,14 @@ export function woundBurst(cast: TalentCast) {
         );
 
         if (ally) {
-          heal(ally, WOUND_BURST.offeringHeal[offering === TALENT_MAX_RANK ? 1 : 0], player, at);
+          heal(
+            ally,
+            WOUND_BURST.offeringHeal[offering === TALENT_MAX_RANK ? 1 : 0],
+            player,
+            at,
+            stats,
+            context.random,
+          );
           orbConsumed = true;
         }
       },

@@ -1,6 +1,7 @@
 import type { CombatCast } from './combat-cast.ts';
 import { healingTarget } from '../healing-target.ts';
 import { applyHealing } from '../combat/apply-healing.ts';
+import { powerScaledBarrier } from '../combat/power-scaled-barrier.ts';
 import { forestDistance } from '../scene.ts';
 import { shield } from '../talents/shield.ts';
 import { combatMemory } from './combat-memory.ts';
@@ -64,16 +65,20 @@ export const druidRestoration: ReadonlyMap<string, (cast: CombatCast) => void> =
           cast.stats.power * cast.at(RANK.seedPowerMultiplier),
       );
       const wanted = baseHealing * (1 + budding);
-      const applied = Math.min(wanted, target.maxHitpoints - target.hitpoints);
-      applyHealing(target, wanted, cast.player, cast.now);
+      const { applied, overhealing } = cast.heal(target, wanted);
       const overflow = cast.learned('Overflow', RANK.overflowConversion, 0);
 
-      if (overflow && isPlayer(cast, target)) {
-        const cap = cast.learned('Overflow', RANK.overflowCap, 0) * target.maxHitpoints;
+      if (overflow && overhealing > 0 && isPlayer(cast, target)) {
+        const cap = powerScaledBarrier(
+          target.maxHitpoints,
+          cast.learned('Overflow', RANK.overflowCap, 0),
+          cast.stats.power,
+        );
         shield(
           target,
           cast.scene,
-          Math.min(cap, (wanted - applied) * overflow),
+          cast.supportAmount(Math.min(cap, overhealing * overflow)),
+          cast.now,
           cast.now + RESTORATION.overflowMs,
         );
       }
@@ -131,7 +136,7 @@ export const druidRestoration: ReadonlyMap<string, (cast: CombatCast) => void> =
           owner.runId === cast.player.runId &&
           !owner.reconnecting
         ) {
-          applyHealing(target, target.maxHitpoints * cast.at(RANK.renewalHealing), cast.player, at);
+          cast.heal(target, target.maxHitpoints * cast.at(RANK.renewalHealing), at);
         }
       });
       cast.visual(target);
@@ -151,19 +156,15 @@ export const druidRestoration: ReadonlyMap<string, (cast: CombatCast) => void> =
         const first = at === cast.now + RESTORATION.pulseMs;
         const low = target.hitpoints / target.maxHitpoints < RESTORATION.lowHealth;
         const steady = first && low ? cast.learned('Steady Growth', RANK.steadyGrowth, 0) : 0;
-        applyHealing(
-          target,
-          target.maxHitpoints * cast.at(RANK.groveHealing) * (1 + steady),
-          cast.player,
-          at,
-        );
+        cast.heal(target, target.maxHitpoints * cast.at(RANK.groveHealing) * (1 + steady), at);
         const sanctuary = cast.learned('Grasping Sanctuary', RANK.graspingSanctuary, 0);
 
         if (sanctuary && !shielded && isPlayer(cast, target)) {
           shield(
             target,
             cast.scene,
-            target.maxHitpoints * sanctuary,
+            cast.barrierAmount(target.maxHitpoints, sanctuary),
+            at,
             at + RESTORATION.groveBarrierMs,
           );
           shielded = true;

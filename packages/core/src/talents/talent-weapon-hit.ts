@@ -94,7 +94,14 @@ export function talentWeaponHit(
     const life = rank(player, 1, 8);
 
     if (life && value.hits % PASSIVES.lifeEveryHits === 0) {
-      heal(player, PASSIVES.lifeHealthFraction[life === TALENT_MAX_RANK ? 1 : 0], player, now);
+      heal(
+        player,
+        PASSIVES.lifeHealthFraction[life === TALENT_MAX_RANK ? 1 : 0],
+        player,
+        now,
+        context.rules.characterStats(player, now),
+        context.random,
+      );
     }
 
     const shared = rank(player, 1, 6);
@@ -163,6 +170,8 @@ export function talentWeaponHit(
       PASSIVES.druidGuardHealthFraction[rank(player, 2, 0) === TALENT_MAX_RANK ? 1 : 0],
       player,
       now,
+      context.rules.characterStats(player, now),
+      context.random,
     );
   }
 }

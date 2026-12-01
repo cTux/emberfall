@@ -5,6 +5,12 @@ combat. The tick uses current maximum HP and the total rate from character stats
 Timing belongs to the live player and restarts on resurrection. Passive
 regeneration updates HP directly and does not enter combat healing totals.
 
+Ability heals and barriers use the authoritative combat random source and the
+caster's resolved stats. Scheduled effects retain the cast's stats and roll
+when each effect lands. Healing totals count HP restored, while Overflow uses
+the portion of the resolved heal above missing HP. Companion barriers use the
+owner's Power and critical stats and their existing companion absorption state.
+
 DOT Speed (`dotSpeed`) is an equipped percent affix. Damage-over-time application
 stores `Debuff.tickIntervalMs` using the owner's summed bonus and the ailment's
 base interval. `tickDebuffs` advances by that stored interval, including catch-up
