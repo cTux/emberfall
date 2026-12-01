@@ -60,9 +60,10 @@ The client supplies names, existing artwork, type labels, Armor, weapon stat row
 effects, healing text and unit prices from registered content. Backpack, trading
 and storage use the same weapon details and current aiming mode. The layout uses
 250px, viewport-clamped tooltips with 32px artwork, compact stat rows and a shared
-price/action footer. Weapon Power and Armor receive a larger amber value; effect
-explanations remain readable inline. Resources omit gameplay action hints in the
-normal backpack; trader and storage hints reflect their host callbacks.
+price/action footer. Weapon Power and Armor receive a larger amber value. Effect
+rows show the name, with explanations available on hover or focus. Resources omit
+gameplay action hints in the normal backpack; trader and storage hints reflect
+their host callbacks.
 `backpackViews` checks registered equipment slots with core's `canEquip` and the
 current class, supplying an optional `equipRestriction` to `ItemTooltipView`.
 The controlled tooltip renders that text with the theme's `error.main` color.
@@ -73,7 +74,7 @@ contributions and rolled bonuses with the equipped definition and matching
 instance. Each `ItemTooltipView.comparison` row carries the candidate's formatted
 item value and an optional signed difference. The shared tooltip colors the
 difference and wraps it in parentheses. Comparison rows replace the standalone
-primary and numeric stat rows. Effect descriptions remain visible. Identical
+primary and numeric stat rows. Effect names remain visible. Identical
 contributions show their values and the “Same stats” note.
 
 `theme.tsx` applies shared `windowSurface` styles to game windows and MUI tooltips.
