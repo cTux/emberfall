@@ -7,7 +7,6 @@ import {
   equipTalent,
   talentNodeId,
 } from '../packages/core/src/index.ts';
-import { classDetails } from '../packages/client/src/class-details';
 
 test('action bar slots follow custom cursor size and native fallback', async ({ page, game }) => {
   await page.goto('/');
@@ -67,7 +66,8 @@ test('action bar follows confirmed training and forest attacks, equipment and vi
   await bar.getByRole('group', { name: 'Slash', exact: true }).hover();
   const tooltip = page.getByRole('tooltip');
   await expect(tooltip).toContainText('Cooldown:');
-  await expect(tooltip).toContainText(classDetails.warrior.spellDescription);
+  await expect(tooltip).toContainText('Deal 5 damage per hit to each enemy struck.');
+  await expect(tooltip.locator('[data-stat-value]').filter({ hasText: /^5$/ })).toBeVisible();
   await expect(tooltip).not.toContainText(/Left mouse|Auto-/);
   await page.mouse.move(0, 0);
   const fire = bar.getByRole('img', { name: /^Left mouse button/ });

@@ -1,3 +1,5 @@
+import { companionCommandTuning } from './companion-commands-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 import { MILLISECONDS_PER_SECOND } from '@emberfall/core/contracts';
 import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
@@ -10,7 +12,7 @@ export const summonsTalents = {
       name: 'Elemental Bond',
       kind: 'extension',
       ranks: [
-        'Summons a permanent Fire Elemental. Its melee attack deals 90% Power and its 90-unit fire aura deals 40% Power per second while in combat',
+        talentRankText`Summons a permanent Fire Elemental. Its melee attack deals ${['companionPower', 1]} and its 90-unit fire aura deals ${['companionAuraPower', SUMMON_TUNING.auraPower[0]]} per second while in combat`,
         "The Fire Elemental's basic attack deals 15% more damage",
       ],
     },
@@ -18,7 +20,7 @@ export const summonsTalents = {
       name: 'Summon Imp',
       kind: 'ability',
       ranks: [
-        `Summons a ranged Imp for ${SUMMON_TUNING.impDurationMs[0] / MILLISECONDS_PER_SECOND} seconds. It fires a volley every 1.25 seconds, dealing 85% Power per bolt`,
+        talentRankText`Summons a ranged Imp for ${SUMMON_TUNING.impDurationMs[0] / MILLISECONDS_PER_SECOND} seconds. It fires a volley every 1.25 seconds, dealing ${['summonPower', SUMMON_TUNING.imp.power]} per bolt`,
         `The Imp lasts ${SUMMON_TUNING.impDurationMs[1] / MILLISECONDS_PER_SECOND} seconds. Recasting replaces the previous Imp`,
       ],
     },
@@ -42,8 +44,8 @@ export const summonsTalents = {
       name: 'Ember Aura',
       kind: 'extension',
       ranks: [
-        "The Fire Elemental's aura deals 55% Power per second and slows nearby enemies by 20%",
-        'The aura deals 70% Power per second and slows by 30%. Bosses are immune to the slow',
+        talentRankText`The Fire Elemental's aura deals ${['companionAuraPower', SUMMON_TUNING.auraPower[1]]} per second and slows nearby enemies by 20%`,
+        talentRankText`The aura deals ${['companionAuraPower', SUMMON_TUNING.auraPower[2]]} per second and slows by 30%. Bosses are immune to the slow`,
       ],
     },
     {
@@ -58,16 +60,16 @@ export const summonsTalents = {
       name: 'Elemental Flare',
       kind: 'ability',
       ranks: [
-        'Commands your living Fire Elemental to hit up to 4 targets for 280% of its base attack damage',
-        '360% of base attack damage to up to 5 targets, with no Burn',
+        talentRankText`Commands your living Fire Elemental to hit up to 4 targets for ${['companionPower', companionCommandTuning.rank.flareDamage[0]]}`,
+        talentRankText`${['companionPower', companionCommandTuning.rank.flareDamage[1]]} to up to 5 targets, with no Burn`,
       ],
     },
     {
       name: 'Flare Reach',
       kind: 'extension',
       ranks: [
-        "Increases Elemental Flare's radius by 12 units",
-        'Increases the radius by 22 units, with the same target limit and Burn rules',
+        talentRankText`Increases Elemental Flare's radius by ${['range', companionCommandTuning.rank.flareReach[0]]} units`,
+        talentRankText`Increases the radius by ${['range', companionCommandTuning.rank.flareReach[1]]} units, with the same target limit and Burn rules`,
       ],
     },
     {

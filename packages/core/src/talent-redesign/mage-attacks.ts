@@ -3,46 +3,11 @@ import type { Enemy } from '@emberfall/core/contracts';
 import { hitEnemy } from '../combat/hit-enemy.ts';
 import { battlefieldControl } from './battlefield-control.ts';
 import { forestDistance } from '../scene.ts';
+import { mageAttackTuning } from './mage-attacks-tuning.ts';
 
-// Firestorm spreads its damage across three pulses, while Meteor and Arcane Collapse reward targets staying in the area.
-const RANK = {
-  flameDamage: [3, 3.8],
-  flameStacks: [2, 3],
-  stormDamage: [0.9, 1.15],
-  meteorDamage: [3.6, 4.6],
-  combustionDamage: [3.2, 4],
-  stormRadius: [120, 150],
-  stormTargets: [4, 5],
-  meteorTargets: [3, 4],
-  meteorStacks: [1, 2],
-  combustionBonus: [0.65, 0.9],
-  combustionTicks: [2, 3],
-  orbRadius: [100, 125],
-  orbDamage: [2.5, 3.1],
-  lanceTargets: [2, 3],
-  lanceDamage: [3.4, 4.2],
-  collapseRadius: [125, 150],
-  collapseDamage: [3.6, 4.5],
-  unstableMagic: [0.05, 0.1],
-  resonance: [0.08, 0.14],
-  refraction: [0.08, 0.14],
-  twinEmbers: [1, 2],
-  moltenGround: [3000, 4000],
-  steadyFlame: [0.08, 0.14],
-  convergence: [0.1, 0.18],
-  singularity: [10, 20],
-  residualEnergy: [0.08, 0.14],
-} as const;
+const RANK = mageAttackTuning.rank;
+const FIRE = mageAttackTuning.fire;
 
-// Fields apply focused effects without inheriting weapon projectile counts.
-const FIRE = {
-  reach: 125,
-  pulseMs: 1000,
-  embersRadius: 75,
-  meteorMs: 750,
-  meteorRadius: 100,
-  stormPulses: 3,
-} as const;
 const ARCANE = {
   explosionRadius: 90,
   explosionTargets: 3,

@@ -7,7 +7,6 @@ import {
   inTrainingZone,
   isTalentLearned,
   talentAbility,
-  talentDescription,
   talentCooldownMs,
   equippedTalent,
   characterStats,
@@ -17,6 +16,8 @@ import { clientAsset } from './urls';
 import { spellSrc } from './class-art';
 import { classDetails } from './class-details';
 import type { Preferences } from './preferences';
+import { TalentDescription } from './TalentDescription';
+import { BaseAttackDescription } from './BaseAttackDescription';
 
 // Preserve four assignable ability slots, checking auto-casts four times per second rather than per frame.
 const ACTION_BAR = { slotCount: 4, autoCastIntervalMs: 250, talentRowsPerColumn: 10 };
@@ -97,7 +98,7 @@ export function WeaponActionBar({
           return ability && node && isTalentLearned(player, node.id)
             ? {
                 name: ability.name!,
-                description: talentDescription(node),
+                description: <TalentDescription node={node} player={player} stats={stats} />,
                 icon: (
                   <TalentIcon
                     classId={classId}
@@ -134,7 +135,7 @@ export function WeaponActionBar({
                   });
                 },
                 name: classDetails[classId].spell,
-                description: classDetails[classId].spellDescription,
+                description: <BaseAttackDescription player={player} stats={stats} />,
                 icon: <img src={spellSrc(classId)} alt='' draggable={false} />,
                 cooldownMs: stats.attackIntervalMs,
                 remainingMs:

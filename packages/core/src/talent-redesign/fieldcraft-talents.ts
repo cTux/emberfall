@@ -1,3 +1,5 @@
+import { rangerSupportTuning } from './ranger-support-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
@@ -16,8 +18,8 @@ export const fieldcraftTalents = {
       name: 'Repelling Shot',
       kind: 'ability',
       ranks: [
-        'Hits one target for 160% Power and slows it by 20% for 2 seconds',
-        '210% Power and a 30% slow for 2 seconds. Bosses are immune to the slow',
+        talentRankText`Hits one target for ${['power', rangerSupportTuning.rank.repellingDamage[0]]} and slows it by 20% for 2 seconds`,
+        talentRankText`${['power', rangerSupportTuning.rank.repellingDamage[1]]} and a 30% slow for 2 seconds. Bosses are immune to the slow`,
       ],
     },
     {
@@ -48,8 +50,8 @@ export const fieldcraftTalents = {
       name: 'Covering Fire',
       kind: 'ability',
       ranks: [
-        "Hits for 240% Power. The target's next direct shot within 3 seconds deals 12% less damage to players",
-        '300% Power and 18% less damage from the next direct shot within 3 seconds. Bosses are immune to the damage reduction',
+        talentRankText`Hits for ${['power', rangerSupportTuning.rank.coveringDamage[0]]}. The target's next direct shot within 3 seconds deals 12% less damage to players`,
+        talentRankText`${['power', rangerSupportTuning.rank.coveringDamage[1]]} and 18% less damage from the next direct shot within 3 seconds. Bosses are immune to the damage reduction`,
       ],
     },
     {

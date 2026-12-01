@@ -1,19 +1,15 @@
 import { TalentIcon } from './talent-icons';
 import { memo } from 'react';
-import type { ClientMessage } from '@emberfall/core/contracts';
-import { TALENT_COLUMNS, talentLearningState, talentDescription } from '@emberfall/core';
+import type { ClientMessage, Player } from '@emberfall/core/contracts';
+import { TALENT_COLUMNS, characterStats, talentLearningState } from '@emberfall/core';
 import { TalentTree } from '@emberfall/ui';
-import { sameTalentProgress, type TalentProgress } from './talent-progress';
+import { sameTalentProgress } from './talent-progress';
+import { TalentDescription } from './TalentDescription';
 
-function TalentsView({
-  player,
-  send,
-}: {
-  player: TalentProgress;
-  send: (message: ClientMessage) => void;
-}) {
+function TalentsView({ player, send }: { player: Player; send: (message: ClientMessage) => void }) {
   const classId = player.classId ?? 'warrior';
   const { points, nodes } = talentLearningState(player);
+  const stats = characterStats(player);
 
   return (
     <TalentTree
@@ -25,7 +21,7 @@ function TalentsView({
       nodes={nodes.map((node) => {
         return {
           ...node,
-          description: talentDescription(node),
+          description: <TalentDescription node={node} player={player} stats={stats} />,
           icon: <TalentIcon classId={classId} index={node.column * 10 + node.row} />,
         };
       })}
@@ -34,5 +30,19 @@ function TalentsView({
 }
 
 export const Talents = memo(TalentsView, (previous, next) => {
-  return previous.send === next.send && sameTalentProgress(previous.player, next.player);
+  const before = previous.player;
+  const after = next.player;
+  const previousStats = characterStats(before);
+  const nextStats = characterStats(after);
+
+  return (
+    previous.send === next.send &&
+    sameTalentProgress(before, after) &&
+    before.effectivePower === after.effectivePower &&
+    before.companionPowerBonus === after.companionPowerBonus &&
+    before.maxHitpoints === after.maxHitpoints &&
+    previousStats.power === nextStats.power &&
+    previousStats.bonuses.range === nextStats.bonuses.range &&
+    previousStats.cooldownRecoveryRate === nextStats.cooldownRecoveryRate
+  );
 });

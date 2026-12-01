@@ -1,6 +1,6 @@
 import { VILLAGE_CAPACITY } from './limits.ts';
 import type { Player, WorldState } from '@emberfall/core/contracts';
-import { characterStats, MAX_PLAYERS } from '@emberfall/core';
+import { characterStats, companionStats, MAX_PLAYERS } from '@emberfall/core';
 import { sceneState } from '../scenes.ts';
 import type { World } from './models.ts';
 import type { WorldMembership } from './world-membership.ts';
@@ -27,8 +27,19 @@ export function createWorldProjection(
           );
         })
         .map((p) => {
-          if (p === viewer && p.talentBuffIndicators?.power !== undefined) {
-            return { ...p, effectivePower: characterStats(p, now).power };
+          if (p === viewer) {
+            const hasPower = p.talentBuffIndicators?.power !== undefined;
+            const companionHasPower = p.bear?.talentBuffIndicators?.power !== undefined;
+
+            if (hasPower || companionHasPower) {
+              return {
+                ...p,
+                effectivePower: hasPower ? characterStats(p, now).power : undefined,
+                companionPowerBonus: companionHasPower
+                  ? companionStats(p, now).power - characterStats(p, now, false).power
+                  : undefined,
+              };
+            }
           }
 
           return p;

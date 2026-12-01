@@ -1,31 +1,8 @@
 import type { CombatCast } from './combat-cast.ts';
+import { warriorAttackTuning } from './warrior-attacks-tuning.ts';
 
-// Wide swings spread damage across a pack, while Execution and wound consumption reward focused targets.
-const RANK = {
-  cleaveDamage: [2.6, 3.2],
-  cleaveTargets: [3, 4],
-  whirlwindDamage: [1.5, 1.9],
-  earthshatterDamage: [3.4, 4.2],
-  earthshatterTargets: [3, 4],
-  executeDamage: [4.2, 5.2],
-  executeBonus: [1.25, 1.4],
-  rendingDamage: [2, 2.6],
-  rendingStacks: [2, 3],
-  cycloneDamage: [2.1, 2.7],
-  cycloneStacks: [1, 2],
-  offeringBonus: [0.65, 0.9],
-  offeringTicks: [2, 3],
-  ruptureStacks: [2, 3],
-  ruptureDamage: [1.6, 1.8],
-  serratedPrimary: [1, 1],
-  serratedSecondary: [0, 1],
-  secondImpact: [0.25, 0.4],
-  advancingStorm: [0.1, 0.18],
-  faultLines: [0.1, 0.2],
-  killingMomentum: [0.1, 0.18],
-  trailingBlood: [3000, 4000],
-  contagiousWounds: [1, 2],
-} as const;
+const RANK = warriorAttackTuning.rank;
+const BLOOD = warriorAttackTuning.blood;
 
 // First playtest sizes keep the sword arc and line shorter than ranged talent spells.
 const WEAPON = {
@@ -38,8 +15,6 @@ const WEAPON = {
   spinIntervalMs: 400,
   momentumMs: 4000,
 } as const;
-// The four-second mark gives up to three Bleed ticks time to land; contagion stays local.
-const BLOOD = { offeringMs: 4000, contagionRange: 90, hitRange: 125, cycloneTargets: 4 } as const;
 
 export const warriorAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = new Map([
   [

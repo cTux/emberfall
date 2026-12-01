@@ -9,11 +9,13 @@ declare module '@mui/material/styles' {
     boss: Palette['primary'];
     wood: Palette['primary'];
     enchant: Palette['primary'];
+    statValue: Palette['primary'];
   }
   interface PaletteOptions {
     boss?: PaletteOptions['primary'];
     wood?: PaletteOptions['primary'];
     enchant?: PaletteOptions['primary'];
+    statValue?: PaletteOptions['primary'];
   }
 }
 declare module '@mui/material/LinearProgress' {
@@ -36,6 +38,7 @@ export const createGameTheme = (fontFamily = '"Alegreya Sans", sans-serif') => {
       success: { main: '#83cba3' },
       info: { main: '#88b8df' },
       enchant: { main: '#73dce5' },
+      statValue: { main: '#73dce5' },
       warning: { main: '#e6be80' },
       error: { main: '#ef9b85' },
       boss: { main: '#bd94e8' },
@@ -160,6 +163,7 @@ export const createGameTheme = (fontFamily = '"Alegreya Sans", sans-serif') => {
               fontSize: theme.typography.pxToRem(TOOLTIP_STYLE.fontPx),
               padding: theme.spacing(TOOLTIP_STYLE.padding),
               maxWidth: 'min(300px, calc(100vw - 32px))',
+              '& [data-stat-value]': { color: theme.palette.statValue.main },
             };
           },
           arrow: ({ theme }) => {

@@ -1,55 +1,10 @@
 import type { CombatCast } from './combat-cast.ts';
 import { combatMemory } from './combat-memory.ts';
+import { rangerAttackTuning } from './ranger-attacks-tuning.ts';
 
-// Heartseeker concentrates the damage of a long cooldown, while volleys and ground pulses spread their output.
-const RANK = {
-  volleyTargets: [2, 3],
-  volleyPrimary: [3.2, 4],
-  volleyPierced: [1.8, 2.3],
-  rainDamage: [1.8, 2.3],
-  ricochetPrimary: [3.3, 4.1],
-  ricochetSecondary: [1.6, 2],
-  heartseekerDamage: [5.5, 6.8],
-  venomDamage: [2.4, 3],
-  flaskDamage: [0.85, 0.95],
-  nestDamage: [2.7, 3.5],
-  venomStacks: [2, 3],
-  flaskTicks: [2, 3],
-  flaskRadius: [100, 130],
-  nestStacks: [1, 2],
-  catalystStacks: [2, 3],
-  catalystDamage: [1.9, 2.1],
-  markedQuarry: [0.1, 0.2],
-  crossfire: [0.08, 0.14],
-  clearSkies: [0.1, 0.18],
-  perfectSequence: [0.08, 0.14],
-  cleanFinish: [0.1, 0.18],
-  leakingQuiver: [3000, 4000],
-  toxicGround: [3000, 4000],
-  virulentReaction: [0.08, 0.14],
-} as const;
-
-// Range and windows support aiming ahead of follow-ups without adding projectile copies.
-const SHOT = {
-  range: 1000,
-  width: 55,
-  aimRadius: 125,
-  rainRadius: 130,
-  ricochet: 110,
-  markMs: 4000,
-  finishMs: 5000,
-  rainPulses: 2,
-  requiredCombo: 2,
-} as const;
-const VENOM = {
-  aimRadius: 125,
-  pulseMs: 1000,
-  nestRadius: 75,
-  nestMs: 2000,
-  flaskTargets: 4,
-  nestTargets: 3,
-  reactionStacks: 3,
-} as const;
+const RANK = rangerAttackTuning.rank;
+const SHOT = rangerAttackTuning.shot;
+const VENOM = rangerAttackTuning.venom;
 
 export const rangerAttacks: ReadonlyMap<string, (cast: CombatCast) => void> = new Map([
   [

@@ -1,3 +1,4 @@
+import { warriorDefenseTuning } from './warrior-defense-tuning.ts';
 import type { Bear, Enemy, Player, SceneState } from '@emberfall/core/contracts';
 import { combatMemory } from './combat-memory.ts';
 import { redesignRank } from './redesign-rank.ts';
@@ -17,7 +18,6 @@ const DEFENSE = {
   guardedApproach: [0.1, 0.18],
   controlledConjuring: [0.1, 0.18],
   packInstinct: [0.05, 0.1],
-  reprisal: [0.03, 0.05],
   ironRecovery: [0.08, 0.14],
   wallFollowupMs: 3001,
   healWindowMs: 3000,
@@ -201,7 +201,7 @@ export function redesignIncomingDamage(
 
     if (damage === 0 && reprisal) {
       combatMemory.set(scene, owner, 'reprisal-heal', {
-        value: DEFENSE.reprisal[reprisal - 1],
+        value: warriorDefenseTuning.reprisal[reprisal - 1],
         remaining: 1,
         until: now + DEFENSE.healWindowMs,
       });

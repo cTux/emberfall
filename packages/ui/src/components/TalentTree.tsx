@@ -10,7 +10,7 @@ const MAX_DISPLAYED_TALENT_RANK = 2;
 export interface TalentNodeView {
   id: string;
   name: string;
-  description: string;
+  description: ReactNode;
   icon?: ReactNode;
   kind?: 'ability' | 'extension';
   learned: boolean;

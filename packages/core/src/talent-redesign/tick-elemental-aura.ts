@@ -12,7 +12,6 @@ import { SUMMON_TUNING } from './summon-tuning.ts';
 // One pulse per second keeps sustained damage readable. The slow lingers across a few server ticks.
 const AURA = {
   pulseMs: 1000,
-  power: [0.4, 0.55, 0.7],
   slow: [0, 0.2, 0.3],
   lingerMs: 150,
 } as const;
@@ -41,7 +40,7 @@ export function tickElementalAura(
     stats.power -
     partyTalentBuffs.value(owner, 'power', now, scene) +
     partyTalentBuffs.value(body, 'power', now, scene);
-  const damage = power * AURA.power[rank];
+  const damage = power * SUMMON_TUNING.auraPower[rank];
 
   for (const enemy of scene.enemies) {
     if (enemy.hitpoints <= 0 || forestDistance(enemy, body) > SUMMON_TUNING.elemental.auraRadius) {

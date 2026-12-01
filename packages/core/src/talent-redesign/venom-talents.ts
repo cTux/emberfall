@@ -1,3 +1,5 @@
+import { rangerAttackTuning } from './ranger-attacks-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const venomTalents = {
@@ -15,16 +17,16 @@ export const venomTalents = {
       name: 'Venom Volley',
       kind: 'ability',
       ranks: [
-        'Hits the primary target for 240% Power and applies 2 stacks of Poison for 5 seconds',
-        '300% Power and 3 stacks of Poison for 5 seconds',
+        talentRankText`Hits the primary target for ${['power', rangerAttackTuning.rank.venomDamage[0]]} and applies 2 stacks of Poison for 5 seconds`,
+        talentRankText`${['power', rangerAttackTuning.rank.venomDamage[1]]} and 3 stacks of Poison for 5 seconds`,
       ],
     },
     {
       name: 'Poison Flask',
       kind: 'ability',
       ranks: [
-        'Creates a 100-unit zone for 2 seconds. Each second, up to 4 targets take 85% Power and gain 1 stack of Poison for 5 seconds',
-        'Creates a 130-unit zone for 3 seconds. Each pulse deals 95% Power and applies 1 stack of Poison for 5 seconds',
+        talentRankText`Creates a ${['range', rangerAttackTuning.rank.flaskRadius[0]]}-unit zone for 2 seconds. Each second, up to 4 targets take ${['power', rangerAttackTuning.rank.flaskDamage[0]]} and gain 1 stack of Poison for 5 seconds`,
+        talentRankText`Creates a ${['range', rangerAttackTuning.rank.flaskRadius[1]]}-unit zone for 3 seconds. Each pulse deals ${['power', rangerAttackTuning.rank.flaskDamage[1]]} and applies 1 stack of Poison for 5 seconds`,
       ],
     },
     {
@@ -47,16 +49,16 @@ export const venomTalents = {
       name: 'Serpent Nest',
       kind: 'ability',
       ranks: [
-        'After 2 seconds, hits up to 3 already poisoned enemies within 75 units for 270% Power and applies 1 stack of Poison for 5 seconds',
-        'After 2 seconds, hits for 350% Power and applies 2 stacks of Poison for 5 seconds in one pulse',
+        talentRankText`After 2 seconds, hits up to 3 already poisoned enemies within ${['range', rangerAttackTuning.venom.nestRadius]} units for ${['power', rangerAttackTuning.rank.nestDamage[0]]} and applies 1 stack of Poison for 5 seconds`,
+        talentRankText`After 2 seconds, hits for ${['power', rangerAttackTuning.rank.nestDamage[1]]} and applies 2 stacks of Poison for 5 seconds in one pulse`,
       ],
     },
     {
       name: 'Catalyst',
       kind: 'ability',
       ranks: [
-        'Consumes up to 2 of your Poison stacks for 190% Power per stack',
-        'Consumes up to 3 stacks for 210% Power per stack',
+        talentRankText`Consumes up to 2 of your Poison stacks for ${['power', rangerAttackTuning.rank.catalystDamage[0]]} per stack`,
+        talentRankText`Consumes up to 3 stacks for ${['power', rangerAttackTuning.rank.catalystDamage[1]]} per stack`,
       ],
     },
     {

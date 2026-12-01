@@ -1,3 +1,5 @@
+import { warriorAttackTuning } from './warrior-attacks-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const weaponMasteryTalents = {
@@ -15,16 +17,16 @@ export const weaponMasteryTalents = {
       name: 'Cleaving Strike',
       kind: 'ability',
       ranks: [
-        'Sweeps up to 3 targets in an arc in front of you for 260% Power',
-        '320% Power to up to 4 targets',
+        talentRankText`Sweeps up to 3 targets in an arc in front of you for ${['power', warriorAttackTuning.rank.cleaveDamage[0]]}`,
+        talentRankText`${['power', warriorAttackTuning.rank.cleaveDamage[1]]} to up to 4 targets`,
       ],
     },
     {
       name: 'Whirlwind',
       kind: 'ability',
       ranks: [
-        'Hits twice around you, 0.4 seconds apart, for 150% Power each',
-        'Hits twice around you, 0.4 seconds apart, for 190% Power each',
+        talentRankText`Hits twice around you, 0.4 seconds apart, for ${['power', warriorAttackTuning.rank.whirlwindDamage[0]]} each`,
+        talentRankText`Hits twice around you, 0.4 seconds apart, for ${['power', warriorAttackTuning.rank.whirlwindDamage[1]]} each`,
       ],
     },
     {
@@ -39,21 +41,24 @@ export const weaponMasteryTalents = {
       name: 'Second Impact',
       kind: 'extension',
       ranks: [
-        'Cleaving Strike adds one delayed hit for 25% Power against the primary target',
-        'The delayed hit deals 40% Power',
+        talentRankText`Cleaving Strike adds one delayed hit for ${['power', warriorAttackTuning.rank.secondImpact[0]]} against the primary target`,
+        talentRankText`The delayed hit deals ${['power', warriorAttackTuning.rank.secondImpact[1]]}`,
       ],
     },
     {
       name: 'Earthshatter',
       kind: 'ability',
-      ranks: ['Hits up to 3 enemies in a line for 340% Power', '420% Power to up to 4 enemies'],
+      ranks: [
+        talentRankText`Hits up to 3 enemies in a line for ${['power', warriorAttackTuning.rank.earthshatterDamage[0]]}`,
+        talentRankText`${['power', warriorAttackTuning.rank.earthshatterDamage[1]]} to up to 4 enemies`,
+      ],
     },
     {
       name: 'Execution',
       kind: 'ability',
       ranks: [
-        'Hits for 420% Power and deals 25% more damage to a target below 25% HP',
-        '520% Power and 40% more damage to targets below 25% HP',
+        talentRankText`Hits for ${['power', warriorAttackTuning.rank.executeDamage[0]]} and deals 25% more damage to a target below 25% HP`,
+        talentRankText`${['power', warriorAttackTuning.rank.executeDamage[1]]} and 40% more damage to targets below 25% HP`,
       ],
     },
     {

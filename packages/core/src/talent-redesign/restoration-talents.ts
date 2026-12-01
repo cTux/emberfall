@@ -1,3 +1,5 @@
+import { restorationTuning } from './druid-restoration-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
@@ -8,16 +10,16 @@ export const restorationTalents = {
       name: 'Overflow',
       kind: 'extension',
       ranks: [
-        "Converts 20% of Mending Seed overhealing into a 3-second barrier with a pre-crit cap of 3% of the target's Maximum Health + 0.6× your Power",
-        'Converts 35% of overhealing into a barrier with a pre-crit cap of 5% of Maximum Health + your Power',
+        talentRankText`Converts 20% of Mending Seed overhealing into a 3-second barrier with a pre-crit cap of 3% of the target's Maximum Health + ${['barrierPower', restorationTuning.rank.overflowCap[0]]} HP`,
+        talentRankText`Converts 35% of overhealing into a barrier with a pre-crit cap of 5% of Maximum Health + ${['barrierPower', restorationTuning.rank.overflowCap[1]]} HP`,
       ],
     },
     {
       name: 'Mending Seed',
       kind: 'ability',
       ranks: [
-        'Heals one injured target for 8% of its Maximum Health + 1.5× your current Power',
-        '12% of its Maximum Health + 2× your current Power',
+        talentRankText`Heals one injured target for 8% of its Maximum Health + ${['powerMultiplier', restorationTuning.rank.seedPowerMultiplier[0]]} HP`,
+        talentRankText`12% of its Maximum Health + ${['powerMultiplier', restorationTuning.rank.seedPowerMultiplier[1]]} HP`,
       ],
     },
     {
@@ -32,8 +34,8 @@ export const restorationTalents = {
       name: 'Grasping Sanctuary',
       kind: 'extension',
       ranks: [
-        'The first Healing Grove pulse to find an injured target grants it a barrier equal to 2% of its Maximum Health + 0.4× your Power for 2 seconds',
-        'Grants a barrier equal to 3.5% of Maximum Health + 0.7× your Power once per area',
+        talentRankText`The first Healing Grove pulse to find an injured target grants it a base barrier of 2% of its Maximum Health + ${['barrierPower', restorationTuning.rank.graspingSanctuary[0]]} HP for 2 seconds`,
+        talentRankText`Grants a base barrier of 3.5% of Maximum Health + ${['barrierPower', restorationTuning.rank.graspingSanctuary[1]]} HP once per area`,
       ],
     },
     {
@@ -48,7 +50,7 @@ export const restorationTalents = {
       name: 'Renewal',
       kind: 'ability',
       ranks: [
-        'Heals one injured target within 700 units for 3% of its Maximum Health per tick, for 3 ticks over 3 seconds',
+        talentRankText`Heals one injured target within ${['healingReach']} units for 3% of its Maximum Health per tick, for 3 ticks over 3 seconds`,
         'Heals for 4% per tick for 3 ticks over 3 seconds. Ends if the target dies or leaves the scene',
       ],
     },

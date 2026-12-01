@@ -20,7 +20,14 @@ const nodes = Array.from({ length: 30 }, (_, index) => {
     level: index < 3 ? 1 : Math.floor(index / 3) * 2,
     name: ['Follow Through', 'Open Wounds', 'Reactive Guard'][index] ?? `Talent ${index + 1}`,
     description:
-      'Rank 1 unlocks a combat interaction. Rank 2 improves its effect. No prerequisite talents.',
+      index === 3 ? (
+        <>
+          Rank 1 hits for <span data-stat-value>13</span> damage. Rank 2 hits for{' '}
+          <span data-stat-value>16</span> damage.
+        </>
+      ) : (
+        'Rank 1 unlocks a combat interaction. Rank 2 improves its effect.'
+      ),
     learned: false,
     available: true,
     rank: 0,

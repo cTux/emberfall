@@ -10,33 +10,9 @@ import { spawnTalentCompanion } from './spawn-talent-companion.ts';
 import { combatMemory } from './combat-memory.ts';
 import { TALENT_MAX_RANK } from '../talent-max-rank.ts';
 import { AILMENT_DEFINITIONS } from '../definitions/effects/ailments.ts';
+import { companionCommandTuning } from './companion-commands-tuning.ts';
 
-// Damage commands earn their cooldown through bigger hits, while taunts and recall protect the companion.
-const RANK = {
-  recallSpeed: [0.2, 0.3],
-  bashDamage: [2.1, 2.7],
-  bashStunMs: [600, 900],
-  sweepTargets: [2, 3],
-  sweepDamage: [2.6, 3.3],
-  flareTargets: [4, 5],
-  flareDamage: [2.8, 3.6],
-  pounceDamage: [3.3, 4.3],
-  tauntMs: [2000, 3000],
-  howlTargets: [3, 4],
-  howlBarrier: [0.08, 0.12],
-  maulDamage: [3.2, 4],
-  maulBleed: [1, 2],
-  savageTargets: [3, 4],
-  savageDamage: [2.8, 3.6],
-  savageBleed: [1, 2],
-  closingTusk: [0.15, 0.25],
-  tuskDiscipline: [0.12, 0.2],
-  impFocus: [0.15, 0.25],
-  kindling: [0.1, 0.18],
-  flareReach: [12, 22],
-  rakingClaws: [1, 2],
-  sharedPrey: [0.08, 0.15],
-} as const;
+const RANK = companionCommandTuning.rank;
 
 // Melee commands use the companion's actual position and a short owner command reach.
 const COMMAND = {
@@ -46,7 +22,6 @@ const COMMAND = {
   stunComboMs: 4000,
   maulFollowupMs: 3000,
   eliteStunFactor: 0.5,
-  recallBarrier: 0.05,
 } as const;
 
 function recall(cast: CombatCast) {
@@ -74,7 +49,7 @@ function recall(cast: CombatCast) {
       combatMemory.set(cast.scene, cast.player, 'boar-recall-barrier', {
         until: state.recallUntil,
         remaining: 1,
-        value: cast.barrierAmount(body.maxHitpoints, COMMAND.recallBarrier),
+        value: cast.barrierAmount(body.maxHitpoints, companionCommandTuning.recallBarrier),
       });
     }
   }

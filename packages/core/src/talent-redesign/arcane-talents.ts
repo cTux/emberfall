@@ -1,3 +1,5 @@
+import { mageAttackTuning } from './mage-attacks-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const arcaneTalents = {
@@ -15,16 +17,16 @@ export const arcaneTalents = {
       name: 'Prismatic Orb',
       kind: 'ability',
       ranks: [
-        'Instant area hit for 250% Power in a radius of 100 units',
-        '310% Power in a radius of 125 units',
+        talentRankText`Instant area hit for ${['power', mageAttackTuning.rank.orbDamage[0]]} in a radius of ${['range', mageAttackTuning.rank.orbRadius[0]]} units`,
+        talentRankText`${['power', mageAttackTuning.rank.orbDamage[1]]} in a radius of ${['range', mageAttackTuning.rank.orbRadius[1]]} units`,
       ],
     },
     {
       name: 'Arcane Black Hole',
       kind: 'ability',
       ranks: [
-        'Creates a field for 2 seconds with a radius of 160 units. Affects up to 5 enemies with a 16-second base cooldown',
-        'Creates a field for 3 seconds with a radius of 200 units. Affects up to 6 enemies with a 16-second base cooldown',
+        talentRankText`Creates a field for 2 seconds with a radius of 160 units. Affects up to 5 enemies with a ${['cooldown']}-second cooldown`,
+        talentRankText`Creates a field for 3 seconds with a radius of 200 units. Affects up to 6 enemies with a ${['cooldown']}-second cooldown`,
       ],
     },
     {
@@ -47,16 +49,16 @@ export const arcaneTalents = {
       name: 'Arcane Lance',
       kind: 'ability',
       ranks: [
-        'Hits up to 2 targets in a line for 340% Power',
-        '420% Power to up to 3 targets, with one Unstable Magic explosion across all hits',
+        talentRankText`Hits up to 2 targets in a line for ${['power', mageAttackTuning.rank.lanceDamage[0]]}`,
+        talentRankText`${['power', mageAttackTuning.rank.lanceDamage[1]]} to up to 3 targets, with one Unstable Magic explosion across all hits`,
       ],
     },
     {
       name: 'Arcane Collapse',
       kind: 'ability',
       ranks: [
-        'After a 0.6-second warning, hits for 360% Power in a radius of 125 units',
-        'After a 0.6-second warning, hits for 450% Power in a radius of 150 units',
+        talentRankText`After a 0.6-second warning, hits for ${['power', mageAttackTuning.rank.collapseDamage[0]]} in a radius of ${['range', mageAttackTuning.rank.collapseRadius[0]]} units`,
+        talentRankText`After a 0.6-second warning, hits for ${['power', mageAttackTuning.rank.collapseDamage[1]]} in a radius of ${['range', mageAttackTuning.rank.collapseRadius[1]]} units`,
       ],
     },
     {
@@ -79,8 +81,8 @@ export const arcaneTalents = {
       name: 'Singularity',
       kind: 'extension',
       ranks: [
-        'After your Black Hole expires, your next Prismatic Orb within 2 seconds has its radius increased by 10 units',
-        'Increases the radius by 20 units with the same pull strength',
+        talentRankText`After your Black Hole expires, your next Prismatic Orb within 2 seconds has its radius increased by ${['range', mageAttackTuning.rank.singularity[0]]} units`,
+        talentRankText`Increases the radius by ${['range', mageAttackTuning.rank.singularity[1]]} units with the same pull strength`,
       ],
     },
   ],
