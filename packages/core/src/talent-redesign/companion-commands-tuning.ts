@@ -1,0 +1,28 @@
+export const companionCommandTuning = {
+  // Damage commands earn their cooldown through bigger hits, while taunts and recall protect the companion.
+  rank: {
+    recallSpeed: [0.2, 0.3],
+    bashDamage: [2.1, 2.7],
+    bashStunMs: [600, 900],
+    sweepTargets: [2, 3],
+    sweepDamage: [2.6, 3.3],
+    flareTargets: [4, 5],
+    flareDamage: [2.8, 3.6],
+    pounceDamage: [3.3, 4.3],
+    tauntMs: [2000, 3000],
+    howlTargets: [3, 4],
+    howlBarrier: [0.08, 0.12],
+    maulDamage: [3.2, 4],
+    maulBleed: [1, 2],
+    savageTargets: [3, 4],
+    savageDamage: [2.8, 3.6],
+    savageBleed: [1, 2],
+    closingTusk: [0.15, 0.25],
+    tuskDiscipline: [0.12, 0.2],
+    impFocus: [0.15, 0.25],
+    kindling: [0.1, 0.18],
+    flareReach: [12, 22],
+    rakingClaws: [1, 2],
+    sharedPrey: [0.08, 0.15],
+  },
+} as const;

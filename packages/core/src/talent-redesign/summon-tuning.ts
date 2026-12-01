@@ -3,6 +3,8 @@ export const SUMMON_TUNING = {
   boar: { name: 'Boar', hp: 1, range: 65, size: 40, power: 0.85 },
   elemental: { name: 'Fire Elemental', hp: 0.75, range: 75, size: 43, power: 0.9, auraRadius: 90 },
   imp: { name: 'Imp', hp: 0.3, range: 250, size: 32, power: 0.85 },
+  // Three aura damage budgets cover the unlocked aura and its two upgrade ranks.
+  auraPower: [0.4, 0.55, 0.7],
   huntRadius: 300,
   followDistance: 45,
   teleportDistance: 500,

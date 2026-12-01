@@ -1,3 +1,5 @@
+import { mageFrostTuning } from './mage-frost-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const frostTalents = {
@@ -15,16 +17,16 @@ export const frostTalents = {
       name: 'Frost Nova',
       kind: 'ability',
       ranks: [
-        'Hits up to 5 targets within 125 units for 180% Power. Applies 3 stacks of Chill for 5 seconds and slows by 15% for 2 seconds',
-        'Within 150 units, deals 230% Power, applies 4 stacks of Chill for 5 seconds, and slows by 20% for 2 seconds',
+        talentRankText`Hits up to 5 targets within ${['range', mageFrostTuning.rank.novaRadius[0]]} units for ${['power', mageFrostTuning.rank.novaDamage[0]]}. Applies 3 stacks of Chill for 5 seconds and slows by 15% for 2 seconds`,
+        talentRankText`Within ${['range', mageFrostTuning.rank.novaRadius[1]]} units, deals ${['power', mageFrostTuning.rank.novaDamage[1]]}, applies 4 stacks of Chill for 5 seconds, and slows by 20% for 2 seconds`,
       ],
     },
     {
       name: 'Ice Lance',
       kind: 'ability',
       ranks: [
-        'Hits one target for 380% Power and applies 2 stacks of Chill for 5 seconds',
-        '480% Power and 3 stacks of Chill for 5 seconds',
+        talentRankText`Hits one target for ${['power', mageFrostTuning.rank.lanceDamage[0]]} and applies 2 stacks of Chill for 5 seconds`,
+        talentRankText`${['power', mageFrostTuning.rank.lanceDamage[1]]} and 3 stacks of Chill for 5 seconds`,
       ],
     },
     {

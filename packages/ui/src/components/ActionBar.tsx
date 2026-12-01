@@ -8,7 +8,7 @@ import { AbilityButtonStyled, ActionIndicatorStyled, ActionSlotStyled } from './
 
 export interface ActionBarAbility {
   name: string;
-  description?: string;
+  description?: ReactNode;
   icon: ReactNode;
   cooldownMs: number;
   remainingMs: number;
@@ -129,7 +129,7 @@ export function ActionBar({
             <Stack spacing={0.5}>
               <Typography sx={{ fontWeight: 700 }}>{baseAbility.name}</Typography>
               <Typography variant='body2'>
-                Cooldown: {cooldownTenths(duration)}{' '}
+                Cooldown: <span data-stat-value>{cooldownTenths(duration)}</span>{' '}
                 {duration === COOLDOWN_TIME.secondMs ? 'second' : 'seconds'}
               </Typography>
               <Typography variant='body2'>{baseAbility.description}</Typography>
@@ -212,7 +212,8 @@ export function ActionBar({
               <Stack spacing={0.5}>
                 <Typography sx={{ fontWeight: 700 }}>{ability.name}</Typography>
                 <Typography variant='body2'>
-                  Cooldown: {cooldownTenths(ability.cooldownMs)} seconds
+                  Cooldown: <span data-stat-value>{cooldownTenths(ability.cooldownMs)}</span>{' '}
+                  seconds
                 </Typography>
                 <Typography variant='body2'>{ability.description}</Typography>
               </Stack>

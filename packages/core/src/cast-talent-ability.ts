@@ -129,6 +129,7 @@ export function castTalentAbility(
         stats,
         players,
         context,
+        abilityRange: ability.range,
         healBelow: request.automatic ? (player.tactics ?? DEFAULT_TACTICS).healBelow : 1,
       }),
     )

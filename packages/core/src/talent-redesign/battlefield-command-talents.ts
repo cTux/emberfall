@@ -1,3 +1,4 @@
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
@@ -16,8 +17,8 @@ export const battlefieldCommandTalents = {
       name: 'Repulse',
       kind: 'ability',
       ranks: [
-        'Pushes up to 3 ordinary enemies 45 units. Base cooldown: 10 seconds',
-        'Pushes up to 4 enemies 65 units. Base cooldown: 10 seconds',
+        talentRankText`Pushes up to 3 ordinary enemies 45 units. Cooldown: ${['cooldown']} seconds`,
+        talentRankText`Pushes up to 4 enemies 65 units. Cooldown: ${['cooldown']} seconds`,
       ],
     },
     {

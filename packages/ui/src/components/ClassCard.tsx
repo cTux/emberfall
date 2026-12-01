@@ -5,7 +5,7 @@ import { Box, Button, ButtonBase, Paper, Stack, Typography } from '@mui/material
 export interface ClassCardItem {
   name: string;
   icon: ReactNode;
-  description: string;
+  description: ReactNode;
 }
 export interface ClassCardProps {
   title: string;

@@ -1,3 +1,5 @@
+import { druidAttackTuning } from './druid-attacks-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const elementalTalents = {
@@ -14,14 +16,17 @@ export const elementalTalents = {
     {
       name: 'Thorn Spear',
       kind: 'ability',
-      ranks: ['300% Power to the primary target', '380% Power'],
+      ranks: [
+        talentRankText`${['power', druidAttackTuning.rank.thornDamage[0]]} to the primary target`,
+        talentRankText`${['power', druidAttackTuning.rank.thornDamage[1]]}`,
+      ],
     },
     {
       name: 'Moonfall',
       kind: 'ability',
       ranks: [
-        'Hits up to 4 targets for 280% Power in a 120-unit area',
-        'Hits up to 5 targets for 350% Power in a 150-unit area',
+        talentRankText`Hits up to 4 targets for ${['power', druidAttackTuning.rank.moonfallDamage[0]]} in a ${['range', druidAttackTuning.rank.moonfallRadius[0]]}-unit area`,
+        talentRankText`Hits up to 5 targets for ${['power', druidAttackTuning.rank.moonfallDamage[1]]} in a ${['range', druidAttackTuning.rank.moonfallRadius[1]]}-unit area`,
       ],
     },
     {
@@ -44,16 +49,16 @@ export const elementalTalents = {
       name: 'Vine Chain',
       kind: 'ability',
       ranks: [
-        'Hits for 320% Power and bounces once within 90 units for 150% Power',
-        '400% Power on the first hit and 190% Power on the single bounce',
+        talentRankText`Hits for ${['power', druidAttackTuning.rank.vinePrimary[0]]} and bounces once within ${['range', druidAttackTuning.nature.chainRange]} units for ${['power', druidAttackTuning.rank.vineBounce[0]]}`,
+        talentRankText`${['power', druidAttackTuning.rank.vinePrimary[1]]} on the first hit and ${['power', druidAttackTuning.rank.vineBounce[1]]} on the single bounce`,
       ],
     },
     {
       name: 'Wild Tempest',
       kind: 'ability',
       ranks: [
-        'Three area pulses over 3 seconds deal 135% Power each',
-        'Three area pulses over 3 seconds deal 170% Power each',
+        talentRankText`Three area pulses over 3 seconds deal ${['power', druidAttackTuning.rank.tempestDamage[0]]} each`,
+        talentRankText`Three area pulses over 3 seconds deal ${['power', druidAttackTuning.rank.tempestDamage[1]]} each`,
       ],
     },
     {

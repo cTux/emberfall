@@ -1,10 +1,4 @@
-import {
-  PERCENT,
-  type DebuffKind,
-  type Enemy,
-  type Player,
-  type SceneState,
-} from '@emberfall/core/contracts';
+import type { DebuffKind, Enemy, Player, SceneState } from '@emberfall/core/contracts';
 import { wrappedDelta } from '@emberfall/core/geometry';
 import { FOREST, forestDistance } from '../scene.ts';
 import type { CharacterStats } from '../content/rules.ts';
@@ -17,6 +11,7 @@ import { redesignRank } from './redesign-rank.ts';
 import type { PartyTalentBuffRank } from './party-talent-buffs.ts';
 import { applyTalentAilment } from '../apply-talent-ailment.ts';
 import { combatMemory } from './combat-memory.ts';
+import { scaledAbilityRange } from '../combat/scaled-ability-range.ts';
 
 type Point = Pick<Player, 'x' | 'y'>;
 // These abilities have dedicated feedback on the new four-row cast sheet.
@@ -39,6 +34,7 @@ type CombatCastInputs = {
   players: Player[];
   context: Game;
   healBelow: number;
+  abilityRange: number;
 };
 
 export class CombatCast {
@@ -52,6 +48,7 @@ export class CombatCast {
   readonly players: Player[];
   readonly context: Game;
   readonly healBelow: number;
+  readonly abilityRange: number;
 
   constructor(inputs: CombatCastInputs) {
     this.scene = inputs.scene;
@@ -64,6 +61,7 @@ export class CombatCast {
     this.players = inputs.players;
     this.context = inputs.context;
     this.healBelow = inputs.healBelow;
+    this.abilityRange = inputs.abilityRange;
   }
 
   at<T>(values: RankPair<T>) {
@@ -77,7 +75,7 @@ export class CombatCast {
   }
 
   reach(distance: number) {
-    return distance * (1 + this.stats.bonuses.range / PERCENT);
+    return scaledAbilityRange(distance, this.stats.bonuses.range);
   }
 
   targets(center: Point, radius: number) {

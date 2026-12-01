@@ -36,6 +36,8 @@ export interface Player extends CharacterProgress {
   talentBuffIndicators?: Record<string, number>;
   /** Server-projected Power when a temporary talent modifies it. */
   effectivePower?: number;
+  /** Server-projected temporary Power granted directly to the player's permanent companion. */
+  companionPowerBonus?: number;
   talentHealthBonus?: number;
   talentSpeed?: { fraction: number; until: number };
   attackId?: number;

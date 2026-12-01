@@ -1,3 +1,5 @@
+import { warriorAttackTuning } from './warrior-attacks-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const bloodlettingTalents = {
@@ -15,16 +17,16 @@ export const bloodlettingTalents = {
       name: 'Rending Slash',
       kind: 'ability',
       ranks: [
-        'Hits the primary target for 200% Power and applies 2 stacks of Bleed for 5 seconds',
-        '260% Power and 3 stacks of Bleed for 5 seconds',
+        talentRankText`Hits the primary target for ${['power', warriorAttackTuning.rank.rendingDamage[0]]} and applies 2 stacks of Bleed for 5 seconds`,
+        talentRankText`${['power', warriorAttackTuning.rank.rendingDamage[1]]} and 3 stacks of Bleed for 5 seconds`,
       ],
     },
     {
       name: 'Crimson Cyclone',
       kind: 'ability',
       ranks: [
-        'A circular attack hits up to 4 targets for 210% Power and applies 1 stack of Bleed for 5 seconds to each',
-        'Hits for 270% Power and applies 2 stacks of Bleed for 5 seconds to each',
+        talentRankText`A circular attack hits up to 4 targets for ${['power', warriorAttackTuning.rank.cycloneDamage[0]]} and applies 1 stack of Bleed for 5 seconds to each`,
+        talentRankText`Hits for ${['power', warriorAttackTuning.rank.cycloneDamage[1]]} and applies 2 stacks of Bleed for 5 seconds to each`,
       ],
     },
     {
@@ -55,15 +57,15 @@ export const bloodlettingTalents = {
       name: 'Rupture',
       kind: 'ability',
       ranks: [
-        'Consumes up to 2 of your Bleed stacks for 160% Power per stack',
-        'Consumes up to 3 stacks for 180% Power per stack',
+        talentRankText`Consumes up to 2 of your Bleed stacks for ${['power', warriorAttackTuning.rank.ruptureDamage[0]]} per stack`,
+        talentRankText`Consumes up to 3 stacks for ${['power', warriorAttackTuning.rank.ruptureDamage[1]]} per stack`,
       ],
     },
     {
       name: 'Contagious Wounds',
       kind: 'extension',
       ranks: [
-        'If Rupture kills the target, applies 1 stack of Bleed to one nearby target within 90 units',
+        talentRankText`If Rupture kills the target, applies 1 stack of Bleed to one nearby target within ${['range', warriorAttackTuning.blood.contagionRange]} units`,
         'Applies 1 stack each to up to two nearby enemies. Deaths from the spread cannot trigger it again',
       ],
     },

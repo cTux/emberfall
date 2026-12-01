@@ -1,4 +1,5 @@
 import type { TalentKind } from './talent-kind.ts';
+import type { TalentRankText } from './talent-rank-text.ts';
 
 export interface TalentNode {
   id: string;
@@ -8,7 +9,7 @@ export interface TalentNode {
   row: number;
   level: number;
   name: string;
-  ranks: readonly [rankOne: string, rankTwo: string];
+  ranks: readonly [rankOne: TalentRankText, rankTwo: TalentRankText];
   partyBuff?: true;
   slot?: number;
 }

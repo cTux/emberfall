@@ -1,3 +1,5 @@
+import { rangerAttackTuning } from './ranger-attacks-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const marksmanshipTalents = {
@@ -15,16 +17,16 @@ export const marksmanshipTalents = {
       name: 'Piercing Volley',
       kind: 'ability',
       ranks: [
-        'Fires one arrow that hits the first target for 320% Power and the next for 180% Power',
-        '400% Power to the first target and 230% Power to the next two',
+        talentRankText`Fires one arrow that hits the first target for ${['power', rangerAttackTuning.rank.volleyPrimary[0]]} and the next for ${['power', rangerAttackTuning.rank.volleyPierced[0]]}`,
+        talentRankText`${['power', rangerAttackTuning.rank.volleyPrimary[1]]} to the first target and ${['power', rangerAttackTuning.rank.volleyPierced[1]]} to the next two`,
       ],
     },
     {
       name: 'Rain of Arrows',
       kind: 'ability',
       ranks: [
-        'Creates an area for 2 seconds that hits twice for 180% Power each',
-        'Creates an area for 2 seconds that hits twice for 230% Power each',
+        talentRankText`Creates an area for 2 seconds that hits twice for ${['power', rangerAttackTuning.rank.rainDamage[0]]} each`,
+        talentRankText`Creates an area for 2 seconds that hits twice for ${['power', rangerAttackTuning.rank.rainDamage[1]]} each`,
       ],
     },
     {
@@ -47,14 +49,17 @@ export const marksmanshipTalents = {
       name: 'Ricochet Shot',
       kind: 'ability',
       ranks: [
-        'Fires one arrow for 330% Power that bounces once within 110 units for 160% Power',
-        '410% Power on the first hit and 200% Power on the single bounce. The arrow hits each target once',
+        talentRankText`Fires one arrow for ${['power', rangerAttackTuning.rank.ricochetPrimary[0]]} that bounces once within ${['range', rangerAttackTuning.shot.ricochet]} units for ${['power', rangerAttackTuning.rank.ricochetSecondary[0]]}`,
+        talentRankText`${['power', rangerAttackTuning.rank.ricochetPrimary[1]]} on the first hit and ${['power', rangerAttackTuning.rank.ricochetSecondary[1]]} on the single bounce. The arrow hits each target once`,
       ],
     },
     {
       name: 'Heartseeker',
       kind: 'ability',
-      ranks: ['Hits one target for 550% Power', '680% Power'],
+      ranks: [
+        talentRankText`Hits one target for ${['power', rangerAttackTuning.rank.heartseekerDamage[0]]}`,
+        talentRankText`${['power', rangerAttackTuning.rank.heartseekerDamage[1]]}`,
+      ],
     },
     {
       name: 'Clear Skies',

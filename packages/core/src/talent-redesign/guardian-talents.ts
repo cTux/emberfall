@@ -1,3 +1,5 @@
+import { warriorDefenseTuning } from './warrior-defense-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const guardianTalents = {
@@ -15,32 +17,32 @@ export const guardianTalents = {
       name: 'Shield Bash',
       kind: 'ability',
       ranks: [
-        'Strikes one target in melee range for 180% Power and stuns ordinary targets for 0.5 seconds',
-        '240% Power and a 0.75-second stun',
+        talentRankText`Strikes one target in melee range for ${['power', warriorDefenseTuning.rank.bashDamage[0]]} and stuns ordinary targets for 0.5 seconds`,
+        talentRankText`${['power', warriorDefenseTuning.rank.bashDamage[1]]} and a 0.75-second stun`,
       ],
     },
     {
       name: 'Challenge',
       kind: 'ability',
       ranks: [
-        'For 2 seconds, taunts up to 3 ordinary enemies and grants a barrier equal to 8% of your Maximum Health',
-        'For 3 seconds, taunts up to 4 enemies and grants a barrier equal to 12% of your Maximum Health',
+        talentRankText`For 2 seconds, taunts up to 3 ordinary enemies and grants a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.challengeBarrier[0]]} HP`,
+        talentRankText`For 3 seconds, taunts up to 4 enemies and grants a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.challengeBarrier[1]]} HP`,
       ],
     },
     {
       name: 'Shield Fragments',
       kind: 'extension',
       ranks: [
-        'When Shield Bash hits, you gain a barrier equal to 3% of your Maximum Health for 2 seconds',
-        'Grants a barrier equal to 5% of your Maximum Health for 2 seconds',
+        talentRankText`When Shield Bash hits, you gain a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.shieldFragments[0]]} HP for 2 seconds`,
+        talentRankText`Grants a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.shieldFragments[1]]} HP for 2 seconds`,
       ],
     },
     {
       name: 'Reprisal',
       kind: 'extension',
       ranks: [
-        'Your first slash after your barrier fully absorbs a hit heals you for 3% of your Maximum Health',
-        'Heals for 5% of your Maximum Health, once per barrier',
+        talentRankText`Your first slash after your barrier fully absorbs a hit heals you for ${['ownHealth', warriorDefenseTuning.reprisal[0]]} HP`,
+        talentRankText`Heals for ${['ownHealth', warriorDefenseTuning.reprisal[1]]} HP, once per barrier`,
       ],
     },
     {
@@ -65,8 +67,8 @@ export const guardianTalents = {
       name: 'Unbroken',
       kind: 'extension',
       ranks: [
-        'If Shield Wall reduces damage from a direct hit, gain a barrier equal to 5% of your Maximum Health for 3 seconds when Shield Wall expires',
-        'Gain a barrier equal to 8% of your Maximum Health for 3 seconds',
+        talentRankText`If Shield Wall reduces damage from a direct hit, gain a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.unbroken[0]]} HP for 3 seconds when Shield Wall expires`,
+        talentRankText`Gain a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.unbroken[1]]} HP for 3 seconds`,
       ],
     },
     {

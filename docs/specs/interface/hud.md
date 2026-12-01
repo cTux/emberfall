@@ -29,7 +29,10 @@ abilities show marching dashed borders (steady with reduced motion). Auto-attack
 is the master switch, preserving individual talent choices while off. Hover, keyboard focus or
 touch on an equipped ability opens a custom tooltip with its name, equipment
 cooldown and description, reusing the Talents description for learned abilities
-and the Wardrobe description for the base attack. Casting and automation instructions
+and the Wardrobe description for the base attack. Cyan numbers show values that
+scale with current character stats, such as damage, range and cooldown. Fixed
+rules and formulas that depend on the eventual target stay in standard text.
+Casting and automation instructions
 are omitted from tooltips; slot indicators still show their state. Tooltips share game windows' translucent
 black surface, brown border, square corners and theme typography.
 

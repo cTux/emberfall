@@ -60,11 +60,14 @@ and party buff rules.
 See [art sources](../../packages/client/art-sources/talent-redesign/README.md).
 
 [Mending Seed](../specs/progression.md#prog-03--talents) scales with the target's
-Maximum Health and the caster's current Power. See the
-[server healing checks](../../packages/server/src/talent-healing-targets.test.ts)
+Maximum Health and the caster's current Power. Its tooltip shows the caster's
+Power contribution and modified reach in cyan. In the capture below, +10%
+Range extends the base reach from 700 to 770 units. See the
+[server healing checks](../../packages/server/src/talent-healing-targets.test.ts),
+[server range checks](../../packages/server/src/talent-healing-range.test.ts)
 and the [desktop party and companion scenario](../../tests/talents-healing.cases.ts).
 
-![Verified desktop tooltip showing the Max HP and Power terms for both Mending Seed ranks](../images/mending-seed-power-tooltip.png)
+![Verified desktop tooltip showing Mending Seed's current Power contribution and 770-unit range in cyan](../images/mending-seed-power-tooltip.png)
 
 The [Fire Elemental aura](../specs/combat.md#combat-03--bear) uses the same
 90-unit radius in the forest and training. See

@@ -1,3 +1,5 @@
+import { mageAttackTuning } from './mage-attacks-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const fireTalents = {
@@ -15,23 +17,23 @@ export const fireTalents = {
       name: 'Flame Burst',
       kind: 'ability',
       ranks: [
-        'Hits the primary target for 300% Power and applies 2 stacks of Burn for 5 seconds',
-        '380% Power and 3 stacks of Burn for 5 seconds',
+        talentRankText`Hits the primary target for ${['power', mageAttackTuning.rank.flameDamage[0]]} and applies 2 stacks of Burn for 5 seconds`,
+        talentRankText`${['power', mageAttackTuning.rank.flameDamage[1]]} and 3 stacks of Burn for 5 seconds`,
       ],
     },
     {
       name: 'Firestorm',
       kind: 'ability',
       ranks: [
-        'Creates a 120-unit zone for 3 seconds. Each second, up to 4 targets take 90% Power and gain 1 stack of Burn for 5 seconds',
-        'Creates a 150-unit zone for 3 seconds. Each pulse deals 115% Power and applies 1 stack of Burn for 5 seconds to up to 5 targets',
+        talentRankText`Creates a ${['range', mageAttackTuning.rank.stormRadius[0]]}-unit zone for 3 seconds. Each second, up to 4 targets take ${['power', mageAttackTuning.rank.stormDamage[0]]} and gain 1 stack of Burn for 5 seconds`,
+        talentRankText`Creates a ${['range', mageAttackTuning.rank.stormRadius[1]]}-unit zone for 3 seconds. Each pulse deals ${['power', mageAttackTuning.rank.stormDamage[1]]} and applies 1 stack of Burn for 5 seconds to up to 5 targets`,
       ],
     },
     {
       name: 'Twin Embers',
       kind: 'extension',
       ranks: [
-        'Flame Burst applies 1 stack of Burn to one secondary target within 75 units',
+        talentRankText`Flame Burst applies 1 stack of Burn to one secondary target within ${['range', mageAttackTuning.fire.embersRadius]} units`,
         'Applies 2 stacks of Burn to one secondary target without adding projectiles',
       ],
     },
@@ -47,16 +49,16 @@ export const fireTalents = {
       name: 'Meteor',
       kind: 'ability',
       ranks: [
-        'After 0.75 seconds, hits up to 3 targets within 100 units for 360% Power and applies 1 stack of Burn for 5 seconds',
-        'After 0.75 seconds, hits up to 4 targets for 460% Power and applies 2 stacks of Burn for 5 seconds',
+        talentRankText`After 0.75 seconds, hits up to 3 targets within ${['range', mageAttackTuning.fire.meteorRadius]} units for ${['power', mageAttackTuning.rank.meteorDamage[0]]} and applies 1 stack of Burn for 5 seconds`,
+        talentRankText`After 0.75 seconds, hits up to 4 targets for ${['power', mageAttackTuning.rank.meteorDamage[1]]} and applies 2 stacks of Burn for 5 seconds`,
       ],
     },
     {
       name: 'Combustion',
       kind: 'ability',
       ranks: [
-        'Hits one target affected by your Burn for 320% Power and increases its next 2 Burn ticks by 65%',
-        'Hits for 400% Power and increases its next 3 Burn ticks by 90%',
+        talentRankText`Hits one target affected by your Burn for ${['power', mageAttackTuning.rank.combustionDamage[0]]} and increases its next 2 Burn ticks by 65%`,
+        talentRankText`Hits for ${['power', mageAttackTuning.rank.combustionDamage[1]]} and increases its next 3 Burn ticks by 90%`,
       ],
     },
     {

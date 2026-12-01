@@ -1,3 +1,5 @@
+import { companionCommandTuning } from './companion-commands-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 
 export const beastbondTalents = {
@@ -12,8 +14,8 @@ export const beastbondTalents = {
       name: 'Pounce',
       kind: 'ability',
       ranks: [
-        'Bear charges a reachable target for 330% of its base attack damage',
-        '430% of base attack damage. Obstacles limit the charge',
+        talentRankText`Bear charges a reachable target for ${['companionPower', companionCommandTuning.rank.pounceDamage[0]]}`,
+        talentRankText`${['companionPower', companionCommandTuning.rank.pounceDamage[1]]}. Obstacles limit the charge`,
       ],
     },
     {
@@ -41,16 +43,16 @@ export const beastbondTalents = {
       name: 'Maul Command',
       kind: 'ability',
       ranks: [
-        'Bear hits one target in reach for 320% of its base attack damage and applies 1 stack of Bleed for 5 seconds',
-        'Bear stays in place, deals 400% of its base attack damage, and applies 2 stacks of Bleed for 5 seconds',
+        talentRankText`Bear hits one target in reach for ${['companionPower', companionCommandTuning.rank.maulDamage[0]]} and applies 1 stack of Bleed for 5 seconds`,
+        talentRankText`Bear stays in place, deals ${['companionPower', companionCommandTuning.rank.maulDamage[1]]}, and applies 2 stacks of Bleed for 5 seconds`,
       ],
     },
     {
       name: 'Savage Rush',
       kind: 'ability',
       ranks: [
-        'Bear sweeps up to 3 nearby targets for 280% of its base attack damage and applies 1 stack of Bleed for 5 seconds to each',
-        '360% of base attack damage to up to 4 targets and 2 stacks of Bleed for 5 seconds each',
+        talentRankText`Bear sweeps up to 3 nearby targets for ${['companionPower', companionCommandTuning.rank.savageDamage[0]]} and applies 1 stack of Bleed for 5 seconds to each`,
+        talentRankText`${['companionPower', companionCommandTuning.rank.savageDamage[1]]} to up to 4 targets and 2 stacks of Bleed for 5 seconds each`,
       ],
     },
     {

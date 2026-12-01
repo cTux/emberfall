@@ -68,6 +68,8 @@ Mending Seed heals an injured target for 8% of its Maximum Health plus 1.5×
 the caster's current Power at rank 1, or 12% plus 2× Power at rank 2. Power
 includes equipment and active Power buffs at cast time. The heal has a minimum
 of zero. Budding Life applies its low-health bonus to the combined amount.
+Mending Seed and Renewal can select an injured target within 700 units before
+Range modifiers. Both manual casts and Defensive Tactics use that modified reach.
 
 | Class   | Specializations                                             | Party buff, rank 1 / rank 2                                 |
 | ------- | ----------------------------------------------------------- | ----------------------------------------------------------- |

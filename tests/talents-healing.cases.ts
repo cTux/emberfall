@@ -5,7 +5,12 @@ import {
   learnTalent,
   equipTalent,
   talentNodeId,
+  ItemStat,
+  Rarity,
+  forestDistance,
 } from '../packages/core/src/index.ts';
+import { partyTalentBuffs } from '../packages/core/src/talent-redesign/party-talent-buffs.ts';
+import { instance } from '../packages/server/src/instance.fixture.ts';
 
 test('Mending Seed scales party and companion healing with Power and explains both ranks', async ({
   page,
@@ -86,12 +91,35 @@ test('Mending Seed scales party and companion healing with Power and explains bo
     await page.getByRole('button', { name: 'Talents' }).click();
     await page.locator(`[data-talent-node='${nodeId}']`).hover();
     const tooltip = page.getByRole('tooltip').filter({ hasText: 'Mending Seed' });
-    await expect(tooltip).toContainText('8% of its Maximum Health + 1.5× your current Power');
-    await expect(tooltip).toContainText('12% of its Maximum Health + 2× your current Power');
+    const scaled = tooltip.locator('[data-stat-value]');
+    await expect(tooltip).toContainText('8% of its Maximum Health + 4.5 HP');
+    await expect(tooltip).toContainText('12% of its Maximum Health + 6 HP');
+    await expect(scaled).toHaveText(['4.5', '6', '700']);
+    const weapon = instance(healer.equipment!.weapon!, ItemStat.Range, Rarity.Common);
+    const ring = instance('loot-ring', ItemStat.Power, Rarity.Common);
+    healer.equipment = { ...healer.equipment, ring: ring.itemId };
+    healer.equipmentItems = { weapon, ring };
+    await expect(scaled).toHaveText(['6', '8', '770']);
+    await expect(scaled.last()).toHaveCSS('color', 'rgb(115, 220, 229)');
     await expect(tooltip).toContainText(
-      'Defensive Tactics selects an injured ally or an eligible companion within 700 units.',
+      'Defensive Tactics selects an injured ally or an eligible companion within 770 units.',
     );
     await tooltip.screenshot({ path: 'test-results/party-healing-tooltip.png' });
+    const pounceId = talentNodeId('druid', 1, 1);
+    await page.locator(`[data-talent-node='${pounceId}']`).hover();
+    const pounce = page.getByRole('tooltip').filter({ hasText: 'Pounce' });
+    const pounceDamage = pounce.locator('[data-stat-value]');
+    await expect(pounceDamage).toHaveText(['13.2', '17.2']);
+    partyTalentBuffs.cast(
+      patient,
+      [healer],
+      world.training!,
+      'power',
+      2,
+      Date.now(),
+      forestDistance,
+    );
+    await expect(pounceDamage).toHaveText(['19.8', '25.8']);
   } finally {
     await context.close();
   }

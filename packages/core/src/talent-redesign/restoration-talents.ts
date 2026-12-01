@@ -1,3 +1,5 @@
+import { restorationTuning } from './druid-restoration-tuning.ts';
+import { talentRankText } from '../talent-rank-text.ts';
 import type { TalentBranch } from './talent-branch.ts';
 import { PARTY_TALENT_BUFF_SECONDS } from './party-talent-buff-seconds.ts';
 
@@ -16,8 +18,8 @@ export const restorationTalents = {
       name: 'Mending Seed',
       kind: 'ability',
       ranks: [
-        'Heals one injured target for 8% of its Maximum Health + 1.5× your current Power',
-        '12% of its Maximum Health + 2× your current Power',
+        talentRankText`Heals one injured target for 8% of its Maximum Health + ${['powerMultiplier', restorationTuning.rank.seedPowerMultiplier[0]]} HP`,
+        talentRankText`12% of its Maximum Health + ${['powerMultiplier', restorationTuning.rank.seedPowerMultiplier[1]]} HP`,
       ],
     },
     {
@@ -48,7 +50,7 @@ export const restorationTalents = {
       name: 'Renewal',
       kind: 'ability',
       ranks: [
-        'Heals one injured target within 700 units for 3% of its Maximum Health per tick, for 3 ticks over 3 seconds',
+        talentRankText`Heals one injured target within ${['healingReach']} units for 3% of its Maximum Health per tick, for 3 ticks over 3 seconds`,
         'Heals for 4% per tick for 3 ticks over 3 seconds. Ends if the target dies or leaves the scene',
       ],
     },

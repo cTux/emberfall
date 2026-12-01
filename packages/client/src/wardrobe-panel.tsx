@@ -3,6 +3,7 @@ import type { Player, SceneState } from '@emberfall/core/contracts';
 import { Box } from '@mui/material';
 import { CLASS_IDS, CLASS_LABELS, characterStats } from '@emberfall/core';
 import { classDetails } from './class-details';
+import { BaseAttackDescription } from './BaseAttackDescription';
 
 import { ClassCard } from '@emberfall/ui';
 import { classSprite, weaponSrc, spellSrc } from './class-art';
@@ -45,7 +46,13 @@ export function WardrobePanel({
             }}
             spell={{
               name: details.spell,
-              description: details.spellDescription,
+              description: (
+                <BaseAttackDescription
+                  player={{ ...progress, classId: id, maxHitpoints: active?.maxHitpoints }}
+                  stats={stats}
+                  showCooldown
+                />
+              ),
               icon: <img src={spellSrc(id)} alt='' />,
             }}
             stats={{
