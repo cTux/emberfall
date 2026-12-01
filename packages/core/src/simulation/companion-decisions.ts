@@ -11,6 +11,7 @@ export const companionDecisions = new WeakMap<
     tactics: Tactics;
     target: Enemy | undefined;
     following: boolean;
+    stoppingDistance: number;
     destination: { x: number; y: number; hitpoints: number };
   }
 >();
