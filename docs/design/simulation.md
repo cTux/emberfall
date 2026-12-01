@@ -142,6 +142,13 @@ stays at zero and emits no damage event.
 Damage text rounds positive totals with a minimum label of 1, so fractional
 remaining HP on a finishing hit cannot display zero.
 
+Weapon and talent attack paths pass the item chance for eligible player hits.
+Delayed hits use equipment at impact and keep their existing damage snapshots.
+`hitEnemy` rolls the equipped item bonus when the attacker is alive and missing
+health, before kill rewards. The fixed heal uses the attacker's replicated
+maximum HP and records the applied amount in the healing meter. Training and
+forest use the same rule.
+
 Count all forest members for party scaling, including dead members, but exclude village members and companions. When membership changes, adjust existing and pending enemies while preserving health percentage. Freeze an XP drop's amount at death; pickup distributes it to living forest players. Kill credit is a separate reward through the shared hit path. Training exits before granting kill rewards or creating drops.
 
 Scene entities, projectiles, drops, damage events, companion state and DPS history are temporary. Scene completion clears hostiles while leaving collectible rewards and fixed return portals. Returning to the village restores HP and existing Bear health and clears pending resurrection.

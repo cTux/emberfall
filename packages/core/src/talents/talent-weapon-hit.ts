@@ -82,6 +82,7 @@ export function talentWeaponHit(
         now,
         TALENT_NAMES[player.classId ?? 'warrior'][1][0],
         context,
+        { companion: true },
       );
     }
 
@@ -120,6 +121,7 @@ export function talentWeaponHit(
         now,
         TALENT_NAMES[player.classId ?? 'warrior'][1][6],
         context,
+        { companion: true },
       );
     }
 
@@ -136,6 +138,7 @@ export function talentWeaponHit(
             now,
             TALENT_NAMES[player.classId ?? 'warrior'][1][9],
             context,
+            { companion: true },
           );
         }
       }

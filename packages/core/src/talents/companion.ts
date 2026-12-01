@@ -44,7 +44,9 @@ export function companion(cast: TalentCast) {
   if (tier === 0 && primary) {
     bear.x = primary.x;
     bear.y = primary.y;
-    strike(scene, player, primary, BEAR.pouncePower[learnedIndex], now, ability, context);
+    strike(scene, player, primary, BEAR.pouncePower[learnedIndex], now, ability, context, {
+      companion: true,
+    });
   } else if (tier === 1) {
     heal(bear, BEAR.howlHeal[learnedIndex], player, now, stats, context.random);
 
@@ -53,7 +55,9 @@ export function companion(cast: TalentCast) {
     }
   } else if (tier === TALENT_THIRD_TIER) {
     for (const enemy of effectArea(scene, bear, BEAR.maulRadius)) {
-      strike(scene, player, enemy, BEAR.maulPower[learnedIndex], now, ability, context);
+      strike(scene, player, enemy, BEAR.maulPower[learnedIndex], now, ability, context, {
+        companion: true,
+      });
       applyTalentAilment(enemy, player, 'bleed', learned, now, undefined, stats);
     }
   } else {
@@ -63,7 +67,9 @@ export function companion(cast: TalentCast) {
       }
 
       for (const enemy of effectArea(scene, bear, BEAR.rampageRadius)) {
-        strike(scene, player, enemy, BEAR.rampagePower[learnedIndex], at, ability, context);
+        strike(scene, player, enemy, BEAR.rampagePower[learnedIndex], at, ability, context, {
+          companion: true,
+        });
       }
     });
   }

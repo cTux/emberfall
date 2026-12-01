@@ -154,6 +154,14 @@ export class CombatCast {
     return this.supportAmount(powerScaledBarrier(maximumHealth, fraction, this.stats.power));
   }
 
+  lifestealChance(now: number) {
+    // Scheduled hits keep their cast damage but use the gear equipped at impact.
+    const stats =
+      now === this.now ? this.stats : this.context.rules.characterStats(this.player, now);
+
+    return stats.bonuses.lifesteal;
+  }
+
   hit(enemy: Enemy, scale: number, now = this.now, source = this.node.name) {
     const critical = this.context.random() < this.stats.criticalChance;
     const amount = this.stats.power * scale * (critical ? this.stats.criticalMultiplier : 1);
@@ -169,6 +177,7 @@ export class CombatCast {
       source,
       this.stats,
       this.context,
+      { lifestealChance: this.lifestealChance(now) },
     );
 
     return amount;

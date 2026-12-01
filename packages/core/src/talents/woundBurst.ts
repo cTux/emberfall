@@ -75,6 +75,7 @@ export function woundBurst(cast: TalentCast) {
     ability,
     stats,
     context,
+    { lifestealChance: stats.bonuses.lifesteal },
   );
 
   if (learned === TALENT_MAX_RANK) {
@@ -92,6 +93,7 @@ export function woundBurst(cast: TalentCast) {
           ability,
           stats,
           context,
+          { lifestealChance: stats.bonuses.lifesteal },
         );
       }
     }
