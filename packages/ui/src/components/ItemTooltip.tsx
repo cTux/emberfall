@@ -158,7 +158,6 @@ export function ItemTooltip({
                     <Typography variant='body2' color='primary.main' sx={{ fontWeight: 700 }}>
                       {stat.label}
                     </Typography>
-                    <Typography variant='body2'>{stat.explanation}</Typography>
                   </Box>
                 )}
               </ItemStatStyled>

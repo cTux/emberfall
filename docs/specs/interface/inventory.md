@@ -28,7 +28,7 @@ empty slots have no border. Empty slots show generated wardrobe-style
 equipment icons at 15% effective opacity; equipped weapons keep their full-brightness
 icon. Hover, focus or touch exposes a narrow translucent-black item tooltip with
 cream text, thin brown borders and the existing game font. Weapons show prominent
-Power, readable label/value rows and an amber effect heading with its explanation.
+Power, readable label/value rows and an amber effect name.
 Armor highlights its Armor value. Tooltips render outside the window's scrollable
 content without being clipped by its edges; unusually long details scroll inside
 the tooltip. Keyboard access to detailed stat explanations stays within the modal.
@@ -56,7 +56,7 @@ gains and red losses. Unchanged values have no difference marker, and a lost bon
 shows zero as the item's value. Equal items also show “Same stats”. Empty slots
 compare against zero. Cooldown shows a difference when both weapons have an attack
 rate. Comparisons also appear in trading and storage and replace the standalone primary and bonus stat
-rows and has no heading; item identity, effect descriptions, price and action
+rows and has no heading; item identity, effect names, price and action
 remain visible. Stat labels omit the “Bonus” prefix in item details and comparisons. Consumables and class-incompatible gear omit comparison.
 
 ![Verified desktop Storybook item comparison](../../images/item-stat-comparison.png)

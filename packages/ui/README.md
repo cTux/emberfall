@@ -189,8 +189,8 @@ opens a narrow translucent-black tooltip outside the window's scrollable content
 without adding scrollbars or clipping details. Modal tooltips remain inside the
 dialog's focus scope, and Tab/Shift+Tab connect the slot and its first stat.
 `EquipmentPanel` and `Backpack` share an internal 250px item tooltip with 32px
-item artwork, type labels, prominent Power/Armor, readable stat rows and inline
-effect explanations. Stat rows retain host-supplied detail tooltips for hover and
+item artwork, type labels, prominent Power/Armor, readable stat rows and effect
+names. Stat and effect rows retain host-supplied detail tooltips for hover and
 keyboard inspection. `EquipmentBadgeView` remains the input contract for these
 rows; the atlas is no longer used for item details. The host supplies metadata,
 weapon stats and contextual actions. Inventory prices are per item; resources
@@ -215,7 +215,7 @@ Unequipped gear can supply `comparison: { rows }`, with each row carrying
 replacement slot, including lost bonuses. The tooltip shows green gains and red
 losses in parentheses, or adds “Same stats” when all values match. Equipped
 items and non-gear omit this optional input. Comparison replaces the standalone
-primary and numeric stat rows without a heading; effect descriptions, identity,
+primary and numeric stat rows without a heading; effect names, identity,
 price and action remain visible.
 
 ![Verified desktop Storybook item comparison](../../docs/images/item-stat-comparison.png)
