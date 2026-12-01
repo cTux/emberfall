@@ -8,11 +8,14 @@ export function GameUiProvider({
   children,
   fontBaseUrl = '/fonts/',
   font = 'Alegreya Sans',
+  windowTransparency,
 }: {
   children: ReactNode;
   /** Host asset directory, including a trailing slash. */
   fontBaseUrl?: string;
   font?: GameFont;
+  /** Background transparency from 0 (opaque) to 1 (clear). */
+  windowTransparency?: number;
 }) {
   const [loadedFont, setLoadedFont] = useState('sans-serif');
   const faces = useMemo(() => {
@@ -47,6 +50,9 @@ export function GameUiProvider({
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyles styles={faces} />
+      {windowTransparency !== undefined && (
+        <GlobalStyles styles={{ ':root': { '--game-window-opacity': 1 - windowTransparency } }} />
+      )}
       <CssBaseline />
       {children}
     </ThemeProvider>

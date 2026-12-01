@@ -1,13 +1,13 @@
-import { alpha, type Theme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
 
-// Keep the established translucent backing so the world remains visible behind windows.
-const WINDOW_BACKING_OPACITY = 0.76;
+// Match the game's 80% opacity default in previews without a host preference.
+const DEFAULT_WINDOW_OPACITY = 0.8;
 
 export const windowSurface = (theme: Theme) => {
   return {
     border: `1px solid ${theme.palette.divider}`,
     borderRadius: 0,
-    backgroundColor: alpha(theme.palette.common.black, WINDOW_BACKING_OPACITY),
+    backgroundColor: `rgba(0, 0, 0, var(--game-window-opacity, ${DEFAULT_WINDOW_OPACITY}))`,
     backgroundImage: 'none',
     backgroundClip: 'padding-box',
     color: theme.palette.text.primary,

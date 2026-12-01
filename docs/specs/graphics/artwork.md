@@ -56,7 +56,8 @@ Opposite ground-tile edges blend continuously in both axes, including corners;
 dirt paths feather into the surrounding grass without a hard cutout.
 The wardrobe opens while its interaction is available nearby.
 Window frames use intertwined roots, leaves and sparse small flowers. Their
-black panel backgrounds are 76% opaque, with text and controls fully opaque.
+black panel backgrounds are 80% opaque by default, with text and controls fully opaque.
+Players can adjust the background in [Graphics settings](../interface/settings.md#ui-04--settings-and-music).
 The decorative frame overlaps the panel edge without a transparent gutter.
 Path lanterns use one painted lantern suspended from a fixed wooden post. The
 lantern gently sways around its hook, with subtle flame flicker; no second lamp

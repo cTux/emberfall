@@ -40,6 +40,16 @@ export function SettingsGraphics({
         })}
       </TextField>
       <VolumeControl
+        label='Window transparency'
+        value={preferences.windowTransparency}
+        showValue
+        onChange={(windowTransparency) => {
+          return setPreferences((p) => {
+            return { ...p, windowTransparency };
+          });
+        }}
+      />
+      <VolumeControl
         label='Ability effect transparency'
         value={preferences.abilityEffectTransparency}
         onChange={(abilityEffectTransparency) => {

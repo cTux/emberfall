@@ -10,6 +10,13 @@
 [version tests](../../tests/game-version.test.ts) and
 [desktop connection checks](../../tests/server-version.spec.ts).
 
+## Window transparency
+
+Window transparency: [UI-04](../specs/interface/settings.md#ui-04--settings-and-music),
+[Graphics settings](../../packages/client/src/SettingsGraphics.tsx),
+[shared window and tooltip surface](../../packages/ui/src/window-surface.ts) and
+[desktop slider and persistence checks](../../tests/window-transparency.spec.ts).
+
 ## Damage number visibility
 
 Damage number visibility: [UI-04](../specs/interface/settings.md#ui-04--settings-and-music),

@@ -11,9 +11,9 @@ offset across toggles and sessions, clamped to the viewport on resize.
 
 While in a world, a fixed bottom-center action bar shows the equipped weapon's
 base ability with the same ability icon as Wardrobe, followed by four empty ability
-slots. Unequipping the weapon hides only the base-ability slot. Every slot retains
-the same translucent black
-background and brown border as game windows. Abilities show a clockwise radial
+slots. Unequipping the weapon hides only the base-ability slot. Every slot has
+a black background at a fixed 76% opacity and the brown border used by game
+windows. Abilities show a clockwise radial
 cooldown sweep and remaining seconds, clearing when ready. The display follows
 confirmed attacks and equipment cooldown stats in village training and forest;
 existing auto-attack and held-LMB controls still cast the ability. The bar stays

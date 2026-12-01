@@ -7,6 +7,9 @@ const SAVED_AUTO_CAST_LIMITS = { count: 128, idLength: 128 };
 // These three sizes correspond to the shipped cursor assets and persisted settings union.
 const CURSOR_SIZES = [32, 48, 64];
 
+// Keep the world visible through window backgrounds at 80% opacity by default.
+const DEFAULT_WINDOW_TRANSPARENCY = 0.2;
+
 export interface Preferences {
   font: GameFont;
   customCursor: boolean;
@@ -21,6 +24,7 @@ export interface Preferences {
   hideGatheringHintInCombat: boolean;
   hideHealthBarsInTown: boolean;
   abilityEffectTransparency: number;
+  windowTransparency: number;
   hideOtherPlayerEffects: boolean;
   bloodPuddles: boolean;
   damageNumbers: boolean;
@@ -48,6 +52,7 @@ export function loadPreferences(): Preferences {
     hideGatheringHintInCombat: true,
     hideHealthBarsInTown: true,
     abilityEffectTransparency: 0,
+    windowTransparency: DEFAULT_WINDOW_TRANSPARENCY,
     hideOtherPlayerEffects: true,
     bloodPuddles: true,
     damageNumbers: true,
@@ -119,19 +124,17 @@ export function loadPreferences(): Preferences {
       result.cursorOutlineWidth = saved.cursorOutlineWidth;
     }
 
-    if (typeof saved?.musicVolume === 'number' && Number.isFinite(saved.musicVolume)) {
-      result.musicVolume = Math.max(0, Math.min(1, saved.musicVolume));
-    }
+    for (const key of [
+      'musicVolume',
+      'abilityEffectTransparency',
+      'windowTransparency',
+      'volume',
+    ] as const) {
+      const value = saved?.[key];
 
-    if (
-      typeof saved?.abilityEffectTransparency === 'number' &&
-      Number.isFinite(saved.abilityEffectTransparency)
-    ) {
-      result.abilityEffectTransparency = Math.max(0, Math.min(1, saved.abilityEffectTransparency));
-    }
-
-    if (typeof saved?.volume === 'number' && Number.isFinite(saved.volume)) {
-      result.volume = Math.max(0, Math.min(1, saved.volume));
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        result[key] = Math.max(0, Math.min(1, value));
+      }
     }
   } catch {
     /* Defaults work without browser storage. */
