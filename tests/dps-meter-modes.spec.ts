@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { test, expect } from './fixtures';
-import { heal } from '../packages/core/src/talents/effects.ts';
+import { applyHealing } from '../packages/core/src/combat/apply-healing.ts';
 import { tickEnemyCombat } from '../packages/core/src/simulation/enemy-combat.ts';
 import { createTrainingScene } from '../packages/core/src/index.ts';
 
@@ -21,11 +21,11 @@ test('right-click meter menu switches replicated totals and supports keyboard se
   world.players.set(healer.id, healer);
   world.players.set(outsider.id, outsider);
   player.hitpoints -= 10;
-  heal(player, 1, healer, Date.now());
+  applyHealing(player, player.maxHitpoints, healer, Date.now());
   healer.hitpoints -= 5;
-  heal(healer, 1, player, Date.now());
+  applyHealing(healer, healer.maxHitpoints, player, Date.now());
   outsider.hitpoints -= 20;
-  heal(outsider, 1, outsider, Date.now());
+  applyHealing(outsider, outsider.maxHitpoints, outsider, Date.now());
   const scene = createTrainingScene(Date.now());
   scene.enemies = [];
   scene.projectiles = [

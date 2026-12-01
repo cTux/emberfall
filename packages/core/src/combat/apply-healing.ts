@@ -13,6 +13,10 @@ export function applyHealing(
     amount > 0 && target.hitpoints < target.maxHitpoints
       ? combatMemory.consumeRecovery(target, now)
       : 0;
-  target.hitpoints = Math.min(target.maxHitpoints, target.hitpoints + amount * (1 + boost));
-  recordCombatTotal(owner, 'healingMeter', target.hitpoints - before, now);
+  const resolved = amount * (1 + boost);
+  target.hitpoints = Math.min(target.maxHitpoints, target.hitpoints + resolved);
+  const applied = target.hitpoints - before;
+  recordCombatTotal(owner, 'healingMeter', applied, now);
+
+  return { applied, overhealing: Math.max(0, resolved - (target.maxHitpoints - before)) };
 }

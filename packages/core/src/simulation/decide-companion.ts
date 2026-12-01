@@ -57,6 +57,7 @@ export function decideCompanion(
           ))
         : undefined;
     let destination: { x: number; y: number; hitpoints: number } = target ?? player;
+    let stoppingDistance = 0;
     const heading = Math.atan2(
       wrappedDelta(destination.y, bear.y, FOREST.height),
       wrappedDelta(destination.x, bear.x, FOREST.width),
@@ -64,13 +65,18 @@ export function decideCompanion(
     bear.attackAngle = heading;
 
     if (target) {
-      // Keep claws in range while staying outside ordinary melee reach.
       const spacing = BEAR_DEFINITION.spacing;
-      destination = {
-        x: wrap(target.x - Math.cos(heading) * spacing, FOREST.width),
-        y: wrap(target.y - Math.sin(heading) * spacing, FOREST.height),
-        hitpoints: 1,
-      };
+
+      if (forestDistance(bear, target) >= spacing) {
+        // A detour may reach claw range from another side of the target.
+        stoppingDistance = spacing;
+      } else {
+        destination = {
+          x: wrap(target.x - Math.cos(heading) * spacing, FOREST.width),
+          y: wrap(target.y - Math.sin(heading) * spacing, FOREST.height),
+          hitpoints: 1,
+        };
+      }
     }
 
     const danger =
@@ -86,6 +92,7 @@ export function decideCompanion(
         : undefined;
 
     if (danger) {
+      stoppingDistance = 0;
       const away =
         forestDistance(bear, danger) < 1
           ? heading + Math.PI
@@ -130,6 +137,7 @@ export function decideCompanion(
       });
 
       if (shot) {
+        stoppingDistance = 0;
         const speed = Math.hypot(shot.vx, shot.vy);
         const side =
           wrappedDelta(bear.x, shot.x, FOREST.width) * -shot.vy +
@@ -152,6 +160,7 @@ export function decideCompanion(
       tactics,
       target,
       following: destination === player,
+      stoppingDistance,
       destination: { ...destination },
     };
     companionDecisions.set(bear, decision);

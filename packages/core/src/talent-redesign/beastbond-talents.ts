@@ -22,8 +22,8 @@ export const beastbondTalents = {
       name: 'Pack Howl',
       kind: 'ability',
       ranks: [
-        'For 2 seconds, Bear taunts up to 3 ordinary targets and gains a barrier equal to 8% of its Maximum Health',
-        'For 3 seconds, Bear taunts up to 4 targets and gains a barrier equal to 12% of its Maximum Health',
+        talentRankText`For 2 seconds, Bear taunts up to 3 ordinary targets and gains a base barrier of 8% of its Maximum Health + ${['barrierPower', companionCommandTuning.rank.howlBarrier[0]]} HP`,
+        talentRankText`For 3 seconds, Bear taunts up to 4 targets and gains a base barrier of 12% of its Maximum Health + ${['barrierPower', companionCommandTuning.rank.howlBarrier[1]]} HP`,
       ],
     },
     {

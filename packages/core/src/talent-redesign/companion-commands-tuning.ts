@@ -1,4 +1,6 @@
 export const companionCommandTuning = {
+  // The rank-two recall protects a small portion of Boar's health while returning.
+  recallBarrier: 0.05,
   // Damage commands earn their cooldown through bigger hits, while taunts and recall protect the companion.
   rank: {
     recallSpeed: [0.2, 0.3],

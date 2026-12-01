@@ -39,7 +39,11 @@ function App() {
   useCursorAppearance(preferences);
 
   return (
-    <GameUiProvider fontBaseUrl={clientAsset('fonts/')} font={preferences.font}>
+    <GameUiProvider
+      fontBaseUrl={clientAsset('fonts/')}
+      font={preferences.font}
+      windowTransparency={preferences.windowTransparency}
+    >
       <PanelPositionContext value={panelPositions}>
         <ChatProvider>
           <DeferredContent>

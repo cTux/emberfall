@@ -7,6 +7,8 @@ export type TalentValue =
         | 'companionAuraPower'
         | 'summonPower'
         | 'ownHealth'
+        | 'ownBarrier'
+        | 'barrierPower'
         | 'range',
       base: number,
     ]

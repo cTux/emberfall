@@ -27,7 +27,7 @@ export async function checkWeaponBadges(page: Page, dialog: Locator) {
   ).toBe(true);
   await expect(itemTooltip.locator('.MuiTooltip-tooltip').first()).toHaveCSS(
     'background-color',
-    'rgba(0, 0, 0, 0.94)',
+    'rgba(0, 0, 0, 0.8)',
   );
   expect(
     (await itemTooltip.locator('.MuiTooltip-tooltip').first().boundingBox())!.width,
@@ -41,7 +41,7 @@ export async function checkWeaponBadges(page: Page, dialog: Locator) {
   ).toBeVisible();
   await expect(itemTooltip).not.toContainText('Deal 5 damage');
   const bleed = itemTooltip.getByRole('button', { name: 'Bleed', exact: true });
-  await expect(bleed).toContainText('10% chance to apply Bleed');
+  await expect(bleed).toHaveText('Bleed');
   await expect(itemTooltip).toContainText('Right-click: unequip');
   // Tab reaches the portalled badges without leaving the modal focus scope.
   await page.keyboard.press('Tab');

@@ -39,7 +39,8 @@ export const warriorDefense: ReadonlyMap<string, (cast: CombatCast) => void> = n
           shield(
             cast.player,
             cast.scene,
-            cast.player.maxHitpoints * fragments,
+            cast.barrierAmount(cast.player.maxHitpoints, fragments),
+            cast.now,
             cast.now + DEFENSE.bashShieldMs,
           );
         }
@@ -54,7 +55,8 @@ export const warriorDefense: ReadonlyMap<string, (cast: CombatCast) => void> = n
       shield(
         cast.player,
         cast.scene,
-        cast.player.maxHitpoints * cast.at(RANK.challengeBarrier),
+        cast.barrierAmount(cast.player.maxHitpoints, cast.at(RANK.challengeBarrier)),
+        cast.now,
         cast.now + duration + longer,
       );
       const targets = cast.targets(cast.player, DEFENSE.tauntRange).filter((enemy) => {
@@ -93,7 +95,8 @@ export const warriorDefense: ReadonlyMap<string, (cast: CombatCast) => void> = n
             shield(
               cast.player,
               cast.scene,
-              cast.player.maxHitpoints * unbroken,
+              cast.barrierAmount(cast.player.maxHitpoints, unbroken),
+              at,
               at + DEFENSE.wallMs,
             );
           }

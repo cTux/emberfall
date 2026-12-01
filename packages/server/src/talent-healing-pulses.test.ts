@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { randomSource } from '@emberfall/core';
 
 import { tickTalentEffects } from '../../core/src/talent-effects.ts';
 
 import { hero, arena, ability, cast } from './talents.fixture.ts';
+
+test.beforeEach((t) => {
+  assert('mock' in t);
+  t.mock.method(randomSource, 'next', () => {
+    return 0.99;
+  });
+});
 
 test('grove pulses reselect Bears and stop healing after their owner leaves', () => {
   const player = hero('druid'),

@@ -69,6 +69,7 @@ test('backpack item tooltips share weapon details and compact resource cards', a
   const staffTooltip = page.getByRole('tooltip').filter({ hasText: "Druid's nature staff" });
   const comparedStaff = staffTooltip.filter({ hasText: 'Right-click: equip' });
   await expect(comparedStaff).toContainText('Critical Chance5% (-2.5%)');
+  await expect(comparedStaff).not.toContainText('One projectile bounces');
   const power = page.getByRole('button', { name: 'Power: 4.5', exact: true });
   await expect(comparedStaff.locator('.item-header')).toHaveCSS('border-bottom-width', '1px');
   await expect(
@@ -80,9 +81,13 @@ test('backpack item tooltips share weapon details and compact resource cards', a
   });
   await page.getByRole('button', { name: "Weapon: Druid's nature staff", exact: true }).hover();
   const equippedStaff = staffTooltip.filter({ has: power });
+  await expect(equippedStaff).not.toContainText('One projectile bounces');
   await expect(
     equippedStaff.getByRole('button', { name: 'Roots' }).locator('.item-effect'),
   ).toHaveCSS('border-top-width', '1px');
+  await equippedStaff.locator('.MuiTooltip-tooltip').screenshot({
+    path: 'test-results/item-tooltip-druid-staff-equipped.png',
+  });
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Inventory', exact: true })).toHaveCount(0);
 

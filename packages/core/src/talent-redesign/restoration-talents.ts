@@ -10,8 +10,8 @@ export const restorationTalents = {
       name: 'Overflow',
       kind: 'extension',
       ranks: [
-        "Converts 20% of Mending Seed overhealing into a 3-second barrier capped at 3% of the target's Maximum Health",
-        'Converts 35% of overhealing into a barrier capped at 5% of Maximum Health',
+        talentRankText`Converts 20% of Mending Seed overhealing into a 3-second barrier with a pre-crit cap of 3% of the target's Maximum Health + ${['barrierPower', restorationTuning.rank.overflowCap[0]]} HP`,
+        talentRankText`Converts 35% of overhealing into a barrier with a pre-crit cap of 5% of Maximum Health + ${['barrierPower', restorationTuning.rank.overflowCap[1]]} HP`,
       ],
     },
     {
@@ -34,8 +34,8 @@ export const restorationTalents = {
       name: 'Grasping Sanctuary',
       kind: 'extension',
       ranks: [
-        'The first Healing Grove pulse to find an injured target grants it a barrier equal to 2% of its Maximum Health for 2 seconds',
-        'Grants a barrier equal to 3.5% of Maximum Health once per area',
+        talentRankText`The first Healing Grove pulse to find an injured target grants it a base barrier of 2% of its Maximum Health + ${['barrierPower', restorationTuning.rank.graspingSanctuary[0]]} HP for 2 seconds`,
+        talentRankText`Grants a base barrier of 3.5% of Maximum Health + ${['barrierPower', restorationTuning.rank.graspingSanctuary[1]]} HP once per area`,
       ],
     },
     {

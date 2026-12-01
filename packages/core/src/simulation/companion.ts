@@ -1,13 +1,11 @@
-import { COLLISION } from '../definitions/collision.ts';
-
 import { game, type createGame } from '../game.ts';
 import { DEFAULT_TACTICS, PERCENT } from '@emberfall/core/contracts';
-import { wrappedDelta, wrap } from '@emberfall/core/geometry';
+import { wrappedDelta } from '@emberfall/core/geometry';
 import { BEAR_DEFINITION } from '../definitions/entities/companions.ts';
 import { FOREST, forestDistance } from '../scene.ts';
-import { ARENA, moveActor } from '../world.ts';
-import { ENEMY_STATS, moveEnemies } from '../enemies.ts';
-import type { Player, SceneState, Enemy } from '@emberfall/core/contracts';
+import { ARENA } from '../world.ts';
+import type { Player, SceneState } from '@emberfall/core/contracts';
+import { moveCompanion } from './move-companion.ts';
 import { companionDecisions, decideCompanion } from './companion-decision.ts';
 import { PLAYER_ATTACK_DURATION } from './constants.ts';
 import { nearestEnemyAngle } from './aim.ts';
@@ -113,7 +111,7 @@ export function tickCompanion(
     bear.returning = true;
   }
 
-  if (bear.returning && distance <= BEAR_DEFINITION.returnRadius) {
+  if (bear.returning && distance <= BEAR_DEFINITION.returnRadius + COMPANION_MOVEMENT_EPSILON) {
     bear.returning = false;
   }
 
@@ -137,46 +135,17 @@ export function tickCompanion(
   );
   const startX = bear.x,
     startY = bear.y;
-  const destinationDistance = forestDistance(bear, destination);
+  const stop = destination === player ? BEAR_DEFINITION.returnRadius : decision.stoppingDistance;
 
-  if (destination !== player || destinationDistance > BEAR_DEFINITION.returnRadius) {
+  if (dt > 0 && forestDistance(bear, destination) > stop) {
     const speed =
       ARENA.speed * (1 + context.rules.characterStats(player).bonuses.movementSpeed / PERCENT);
-
-    if (forest) {
-      const body: Enemy = {
-        id: 1,
-        x: bear.x,
-        y: bear.y,
-        hitpoints: bear.hitpoints,
-        angle: heading,
-        archetype: 'runner',
-      };
-      moveEnemies([body], [destination], (dt * speed) / ENEMY_STATS.runner.speed, now);
-      bear.x = body.x;
-      bear.y = body.y;
-    } else {
-      const travel = Math.min(
-        Math.max(
-          0,
-          destinationDistance - (destination === player ? BEAR_DEFINITION.returnRadius : 0),
-        ),
-        speed * Math.max(0, dt),
-      );
-      const next = moveActor(
-        { x: bear.x, y: bear.y + COLLISION.feetOffset },
-        Math.cos(heading) * travel,
-        Math.sin(heading) * travel,
-        COLLISION.companionRadius,
-        true,
-        false, // Follow through village fixtures, while retaining tree collision.
-      );
-      bear.x = next.x;
-      bear.y = wrap(next.y - COLLISION.feetOffset, ARENA.height);
-    }
+    const next = moveCompanion(bear, destination, speed * dt, stop, forest);
+    bear.x = next.x;
+    bear.y = next.y;
   }
 
-  bear.moving = Math.hypot(bear.x - startX, bear.y - startY) > COMPANION_MOVEMENT_EPSILON;
+  bear.moving = forestDistance(bear, { x: startX, y: startY }) > COMPANION_MOVEMENT_EPSILON;
 
   if (bear.moving) {
     bear.attackAngle = heading;

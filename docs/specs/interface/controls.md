@@ -61,6 +61,13 @@ With auto-target disabled, melee aim follows the cursor and ranged spells fly st
 
 ## UI-05 — Input and display details
 
+Scroll up over the game canvas to zoom in or down to zoom out. The camera
+starts at 100% and moves in five-percentage-point steps between 75% and 125%,
+staying centered on the player in the village and forest. The HUD stays the
+same size, and aiming and interactions follow the zoomed view.
+
+![Desktop gameplay capture of the village at 75% zoom on the left and 125% on the right](../../images/arena-zoom.webp)
+
 Movement uses physical keyboard codes, so WASD works with non-Latin layouts. Text entry and open modal dialogs suppress movement and gameplay hotkeys. The game suppresses native text selection and the browser context menu on its surface. Modal keyboard focus, Escape and focus restoration use the shared UI components. Visible fractional stats, XP, DPS and damage are rounded to whole numbers without changing the underlying values; status meters retain actual units for assistive technology.
 
 Screen-edge arrows point to living teammates in the same area, the boss and return portals using wrapped distances. Enemy deaths retain their sprite and fall/fade for 0.7 seconds. See [combat readability](../graphics/combat.md#graphics-04--combat-readability) for debuff icons and weapons.

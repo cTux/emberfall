@@ -1,9 +1,9 @@
 import { TALENT_MAX_RANK } from '../talent-max-rank.ts';
 import type { Bear, Enemy, Player, SceneState } from '@emberfall/core/contracts';
-import { wrap, wrappedDelta } from '@emberfall/core/geometry';
-import { FOREST, forestDistance, moveForestActor } from '../scene.ts';
-import { ARENA, moveActor } from '../world.ts';
-import { COLLISION } from '../definitions/collision.ts';
+import { wrappedDelta } from '@emberfall/core/geometry';
+import { FOREST, forestDistance } from '../scene.ts';
+import { ARENA } from '../world.ts';
+import { moveCompanion } from '../simulation/move-companion.ts';
 import { hitEnemy } from '../combat/hit-enemy.ts';
 import type { Game } from '../talent-combat-game.ts';
 import { SUMMON_TUNING } from './summon-tuning.ts';
@@ -120,25 +120,16 @@ function tickBody(
       ? COMPANION.scentSpeed[scentRank - 1]
       : 0;
   const speed = ARENA.speed * (1 + scent + (recalled ? (state.recallSpeed ?? 0) : 0));
-  const stride = distance > stop + RANGE_EPSILON ? Math.min(distance - stop, speed * dt) : 0;
+  const walking = distance > stop + RANGE_EPSILON && dt > 0;
 
-  if (stride > 0) {
-    const next = (owner.scene === 'forest' ? moveForestActor : moveActor)(
-      { x: body.x, y: body.y + COLLISION.feetOffset },
-      Math.cos(angle) * stride,
-      Math.sin(angle) * stride,
-      COLLISION.companionRadius,
-    );
-    const y = wrap(
-      next.y - COLLISION.feetOffset,
-      owner.scene === 'forest' ? FOREST.height : ARENA.height,
-    );
-    body.moving = next.x !== body.x || y !== body.y;
+  if (walking) {
+    const next = moveCompanion(body, destination, speed * dt, stop, owner.scene === 'forest');
+    body.moving = next.x !== body.x || next.y !== body.y;
     body.x = next.x;
-    body.y = y;
+    body.y = next.y;
   }
 
-  if (stride > 0 || target) {
+  if (walking || target) {
     body.attackAngle = angle;
   }
 

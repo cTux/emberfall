@@ -69,6 +69,14 @@ and the [desktop party and companion scenario](../../tests/talents-healing.cases
 
 ![Verified desktop tooltip showing Mending Seed's current Power contribution and 770-unit range in cyan](../images/mending-seed-power-tooltip.png)
 
+[Ability heals and barriers](../specs/combat.md#healing-and-barriers) can crit,
+and barrier strength scales with the caster's Power. Challenge shows both
+calculated barrier amounts before a critical roll. See the
+[server support checks](../../packages/server/src/talent-support-scaling.test.ts)
+and the [desktop heal and barrier scenarios](../../tests/talents-healing.cases.ts).
+
+![Verified desktop tooltip showing both calculated Challenge barriers in cyan after equipping Power gear](../images/challenge-power-tooltip.png)
+
 The [Fire Elemental aura](../specs/combat.md#combat-03--bear) uses the same
 90-unit radius in the forest and training. See
 [server damage and timing checks](../../packages/server/src/talent-damage-balance.test.ts)

@@ -5,6 +5,12 @@ combat. The tick uses current maximum HP and the total rate from character stats
 Timing belongs to the live player and restarts on resurrection. Passive
 regeneration updates HP directly and does not enter combat healing totals.
 
+Ability heals and barriers use the authoritative combat random source and the
+caster's resolved stats. Scheduled effects retain the cast's stats and roll
+when each effect lands. Healing totals count HP restored, while Overflow uses
+the portion of the resolved heal above missing HP. Companion barriers use the
+owner's Power and critical stats and their existing companion absorption state.
+
 DOT Speed (`dotSpeed`) is an equipped percent affix. Damage-over-time application
 stores `Debuff.tickIntervalMs` using the owner's summed bonus and the ailment's
 base interval. `tickDebuffs` advances by that stored interval, including catch-up
@@ -101,7 +107,7 @@ distance after companion movement and credits the owner's Fire Elemental
 meter entry. The client draws the shared radius at the interpolated companion
 position while it is hunting.
 
-Village and forest share 4800×2560 wrapped geometry. Player movement passes through scenery. Enemies and Bear retain tree avoidance; enemy bodies use a wrapped spatial grid for separation. Enemy movement reads registered base speed and the scene difficulty’s `speedMultiplier` (Easy 1, Medium 1.05, Hard 1.15) before applying roots. The public `enemyKindAttribute` and `difficultySpeedMultiplier` configs derive from the same catalog. Bear movement keeps player speed independently of enemy difficulty scaling. Distances, target choice, hit overlap and camera projections must use the same wrapped geometry.
+Village and forest share 4800×2560 wrapped geometry. Player movement passes through scenery. Companions share local steering around solid trunks and can walk through village fixtures. Bear can choose an approach around a trunk while keeping its 80-unit combat spacing. Enemy bodies use a wrapped spatial grid for separation. Enemy movement reads registered base speed and the scene difficulty’s `speedMultiplier` (Easy 1, Medium 1.05, Hard 1.15) before applying roots. The public `enemyKindAttribute` and `difficultySpeedMultiplier` configs derive from the same catalog. Bear movement keeps player speed independently of enemy difficulty scaling. Distances, target choice, hit overlap and camera projections must use the same wrapped geometry.
 
 Warrior/Bear melee uses a smoothed forward half-disc and per-swing hit tracking. Projectile movement and class effects share `fireClassAttack`, `advancePlayerShot`, `tickPlayerShots` and `hitEnemy`. Root projectiles retain their identity and hit IDs through three bounces, select the nearest living unhit enemy within 250 wrapped units of each impact, and track that target until impact or its death. All four possible impacts use the shared full-power hit path. Local presentation keeps the same projectile through confirmed turns and uses shared motion with hit detection disabled; it never predicts damage or hit history. Roots refresh one five-second stack and multiply ordinary enemy movement speed by 0.9; bosses receive no roots. Manual casts validate cooldown, life, area epoch, class and training range; increasing request IDs identify processed/rejected casts and the accepted attack. Presentation prediction is described in [movement](movement.md).
 

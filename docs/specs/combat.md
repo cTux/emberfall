@@ -59,6 +59,9 @@ The Imp fires once every 1.25 seconds when in range and its hits count under
 Imp on the damage meter. Its summon lasts 14 seconds at rank one and 20 seconds
 at rank two, with a 30-second base cooldown.
 
+Boar, Fire Elemental and Imp, like Bear, can walk through village fixtures.
+They steer around tree trunks while following their owner or chasing a target.
+
 Persistent companions can be healed and can receive compatible party
 buffs at their own positions. Imp is temporary, and the owner's party
 buffs are excluded from its launch-time damage snapshot.
@@ -101,6 +104,20 @@ compatible effect sizes such as fireball explosions.
 The values above describe starter weapons before critical hits. The same shared
 hit path applies in training and forest; existing ailment and companion rules
 remain separate from weapon critical rolls.
+
+## Healing and barriers
+
+Ability heals and damage-absorbing barriers use the caster's Critical Chance
+and Critical Damage multiplier. Each healing pulse rolls separately. Shared
+Roots transfers a portion of the effective Mending Seed heal. Potions and
+passive Health Regen use their normal amounts.
+
+Barriers with a Maximum Health term also gain `0.2 × caster Power` per
+percentage point of that term, before a possible critical multiplier. For
+example, rank-one Challenge grants `8% of your Maximum Health + 1.6 × your Power`.
+Overflow converts actual overhealing into a barrier up to a Power-scaled cap,
+then rolls for a critical barrier. Both player and companion barriers use these
+rules in training and the forest.
 
 ## Acceptance
 

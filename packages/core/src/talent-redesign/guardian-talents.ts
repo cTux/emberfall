@@ -25,16 +25,16 @@ export const guardianTalents = {
       name: 'Challenge',
       kind: 'ability',
       ranks: [
-        talentRankText`For 2 seconds, taunts up to 3 ordinary enemies and grants a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.challengeBarrier[0]]} HP`,
-        talentRankText`For 3 seconds, taunts up to 4 enemies and grants a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.challengeBarrier[1]]} HP`,
+        talentRankText`For 2 seconds, taunts up to 3 ordinary enemies and grants a base barrier of ${['ownBarrier', warriorDefenseTuning.rank.challengeBarrier[0]]} HP`,
+        talentRankText`For 3 seconds, taunts up to 4 enemies and grants a base barrier of ${['ownBarrier', warriorDefenseTuning.rank.challengeBarrier[1]]} HP`,
       ],
     },
     {
       name: 'Shield Fragments',
       kind: 'extension',
       ranks: [
-        talentRankText`When Shield Bash hits, you gain a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.shieldFragments[0]]} HP for 2 seconds`,
-        talentRankText`Grants a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.shieldFragments[1]]} HP for 2 seconds`,
+        talentRankText`When Shield Bash hits, you gain a base barrier of ${['ownBarrier', warriorDefenseTuning.rank.shieldFragments[0]]} HP for 2 seconds`,
+        talentRankText`Grants a base barrier of ${['ownBarrier', warriorDefenseTuning.rank.shieldFragments[1]]} HP for 2 seconds`,
       ],
     },
     {
@@ -67,8 +67,8 @@ export const guardianTalents = {
       name: 'Unbroken',
       kind: 'extension',
       ranks: [
-        talentRankText`If Shield Wall reduces damage from a direct hit, gain a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.unbroken[0]]} HP for 3 seconds when Shield Wall expires`,
-        talentRankText`Gain a barrier equal to ${['ownHealth', warriorDefenseTuning.rank.unbroken[1]]} HP for 3 seconds`,
+        talentRankText`If Shield Wall reduces damage from a direct hit, gain a base barrier of ${['ownBarrier', warriorDefenseTuning.rank.unbroken[0]]} HP for 3 seconds when Shield Wall expires`,
+        talentRankText`Gain a base barrier of ${['ownBarrier', warriorDefenseTuning.rank.unbroken[1]]} HP for 3 seconds`,
       ],
     },
     {

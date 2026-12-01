@@ -9,7 +9,7 @@ import {
   freshMerchant,
 } from '@emberfall/core';
 import { applyHealing, refreshCombatTotals } from '../../core/src/combat/meters.ts';
-import { heal, shield } from '../../core/src/talents/effects.ts';
+import { shield } from '../../core/src/talents/effects.ts';
 import { tickEnemyCombat } from '../../core/src/simulation/enemy-combat.ts';
 import { hero, arena } from './tactics.fixture.ts';
 import { commitCharacterCommand } from './commands/character.ts';
@@ -18,15 +18,15 @@ test('healing credits the caster for actual player/companion HP restored and exp
   const caster = hero();
   const ally = hero('warrior');
   ally.hitpoints = ally.maxHitpoints - 3;
-  heal(ally, 1, caster, 10000);
-  heal(ally, 1, caster, 10000);
+  applyHealing(ally, ally.maxHitpoints, caster, 10000);
+  applyHealing(ally, ally.maxHitpoints, caster, 10000);
   assert.equal(caster.healingMeter!.total, 3);
   assert.equal(ally.healingMeter, undefined);
   tickCompanion(caster, undefined, 0, 0);
   const bear = caster.bear;
   assert.ok(bear);
   bear.hitpoints -= 2;
-  heal(bear, 1, caster, 11000);
+  applyHealing(bear, bear.maxHitpoints, caster, 11000);
   assert.equal(caster.healingMeter!.total, 5);
   assert.equal(caster.healingMeter!.perSecond, 1);
   refreshCombatTotals(caster, 14999);
@@ -117,7 +117,7 @@ test('incoming melee/projectiles count only HP lost after shields, cooldowns and
     tickEnemyCombat(scene, [player], now, 0, ENEMY_STATS, game);
   };
 
-  shield(player, scene, 100, 20000);
+  shield(player, scene, 100, 10000, 20000);
   fire(10000, 3);
   assert.equal(player.receivedMeter, undefined);
   fire(11000, 102);

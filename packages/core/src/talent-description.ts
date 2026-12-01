@@ -3,6 +3,8 @@ import type { Player } from '@emberfall/core/contracts';
 import { MILLISECONDS_PER_SECOND } from '@emberfall/core/contracts';
 import { characterStats, type CharacterStats } from './equipment.ts';
 import { scaledAbilityRange } from './combat/scaled-ability-range.ts';
+import { powerScaledBarrier } from './combat/power-scaled-barrier.ts';
+import { BARRIER_POWER_PER_HEALTH_FRACTION } from './combat/barrier-power-per-health-fraction.ts';
 import { talentAbility } from './talent-ability.ts';
 import { talentCooldownMs } from './talent-cooldown-ms.ts';
 import { SUMMON_TUNING } from './talent-redesign/summon-tuning.ts';
@@ -46,6 +48,12 @@ export function talentDescription(
     },
     ownHealth: (fraction: number) => {
       return player.maxHitpoints * fraction;
+    },
+    ownBarrier: (fraction: number) => {
+      return powerScaledBarrier(player.maxHitpoints, fraction, power);
+    },
+    barrierPower: (fraction: number) => {
+      return power * BARRIER_POWER_PER_HEALTH_FRACTION * fraction;
     },
     range,
     healingReach: () => {

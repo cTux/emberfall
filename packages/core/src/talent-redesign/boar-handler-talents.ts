@@ -47,7 +47,7 @@ export const boarHandlerTalents = {
       kind: 'ability',
       ranks: [
         'Boar interrupts its attack and returns to you for 2 seconds with 20% increased movement speed',
-        "30% increased movement speed and a barrier equal to 5% of Boar's Maximum Health for 2 seconds. Requires a living Boar",
+        talentRankText`30% increased movement speed and a base barrier of 5% of Boar's Maximum Health + ${['barrierPower', companionCommandTuning.recallBarrier]} HP for 2 seconds. Requires a living Boar`,
       ],
     },
     {

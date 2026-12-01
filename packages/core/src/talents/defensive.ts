@@ -8,6 +8,27 @@ import { rank, applyTalentAilment } from '../talent-ailments.ts';
 import { TALENT_NAMES } from '../talent-tree.ts';
 import { state, schedule } from './state.ts';
 import { control, strike, heal, shield } from './effects.ts';
+import { powerScaledBarrier } from '../combat/power-scaled-barrier.ts';
+import { rollSupportCritical } from '../combat/roll-support-critical.ts';
+import type { Player } from '@emberfall/core/contracts';
+
+function defensiveBarrier(
+  cast: TalentCast,
+  target: Player,
+  maximumHealth: number,
+  fraction: number,
+  now: number,
+  until: number,
+) {
+  const amount = powerScaledBarrier(maximumHealth, fraction, cast.stats.power);
+  shield(
+    target,
+    cast.scene,
+    rollSupportCritical(amount, cast.stats, cast.context.random),
+    now,
+    until,
+  );
+}
 
 function guard(cast: TalentCast) {
   const {
@@ -28,7 +49,7 @@ function guard(cast: TalentCast) {
 
   if (classId === 'druid') {
     if (recipient) {
-      heal(recipient, DEFENSE.guardHeal[learnedIndex], player, now);
+      heal(recipient, DEFENSE.guardHeal[learnedIndex], player, now, cast.stats, context.random);
     }
   } else {
     for (const enemy of effectArea(scene, origin, DEFENSE.guardRadius)) {
@@ -81,7 +102,7 @@ function shelter(cast: TalentCast) {
         );
 
         if (ally) {
-          heal(ally, DEFENSE.shelterHeal[learnedIndex], player, at);
+          heal(ally, DEFENSE.shelterHeal[learnedIndex], player, at, stats, cast.context.random);
         }
       } else {
         for (const ally of players.filter((ally) => {
@@ -91,10 +112,12 @@ function shelter(cast: TalentCast) {
               DEFENSE.shelterRadius * (1 + stats.bonuses.range / PERCENT)
           );
         })) {
-          shield(
+          defensiveBarrier(
+            cast,
             ally,
-            scene,
-            player.maxHitpoints * DEFENSE.shelterBarrier[learnedIndex],
+            player.maxHitpoints,
+            DEFENSE.shelterBarrier[learnedIndex],
+            at,
             at + DEFENSE.shelterBarrierMs,
           );
         }
@@ -124,10 +147,12 @@ function challenge(cast: TalentCast) {
 
   const learnedIndex = learned === TALENT_MAX_RANK ? 1 : 0;
   state(player, scene).challengeHits = new Set();
-  shield(
+  defensiveBarrier(
+    cast,
     player,
-    scene,
-    player.maxHitpoints * DEFENSE.challengeBarrier[learnedIndex],
+    player.maxHitpoints,
+    DEFENSE.challengeBarrier[learnedIndex],
+    now,
     now + DEFENSE.challengeBarrierMs,
   );
 
@@ -152,7 +177,7 @@ function wall(cast: TalentCast) {
   value.wallPrevented = false;
 
   if (recipient) {
-    heal(recipient, DEFENSE.wallHeal[learnedIndex], player, now);
+    heal(recipient, DEFENSE.wallHeal[learnedIndex], player, now, stats, cast.context.random);
   }
 
   const shared = rank(player, 2, 8);
@@ -174,10 +199,12 @@ function wall(cast: TalentCast) {
               DEFENSE.sharedRadius * (1 + stats.bonuses.range / PERCENT)
           );
         })) {
-          shield(
+          defensiveBarrier(
+            cast,
             ally,
-            scene,
-            ally.maxHitpoints * DEFENSE.sharedBarrier[shared === TALENT_MAX_RANK ? 1 : 0],
+            ally.maxHitpoints,
+            DEFENSE.sharedBarrier[shared === TALENT_MAX_RANK ? 1 : 0],
+            at,
             at + DEFENSE.sharedBarrierMs,
           );
         }

@@ -22,7 +22,6 @@ const COMMAND = {
   stunComboMs: 4000,
   maulFollowupMs: 3000,
   eliteStunFactor: 0.5,
-  recallBarrier: 0.05,
 } as const;
 
 function recall(cast: CombatCast) {
@@ -50,7 +49,7 @@ function recall(cast: CombatCast) {
       combatMemory.set(cast.scene, cast.player, 'boar-recall-barrier', {
         until: state.recallUntil,
         remaining: 1,
-        value: body.maxHitpoints * COMMAND.recallBarrier,
+        value: cast.barrierAmount(body.maxHitpoints, companionCommandTuning.recallBarrier),
       });
     }
   }
@@ -202,7 +201,7 @@ export const companionCommands: ReadonlyMap<string, (cast: CombatCast) => void> 
       }
 
       combatMemory.set(cast.scene, cast.player, 'pack-barrier', {
-        value: body.maxHitpoints * cast.at(RANK.howlBarrier),
+        value: cast.barrierAmount(body.maxHitpoints, cast.at(RANK.howlBarrier)),
         until: cast.now + duration,
         remaining: Infinity,
       });

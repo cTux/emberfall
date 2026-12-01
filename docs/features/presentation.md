@@ -10,6 +10,13 @@
 [version tests](../../tests/game-version.test.ts) and
 [desktop connection checks](../../tests/server-version.spec.ts).
 
+## Window transparency
+
+Window transparency: [UI-04](../specs/interface/settings.md#ui-04--settings-and-music),
+[Graphics settings](../../packages/client/src/SettingsGraphics.tsx),
+[shared window and tooltip surface](../../packages/ui/src/window-surface.ts) and
+[desktop slider and persistence checks](../../tests/window-transparency.spec.ts).
+
 ## Damage number visibility
 
 Damage number visibility: [UI-04](../specs/interface/settings.md#ui-04--settings-and-music),
@@ -32,6 +39,13 @@ Day/night cycle: [GRAPHICS-03](../specs/graphics/scenery.md#graphics-03--scenery
 Lobby portal navigation: [SCENE-03](../specs/scenes/forest.md#scene-03--voting-and-entry),
 [shared navigation renderer](../../packages/client/src/navigation.ts) and
 [off-screen and wrapped direction checks](../../tests/navigation.test.ts).
+
+## Canvas zoom
+
+[UI-05](../specs/interface/controls.md#ui-05--input-and-display-details),
+[wheel input](../../packages/client/src/arena-zoom.ts),
+[shared camera scale](../../packages/client/src/useArenaRenderer.ts) and
+[desktop zoom and aim checks](../../tests/arena-zoom.spec.ts).
 
 ## Game cursors
 
